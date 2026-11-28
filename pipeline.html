@@ -569,17 +569,20 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <p class="text-xs text-slate-400 mt-1">Every group that taps <b>Save to Class</b> in the Studio shows up here and updates as they work. A &#128587; means they asked for help.</p></div>
 <div class="flex flex-wrap items-center gap-2 text-xs">
 <select id="galClass" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All classes</option></select>
+<select id="galGrade" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All grades</option><option>5th Grade</option><option>6–8</option><option>9–12</option></select>
 <select id="galShow" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="all">All groups</option><option value="help">Needs help</option><option value="approved">Approved</option></select>
 <button type="button" onclick="galLoad(true)" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">Refresh</button>
 </div>
 </div>
-<div id="galCodes" class="bg-dark-700/40 border border-dark-600 rounded-2xl p-4 space-y-3 text-xs">
+<div id="galAuth" class="hidden"></div>
+<div id="galCodes" class="hidden bg-dark-700/40 border border-dark-600 rounded-2xl p-4 space-y-3 text-xs">
 <div class="flex flex-wrap items-end gap-2">
-<p class="w-full font-bold text-slate-200 text-sm">Class codes <span class="font-normal text-slate-500">&middot; one per grade. The code locks students to that grade.</span></p>
-<input id="galNewCode" maxlength="20" placeholder="e.g. BGCS1" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200 uppercase w-44">
-<select id="galNewGrade" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option>5th Grade</option><option>6–8</option><option>9–12</option></select>
-<input id="galNewLabel" maxlength="80" placeholder="Label, e.g. Falcon MS 5th, Dec 4" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200 flex-1 min-w-[180px]">
-<button type="button" onclick="galAddCode()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-dark-900 font-bold">Create code</button>
+<p class="w-full font-bold text-slate-200 text-sm">Class codes <span class="font-normal text-slate-500">&middot; one code per session. Students pick their grade from the ones you check, and it locks when they save.</span></p>
+<span class="text-slate-400 py-2">Grades in this session:</span>
+<label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 cursor-pointer"><input type="checkbox" class="galNewG accent-amber-500" value="5th Grade"> 5th Grade</label>
+<label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 cursor-pointer"><input type="checkbox" class="galNewG accent-amber-500" value="6–8"> 6–8</label>
+<label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 cursor-pointer"><input type="checkbox" class="galNewG accent-amber-500" value="9–12"> 9–12</label>
+<button type="button" id="galAddBtn" onclick="galAddCode()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-dark-900 font-bold">Create BGCS1</button>
 </div>
 <div id="galCodeList" class="flex flex-wrap gap-2"></div><p id="galCodeMsg" class="text-slate-500"></p>
 </div>
@@ -6523,20 +6526,21 @@ var GAL = { rows: [], codes: [], html: {}, stamp: {}, open: null, timer: 0, busy
 function galNextCode() { var n = 0; GAL.codes.forEach(function (c) { var m = /^BGCS(\d+)$/.exec(c.code); if (m) n = Math.max(n, +m[1]); }); return 'BGCS' + (n + 1); }
 function galRenderCodes() {
   var box = sxEl('galCodeList'); if (!box) return;
-  var nc = sxEl('galNewCode'); if (nc && !nc.value && document.activeElement !== nc) nc.value = galNextCode();
-  if (!GAL.codes.length) { box.innerHTML = '<p class="text-slate-500 italic">No class codes yet. Create one per grade before class, and write it on the board.</p>'; return; }
+  var ab = sxEl('galAddBtn'); if (ab) ab.textContent = 'Create ' + galNextCode();
+  if (!GAL.codes.length) { box.innerHTML = '<p class="text-slate-500 italic">No class codes yet. Check the grades in your session, tap Create, and write the code on the board.</p>'; return; }
   box.innerHTML = GAL.codes.map(function (c) {
     var n = GAL.rows.filter(function (r) { return r.class_code === c.code; }).length;
     return '<div class="flex items-center gap-2 rounded-xl border ' + (c.active ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-dark-600 opacity-60') + ' px-3 py-2">' +
-      '<span class="font-mono font-bold text-slate-100">' + escHtml(c.code) + '</span><span class="text-slate-400">' + escHtml(c.grade) + (c.label ? ' &middot; ' + escHtml(c.label) : '') + ' &middot; ' + n + ' group' + (n === 1 ? '' : 's') + '</span>' +
+      '<span class="font-mono font-bold text-slate-100">' + escHtml(c.code) + '</span><span class="text-slate-400">' + escHtml((c.grades || []).join(' + ')) + ' &middot; ' + n + ' group' + (n === 1 ? '' : 's') + '</span>' +
       '<button type="button" onclick="galToggleCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.active ? 'bg-dark-600 text-slate-200' : 'bg-emerald-600 text-white') + '">' + (c.active ? 'Close' : 'Reopen') + '</button>' +
       (n ? '' : '<button type="button" onclick="galDelCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg text-rose-400" title="Delete code">&#10005;</button>') + '</div>';
   }).join('');
 }
 async function galAddCode() {
-  var code = sxEl('galNewCode').value.trim().toUpperCase().replace(/\s+/g, '-'), grade = sxEl('galNewGrade').value, label = sxEl('galNewLabel').value.trim(), m = sxEl('galCodeMsg');
-  if (!/^[A-Z0-9-]{3,20}$/.test(code)) { m.textContent = 'Use 3 to 20 letters or numbers, like BGCS1.'; return; }
-  try { await galFetch('class_codes', { method: 'POST', body: { code: code, grade: grade, label: label || null }, headers: { Prefer: 'return=minimal' } }); sxEl('galNewCode').value = ''; m.textContent = code + ' is open for ' + grade + '. Write it on the board.'; galLoad(true); }
+  var m = sxEl('galCodeMsg'), code = galNextCode(), grades = [];
+  document.querySelectorAll('.galNewG').forEach(function (b) { if (b.checked) grades.push(b.value); });
+  if (!grades.length) { m.textContent = 'Check at least one grade for this session.'; return; }
+  try { await galFetch('class_codes', { method: 'POST', body: { code: code, grades: grades }, headers: { Prefer: 'return=minimal' } }); document.querySelectorAll('.galNewG').forEach(function (b) { b.checked = false; }); m.textContent = code + ' is open for ' + grades.join(' + ') + '. Write it on the board.'; galLoad(true); }
   catch (e) { m.textContent = /duplicate|23505|409/.test(e.message) ? 'That code already exists.' : 'Could not create: ' + e.message; }
 }
 async function galToggleCode(code) {
@@ -6572,8 +6576,8 @@ async function galLoad(force) {
   var box = sxEl('galBox'); if (!box || GAL.busy) return;
   GAL.busy = true;
   try {
-    GAL.rows = await galFetch('class_sites?select=id,updated_at,class_code,grade,group_name,site_code,title,approved,needs_help&order=updated_at.desc&limit=200') || [];
-    GAL.codes = await galFetch('class_codes?select=code,grade,label,active,created_at&order=created_at.desc') || [];
+    GAL.rows = await galFetch('class_sites?select=id,updated_at,class_code,grade,lab_no,group_name,site_code,title,approved,needs_help&order=updated_at.desc&limit=200') || [];
+    GAL.codes = await galFetch('class_codes?select=code,grades,active,created_at&order=created_at.desc') || [];
     var stale = GAL.rows.filter(function (r) { return GAL.stamp[r.id] !== r.updated_at; }).map(function (r) { return r.id; });
     for (var i = 0; i < stale.length; i += 10) {
       var part = stale.slice(i, i + 10);
@@ -6581,30 +6585,32 @@ async function galLoad(force) {
       got.forEach(function (g) { GAL.html[g.id] = g.page_html; GAL.stamp[g.id] = g.updated_at; });
     }
     var live = sxEl('galLive'); if (live) live.textContent = '● Live · updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+    sxEl('galAuth').classList.add('hidden'); sxEl('galAuth').innerHTML = ''; sxEl('galCodes').classList.remove('hidden');
     galClasses(); galRender(); galRenderCodes();
     if (GAL.open) galRefreshOpen(stale.indexOf(GAL.open) >= 0);
   } catch (e) {
     clearInterval(GAL.timer); GAL.timer = 0;
-    box.innerHTML = e.signin ? galLoginForm('Sign in to load the class gallery.') : '<p class="text-rose-400">Could not load the gallery (' + escHtml(e.message) + ').</p>';
+    if (e.signin) { sxEl('galCodes').classList.add('hidden'); box.innerHTML = ''; var au = sxEl('galAuth'); if (!sxEl('galEmail')) au.innerHTML = galLoginForm('Sign in first to make class codes and see the gallery.'); au.classList.remove('hidden'); }
+    else box.innerHTML = '<p class="text-rose-400">Could not load the gallery (' + escHtml(e.message) + ').</p>';
   } finally { GAL.busy = false; if (!GAL.timer && sxEl('galBox') && !sxEl('galEmail')) galStart(); }
 }
 function galClasses() {
   var sel = sxEl('galClass'), cur = sel.value;
-  sel.innerHTML = '<option value="">All classes</option>' + GAL.codes.map(function (c) { return '<option value="' + escHtml(c.code) + '"' + (c.code === cur ? ' selected' : '') + '>' + escHtml(c.code + ' \u00B7 ' + c.grade) + '</option>'; }).join('');
+  sel.innerHTML = '<option value="">All classes</option>' + GAL.codes.map(function (c) { return '<option value="' + escHtml(c.code) + '"' + (c.code === cur ? ' selected' : '') + '>' + escHtml(c.code + ' \u00B7 ' + (c.grades || []).join(' + ')) + '</option>'; }).join('');
 }
 function galRender() {
-  var box = sxEl('galBox'), e = escHtml, cls = sxEl('galClass').value, show = sxEl('galShow').value;
-  var rows = GAL.rows.filter(function (r) { return (!cls || r.class_code === cls) && (show === 'all' || (show === 'help' ? r.needs_help : r.approved)); });
+  var box = sxEl('galBox'), e = escHtml, cls = sxEl('galClass').value, grd = sxEl('galGrade').value, show = sxEl('galShow').value;
+  var rows = GAL.rows.filter(function (r) { return (!cls || r.class_code === cls) && (!grd || r.grade === grd) && (show === 'all' || (show === 'help' ? r.needs_help : r.approved)); });
   rows.sort(function (a, b) { return (b.needs_help - a.needs_help) || (a.updated_at < b.updated_at ? 1 : -1); });
   if (!rows.length) { box.innerHTML = '<p class="italic text-slate-500 py-6 text-center">' + (GAL.rows.length ? 'No groups match this filter.' : 'No groups yet. When students tap Save to Class, they show up here.') + '</p>'; return; }
   box.innerHTML = '<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">' + rows.map(function (r) {
     return '<div class="bg-dark-700/50 border ' + (r.needs_help ? 'border-amber-400 ring-2 ring-amber-400/40' : 'border-dark-600') + ' rounded-2xl overflow-hidden">' +
       '<button type="button" onclick="galOpen(' + r.id + ')" class="block w-full text-left" title="Open this site">' +
       '<div class="relative h-44 bg-white overflow-hidden"><iframe tabindex="-1" sandbox="" data-gal="' + r.id + '" class="pointer-events-none origin-top-left border-0" style="width:1280px;height:880px;transform:scale(.27)"></iframe>' +
-      (r.needs_help ? '<span class="absolute top-2 right-2 px-2 py-1 rounded-full bg-amber-400 text-dark-900 font-bold text-[11px]">&#128587; Needs help</span>' : '') +
+      (r.needs_help ? '<span class="absolute top-2 right-2 px-2 py-1 rounded-full bg-rose-600 text-white font-bold text-[11px]">&#128587; Lab ' + e(r.lab_no || '?') + ' needs help</span>' : '') +
       (r.approved ? '<span class="absolute top-2 left-2 px-2 py-1 rounded-full bg-emerald-500 text-white font-bold text-[10px] uppercase">Approved</span>' : '') + '</div></button>' +
-      '<div class="p-3 space-y-1"><p class="font-bold text-slate-100 text-sm truncate">' + e(r.title || 'Untitled site') + '</p>' +
-      '<p class="text-slate-400 truncate">' + e(r.group_name) + ' &middot; ' + e(r.grade || '') + ' &middot; ' + e(r.class_code) + '</p>' +
+      '<div class="p-3 space-y-1"><p class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-lg font-extrabold text-sm ' + (r.needs_help ? 'bg-rose-600 text-white animate-pulse' : 'bg-amber-500 text-dark-900') + '">Lab ' + e(r.lab_no || '?') + '</span><span class="font-bold text-slate-100 text-sm truncate">' + e(r.title || 'Untitled site') + '</span></p>' +
+      '<p class="truncate"><span class="font-mono font-bold text-amber-300">' + e(r.class_code) + '</span> <span class="px-1.5 py-0.5 rounded-md bg-dark-600 text-slate-200 font-semibold">' + e(r.grade || '?') + '</span> <span class="text-slate-400">' + e(r.group_name) + '</span></p>' +
       '<p class="text-slate-500">Code ' + e(r.site_code) + ' &middot; ' + galAgo(r.updated_at) + '</p>' +
       '<div class="flex gap-2 pt-2"><button type="button" onclick="galOpen(' + r.id + ')" class="flex-1 py-2 rounded-xl ' + (r.needs_help ? 'bg-amber-500 text-dark-900' : 'bg-dark-600 text-slate-100') + ' font-semibold">' + (r.needs_help ? 'Open + help' : 'Open site') + '</button>' +
       '<button type="button" onclick="galApprove(' + r.id + ')" class="px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-white') + '">' + (r.approved ? 'Unapprove' : 'Approve') + '</button>' +
@@ -6630,7 +6636,7 @@ function galOpen(id) {
 function galClose() { GAL.open = null; var m = sxEl('galModal'); m.classList.add('hidden'); m.classList.remove('flex'); sxEl('galFrame').srcdoc = ''; }
 async function galRefreshOpen(reloadFrame) {
   var r = galRow(GAL.open); if (!r) return galClose();
-  sxEl('galMTitle').textContent = (r.title || 'Untitled site') + (r.needs_help ? '  🙋' : '');
+  sxEl('galMTitle').textContent = 'Lab ' + (r.lab_no || '?') + ' · ' + (r.title || 'Untitled site') + (r.needs_help ? '  🙋' : '');
   sxEl('galMSub').textContent = r.group_name + ' · ' + (r.grade || '') + ' · class ' + r.class_code + ' · code ' + r.site_code + ' · ' + galAgo(r.updated_at);
   var b = sxEl('galMApprove'); b.textContent = r.approved ? 'Unapprove' : 'Approve'; b.className = 'px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 text-white'); b.onclick = function () { galApprove(r.id); };
   if (reloadFrame) sxEl('galFrame').srcdoc = GAL.html[r.id] || '';

@@ -228,6 +228,9 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
 #grades button.lk{opacity:.35;cursor:not-allowed}
 .sitecode{font:700 2rem 'Space Mono',ui-monospace,monospace;letter-spacing:.25em;margin:4px 0 6px}
 .cst{font-weight:500;color:var(--muted);font-size:.66rem}
+.labb{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-weight:800;font-size:.8rem;letter-spacing:.03em;background:#2B2118;color:#F3E6CF;border:2px solid #B88A44;white-space:nowrap}
+.labb.hot{background:#C62828;color:#fff;border-color:#FF8A80;animation:labglow 1.1s ease-in-out infinite}
+@keyframes labglow{0%,100%{box-shadow:0 0 0 0 rgba(255,82,82,.85)}50%{box-shadow:0 0 0 9px rgba(255,82,82,0)}}
 .helpb{border:1px solid var(--line2);background:var(--card);border-radius:999px;font-size:.72rem;font-weight:700;padding:4px 10px;min-height:30px}
 .helpb.new{background:var(--brass);border-color:var(--brass)}
 .helplog{max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}
@@ -309,6 +312,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     </div>
     <button type="button" class="hbtn" id="bBook">Prompt Book <span class="cnt" id="bookN">0</span></button>
     <button type="button" class="hbtn" id="bPrev"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Preview</button>
+    <span id="labBadge" class="labb" hidden aria-live="polite"></span>
     <button type="button" class="hbtn" id="bClass">Save to Class</button>
     <button type="button" class="hbtn brass" id="bExport" aria-haspopup="menu" aria-expanded="false">Export Site</button>
     <button type="button" class="hbtn icon" id="bMore" aria-haspopup="menu" aria-expanded="false" aria-label="More options"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
@@ -1504,7 +1508,7 @@ function checkGoals() {
 function renderStrip() {
   const el = $('gstrip'), P = gr();
   $('modeBadge').textContent = (meta.stage === 'guided' ? 'Guided Practice' : meta.stage === 'takeover' ? 'Full Takeover' : 'Guided Lesson') + ' • ' + meta.grade;
-  document.querySelectorAll('#grades button').forEach((b) => { const on = b.dataset.grade === meta.grade, lk = !!(meta.cls && meta.cls.grade && !on); b.classList.toggle('on', on); b.classList.toggle('lk', lk); b.title = lk ? 'Locked by your class code' : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('#grades button').forEach((b) => { const on = b.dataset.grade === meta.grade, lk = !!(meta.cls && meta.cls.grade && !on); b.classList.toggle('on', on); b.classList.toggle('lk', lk); b.title = lk ? 'Locked: your site is saved as ' + meta.cls.grade : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   const gs = goalState();
   const sig = [meta.stage, meta.grade, meta.gstep, gs.done.length, gs.ids.length].join('|');
   if (sig === stripSig) return;
@@ -1557,7 +1561,7 @@ function enterTakeover(why) {
 }
 function setGrade(g) {
   if (!GRADES[g] || g === meta.grade) return;
-  if (meta.cls && meta.cls.grade && g !== meta.cls.grade) { toast('Your class code is set to ' + meta.cls.grade + '. Ask your teacher to change grades.'); return; }
+  if (meta.cls && meta.cls.grade && g !== meta.cls.grade) { toast('Your site is saved as ' + meta.cls.grade + '. Ask your teacher to change grades.'); return; }
   meta.grade = g; stripSig = '';
   if (meta.stage === 'intro' && !meta.prompts.length) { renderWelcome(); }
   else {
@@ -2467,7 +2471,8 @@ function wireToolbar() {
 
 /* =====================================================================
    CLASS GALLERY + HELP (Supabase). A group saves its site to the class
-   gallery with a class code + team name (no last names). The 6-letter
+   gallery with a class code, a grade (picked from the grades that code
+   allows) and a name or team (no last names). The 6-letter
    "My site" code reopens it on any device. Help messages go to the
    teacher's gallery in the pipeline. Students never read the tables
    directly; they only use these 4 functions, and only with their code.
@@ -2478,19 +2483,39 @@ const rpc = (fn, body) => fetch(SB_BASE + fn, { method: 'POST', headers: lvHdr()
 let cloudT = 0, cloudBusy = false, cloudDirty = false, helpT = 0, helpLast = 0;
 const cls = () => (meta.cls && /^[A-Z2-9]{6}$/.test(meta.cls.site || '') ? meta.cls : null);
 
+let labNo = 0, labHot = false;
+function labBadge() {
+  const b = $('labBadge'); if (!b) return;
+  const show = !!(cls() && labNo);
+  b.hidden = !show; if (!show) return;
+  b.classList.toggle('hot', labHot);
+  b.textContent = labHot ? '🙋 Lab ' + labNo + ' · hand raised' : 'Lab ' + labNo;
+  b.title = labHot ? 'Your teacher sees your hand up. They will reply or walk over.' : 'This is your Lab number. Your teacher uses it to find you.';
+}
+function pollStatus() {
+  const c = cls(); if (!c) { labNo = 0; labHot = false; labBadge(); return Promise.resolve(); }
+  return rpc('get_class_status', { p_site_code: c.site }).then((rows) => {
+    const r = rows && rows[0]; if (!r) return;
+    labNo = r.lab_no || 0; labHot = !!r.needs_help; labBadge();
+  }).catch(() => { /* offline: try next tick */ });
+}
 function clsBtn(status) {
   const b = $('bClass'); if (!b) return;
   const c = cls();
   b.innerHTML = c ? ('&#9729; ' + esc(c.site) + (status ? ' <small class="cst">' + esc(status) + '</small>' : '')) : 'Save to Class';
   b.title = c ? ('Saved to class ' + c.code + ' as ' + c.group + '. Tap for your My site code.') : 'Put your site in the class gallery';
 }
+/* Name rule (shown as a tip): first name + last initial, plus a number if
+   two kids match (Maya B, Maya B2), or initials / a team name. The Lab number
+   is how the teacher finds a group in the room, so no last names needed. */
 function teamCheck(t) {
   t = String(t || '').trim();
-  if (!t) return 'Add a team name.';
-  if (t.length > 40) return 'Keep the team name under 40 letters.';
+  if (!t) return 'Add your name or team.';
+  if (t.length > 40) return 'Keep it under 40 letters.';
   const p = priv(t); if (p) return 'Take out ' + p + '. Keep it private.';
   return '';
 }
+let clsPend = null;
 function cloudSave(manual) {
   const c = cls(); if (!c) return Promise.resolve(false);
   if (scanSite()) { clsBtn('not saved'); if (manual) exportGuard(); return Promise.resolve(false); }
@@ -2506,36 +2531,64 @@ function cloudSoon() { if (!cls()) return; clearTimeout(cloudT); clsBtn('editing
 function openClass() {
   const c = cls();
   if (c) {
-    openModal('Your class site', `<p>Your site is in class <b>${esc(c.code)}</b> as <b>${esc(c.group)}</b> (${esc(c.grade)}). It saves by itself while you work.</p>
+    openModal('Your class site', `<p>Your site is in class <b>${esc(c.code)}</b> as <b>${esc(c.group)}</b> (${esc(c.grade)})${labNo ? ', <b>Lab ' + labNo + '</b>' : ''}. It saves by itself while you work.</p>
 <h3>My site code</h3><p class="sitecode">${esc(c.site)}</p>
 <p class="tipl">Write this code on your card. On any iPad, open the Studio, tap <b>Save to Class</b>, then <b>Open my site</b> and type it.</p>
 <div class="row"><button type="button" class="mb go" data-act="clsSaveNow">Save now</button><button type="button" class="mb sec" data-act="help">Ask for help</button><button type="button" class="mb sec" data-act="clsUnlink">Stop saving on this device</button></div><p id="clsMsg" class="tipl"></p>`);
     return;
   }
+  clsPend = null;
   openModal('Save to Class', `<p>Put your site in the class gallery so your teacher can see it live.</p>
-<div class="row"><input class="inp" id="clsCode" maxlength="20" placeholder="Class code (on the board)" aria-label="Class code" style="width:230px;text-transform:uppercase"></div>
-<p class="tipl">Your class code sets your grade level for the whole class.</p>
-<div class="row"><input class="inp" id="clsTeam" maxlength="40" placeholder="Team name" aria-label="Team name" style="width:320px"></div>
-<p class="tipl">Team name ideas: your business name (<b>Sweet Treats Co</b>), your initials (<b>RB + JT</b>), or your table (<b>Table 3</b>). No last names.</p>
-<div class="row"><button type="button" class="mb go" data-act="clsJoin">Save to class gallery</button></div><p id="clsMsg" class="perr" hidden></p>
+<h3>1. Class code</h3>
+<div class="row"><input class="inp" id="clsCode" maxlength="20" placeholder="Class code (on the board)" aria-label="Class code" style="width:230px;text-transform:uppercase"><button type="button" class="mb go" data-act="clsCheck">Next</button></div>
+<div id="clsStep2" hidden></div>
+<p id="clsMsg" class="perr" hidden></p>
 <h3>Already have a My site code?</h3>
 <div class="row"><input class="inp" id="clsOpen" maxlength="6" placeholder="6-letter code" aria-label="My site code" style="width:150px;text-transform:uppercase;letter-spacing:.15em"><button type="button" class="mb sec" data-act="clsOpenGo">Open my site</button></div>`);
+  $('clsCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ACT.clsCheck($('clsCode').nextElementSibling); } });
   $('clsCode').focus();
 }
 const clsErr = (m) => { const e = $('clsMsg'); if (!e) return toast(m); e.textContent = m; e.hidden = false; };
-ACT.clsJoin = (btn) => {
-  const code = $('clsCode').value.trim().toUpperCase().replace(/\s+/g, '-'), team = $('clsTeam').value.trim();
+const clsCodeVal = () => $('clsCode').value.trim().toUpperCase().replace(/\s+/g, '-');
+ACT.clsCheck = (btn) => {
+  const code = clsCodeVal(), m = $('clsMsg'); if (m) m.hidden = true;
   if (!/^[A-Z0-9-]{3,20}$/.test(code)) return clsErr('Type the class code from the board (letters and numbers).');
+  btn.disabled = true;
+  rpc('check_class_session', { p_code: code }).then((g) => {
+    btn.disabled = false;
+    const grades = (Array.isArray(g) ? g : []).filter((x) => GRADES[x]);
+    if (!grades.length) return clsErr('That class code is not open. Check the board or ask your teacher.');
+    clsPend = { code, grades, grade: grades.length === 1 ? grades[0] : '' };
+    renderClsStep2();
+  }).catch((e) => { btn.disabled = false; clsErr('Could not check the code: ' + e.message); });
+};
+function renderClsStep2() {
+  const box = $('clsStep2'), p = clsPend; if (!box || !p) return;
+  const keep = $('clsTeam') ? $('clsTeam').value : '';
+  box.innerHTML = `<h3>2. Your grade</h3>
+<div class="row">${p.grades.map((g) => `<button type="button" class="mb ${g === p.grade ? 'go' : 'sec'}" data-act="clsPick" data-g="${esc(g)}" aria-pressed="${g === p.grade}">${esc(g)}</button>`).join('')}</div>
+<p class="tipl">Pick carefully. Your grade locks once you save.</p>
+<h3>3. Your name or team</h3>
+<div class="row"><input class="inp" id="clsTeam" maxlength="40" placeholder="Your name or team" aria-label="Your name or team" style="width:320px"></div>
+<p class="tipl">Use your first name + last initial (<b>Maya B</b>). If someone already has it, add a number (<b>Maya B2</b>). Teams can use initials (<b>RB + JT</b>) or a team name (<b>Sweet Treats Co</b>). No last names.</p>
+<div class="row"><button type="button" class="mb go" data-act="clsJoin">Save to class gallery</button></div>`;
+  box.hidden = false;
+  $('clsTeam').value = keep;
+  (p.grade ? $('clsTeam') : box.querySelector('[data-act="clsPick"]')).focus();
+}
+ACT.clsPick = (btn) => { if (!clsPend) return; clsPend.grade = btn.dataset.g; renderClsStep2(); };
+ACT.clsJoin = (btn) => {
+  const p = clsPend, team = $('clsTeam').value.trim(), m = $('clsMsg'); if (m) m.hidden = true;
+  if (!p || p.code !== clsCodeVal()) return clsErr('The class code changed. Tap Next again.');
+  if (!p.grade || p.grades.indexOf(p.grade) < 0) return clsErr('Pick your grade first.');
   const bad = teamCheck(team); if (bad) return clsErr(bad);
   if (!exportGuard()) return;
   btn.disabled = true;
-  let grade = '';
-  rpc('check_class_code', { p_code: code }).then((g) => {
-    if (!g || !GRADES[g]) throw new Error('class code not open');
-    grade = g; meta.cls = null; setGrade(g);
-    return rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state });
-  }).then((site) => { meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); openClass(); toast('Saved to the class gallery'); })
-    .catch((e) => { btn.disabled = false; clsErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : 'Could not save: ' + e.message); });
+  const { code, grade } = p;
+  meta.cls = null; setGrade(grade);
+  rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
+    .then((site) => { clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); openClass(); toast('Saved to the class gallery'); })
+    .catch((e) => { btn.disabled = false; clsErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
 };
 ACT.clsOpenGo = (btn) => {
   const site = $('clsOpen').value.trim().toUpperCase();
@@ -2554,7 +2607,7 @@ ACT.clsOpenGo = (btn) => {
   }).catch((e) => { btn.disabled = false; clsErr('Could not open: ' + e.message); });
 };
 ACT.clsSaveNow = () => { cloudSave(true).then((ok) => { const m = $('clsMsg'); if (m && ok) m.textContent = 'Saved just now.'; }); };
-ACT.clsUnlink = () => { clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; save(); refresh(); clsBtn(); closeModal(); toast('This device stopped saving to class. Your code still works.'); };
+ACT.clsUnlink = () => { clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; labNo = 0; labHot = false; labBadge(); save(); refresh(); clsBtn(); closeModal(); toast('This device stopped saving to class. Your code still works.'); };
 
 /* ---------- help chat ---------- */
 function helpBadge(n) { const b = $('bHelp'); if (b) b.classList.toggle('new', !!n); }
@@ -2573,7 +2626,7 @@ function pollHelp() {
     else if (replies > seen) { helpBadge(1); if (replies > helpLast) toast('Your teacher replied. Tap Help.'); helpLast = replies; }
   }).catch(() => { /* offline: try again next tick */ });
 }
-function startHelpPoll() { stopHelpPoll(); if (!cls()) return; pollHelp(); helpT = setInterval(pollHelp, 10000); }
+function startHelpPoll() { stopHelpPoll(); if (!cls()) { pollStatus(); return; } pollHelp(); pollStatus(); helpT = setInterval(() => { pollHelp(); pollStatus(); }, 10000); }
 function stopHelpPoll() { clearInterval(helpT); helpT = 0; }
 ACT.help = () => {
   if (!cls()) { openModal('Ask for help', '<p>First save your site to the class gallery. Then your teacher can see your site and your message side by side.</p><div class="row"><button type="button" class="mb go" data-act="clsOpenModal">Save to Class</button></div>'); return; }
@@ -2589,7 +2642,7 @@ ACT.helpSend = (btn) => {
   const p = priv(t); if (p) { m.textContent = 'Take out ' + p + ' and try again.'; return; }
   btn.disabled = true; m.textContent = 'Sending…';
   cloudSave(false).then(() => rpc('send_class_help', { p_site_code: cls().site, p_message: t }))
-    .then(() => { $('helpTa').value = ''; m.textContent = 'Sent. Your teacher will reply here.'; btn.disabled = false; return pollHelp(); })
+    .then(() => { $('helpTa').value = ''; m.textContent = 'Sent. Your Lab number is glowing so your teacher can find you.'; btn.disabled = false; labHot = true; labBadge(); return pollHelp(); })
     .catch((e) => { btn.disabled = false; m.textContent = 'Did not send: ' + e.message; });
 };
 $('bClass').addEventListener('click', openClass);
