@@ -301,7 +301,8 @@ transition flex items-center">
 </button>
 </div>
 </header>
-<div class="px-4 sm:px-8 pt-3 flex justify-end max-w-7xl mx-auto w-full">
+<div class="px-4 sm:px-8 pt-3 flex justify-end items-center gap-2 max-w-7xl mx-auto w-full">
+<button type="button" id="appRefresh" onclick="appRefresh()" title="Load the newest version of the pipeline" class="px-3 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/10 text-amber-300 text-xs font-bold hover:bg-amber-500/20">&#8635; Refresh</button>
 <button id="syncPill" onclick="forceSync()" title="Tap to sync now" class="px-2.5 py-1 rounded-lg border text-[10px] font-semibold border-dark-600 text-slate-400" style="display:none"></button>
 </div>
 <!-- Main Section: Financial Goal Tracker Dashboard -->
@@ -571,7 +572,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <select id="galClass" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All classes</option></select>
 <select id="galGrade" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All grades</option><option>5th Grade</option><option>6–8</option><option>9–12</option></select>
 <select id="galShow" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="all">All groups</option><option value="help">Needs help</option><option value="approved">Approved</option></select>
-<button type="button" onclick="galLoad(true)" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">Refresh</button>
+<button type="button" onclick="galLoad(true)" title="Reload the student sites (the page stays open)" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#8635; Reload sites</button>
 </div>
 </div>
 <div id="galAuth" class="hidden"></div>
@@ -6519,8 +6520,15 @@ if (!bgcsCloudConfigured() && quCredId() && localStorage.getItem('bgcs_auth') ==
 initApp();
 
 </script>
-<script src="pipeline-home.js?b=2026.11.27-2"></script>
+<script src="pipeline-home.js?b=2026.11.28-1"></script>
 <script>
+/* Refresh button (every view): grab the newest version without closing the app. */
+function appRefresh() {
+  var b = document.getElementById('appRefresh'); if (b) { b.disabled = true; b.innerHTML = '&#8635; Refreshing...'; }
+  if (typeof window.hxRefresh === 'function') { window.hxRefresh(); return; }
+  try { if (window.caches && caches.keys) caches.keys().then(function (k) { k.forEach(function (n) { caches.delete(n); }); }); } catch (e) {}
+  location.replace(location.pathname + '?r=' + Date.now() + (location.hash || ''));
+}
 /* ===================== LIVE CLASS GALLERY + HELP CHAT ===================== */
 var GAL = { rows: [], codes: [], html: {}, stamp: {}, open: null, timer: 0, busy: false };
 function galNextCode() { var n = 0; GAL.codes.forEach(function (c) { var m = /^BGCS(\d+)$/.exec(c.code); if (m) n = Math.max(n, +m[1]); }); return 'BGCS' + (n + 1); }

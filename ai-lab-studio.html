@@ -312,6 +312,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     </div>
     <button type="button" class="hbtn" id="bBook">Prompt Book <span class="cnt" id="bookN">0</span></button>
     <button type="button" class="hbtn" id="bPrev"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Preview</button>
+    <button type="button" class="hbtn" id="bRefresh" title="Load the newest version. Your work is saved first.">&#8635; Refresh</button>
     <span id="labBadge" class="labb" hidden aria-live="polite"></span>
     <button type="button" class="hbtn" id="bClass">Save to Class</button>
     <button type="button" class="hbtn brass" id="bExport" aria-haspopup="menu" aria-expanded="false">Export Site</button>
@@ -2646,6 +2647,12 @@ ACT.helpSend = (btn) => {
     .catch((e) => { btn.disabled = false; m.textContent = 'Did not send: ' + e.message; });
 };
 $('bClass').addEventListener('click', openClass);
+$('bRefresh').addEventListener('click', () => {
+  const b = $('bRefresh'); b.disabled = true; b.innerHTML = '&#8635; Saving…';
+  const go = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, meta: Object.assign({}, meta, { running: false }) })); } catch (e) { /* fine */ } location.replace(location.pathname + '?r=' + Date.now() + location.hash); };
+  clearTimeout(cloudT);
+  Promise.race([cls() ? cloudSave(false) : Promise.resolve(), new Promise((r) => setTimeout(r, 4000))]).then(go, go);
+});
 $('bHelp').addEventListener('click', () => ACT.help());
 
 function init() {
