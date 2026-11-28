@@ -572,6 +572,8 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <select id="galClass" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All classes</option></select>
 <select id="galGrade" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All grades</option><option>5th Grade</option><option>6–8</option><option>9–12</option></select>
 <select id="galShow" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="all">All groups</option><option value="help">Needs help</option><option value="approved">Approved</option></select>
+<label class="flex items-center gap-2 px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold cursor-pointer"><input id="galEditToggle" type="checkbox" onchange="galSetEditMode(this.checked)" class="accent-rose-500"> Edit gallery</label>
+<span id="galEditLabel" class="hidden px-2 py-1 rounded-lg bg-rose-600 text-white font-bold">Edit mode</span>
 <button type="button" onclick="galLoad(true)" title="Reload the student sites (the page stays open)" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#8635; Reload sites</button>
 </div>
 </div>
@@ -6537,7 +6539,7 @@ function appRefresh() {
   location.replace(location.pathname + '?r=' + Date.now() + (location.hash || ''));
 }
 /* ===================== LIVE CLASS GALLERY + HELP CHAT ===================== */
-var GAL = { rows: [], codes: [], html: {}, stamp: {}, open: null, timer: 0, busy: false };
+var GAL = { rows: [], codes: [], html: {}, stamp: {}, open: null, timer: 0, busy: false, editMode: false };
 function galNextCode() { var n = 0; GAL.codes.forEach(function (c) { var m = /^BGCS(\d+)$/.exec(c.code); if (m) n = Math.max(n, +m[1]); }); return 'BGCS' + (n + 1); }
 function galRenderCodes() {
   var box = sxEl('galCodeList'); if (!box) return;
@@ -6662,9 +6664,14 @@ function galRender() {
       '<p class="text-slate-500">Code ' + e(r.site_code) + ' &middot; ' + galAgo(r.updated_at) + '</p>' +
       '<div class="flex gap-2 pt-2"><button type="button" onclick="galOpen(' + r.id + ')" class="flex-1 py-2 rounded-xl ' + (r.needs_help ? 'bg-amber-500 text-dark-900' : 'bg-dark-600 text-slate-100') + ' font-semibold">' + (r.needs_help ? 'Open + help' : 'Open site') + '</button>' +
       '<button type="button" onclick="galApprove(' + r.id + ')" class="px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-white') + '">' + (r.approved ? 'Unapprove' : 'Approve') + '</button>' +
-      '<button type="button" onclick="galRemove(' + r.id + ')" class="px-3 py-2 rounded-xl border border-rose-500/50 text-rose-400 font-semibold" title="Delete this site">&#10005;</button></div></div></div>';
+      (GAL.editMode ? '<button type="button" onclick="galRemove(' + r.id + ')" class="px-3 py-2 rounded-xl border border-rose-500/50 text-rose-400 font-semibold" title="Delete this site">&#10005;</button>' : '') + '</div></div></div>';
   }).join('') + '</div>';
   box.querySelectorAll('iframe[data-gal]').forEach(function (f) { f.srcdoc = GAL.html[f.dataset.gal] || '<p style="font:14px sans-serif;padding:20px">Loading...</p>'; });
+}
+function galSetEditMode(enabled) {
+  GAL.editMode = !!enabled;
+  sxEl('galEditLabel').classList.toggle('hidden', !GAL.editMode);
+  galRender();
 }
 function galRow(id) { return GAL.rows.filter(function (r) { return r.id === id; })[0]; }
 async function galApprove(id) {
