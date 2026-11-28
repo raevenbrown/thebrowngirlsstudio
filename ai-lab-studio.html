@@ -2529,7 +2529,8 @@ function cloudSave(manual) {
 }
 function cloudSoon() { if (!cls()) return; clearTimeout(cloudT); clsBtn('editing'); cloudT = setTimeout(() => cloudSave(false), 8000); }
 
-function openClass() {
+function openClass(o) {
+  o = o || {};
   const c = cls();
   if (c) {
     openModal('Your class site', `<p>Your site is in class <b>${esc(c.code)}</b> as <b>${esc(c.group)}</b> (${esc(c.grade)})${labNo ? ', <b>Lab ' + labNo + '</b>' : ''}. It saves by itself while you work.</p>
@@ -2539,15 +2540,16 @@ function openClass() {
     return;
   }
   clsPend = null;
-  openModal('Save to Class', `<p>Put your site in the class gallery so your teacher can see it live.</p>
+  openModal(o.front ? 'Welcome to The AI Lab!' : 'Save to Class', `<p>${o.front ? 'Type the class code from the board to join your class. Your teacher will see your site live while you build.' : 'Put your site in the class gallery so your teacher can see it live.'}</p>
 <h3>1. Class code</h3>
 <div class="row"><input class="inp" id="clsCode" maxlength="20" placeholder="Class code (on the board)" aria-label="Class code" style="width:230px;text-transform:uppercase"><button type="button" class="mb go" data-act="clsCheck">Next</button></div>
 <div id="clsStep2" hidden></div>
 <p id="clsMsg" class="perr" hidden></p>
 <h3>Already have a My site code?</h3>
-<div class="row"><input class="inp" id="clsOpen" maxlength="6" placeholder="6-letter code" aria-label="My site code" style="width:150px;text-transform:uppercase;letter-spacing:.15em"><button type="button" class="mb sec" data-act="clsOpenGo">Open my site</button></div>`);
+<div class="row"><input class="inp" id="clsOpen" maxlength="6" placeholder="6-letter code" aria-label="My site code" style="width:150px;text-transform:uppercase;letter-spacing:.15em"><button type="button" class="mb sec" data-act="clsOpenGo">Open my site</button></div>${o.front ? '<p class="tipl" style="margin-top:14px">Not in a class right now? <button type="button" class="mb sec" data-act="practice">Just practice</button></p>' : ''}`);
   $('clsCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ACT.clsCheck($('clsCode').nextElementSibling); } });
-  $('clsCode').focus();
+  if (o.code) { $('clsCode').value = o.code; ACT.clsCheck($('clsCode').nextElementSibling); }
+  else $('clsCode').focus();
 }
 const clsErr = (m) => { const e = $('clsMsg'); if (!e) return toast(m); e.textContent = m; e.hidden = false; };
 const clsCodeVal = () => $('clsCode').value.trim().toUpperCase().replace(/\s+/g, '-');
@@ -2566,9 +2568,9 @@ ACT.clsCheck = (btn) => {
 function renderClsStep2() {
   const box = $('clsStep2'), p = clsPend; if (!box || !p) return;
   const keep = $('clsTeam') ? $('clsTeam').value : '';
-  box.innerHTML = `<h3>2. Your grade</h3>
+  box.innerHTML = (p.grades.length === 1 ? `<h3>2. Your grade</h3><p><b>${esc(p.grade)}</b> &#10003; <span class="tipl">This class is ${esc(p.grade)}.</span></p>` : `<h3>2. Your grade</h3>
 <div class="row">${p.grades.map((g) => `<button type="button" class="mb ${g === p.grade ? 'go' : 'sec'}" data-act="clsPick" data-g="${esc(g)}" aria-pressed="${g === p.grade}">${esc(g)}</button>`).join('')}</div>
-<p class="tipl">Pick carefully. Your grade locks once you save.</p>
+<p class="tipl">Pick carefully. Your grade locks once you save.</p>`) + `
 <h3>3. Your name or team</h3>
 <div class="row"><input class="inp" id="clsTeam" maxlength="40" placeholder="Your name or team" aria-label="Your name or team" style="width:320px"></div>
 <p class="tipl">Use your first name + last initial (<b>Maya B</b>). If someone already has it, add a number (<b>Maya B2</b>). Teams can use initials (<b>RB + JT</b>) or a team name (<b>Sweet Treats Co</b>). No last names.</p>
@@ -2646,7 +2648,7 @@ ACT.helpSend = (btn) => {
     .then(() => { $('helpTa').value = ''; m.textContent = 'Sent. Your Lab number is glowing so your teacher can find you.'; btn.disabled = false; labHot = true; labBadge(); return pollHelp(); })
     .catch((e) => { btn.disabled = false; m.textContent = 'Did not send: ' + e.message; });
 };
-$('bClass').addEventListener('click', openClass);
+$('bClass').addEventListener('click', () => openClass());
 $('bRefresh').addEventListener('click', () => {
   const b = $('bRefresh'); b.disabled = true; b.innerHTML = '&#8635; Saving…';
   const go = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, meta: Object.assign({}, meta, { running: false }) })); } catch (e) { /* fine */ } location.replace(location.pathname + '?r=' + Date.now() + location.hash); };
@@ -2654,6 +2656,40 @@ $('bRefresh').addEventListener('click', () => {
   Promise.race([cls() ? cloudSave(false) : Promise.resolve(), new Promise((r) => setTimeout(r, 4000))]).then(go, go);
 });
 $('bHelp').addEventListener('click', () => ACT.help());
+
+/* ---------- front door ----------
+   Opening the Studio asks for the class code first (the short link lands here).
+   A QR / class link carries ?code=BGCS#, which fills the code in and checks it.
+   "Just practice" skips it for this browser tab. A shared iPad still saved to an
+   older class gets asked whether to start a new site for the new code. */
+function frontDoor() {
+  let code = '';
+  try {
+    const u = new URL(location.href);
+    if (u.searchParams.has('code')) {
+      code = String(u.searchParams.get('code') || '').trim().toUpperCase().replace(/\s+/g, '-');
+      u.searchParams.delete('code'); window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+  } catch (e) { /* old browser: no link code */ }
+  if (!/^[A-Z0-9-]{3,20}$/.test(code)) code = '';
+  const c = cls();
+  if (c) {
+    if (code && code !== c.code) openModal('New class?', `<p>This iPad is still saved to class <b>${esc(c.code)}</b> as <b>${esc(c.group)}</b>.</p><p>Are you joining class <b>${esc(code)}</b>?</p>
+<div class="row"><button type="button" class="mb go" data-act="fdNew" data-code="${esc(code)}">Yes, start a new site for ${esc(code)}</button><button type="button" class="mb sec" data-act="modalNo">No, keep ${esc(c.group)}’s site</button></div>
+<p class="tipl">${esc(c.group)}’s site is safe in the class gallery. Their My site code still opens it.</p>`);
+    return;
+  }
+  if (!code) { try { if (sessionStorage.getItem('ailab_practice')) return; } catch (e) { /* fine */ } }
+  openClass({ front: true, code });
+}
+ACT.fdNew = (el) => {
+  const code = el.dataset.code;
+  clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; labNo = 0; labHot = false; labBadge();
+  commit('start fresh', () => { state = DEFAULT_STATE(); }); meta.own = {};
+  save(); refresh(); clsBtn(); lastCloudState = JSON.stringify(state);
+  openClass({ front: true, code });
+};
+ACT.practice = () => { try { sessionStorage.setItem('ailab_practice', '1'); } catch (e) { /* fine */ } closeModal(); toast('Practice mode. Your work stays on this device.'); };
 
 function init() {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FONTS_LINK; document.head.appendChild(l);
@@ -2669,6 +2705,7 @@ function init() {
   clockT = setInterval(tick, 1000);
   checkFonts();
   lastCloudState = JSON.stringify(state); clsBtn(); startHelpPoll();
+  frontDoor();
   window.__studio = { get state() { return state; }, get meta() { return meta; }, runPrompt, interpret, DEFAULT_STATE, buildExport, codeLines, priv };
 }
 init();

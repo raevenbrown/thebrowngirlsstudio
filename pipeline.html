@@ -589,6 +589,29 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 </div>
 <div id="galBox" class="text-xs text-slate-400">Open this tab to load the gallery.</div>
 </div>
+<div id="galShowCls" class="fixed inset-0 z-[96] hidden bg-slate-950 text-white overflow-y-auto" role="dialog" aria-modal="true" aria-label="Show to class">
+<div class="min-h-full flex flex-col items-center justify-center gap-6 p-6 text-center">
+<p class="text-2xl sm:text-3xl font-bold text-amber-300">Welcome to The AI Lab!</p>
+<div class="flex flex-col lg:flex-row items-center justify-center gap-10">
+<div class="space-y-3"><p class="text-lg text-slate-300 font-semibold">Scan with your iPad camera</p><div id="galShowQR" class="bg-white p-3 rounded-3xl w-[min(70vw,360px)] h-[min(70vw,360px)]"></div></div>
+<div class="space-y-4 max-w-xl">
+<p class="text-lg text-slate-300 font-semibold">Or type this link</p>
+<p id="galShowShort" class="font-mono font-bold text-3xl sm:text-5xl text-white break-all"></p>
+<p class="text-lg text-slate-300 font-semibold pt-4">Your class code</p>
+<p id="galShowCode" class="font-mono font-extrabold tracking-[0.15em] text-amber-300 text-7xl sm:text-9xl leading-none"></p>
+<p id="galShowGrade" class="text-xl text-slate-300"></p>
+</div>
+</div>
+<p id="galShowClosed" class="hidden text-rose-300 font-bold">This code is closed. Reopen it before students join.</p>
+<div class="flex flex-wrap justify-center gap-2 text-sm pt-2">
+<button type="button" onclick="galShowCopy()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold">Copy link</button>
+<a id="galShowOpen" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl border border-slate-600 text-slate-100 font-semibold">Open as student</a>
+<button type="button" onclick="galShowFull()" class="px-4 py-2.5 rounded-xl border border-slate-600 text-slate-100 font-semibold">&#x26F6; Full screen</button>
+<button type="button" onclick="galShowClose()" class="px-4 py-2.5 rounded-xl border border-slate-600 text-slate-100 font-semibold">Close (Esc)</button>
+</div>
+<p id="galShowMsg" class="text-xs text-slate-400 min-h-[1rem]"></p>
+</div>
+</div>
 <div id="galModal" class="fixed inset-0 z-[95] bg-black/85 hidden p-2 sm:p-4" onclick="if(event.target===this)galClose()">
 <div class="bg-dark-800 border border-dark-600 rounded-2xl w-full h-full flex flex-col overflow-hidden">
 <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-dark-600">
@@ -609,26 +632,6 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 </div>
 </div>
 </div>
-<details class="bg-dark-800 border border-dark-600 p-6 sm:p-8 rounded-2xl shadow-sm">
-<summary class="cursor-pointer text-sm font-bold text-slate-400">Older: Student Site Submissions <span class="font-normal text-slate-500">(not used on class day &middot; tap to open)</span></summary>
-<div class="space-y-5 pt-5">
-<div class="border-b border-dark-600 pb-4">
-<h2 class="text-xl font-bold text-slate-100">Student Site Submissions</h2>
-<p class="text-xs text-slate-400 mt-1">The older way groups sent in a site. Approve a submission to add it to the front site.</p>
-</div>
-<div class="grid sm:grid-cols-2 gap-3">
-<button type="button" onclick="openSiteForm()" class="py-4 rounded-2xl bg-gradient-to-b from-amber-300 to-amber-600 text-dark-900 font-extrabold text-sm shadow-lg">Submit Your Group's Site</button>
-<a id="aiLabBackLink" href="labs.html" class="py-4 rounded-2xl border-2 border-amber-400 text-amber-300 font-extrabold text-sm text-center">Back to the AI Lab Page</a>
-</div>
-<div class="flex items-center justify-between pt-2">
-<h3 class="text-sm font-bold text-slate-200">Ticket Portal <span id="siteCount" class="text-xs text-slate-500 font-normal"></span></h3>
-<select id="siteFilter" onchange="renderSiteSubmissions()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-xs text-slate-200">
-<option value="all">All</option><option value="new">Waiting for review</option><option value="front">On the front site</option>
-</select>
-</div>
-<div id="siteList" class="space-y-3"></div>
-</div>
-</details>
 </div>
 <!-- Main Section 2: Spirit Meeting Outline & Agenda View (Dynamic Meeting Notes) -->
 <div id="mainView-agenda" class="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto w-full
@@ -6523,7 +6526,8 @@ if (!bgcsCloudConfigured() && quCredId() && localStorage.getItem('bgcs_auth') ==
 initApp();
 
 </script>
-<script src="pipeline-home.js?b=2026.11.28-1"></script>
+<script src="pipeline-home.js?b=2026.11.28-2"></script>
+<script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
 function appRefresh() {
@@ -6543,10 +6547,43 @@ function galRenderCodes() {
     var n = GAL.rows.filter(function (r) { return r.class_code === c.code; }).length;
     return '<div class="flex items-center gap-2 rounded-xl border ' + (c.active ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-dark-600 opacity-60') + ' px-3 py-2">' +
       '<span class="font-mono font-bold text-slate-100">' + escHtml(c.code) + '</span><span class="text-slate-400">' + escHtml((c.grades || []).join(' + ')) + ' &middot; ' + n + ' group' + (n === 1 ? '' : 's') + '</span>' +
+      '<button type="button" onclick="galShowClass(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold bg-amber-500 text-slate-950" title="Big screen with the code, QR and link to screen-share">Show to class</button>' +
       '<button type="button" onclick="galToggleCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.active ? 'bg-dark-600 text-slate-200' : 'bg-emerald-600 text-white') + '">' + (c.active ? 'Close' : 'Reopen') + '</button>' +
       (n ? '' : '<button type="button" onclick="galDelCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg text-rose-400" title="Delete code">&#10005;</button>') + '</div>';
   }).join('');
 }
+/* "Show to class": one click -> full-screen code, QR and short link to screen-share.
+   The QR carries the code (Studio skips the typing); the short link opens the Studio's
+   front door, where students type the code. QR is drawn in the page by qr.js. */
+var AILAB_SHORT = 'tinyurl.com/yc4dd6p3'; /* change here if the short link changes */
+function galStudentLink(code) { return new URL('ai-lab-studio.html?code=' + encodeURIComponent(code), location.href).href; }
+function galShowClass(code) {
+  var c = GAL.codes.filter(function (x) { return x.code === code; })[0] || { code: code, grades: [], active: true };
+  var link = galStudentLink(code);
+  sxEl('galShowCode').textContent = code;
+  sxEl('galShowShort').textContent = AILAB_SHORT;
+  sxEl('galShowGrade').textContent = (c.grades || []).join(' + ');
+  sxEl('galShowClosed').classList.toggle('hidden', !!c.active);
+  sxEl('galShowOpen').href = link;
+  sxEl('galShowMsg').textContent = '';
+  try { sxEl('galShowQR').innerHTML = window.BGQR ? BGQR.svg(link, { quiet: 2, label: 'QR code for class ' + code }) : '<p class="text-slate-900 p-6">QR did not load. Use the link.</p>'; }
+  catch (e) { sxEl('galShowQR').innerHTML = '<p class="text-slate-900 p-6">Could not draw the QR. Use the link.</p>'; }
+  var q = sxEl('galShowQR').firstChild; if (q && q.setAttribute) { q.setAttribute('width', '100%'); q.setAttribute('height', '100%'); }
+  GAL.showing = code;
+  sxEl('galShowCls').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+}
+function galShowClose() {
+  sxEl('galShowCls').classList.add('hidden'); document.body.style.overflow = ''; GAL.showing = null;
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+}
+function galShowFull() { var el = sxEl('galShowCls'); try { if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); } catch (e) {} }
+function galShowCopy() {
+  var link = galStudentLink(GAL.showing || ''), m = sxEl('galShowMsg');
+  var done = function (ok) { m.textContent = ok ? 'Copied: ' + link : 'Copy did not work here. Link: ' + link; };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(function () { done(true); }, function () { done(false); });
+  else done(false);
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && GAL.showing && !document.fullscreenElement) galShowClose(); });
 async function galAddCode() {
   var m = sxEl('galCodeMsg'), code = galNextCode(), grades = [];
   document.querySelectorAll('.galNewG').forEach(function (b) { if (b.checked) grades.push(b.value); });
