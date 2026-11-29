@@ -79,6 +79,7 @@ button{cursor:pointer;touch-action:manipulation}
 .chip:hover{background:var(--blush)}
 .chip.dk{background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
 .chip.dk:hover{background:#352E29}
+.chip:has(input:checked){background:var(--espresso);border-color:var(--espresso);color:var(--cream)}
 .chip.go{background:var(--brass);border-color:var(--brass);color:var(--espresso)}
 
 /* ---------- chat feed (fixed height, scrolls inside) ---------- */
@@ -133,6 +134,10 @@ button{cursor:pointer;touch-action:manipulation}
 .perr{background:#FBE9E7;border:1px solid #F2C4BE;color:#7C1D14;border-radius:10px;padding:6px 10px;font-size:.76rem;margin-bottom:7px}
 
 /* ---------- canvas toolbar ---------- */
+/* kid mode (default, every grade): hide the designer controls until "Designer tools" is on */
+body:not(.tools) #tbar,body:not(.tools) #grades,body:not(.tools) .clock,body:not(.tools) #bPrev,body:not(.tools) #bRefresh,body:not(.tools) #gstrip{display:none!important}
+body.tools #bTools{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+body.ai-on .sdt{background:#E9F6EC;color:#2F6B3A}
 .tbar{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:7px;flex:none;position:relative;z-index:20}
 .trow{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .seg{display:inline-flex;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:3px}
@@ -316,6 +321,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     <span id="labBadge" class="labb" hidden aria-live="polite"></span>
     <button type="button" class="hbtn" id="bClass">Save to Class</button>
     <button type="button" class="hbtn brass" id="bExport" aria-haspopup="menu" aria-expanded="false">Export Site</button>
+    <button type="button" class="hbtn" id="bTools" aria-pressed="false" title="Show or hide the designer controls">&#128736; Designer tools</button>
     <button type="button" class="hbtn icon" id="bMore" aria-haspopup="menu" aria-expanded="false" aria-label="More options"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
   </div>
 </header>
@@ -328,7 +334,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     <form class="composer" id="form" autocomplete="off">
       <div id="privErr" class="perr" role="alert" hidden></div>
       <div class="cbox">
-        <textarea id="ta" rows="2" maxlength="700" spellcheck="true" aria-label="Type your prompt" placeholder="Describe your brand, audience, vibe, font size (px), colors, or what you're offering..."></textarea>
+        <textarea id="ta" rows="2" maxlength="700" spellcheck="true" aria-label="Type your prompt" placeholder="Tell me what to build, like: I sell slime for kids, make it purple"></textarea>
         <button type="submit" class="send" id="send">Send</button>
       </div>
       <div class="cmeta"><span id="cnt">0 / 700</span><span class="hide-sm">Enter to send &middot; Shift+Enter for a new line</span></div>
@@ -510,12 +516,12 @@ const NEUTRALS = new Set(['cream', 'beige', 'ivory', 'white', 'black', 'charcoal
 /* ---------- moods: words that set a whole vibe ---------- */
 const MOODS = [
   { re: /botanical|wellness|calm|herbal|natural|nature|leafy|plant|spa\b|zen|peaceful/, pal: 'sage', head: 'Fraunces', body: 'DM Sans', scene: 'botanical', radius: 'soft', label: 'calm botanical' },
-  { re: /velvet|editorial|magazine|fancy|bold luxury|blush-?gold/, pal: 'velvet', head: 'Abril Fatface', body: 'DM Sans', radius: 'sharp', label: 'bold editorial' },
+  { re: /velvet|editorial|magazine|fancy|bold luxury|blush-?gold|bold and dark|dark and bold|dramatic/, pal: 'velvet', head: 'Abril Fatface', body: 'DM Sans', radius: 'sharp', label: 'bold editorial' },
   { re: /luxury|luxe|elegant|classy|premium|upscale/, pal: 'midnight', head: 'Cormorant Garamond', body: 'Montserrat', radius: 'sharp', label: 'elegant luxe' },
   { re: /playful|bubbly|bouncy|fun\b|happy|joyful|cheery|silly/, pal: 'coral', head: 'Fredoka', body: 'Nunito', radius: 'round', label: 'playful' },
   { re: /modern|clean|minimal|simple|sleek/, pal: 'slate', head: 'Space Grotesk', body: 'DM Sans', radius: 'soft', label: 'clean modern' },
   { re: /neon|futur|cyber|sci-?fi|gaming|robot|techy|hacker/, pal: 'neon', head: 'Space Grotesk', body: 'Space Mono', radius: 'soft', label: 'futuristic' },
-  { re: /cute|girly|sweet|bubblegum|princess|cotton candy/, pal: 'candy', head: 'Pacifico', body: 'Quicksand', radius: 'round', label: 'cute and sweet' },
+  { re: /cute|girly|sweet|bubblegum|princess|candy/, pal: 'candy', head: 'Pacifico', body: 'Quicksand', radius: 'round', label: 'cute and sweet' },
   { re: /sunset|sunrise|cozy|warm glow/, pal: 'coral', head: 'Playfair Display', body: 'DM Sans', radius: 'soft', label: 'sunset warm' },
   { re: /ocean|beach|waves|water|cool breeze|sea\b/, pal: 'ocean', head: 'Montserrat', body: 'DM Sans', radius: 'soft', label: 'ocean cool' },
   { re: /berry|jam|raspberry/, pal: 'berry', head: 'Playfair Display', body: 'DM Sans', radius: 'soft', label: 'berry bright' },
@@ -630,6 +636,34 @@ Object.keys(DEFAULT_T).forEach((k) => {
   KEY_NODE[k] = /^(charter|who|reach)/.test(k) ? k.replace(/[TP]$/, '') : /^o\d/.test(k) ? k.slice(0, 2) : k;
 });
 const MAXLEN = { brand: 28, nav: 26, badge: 40, headline: 90, sub: 170, cta1: 26, cta2: 26, charterT: 28, charterP: 130, whoT: 28, whoP: 130, reachT: 28, reachP: 130, offersH: 34, o1t: 32, o1p: 100, o1$: 14, o2t: 32, o2p: 100, o2$: 14, o3t: 32, o3p: 100, o3$: 14, foot: 60 };
+
+/* ---------- AI-drawn pictures: rebuild from an allowlist, so only plain shapes can ever reach the page ---------- */
+const SVG_TAGS = new Set(['svg', 'g', 'rect', 'circle', 'ellipse', 'path', 'polygon', 'polyline', 'line']);
+const SVG_ATTRS = new Set(['viewBox', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'd', 'points', 'x1', 'y1', 'x2', 'y2', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'transform', 'fill-rule']);
+function cleanSvg(src) {
+  try {
+    if (typeof src !== 'string' || src.length > 12000 || !/^\s*<svg[\s>]/i.test(src)) return '';
+    const doc = new DOMParser().parseFromString(src, 'image/svg+xml');
+    const root = doc.documentElement;
+    if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) return '';
+    let n = 0;
+    const walk = (el) => {
+      const tag = el.nodeName;
+      if (!SVG_TAGS.has(tag) || ++n > 120) return '';
+      let a = '';
+      for (const at of Array.from(el.attributes)) {
+        if (!SVG_ATTRS.has(at.name)) continue;
+        const v = at.value;
+        if (v.length > 4000 || !/^[#0-9a-zA-Z .,\-%()]*$/.test(v) || /url|script|expression/i.test(v)) continue;
+        a += ` ${at.name}="${v}"`;
+      }
+      const kids = Array.from(el.children).map(walk).join('');
+      return tag === 'svg' ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Picture drawn by AI">${kids}</svg>` : `<${tag}${a}>${kids}</${tag}>`;
+    };
+    const out = walk(root);
+    return n > 1 ? out : '';
+  } catch (e) { return ''; }
+}
 
 /* ---------- editorial illustrations (inline SVG, never emoji) ---------- */
 function artSVG(kind, c) {
@@ -851,7 +885,7 @@ function siteMarkup(st, edit) {
   const offer = (n) => `<div ${dr('o' + n, 'card offer')}><div class="oi" data-ico="${n - 1}">${iconSVG(st.icons[n - 1])}</div><h3 ${k('o' + n + 't')}>${esc(t['o' + n + 't'])}</h3><p ${k('o' + n + 'p')}>${esc(t['o' + n + 'p'])}</p><span class="price" ${k('o' + n + '$')}>${esc(t['o' + n + '$'])}</span></div>`;
   const info = (id, key) => `<div ${dr(id, 'card')}><div class="eyebrow" ${k(key + 'T')}>${esc(t[key + 'T'])}</div><p ${k(key + 'P')}>${esc(t[key + 'P'])}</p></div>`;
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">Offerings</a><a href="#about">About</a><a href="#reach">Reach</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
-<section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${artSVG(st.scene, derive(st))}</div></div></section>
+<section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
 <section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}</div></section>
 <footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
@@ -982,7 +1016,7 @@ function nameFromText(text) {
   const STOP = "(?=\\s+(?:for|with|using|use|that|which|where|and|so|to|because|in|on|at|who|selling|sells|sell|offering|offers|offer|but|is|are|it|we)\\b|[.,;!?\"\\u201D]|$)";
   const NAME = "([A-Za-z0-9][A-Za-z0-9&'\\u2019.\\-]*(?:\\s+[A-Za-z0-9&'\\u2019.\\-]+){0,4}?)";
   const tries = [
-    new RegExp("\\b(?:called|named|name it|name is|rename (?:it|my \\w+) to|change (?:the )?name to)\\s+[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
+    new RegExp("\\b(?:called|named|name it|call it|call my (?:business|shop|store|brand|club|company) |name is|rename (?:it|my \\w+) to|change (?:the )?name to)\\s+[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
     new RegExp("\\b(?:business|brand|company|studio|shop|store|club|bakery|salon|team) is\\s+(?:called\\s+)?[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
     new RegExp("\\b(?:i run|i own|i started|i'm starting|i am starting|we are|we're)\\s+(?:a |an |the )?[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
   ];
@@ -1006,16 +1040,16 @@ function interpret(raw, d) {
 
   /* quoted headline / button / tagline */
   let m;
-  if ((m = text.match(/\b(?:headline|heading|title|big words)\b[^"“.!?]{0,28}["“]([^"”]{3,90})["”]/i)) || (m = text.match(/\b(?:headline|heading|title|big words)\s*(?:should say|says|is|to say|reads|:)\s+([^.!?\n"“”]{3,90})/i))) {
+  if ((m = text.match(/\b(?:headline|heading|title|big words)\b[^"“.!?]{0,28}["“]([^"”]{3,90})["”]/i)) || (m = text.match(/\b(?:headline|heading|title|big words)\s*(?:should say|says|say|is|to say|reads|:)\s+([^.!?\n"“”]{3,90})/i))) {
     T.headline = sentence(m[1].replace(/\s+(and|then)\s+(use|sell|make|add|center)\b.*$/i, '').trim()); touch('headline'); seen.headline = 1; ops.push('headline'); rest = rest.replace(m[0], ' ');
   }
   if ((m = text.match(/\b(?:tagline|slogan|motto|subtitle|sub-?headline|paragraph|description)\s*(?:should say|says|is|reads|:)\s*["“']?([^"”.!?\n]{3,170})/i))) {
     T.sub = sentence(m[1].trim()); touch('sub'); seen.sub = 1; ops.push('sub'); rest = rest.replace(m[0], ' ');
   }
-  if ((m = text.match(/\b(?:top button|nav button|menu button)\s*(?:should say|says|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
+  if ((m = text.match(/\b(?:top button|nav button|menu button)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
     T.nav = sentence(m[1].trim()); touch('nav'); seen.btn = 1; ops.push('nav'); rest = rest.replace(m[0], ' ');
   }
-  if ((m = text.match(/\b(?:main button|button|call to action|cta)\s*(?:should say|says|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
+  if ((m = text.match(/\b(?:main button|button|call to action|cta)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
     T.cta1 = sentence(m[1].trim()); touch('cta1'); seen.btn = 1; ops.push('cta1'); rest = rest.replace(m[0], ' ');
   }
 
@@ -1145,7 +1179,7 @@ function interpret(raw, d) {
   if (!visualOnly || visualScene) for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
   if (type) { d.scene = type.scene; seen.type = type.k; ops.push('scene'); }
   if (visualOnly && visualScene) { d.scene = visualScene; seen.image = visualScene; ops.push('scene'); }
-  if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly) { d.scene = mood.scene; ops.push('scene'); } }
+  if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly && d.scene === 'studio') { d.scene = mood.scene; ops.push('scene'); } }
 
   /* colors */
   const hexes = [...text.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)].map((x) => normHex(x[1])).filter(Boolean);
@@ -1167,7 +1201,7 @@ function interpret(raw, d) {
     let acc = hexes.length ? (bgHex || inkHex ? hexes.filter((h) => h !== normHex(bgHex) && h !== normHex(inkHex))[0] : hexes[0]) : chroma.length ? chroma[0].hex : null;
     if (!acc && !chroma.length && neut.length && !wantsDark && !wantsLight) acc = null;
     if (acc) { setAccent(d, acc); colorTouched = true; if (hexes.length) { seen.hex = 1; } }
-    if (chroma.length > 1 && !hexes.length) { d.soft = d.dark ? mix(d.surface, chroma[1].hex, 0.2) : mix(chroma[1].hex, d.surface, 0.8); colorTouched = true; }
+    if (chroma.length > 1 && !hexes.length) { d.soft = d.dark ? mix(d.surface, chroma[1].hex, 0.2) : mix(chroma[1].hex, d.surface, 0.6); colorTouched = true; }
     /* neutrals decide the page color */
     const light = neut.find((c) => ['cream', 'beige', 'ivory', 'white'].includes(c.n));
     const darkN = neut.find((c) => ['black', 'charcoal', 'navy', 'espresso', 'dark brown'].includes(c.n));
@@ -1215,6 +1249,7 @@ function diffStates(a, b) {
   Object.keys(lbl).forEach((k) => push('layout', lbl[k], a.t[k], b.t[k], 0, KEY_NODE[k]));
   [1, 2, 3].forEach((n) => { push('layout', 'Offering ' + n, a.t['o' + n + 't'], b.t['o' + n + 't'], 0, 'o' + n); push('layout', 'Offering ' + n + ' price', a.t['o' + n + '$'], b.t['o' + n + '$'], 0, 'o' + n); });
   push('layout', 'Illustration', a.scene, b.scene, 0, 'art');
+  if ((a.artSvg || '') !== (b.artSvg || '')) out.push({ cat: 'layout', label: 'Picture', from: a.artSvg ? 'AI drawing' : 'built-in', to: b.artSvg ? 'new AI drawing' : 'built-in', sw: 0, node: 'art' });
   push('layout', 'Alignment', a.align, b.align, 0, 'headline');
   push('layout', 'Corners', a.radius, b.radius, 0, 'cta1');
   push('type', 'Heading font', a.headF, b.headF, 0, 'headline');
@@ -1311,6 +1346,7 @@ function sanitizeState(o) {
     if (typeof t[k] === 'string') { const v = t[k].replace(/\s+/g, ' ').trim().slice(0, MAXLEN[k] || 120); if (v) d.t[k] = v; }
   });
   if (SCENES.includes(o.scene)) d.scene = o.scene;
+  if (typeof o.artSvg === 'string' && o.artSvg) d.artSvg = cleanSvg(o.artSvg);
   if (typeof o.industry === 'string') d.industry = o.industry.slice(0, 80);
   if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
   if (typeof o.audience === 'string') d.audience = o.audience.replace(/\\s+/g, ' ').trim().slice(0, 60);
@@ -1528,7 +1564,7 @@ function scrollFeed(el) {
 function mkMsg(kind, html) {
   const el = document.createElement('div');
   el.className = 'msg ' + kind;
-  el.innerHTML = kind === 'sd' ? '<div class="sdh"><span class="sdav">SD</span><span class="sdn">Studio Director</span><span class="sdt">practice builder</span></div>' + html : html;
+  el.innerHTML = kind === 'sd' ? '<div class="sdh"><span class="sdav">SD</span><span class="sdn">Studio Director</span><span class="sdt">' + (aiOn && !aiFell ? 'Real AI' : 'practice builder') + '</span></div>' + html : html;
   return el;
 }
 function addMsg(kind, html, o) {
@@ -1547,17 +1583,12 @@ function restoreFeed() {
 
 /* ---------- lesson, samples, guided steps ---------- */
 function welcomeHTML() {
-  const g = meta.grade, P = gr();
-  const hello = g === '5th Grade' ? 'Hi, designer! I am your Studio Director. Today you will build a real website, and you are the boss.'
-    : g === '6–8' ? 'Welcome to the Studio. I am your Studio Director. You will build a live website by describing it, then refine it.'
-      : 'Welcome to the Studio. I am your Studio Director. You will direct a live build with prompts, then verify it in the code.';
-  return `<p><b>${esc(hello)}</b> The site on the right is a practice shop called Atelier Soleil. Describe a supported website change and I will show what changed.</p>
-<div class="lesson"><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></div>
-<p class="tipl"><b>About this Studio:</b> this is a rules-based practice builder, not a live AI model. It recognizes supported website requests so you can practice giving clear directions and checking the result. Your teacher can demonstrate a real AI separately.</p>
-<p><b>Try these 3 sample prompts.</b> Each one changes a different part of the site, and I will show you exactly what changed.</p>
-<div class="samples">${P.samples.map((s, i) => `<button type="button" class="sbtn${meta.tested.indexOf(i) >= 0 ? ' done' : ''}" data-act="sample" data-i="${i}"><span class="t">${i + 1}. ${esc(s.star)}</span><span class="d">${esc(s.t)}</span></button>`).join('')}</div>
-<div class="addrow"><button type="button" class="chip dk" data-act="startGuided">Start 5-minute guided practice</button><button type="button" class="chip" data-act="takeover">Skip to Full Takeover</button></div>`;
+  const P = gr();
+  return `<p><b>👋 Hi! Type what you want and I'll build your website.</b> Tell me what your business sells, who it's for, and the colors you love. 👇</p>
+<p class="tipl">Not sure what to say? Tap one:</p><div class="addrow">${['Use pink and purple', 'Use a bubbly font for the headline', 'Center the headline'].map((t) => `<button type="button" class="chip" data-act="go" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+<details class="fx"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p><p class="tipl">If the label on my messages says <b>Real AI</b>, an AI model reads your words. If it says <b>practice builder</b>, I follow rules instead.</p><div class="addrow"><button type="button" class="chip" data-act="startGuided">5-minute guided practice</button></div></details>`;
 }
+function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
   meta.log = []; feed.innerHTML = '';
   addMsg('sd', welcomeHTML(), { top: true });
@@ -1773,10 +1804,30 @@ function runPrompt(raw, o) {
   hidePriv();
   busy = true; $('send').disabled = true;
   addMsg('me', esc(text));
-  const prev = clone(state), base = o.fresh ? DEFAULT_STATE() : clone(state), d = clone(base);
-  const res = interpret(text, d);
+  const prev = clone(state), base = o.fresh ? DEFAULT_STATE() : clone(state);
   const th = addMsg('sd', '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Reading your prompt&hellip;</div>', { noLog: true });
-  setTimeout(() => {
+  // Real AI first when it is on for this class (and this is the kid's own prompt); practice builder otherwise or on any failure.
+  if (aiOn && cls() && !o.fresh && !o.ex && o.sample == null) {
+    askAI(text).then((r) => {
+      const ch = Object.assign({}, r.changes);
+      if (ch.scene && !ch.artSvg) ch.artSvg = '';
+      if (ch.artSvg && !cleanSvg(ch.artSvg)) delete ch.artSvg; // a drawing that fails the check is thrown out; the old picture stays
+      const d = sanitizeState(Object.assign(clone(base), ch, { t: Object.assign({}, base.t, ch.t || {}) }));
+      const bad = Object.keys(d.t).find((k) => priv(d.t[k]));
+      if (bad) throw new Error('private');
+      d.touched = Object.assign({}, base.touched, { ai: true });
+      finishPrompt(text, o, prev, base, d, { found: diffStates(base, d).length > 0, seen: {}, text }, r.reply, th);
+    }).catch(() => { const d = clone(base); aiFell = true; finishPrompt(text, o, prev, base, d, interpret(text, d), null, th); aiFell = false; });
+    return true;
+  }
+  const d = clone(base);
+  const res = interpret(text, d);
+  setTimeout(() => finishPrompt(text, o, prev, base, d, res, null, th), reduceMotion ? 0 : 480);
+  return true;
+}
+
+function finishPrompt(text, o, prev, base, d, res, aiReply, th) {
+  {
     th.remove();
     let diff = [];
     if (res.found) {
@@ -1794,13 +1845,43 @@ function runPrompt(raw, o) {
       diff.forEach((x) => { if (x.node && flash.indexOf(x.node) < 0) flash.push(x.node); });
       refresh({ flash });
     }
-    addMsg('sd', replyHTML(res, diff, o), { top: true });
+    addMsg('sd', aiReply != null ? aiReplyHTML(aiReply, diff) : replyHTML(res, diff, o), { top: true });
     advanceGuided(res, o);
     checkGoals(); renderStrip(); updateBookCount();
     busy = false; $('send').disabled = false; save();
     if (o.sample != null && window.innerWidth < 900) toast('Scroll down to see your site change');
-  }, reduceMotion ? 0 : 480);
-  return true;
+  }
+}
+
+/* ---------- Real AI (studio-ai edge function). Off unless the teacher turned it on for this class. ---------- */
+const AI_URL = 'https://qlgnstoesdzmkcmyaqyw.supabase.co/functions/v1/studio-ai';
+let aiOn = false, aiFell = false;
+function aiSnapshot() {
+  const st = state;
+  return { t: st.t, accent: st.accent, surface: st.surface, ink: st.ink, soft: st.soft, dark: st.dark, headF: st.headF, bodyF: st.bodyF, scene: st.scene, customPicture: !!st.artSvg, icons: st.icons, radius: st.radius, align: st.align, sizes: st.sizes };
+}
+function aiCheck() {
+  const c = cls();
+  if (!c) { setAI(false); return; }
+  fetch(AI_URL, { method: 'POST', headers: lvHdr(), body: JSON.stringify({ site_code: c.site, ping: true }) })
+    .then((r) => r.json()).then((j) => setAI(!!(j && j.ai))).catch(() => setAI(false));
+}
+function setAI(on) {
+  aiOn = on;
+  document.body.classList.toggle('ai-on', on);
+}
+function askAI(text) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 40000);
+  return fetch(AI_URL, { method: 'POST', headers: lvHdr(), signal: ctl.signal, body: JSON.stringify({ site_code: cls().site, prompt: text, site: aiSnapshot() }) })
+    .then((r) => r.json()).then((j) => {
+      clearTimeout(timer);
+      if (!j || !j.ai || typeof j.reply !== 'string' || !j.changes || typeof j.changes !== 'object') throw new Error('ai');
+      return j;
+    });
+}
+function aiReplyHTML(reply, diff) {
+  if (!diff.length) return `<p><b>${esc(reply)}</b></p>`;
+  return `<p><b>${esc(reply)}</b></p><details class="fx"><summary>See what changed</summary>${changesHTML(diff)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
 }
 
 /* ---------- clock ---------- */
@@ -2215,7 +2296,7 @@ function openArtPicker() {
 ACT.artScene = (el) => {
   const scene = el.dataset.scene;
   if (!SCENES.includes(scene)) return;
-  closeModal(); commit('change illustration', (st) => { st.scene = scene; }, { flash: ['art'] });
+  closeModal(); commit('change illustration', (st) => { st.scene = scene; st.artSvg = ''; }, { flash: ['art'] });
   toast('Illustration changed');
 };
 function closeModal() {
@@ -2636,6 +2717,43 @@ function pollStatus() {
     labNo = r.lab_no || 0; labHot = !!r.needs_help; labBadge();
   }).catch(() => { /* offline: try next tick */ });
 }
+/* ---------- class quiz: the teacher opens it from the pipeline, every live Studio in the class pops it up ---------- */
+const CQ_A = 'Make a website.', CQ_B = 'Make a bubbly slime shop called Goo Crew for kids. Use teal and gold.';
+const cqKey = () => 'ailab_cq_' + ((cls() || {}).site || '');
+function cqDone() { try { return localStorage.getItem(cqKey() + '_done') === '1'; } catch (e) { return false; } }
+function cqId() { try { let v = localStorage.getItem(cqKey()); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(cqKey(), v); } return v; } catch (e) { return 'x' + Date.now().toString(36) + Math.random().toString(36).slice(2); } }
+function pollQuiz() {
+  const c = cls(); if (!c || cqDone()) return;
+  if (!$('modal').hidden && $('cqForm')) return; /* already open: keep her answers */
+  rpc('get_class_quiz', { p_site_code: c.site }).then((open) => { if (open === true && !cqDone()) showQuiz(); }).catch(() => { /* try next tick */ });
+}
+function showQuiz() {
+  const r = (n, vals) => vals.map((v) => `<label class="chip" style="cursor:pointer"><input type="radio" name="${n}" value="${esc(v)}"> ${esc(v)}</label>`).join(' ');
+  openModal('Class quiz time!', `<form id="cqForm" style="display:grid;gap:14px">
+<p>Your teacher opened the class quiz. It takes 2 minutes. No names. Then you are done!</p>
+<div><b>1. How much did you like today?</b><div class="addrow">${r('liked', ['1', '2', '3', '4', '5'])}</div><p class="tipl">1 = not really &middot; 5 = loved it</p></div>
+<div><b>2. What was your favorite part?</b><input class="inp" name="fav" maxlength="200" style="width:100%"></div>
+<div><b>3. Would you come back?</b><div class="addrow">${r('back', ['Yes', 'Maybe', 'No'])}</div></div>
+<div><b>4. What was your best prompt?</b><textarea class="inp" name="best" maxlength="300" rows="2" style="width:100%"></textarea></div>
+<div><b>5. Which prompt is better?</b><div class="addrow" style="flex-direction:column;align-items:flex-start">${r('better', ['A', 'B'])}</div><p class="tipl"><b>A:</b> ${esc(CQ_A)}<br><b>B:</b> ${esc(CQ_B)}</p></div>
+<p id="cqMsg" class="tipl"></p>
+<div class="row"><button type="button" class="mb" data-act="cqSend">Send my answers</button></div></form>`);
+}
+ACT.cqSend = (b) => {
+  const f = $('cqForm'), c = cls(); if (!f || !c) return;
+  const v = (n) => { const x = f.querySelector(`[name="${n}"]:checked`) || f.querySelector(`[name="${n}"]:not([type=radio])`); return x ? String(x.value || '').trim() : ''; };
+  const ans = { liked: v('liked'), fav: v('fav'), back: v('back'), best: v('best'), better: v('better') };
+  if (!ans.liked || !ans.back || !ans.better) { $('cqMsg').textContent = 'Answer questions 1, 3 and 5 to finish.'; return; }
+  const p = priv(ans.fav + ' ' + ans.best); if (p) { $('cqMsg').textContent = 'Take out ' + p + '. Keep it private.'; return; }
+  b.disabled = true; $('cqMsg').textContent = 'Sending...';
+  rpc('submit_class_quiz', { p_answer_id: cqId(), p_site_code: c.site, p_liked: +ans.liked, p_fav: ans.fav, p_back: ans.back, p_best: ans.best, p_better: ans.better })
+    .then((ok) => {
+      if (ok !== true) { b.disabled = false; $('cqMsg').textContent = 'The quiz is closed right now. Ask your teacher.'; return; }
+      try { localStorage.setItem(cqKey() + '_done', '1'); } catch (e) { /* fine */ }
+      $('mbody').innerHTML = '<p style="font-size:1.1rem"><b>🎉 Thank you! You are all done.</b></p><p>Great work building your website today.</p>';
+    })
+    .catch(() => { b.disabled = false; $('cqMsg').textContent = 'Could not send. Check the Wi-Fi and tap Send again.'; });
+};
 function clsBtn(status) {
   const b = $('bClass'); if (!b) return;
   const c = cls();
@@ -2807,6 +2925,9 @@ function applyBusinessQuiz(q) {
     d.dark = false; d.surface = mix(q.colors[2], '#FFFFFF', 0.86); d.ink = mix('#1F1B18', d.accent, 0.06); d.pal = null;
     d.soft = mix(q.colors[1] || q.colors[0], d.surface, 0.78);
   }
+  // Clear the leftover starter-shop words (Atelier Soleil, Peach City, prices) so the whole site is theirs.
+  Object.assign(d.t, { cta1: 'See what we make', cta2: 'Our story', charterT: 'Our Promise', charterP: `${name} is made with care, kindness, and big ideas.`.slice(0, 130),
+    reachT: 'Find Us', reachP: 'Pop-up days at school events. Say hi any time!', foot: `${name} · Made in The AI Lab`.slice(0, 60) });
   d.touched = Object.assign({}, d.touched, { brand: true, headline: true, sub: true, whoP: true, offers: true, color: true, font: true, mood: true });
   return d;
 }
@@ -2829,7 +2950,7 @@ ACT.quizFinish = (btn) => {
   const { code, grade } = p, team = p.team;
   rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
     .then((site) => {
-      clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll();
+      clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const firstQuestion = q.question; joinQuiz = null; openClass();
       addMsg('sd', '<p><b>Your first draft is ready.</b> I put your question in the prompt box. Send it to get a guided design suggestion, then try one change in your own words and watch the site update.</p>', { top: true });
       $('ta').value = firstQuestion; updateCount(); toast('Your first coach question is ready in Vibe Chat');
@@ -2857,14 +2978,14 @@ ACT.clsOpenGo = (btn) => {
     const next = sanitizeState(r.state || {});
     for (const k of Object.keys(next.t)) { if (priv(next.t[k])) { btn.disabled = false; return clsErr('That site has private info in it, so it did not open.'); } }
     meta.cls = null; if (GRADES[r.grade]) setGrade(r.grade);
-    meta.cls = { code: r.class_code, grade: r.grade || meta.grade, group: r.group_name, site: r.site_code, at: Date.now() };
+    meta.cls = { code: r.class_code, grade: r.grade || meta.grade, group: r.group_name, site: r.site_code, at: Date.now() }; setTimeout(aiCheck, 0);
     commit('open class site', () => { state = next; });
     lastCloudState = JSON.stringify(state);
     clsBtn('saved'); startHelpPoll(); closeModal(); toast('Opened ' + r.group_name + '’s site');
   }).catch((e) => { btn.disabled = false; clsErr('Could not open: ' + e.message); });
 };
 ACT.clsSaveNow = () => { cloudSave(true).then((ok) => { const m = $('clsMsg'); if (m && ok) m.textContent = 'Saved just now.'; }); };
-ACT.clsUnlink = () => { clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; labNo = 0; labHot = false; labBadge(); save(); refresh(); clsBtn(); closeModal(); toast('This device stopped saving to class. Your code still works.'); };
+ACT.clsUnlink = () => { clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; setAI(false); labNo = 0; labHot = false; labBadge(); save(); refresh(); clsBtn(); closeModal(); toast('This device stopped saving to class. Your code still works.'); };
 
 /* ---------- help chat ---------- */
 function helpBadge(n) { const b = $('bHelp'); if (b) b.classList.toggle('new', !!n); }
@@ -2883,7 +3004,7 @@ function pollHelp() {
     else if (replies > seen) { helpBadge(1); if (replies > helpLast) toast('Your teacher replied. Tap Help.'); helpLast = replies; }
   }).catch(() => { /* offline: try again next tick */ });
 }
-function startHelpPoll() { stopHelpPoll(); if (!cls()) { pollStatus(); return; } pollHelp(); pollStatus(); helpT = setInterval(() => { pollHelp(); pollStatus(); }, 10000); }
+function startHelpPoll() { stopHelpPoll(); if (!cls()) { pollStatus(); return; } pollHelp(); pollStatus(); helpT = setInterval(() => { pollHelp(); pollStatus(); pollQuiz(); }, 10000); pollQuiz(); }
 function stopHelpPoll() { clearInterval(helpT); helpT = 0; }
 ACT.help = () => {
   if (!cls()) { openModal('Ask for help', '<p>First save your site to the class gallery. Then your teacher can see your site and your message side by side.</p><div class="row"><button type="button" class="mb go" data-act="clsOpenModal">Save to Class</button></div>'); return; }
@@ -2938,7 +3059,7 @@ function frontDoor() {
 }
 ACT.fdNew = (el) => {
   const code = el.dataset.code;
-  clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; labNo = 0; labHot = false; labBadge();
+  clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; setAI(false); labNo = 0; labHot = false; labBadge();
   commit('start fresh', () => { state = DEFAULT_STATE(); }); meta.own = {};
   save(); refresh(); clsBtn(); lastCloudState = JSON.stringify(state);
   openClass({ front: true, code });
@@ -2951,6 +3072,8 @@ function init() {
   const had = load();
   if (!had) state = DEFAULT_STATE();
   wireToolbar();
+  setTools(!!meta.tools);
+  $('bTools').addEventListener('click', () => { setTools(!meta.tools); save(); toast(meta.tools ? 'Designer tools on: fonts, sizes, code, timer.' : 'Designer tools hidden.'); });
   setView('site');
   syncStyle(); renderSite(); layoutBoard(); syncToolbar();
   if (meta.log.length) restoreFeed(); else renderWelcome();
@@ -2958,7 +3081,7 @@ function init() {
   renderStrip(); drawClock(); updateCount(); updateBookCount();
   clockT = setInterval(tick, 1000);
   checkFonts();
-  lastCloudState = JSON.stringify(state); clsBtn(); startHelpPoll();
+  lastCloudState = JSON.stringify(state); clsBtn(); startHelpPoll(); aiCheck();
   frontDoor();
   window.__studio = { get state() { return state; }, get meta() { return meta; }, runPrompt, interpret, DEFAULT_STATE, buildExport, codeLines, priv };
 }
