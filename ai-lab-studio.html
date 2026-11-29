@@ -575,6 +575,17 @@ const TECH_PATHS = [
   ] },
 ];
 const TECH_PATH_MAP = Object.fromEntries(TECH_PATHS.flatMap((g) => g.items.map(([name, examples]) => [name, { examples, group: g.group }])));
+const VISUAL_SCENES = [
+  { scene: 'tech', re: /\b(?:tech|technology|computer|laptop|tablet|phone|device|screen|app|website|software|code|coding|robot|circuit|cybersecurity|security|network|dashboard|data|ai)\b/i },
+  { scene: 'pets', re: /\b(?:pet|pets|dog|dogs|cat|cats|puppy|puppies|kitten|kittens|animal|animals)\b/i },
+  { scene: 'bakery', re: /\b(?:bakery|bake|baking|cookie|cookies|cupcake|cupcakes|cake|cakes|bread|dessert|pastry)\b/i },
+  { scene: 'botanical', re: /\b(?:plant|plants|flower|flowers|garden|leaf|leaves|herb|tea|wellness)\b/i },
+  { scene: 'fashion', re: /\b(?:fashion|clothing|clothes|jewelry|bracelet|necklace|sneaker|outfit|accessory)\b/i },
+  { scene: 'music', re: /\b(?:music|song|songs|dance|dancing|band|podcast|instrument|beat)\b/i },
+  { scene: 'beauty', re: /\b(?:beauty|makeup|nails|hair|braids|skincare|salon)\b/i },
+  { scene: 'books', re: /\b(?:book|books|reading|study|learning|tutor|planner|journal|school)\b/i },
+  { scene: 'art', re: /\b(?:art|paint|painting|drawing|design|creative|craft|sticker|poster|zine)\b/i },
+];
 const QUIZ_COLORS = [
   ['Coral', '#D47A6A'], ['Pink', '#E0689A'], ['Purple', '#7A55B0'], ['Blue', '#3567B0'],
   ['Teal', '#2A8F8A'], ['Green', '#4F8F5B'], ['Gold', '#B88A44'], ['Orange', '#E07B2D'],
@@ -603,7 +614,7 @@ const DEFAULT_T = {
   foot: 'Made with care in The AI Lab',
 };
 const DEFAULT_STATE = () => ({
-  v: 1, t: Object.assign({}, DEFAULT_T), scene: 'studio', icons: ['sparkle', 'bag', 'star'],
+  v: 1, t: Object.assign({}, DEFAULT_T), scene: 'studio', industry: '', industryGroup: '', icons: ['sparkle', 'bag', 'star'],
   headF: 'Playfair Display', bodyF: 'DM Sans', sizes: {}, accent: '#B88A44', surface: '#FFFDF9', ink: '#1F1B18', soft: '#F3E5E2', dark: false,
   radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden',
 });
@@ -839,7 +850,7 @@ function siteMarkup(st, edit) {
   const mark = esc((t.brand.trim()[0] || 'A').toUpperCase());
   const offer = (n) => `<div ${dr('o' + n, 'card offer')}><div class="oi" data-ico="${n - 1}">${iconSVG(st.icons[n - 1])}</div><h3 ${k('o' + n + 't')}>${esc(t['o' + n + 't'])}</h3><p ${k('o' + n + 'p')}>${esc(t['o' + n + 'p'])}</p><span class="price" ${k('o' + n + '$')}>${esc(t['o' + n + '$'])}</span></div>`;
   const info = (id, key) => `<div ${dr(id, 'card')}><div class="eyebrow" ${k(key + 'T')}>${esc(t[key + 'T'])}</div><p ${k(key + 'P')}>${esc(t[key + 'P'])}</p></div>`;
-  return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">Offerings</a><a href="#about">About</a><a href="#reach">Reach</a></nav><a ${dr('nav', 'btn dark')}><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
+  return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">Offerings</a><a href="#about">About</a><a href="#reach">Reach</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
 <section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}</div></section>
@@ -1114,17 +1125,23 @@ function interpret(raw, d) {
     }
   }
 
-  /* business type and mood */
+  /* business type, mood, and picture requests */
   /* what they SELL decides the business type; who they sell TO does not */
+  const visualRequest = /\b(?:photo|picture|image|illustration|artwork|drawing|graphic)\b/.test(low);
+  const visualOnly = visualRequest && !/\b(?:business|brand|name|sell|selling|offer|offers|service|product|audience|customer|customers)\b/.test(low);
+  const visualScene = visualRequest ? ((VISUAL_SCENES.find((x) => x.re.test(low)) || {}).scene || null) : null;
   let type = null;
   const typeSrc = (offerText || low).replace(aud ? aud.toLowerCase() : '\u0000', ' ');
-  for (const ty of TYPES) if (ty.re.test(typeSrc)) { type = ty; break; }
-  if (!type && offerText) for (const ty of TYPES) if (ty.re.test(low)) { type = ty; break; }
+  if (!visualOnly) {
+    for (const ty of TYPES) if (ty.re.test(typeSrc)) { type = ty; break; }
+    if (!type && offerText) for (const ty of TYPES) if (ty.re.test(low)) { type = ty; break; }
+  }
   let mood = null;
   const moodLow = low.replace(/\b(?:[a-z\-]+\s+){0,3}(?:fonts?|typeface|handwriting|lettering|script)\b/g, ' ').replace(aud ? aud.toLowerCase() : '\u0000', ' ');
-  for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
+  if (!visualOnly || visualScene) for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
   if (type) { d.scene = type.scene; seen.type = type.k; ops.push('scene'); }
-  if (mood) { seen.mood = mood.label; if (mood.scene && !type) { d.scene = mood.scene; ops.push('scene'); } }
+  if (visualOnly && visualScene) { d.scene = visualScene; seen.image = visualScene; ops.push('scene'); }
+  if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly) { d.scene = mood.scene; ops.push('scene'); } }
 
   /* colors */
   const hexes = [...text.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)].map((x) => normHex(x[1])).filter(Boolean);
@@ -1168,7 +1185,7 @@ function interpret(raw, d) {
     touch('mood'); ops.push('mood');
   }
   /* a business type fills in starter words only where the student has not written their own */
-  if (type) {
+  if (type && !visualOnly) {
     if (!d.touched.headline && !seen.headline) { T.headline = type.head; }
     if (!d.touched.offers && !seen.offers) {
       type.offers.forEach((o, i) => { T['o' + (i + 1) + 't'] = o; T['o' + (i + 1) + 'p'] = ['Made with care for you.', 'A favorite pick, made your way.', 'Small batch, big heart.'][i]; d.icons[i] = iconFor(o, i); });
@@ -1183,7 +1200,7 @@ function interpret(raw, d) {
   Object.keys(MAXLEN).forEach((k) => {
     if (typeof T[k] === 'string' && T[k].length > MAXLEN[k]) T[k] = T[k].slice(0, MAXLEN[k] - 1).replace(/[\s,;:]+\S*$/, '').replace(/[.,;:]+$/, '') + '…';
   });
-  return { seen, ops, found: Object.keys(seen).length > 0 || ops.length > 0 };
+  return { seen, ops, found: Object.keys(seen).length > 0 || ops.length > 0, visualRequest, visualChanged: !!visualScene };
 }
 
 /* ---------- what changed ---------- */
@@ -1242,6 +1259,14 @@ const NODE_KEYS = {
 };
 const PRIMARY = { charter: 'charterP', who: 'whoP', reach: 'reachP', o1: 'o1t', o2: 'o2t', o3: 'o3t' };
 const SCENES = ['studio', 'botanical', 'bakery', 'fashion', 'tech', 'art', 'pets', 'music', 'beauty', 'books'];
+const SCENE_LABELS = { studio: 'Creative studio', botanical: 'Plants & wellness', bakery: 'Bakery', fashion: 'Fashion', tech: 'Apps & devices', art: 'Creative design', pets: 'Pets', music: 'Music', beauty: 'Beauty', books: 'Books & learning' };
+const INDUSTRY_SCENES = {
+  'Software & Engineering': ['tech', 'studio', 'art'],
+  'Data, AI & Analytics': ['tech', 'books', 'studio'],
+  'Cybersecurity & Infrastructure': ['tech', 'studio', 'books'],
+  'Product, Design & Management': ['tech', 'art', 'studio'],
+  'Make your own tech path': SCENES,
+};
 const OWN_OF_KEY = { brand: 'name', whoP: 'aud', charterP: 'promise', o1t: 'offers', o2t: 'offers', o3t: 'offers' };
 
 function toast(m) {
@@ -1282,6 +1307,8 @@ function sanitizeState(o) {
     if (typeof t[k] === 'string') { const v = t[k].replace(/\s+/g, ' ').trim().slice(0, MAXLEN[k] || 120); if (v) d.t[k] = v; }
   });
   if (SCENES.includes(o.scene)) d.scene = o.scene;
+  if (typeof o.industry === 'string') d.industry = o.industry.slice(0, 80);
+  if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
   if (Array.isArray(o.icons)) d.icons = [0, 1, 2].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : d.icons[i]));
   [['headF', 'headF'], ['bodyF', 'bodyF']].forEach(([a]) => { const f = typeof o[a] === 'string' && FONT[o[a].toLowerCase()]; if (f) d[a] = f.n; });
   ['accent', 'surface', 'ink', 'soft'].forEach((k) => { const h = normHex(o[k]); if (h) d[k] = h; });
@@ -1652,6 +1679,9 @@ function replyHTML(res, diff, o) {
   const P = gr(), pw = powerOf(res.seen), tip = tipFor(meta.grade, pw);
   let h = '';
   if (!res.found) {
+    if (res.visualRequest) {
+      return '<p><b>This mock site uses original Studio illustrations.</b> Tap the picture to choose one for this business, or ask for a subject such as an app, robot, data dashboard, book, plant, pet, bakery, fashion, music, or art illustration.</p>';
+    }
     h += `<p><b>I could not find a business detail in that.</b> I am a practice builder, so I look for things like a name, who it is for, what you sell, colors, fonts, and sizes.</p><p class="tipl">${esc(P.formula)}</p>`;
     h += `<div class="addrow">${P.ideas.slice(0, 3).map((t) => `<button type="button" class="chip" data-act="ins" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     return h;
@@ -1955,7 +1985,15 @@ function endDrag(e, cancel) {
 }
 siteEl.addEventListener('pointerup', (e) => endDrag(e, false));
 siteEl.addEventListener('pointercancel', (e) => endDrag(e, true));
-siteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
+siteEl.addEventListener('click', (e) => {
+  const art = e.target.closest && e.target.closest('[data-id="art"]');
+  if (art) { e.preventDefault(); openArtPicker(); return; }
+  const link = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!link) return;
+  e.preventDefault();
+  const target = siteEl.querySelector(link.getAttribute('href'));
+  if (target) target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+});
 siteEl.addEventListener('focusin', (e) => {
   const el = e.target.closest && e.target.closest('.dr');
   if (el && !editing && el.dataset.id !== meta.sel) selectNode(el.dataset.id);
@@ -1971,6 +2009,7 @@ siteEl.addEventListener('keydown', (e) => {
   const el = e.target.closest && e.target.closest('.dr');
   if (!el) return;
   const id = el.dataset.id;
+  if (e.key === 'Enter' && id === 'art') { e.preventDefault(); openArtPicker(); return; }
   if (e.key === 'Enter') { e.preventDefault(); startEdit(id); return; }
   const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (!k) return;
@@ -2131,6 +2170,20 @@ function openModal(title, html, o) {
   c.focus();
   return $('mbody');
 }
+function openArtPicker() {
+  const group = state.industryGroup;
+  const choices = (INDUSTRY_SCENES[group] || SCENES).slice();
+  if (choices.indexOf(state.scene) < 0) choices.unshift(state.scene);
+  const current = state.industry ? ' for ' + esc(state.industry) : '';
+  const cards = choices.map((scene) => `<button type="button" class="pcard" data-act="artScene" data-scene="${scene}" aria-label="Choose ${esc(SCENE_LABELS[scene] || scene)} illustration" style="display:flex;flex-direction:column;gap:7px;cursor:pointer"><span style="display:block;width:100%">${artSVG(scene, derive(state))}</span><b>${esc(SCENE_LABELS[scene] || scene)}</b>${scene === state.scene ? '<small>Current illustration</small>' : ''}</button>`).join('');
+  openModal('Choose an illustration', `<p>These are original Studio illustrations${current}. Tap one to change the picture. You can also describe a picture change in Vibe Chat.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${cards}</div>`, { wide: true });
+}
+ACT.artScene = (el) => {
+  const scene = el.dataset.scene;
+  if (!SCENES.includes(scene)) return;
+  closeModal(); commit('change illustration', (st) => { st.scene = scene; }, { flash: ['art'] });
+  toast('Illustration changed');
+};
 function closeModal() {
   if ($('modal').hidden) return;
   $('modal').hidden = true; $('mbody').innerHTML = ''; document.body.style.overflow = '';
@@ -2693,7 +2746,8 @@ function applyBusinessQuiz(q) {
   const offer = q.offer.replace(/\s+/g, ' ').trim(), audience = q.audience.replace(/\s+/g, ' ').trim(), name = q.brand.replace(/\s+/g, ' ').trim();
   const items = offer.split(/\s*[,;]\s*/).filter(Boolean).slice(0, 3);
   while (items.length < 3) { const idea = quizExamples(q.role).find((x) => !items.some((v) => v.toLowerCase() === x.toLowerCase())); if (!idea) break; items.push(idea); }
-  d.scene = 'tech'; d.t.brand = name; d.t.badge = ('Student-founded · ' + role).slice(0, 40); d.t.nav = 'Explore the idea'; d.t.offersH = 'What we’re building';
+  d.scene = 'tech'; d.industry = role.slice(0, 80); d.industryGroup = (TECH_PATH_MAP[q.role] || {}).group || 'Make your own tech path';
+  d.t.brand = name; d.t.badge = ('Student-founded · ' + role).slice(0, 40); d.t.nav = 'Explore the idea'; d.t.offersH = 'What we’re building';
   d.t.headline = (items[0] || offer).slice(0, 90); d.t.sub = `${name} is building ${offer} for ${audience}.`.slice(0, 170);
   d.t.whoP = `Made for ${audience}, with care and a lot of thought.`.slice(0, 130);
   d.audience = audience;
