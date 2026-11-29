@@ -1200,7 +1200,7 @@ function interpret(raw, d) {
   Object.keys(MAXLEN).forEach((k) => {
     if (typeof T[k] === 'string' && T[k].length > MAXLEN[k]) T[k] = T[k].slice(0, MAXLEN[k] - 1).replace(/[\s,;:]+\S*$/, '').replace(/[.,;:]+$/, '') + '…';
   });
-  return { seen, ops, found: Object.keys(seen).length > 0 || ops.length > 0, visualRequest, visualChanged: !!visualScene };
+  return { seen, ops, text, question: /\?\s*$/.test(text) || /^(what|why|how|where|when|who|can|could|should|would|is|are|do|does)\b/i.test(text), found: Object.keys(seen).length > 0 || ops.length > 0, visualRequest, visualChanged: !!visualScene };
 }
 
 /* ---------- what changed ---------- */
@@ -1546,8 +1546,9 @@ function welcomeHTML() {
   const hello = g === '5th Grade' ? 'Hi, designer! I am your Studio Director. Today you will build a real website, and you are the boss.'
     : g === '6–8' ? 'Welcome to the Studio. I am your Studio Director. You will build a live website by describing it, then refine it.'
       : 'Welcome to the Studio. I am your Studio Director. You will direct a live build with prompts, then verify it in the code.';
-  return `<p><b>${esc(hello)}</b> The site on the right is a practice shop called Atelier Soleil. Everything you type changes it.</p>
+  return `<p><b>${esc(hello)}</b> The site on the right is a practice shop called Atelier Soleil. Describe a supported website change and I will show what changed.</p>
 <div class="lesson"><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></div>
+<p class="tipl"><b>About this Studio:</b> this is a rules-based practice builder, not a live AI model. It recognizes supported website requests so you can practice giving clear directions and checking the result. Your teacher can demonstrate a real AI separately.</p>
 <p><b>Try these 3 sample prompts.</b> Each one changes a different part of the site, and I will show you exactly what changed.</p>
 <div class="samples">${P.samples.map((s, i) => `<button type="button" class="sbtn${meta.tested.indexOf(i) >= 0 ? ' done' : ''}" data-act="sample" data-i="${i}"><span class="t">${i + 1}. ${esc(s.star)}</span><span class="d">${esc(s.t)}</span></button>`).join('')}</div>
 <div class="addrow"><button type="button" class="chip dk" data-act="startGuided">Start 5-minute guided practice</button><button type="button" class="chip" data-act="takeover">Skip to Full Takeover</button></div>`;
@@ -1678,6 +1679,20 @@ const powerHTML = (pw) => `<div class="pw"><b>Prompt power ${pw.n}/6</b>${POWER.
 function replyHTML(res, diff, o) {
   const P = gr(), pw = powerOf(res.seen), tip = tipFor(meta.grade, pw);
   let h = '';
+  if (!res.found && res.question) {
+    const q = String(res.text || '').toLowerCase();
+    const audience = esc(state.audience || 'your audience');
+    const offer = esc(state.t.o1t || 'your main idea');
+    let answer;
+    if (/feature|what should my app|help people do first/.test(q)) {
+      answer = `Start with one clear action ${audience} needs. Your first idea is <b>${offer}</b>. Decide what someone should do first, then make that easy to spot on the page.`;
+    } else if (/easier|easy to use|usability/.test(q)) {
+      answer = `Make the next step obvious for ${audience}: use a clear headline, one easy-to-find button, and readable colors. You can try a change and check the result on the right.`;
+    } else {
+      answer = `Good question. This Studio is a guided practice builder, not a live AI advisor. It can help you test website choices such as words, colors, layout, and illustrations. Ask your teacher about questions outside those choices.`;
+    }
+    return `<p><b>Let’s think it through.</b> ${answer}</p><p class="tipl"><b>Your turn:</b> Try one visible change in your own words. Or start with this supported example:</p><div class="addrow"><button type="button" class="chip dk" data-act="ins" data-t="Make the headline bigger and center it.">Make the headline bigger and center it</button></div>`;
+  }
   if (!res.found) {
     if (res.visualRequest) {
       return '<p><b>This mock site uses original Studio illustrations.</b> Tap the picture to choose one for this business, or ask for a subject such as an app, robot, data dashboard, book, plant, pet, bakery, fashion, music, or art illustration.</p>';
@@ -2302,7 +2317,7 @@ function openAbout() {
   openModal('How this works', `<div class="tilegrid">
 <div class="tile"><b>The Studio Director</b><p>It is a <b>practice builder</b>. It follows rules to read what you type (names, colors, fonts, sizes, offers) and changes the site. It is not a live AI model, but writing good prompts is the same skill you use with real AI.</p></div>
 <div class="tile"><b>Real AI, with your teacher</b><p>Your teacher can run a class prompt through a real AI and show what it does, then you compare.</p></div>
-<div class="tile"><b>Private by design</b><p>No accounts. Nothing leaves this computer. Use made-up names. Never type real names, emails, links, phone numbers, or addresses.</p></div>
+<div class="tile"><b>What your class can see</b><p>Your prompts stay in this browser. If you join a class, your site design and group name are saved to the class gallery so your teacher can view them. Use made-up business names. Never type real names, emails, links, phone numbers, or addresses.</p></div>
 <div class="tile"><b>Saved for you</b><p>Your work saves on this computer as you go. Use <b>Save project file</b> in the menu to move it to another computer.</p></div>
 <div class="tile"><b>Move things around</b><p>Tap a block, then drag it. Guide lines show the center, margins, and other blocks. Arrow keys nudge. Hold Alt to turn snapping off.</p></div>
 <div class="tile"><b>Fonts</b><p>Fonts come from Google Fonts and need the internet. If they are blocked, your picks are still saved and you will see backup fonts.</p></div>
@@ -2709,6 +2724,7 @@ function renderBusinessQuiz() {
   const palette = QUIZ_COLORS.map(([name, hex]) => `<label class="pcard" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-quiz-color="${hex}"${q.colors.includes(hex) ? ' checked' : ''}><i style="width:19px;height:19px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);flex:none"></i><span>${name}</span></label>`).join('');
   const styles = QUIZ_STYLES.map(([value, label]) => `<option value="${value}"${q.style === value ? ' selected' : ''}>${label}</option>`).join('');
   const html = `<p><b>You’re the founder.</b> We’ll plan a first version of your tech business together. You can change anything later with vibe prompts. There are no wrong ideas.</p>
+<div class="lesson"><p><b>What this Studio does:</b> this is a guided, rules-based practice builder, not a live AI model. It applies supported website changes so you can practice directing a build and checking the result. Your teacher can show a real AI separately. When you join, your site and group name are saved to the class gallery for your teacher.</p></div>
 <h3>1. What kind of tech work interests you?</h3><select class="inp" id="bizIndustry" style="width:100%">${quizRoleOptions()}</select>
 ${q.role === 'Something else in tech' ? `<input class="inp" id="bizOtherRole" maxlength="80" placeholder="Describe your tech idea or role" aria-label="Your tech idea" value="${esc(q.otherRole)}" style="width:100%;margin-top:7px">` : ''}
 <p class="tipl">Pick a role to explore, or choose “Something else” and describe your own idea.</p>
@@ -2784,7 +2800,9 @@ ACT.quizFinish = (btn) => {
   rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
     .then((site) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll();
-      const firstQuestion = q.question; joinQuiz = null; openClass(); $('ta').value = firstQuestion; updateCount(); toast('Your first coach question is ready in Vibe Chat');
+      const firstQuestion = q.question; joinQuiz = null; openClass();
+      addMsg('sd', '<p><b>Your first draft is ready.</b> I put your question in the prompt box. Send it to get a guided design suggestion, then try one change in your own words and watch the site update.</p>', { top: true });
+      $('ta').value = firstQuestion; updateCount(); toast('Your first coach question is ready in Vibe Chat');
     })
     .catch((e) => { btn.disabled = false; clsQuizErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
 };
