@@ -1313,6 +1313,7 @@ function sanitizeState(o) {
   if (SCENES.includes(o.scene)) d.scene = o.scene;
   if (typeof o.industry === 'string') d.industry = o.industry.slice(0, 80);
   if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
+  if (typeof o.audience === 'string') d.audience = o.audience.replace(/\\s+/g, ' ').trim().slice(0, 60);
   if (Array.isArray(o.icons)) d.icons = [0, 1, 2].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : d.icons[i]));
   [['headF', 'headF'], ['bodyF', 'bodyF']].forEach(([a]) => { const f = typeof o[a] === 'string' && FONT[o[a].toLowerCase()]; if (f) d[a] = f.n; });
   ['accent', 'surface', 'ink', 'soft'].forEach((k) => { const h = normHex(o[k]); if (h) d[k] = h; });
