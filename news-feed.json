@@ -1,8 +1,16 @@
 {
  "version": 2,
  "generated": "2026-11-28",
- "note": "Checked Nov 28: Georgia district and state AI policy, AI in education, open grants, funding risk and new-client leads. Nothing new verified in the last 14 days, so earlier items still in their windows were kept. The LEGO NSF AI-Ready America grant (due 2026-05-07) and Georgia BOOST (2025-26 cycle) pages show only closed cycles, so they were left out. Toshiba grant deadline is Dec 1.",
+ "note": "Checked Nov 28: Georgia district and state AI policy, AI in education, open grants, funding risk and new-client leads. One new item this run (an op-ed). No new Georgia district or DOE actions, and no open grant or funding-risk items turned up. The Georgia BOOST page still shows only the closed 2025 cycle. Earlier items still inside their windows were kept. Toshiba deadline is Dec 1.",
  "items": [
+  {
+   "cat": "AI in education",
+   "title": "Op-ed: Georgia educators' access to AI training varies widely, least in high-poverty districts",
+   "why": "Gives you a point to raise with principals in lower-income districts such as Clayton: teachers there are less likely to get any AI training, so offer a class that also shows the teacher how to run it. It is an opinion piece by the head of the Southern Regional Education Board, so say 'one education leader argues' and do not present it as policy.",
+   "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
+   "source": "Atlanta Journal-Constitution (opinion)",
+   "date": "2026-11-24"
+  },
   {
    "cat": "AI in education",
    "title": "Google says schools that turn off AI Overviews will lose Google Search access",
