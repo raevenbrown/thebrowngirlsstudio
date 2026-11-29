@@ -1139,7 +1139,7 @@ function interpret(raw, d) {
 
   /* corners and alignment */
   if (/\bsharp\b|\bsquare[d]? corners?|\bboxy|\bno rounded/.test(low)) { d.radius = 'sharp'; seen.detail = 1; ops.push('radius'); }
-  else if (/\bpill\b|\b(very|fully|totally|completely|extra|super|really|all the way) round(ed)?\b|bubbly corners/.test(low)) { d.radius = 'round'; seen.detail = 1; ops.push('radius'); }
+  else if (/\bpill\b|\b(very|fully|totally|completely|extra|super|really|all the way) round(ed)?\b|bubbly corners|\bround corners?\b|\bcorners?\b.{0,20}\bround\b(?!ed)/.test(low)) { d.radius = 'round'; seen.detail = 1; ops.push('radius'); }
   else if (/\brounded\b|\bround(ed)?\b.{0,20}\bcorners?|\bcorners?\b.{0,20}\bround(ed)?\b|soft corners|smooth corners/.test(low)) { d.radius = 'soft'; seen.detail = 1; ops.push('radius'); }
   if (/\bleft[- ]?align|align (?:it |the hero |everything )?left|left aligned/.test(low)) { d.align = 'left'; seen.detail = 1; ops.push('align'); touch('align'); }
   else if (/\bcenter(?:ed)?\b(?! of)/.test(low)) { d.align = 'center'; seen.detail = 1; ops.push('align'); touch('align'); }
@@ -1163,19 +1163,20 @@ function interpret(raw, d) {
     }
   }
 
-  /* business type, mood, and picture requests */
+  /* business type, mood, and picture requests (ignore words she put inside her headline, button or slogan) */
+  const lowR = rest.toLowerCase();
   /* what they SELL decides the business type; who they sell TO does not */
   const visualRequest = /\b(?:photo|picture|image|illustration|artwork|drawing|graphic)\b/.test(low);
   const visualOnly = visualRequest && !/\b(?:business|brand|name|sell|selling|offer|offers|service|product|audience|customer|customers)\b/.test(low);
   const visualScene = visualRequest ? ((VISUAL_SCENES.find((x) => x.re.test(low)) || {}).scene || null) : null;
   let type = null;
-  const typeSrc = (offerText || low).replace(aud ? aud.toLowerCase() : '\u0000', ' ');
+  const typeSrc = (offerText || lowR).replace(aud ? aud.toLowerCase() : '\u0000', ' ');
   if (!visualOnly) {
     for (const ty of TYPES) if (ty.re.test(typeSrc)) { type = ty; break; }
-    if (!type && offerText) for (const ty of TYPES) if (ty.re.test(low)) { type = ty; break; }
+    if (!type && offerText) for (const ty of TYPES) if (ty.re.test(lowR)) { type = ty; break; }
   }
   let mood = null;
-  const moodLow = low.replace(/\b(?:[a-z\-]+\s+){0,3}(?:fonts?|typeface|handwriting|lettering|script)\b/g, ' ').replace(aud ? aud.toLowerCase() : '\u0000', ' ');
+  const moodLow = lowR.replace(/\b(?:[a-z\-]+\s+){0,3}(?:fonts?|typeface|handwriting|lettering|script)\b/g, ' ').replace(aud ? aud.toLowerCase() : '\u0000', ' ');
   if (!visualOnly || visualScene) for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
   if (type) { d.scene = type.scene; seen.type = type.k; ops.push('scene'); }
   if (visualOnly && visualScene) { d.scene = visualScene; seen.image = visualScene; ops.push('scene'); }
@@ -1188,7 +1189,7 @@ function interpret(raw, d) {
   const named = [];
   let cm;
   COLOR_RE.lastIndex = 0;
-  while ((cm = COLOR_RE.exec(low))) named.push({ n: cm[1], hex: COLORS[cm[1]], i: cm.index });
+  while ((cm = COLOR_RE.exec(lowR))) named.push({ n: cm[1], hex: COLORS[cm[1]], i: cm.index });
   const wantsDark = /\bdark (?:mode|theme|background|page|site)|night mode|black background|dark background/.test(low);
   const wantsLight = /\bwhite background|light (?:mode|theme|background)|bright background/.test(low);
 
