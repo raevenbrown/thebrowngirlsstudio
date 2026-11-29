@@ -411,7 +411,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     <button type="button" class="hbtn" id="pvSite">Download website</button>
     <span class="pvhint hide-md">Esc to go back</span>
   </div>
-  <div class="pvstage"><iframe id="pvFrame" title="Full-screen preview of your website" sandbox="allow-same-origin"></iframe></div>
+  <div class="pvstage"><iframe id="pvFrame" title="Full-screen preview of your website" sandbox="allow-scripts"></iframe></div>
 </div>
 
 <script>
@@ -536,7 +536,7 @@ const TYPES = [
   { k: 'bakery', re: /bakery|bake|baking|cookie|cupcake|brownie|cake|dessert|treats|donut|pastry|bread/, scene: 'bakery', head: 'Sweet things, baked fresh.', offers: ['Signature cupcakes', 'Cookie box', 'Celebration cakes'] },
   { k: 'botanical', re: /tea\b|herbal|plant|garden|flower|florist|wellness|yoga|spa\b|candle|soap|aromatherapy/, scene: 'botanical', head: 'Slow down. Grow something good.', offers: ['Herbal tea blends', 'Plant starter kit', 'Calm candle set'] },
   { k: 'fashion', re: /fashion|boutique|clothes|clothing|jewelry|jewellery|bracelet|necklace|earring|accessor|shoes|sneaker|hoodie|tee\b|thrift|style\b|scarf|hat\b|bag\b/, scene: 'fashion', head: 'Wear the story you want to tell.', offers: ['Signature tee', 'Statement accessories', 'Style session'] },
-  { k: 'tech', re: /\bapp\b|tech|coding|code\b|games?\b|gaming|robot|website|web design|software|ai\b|computer/, scene: 'tech', head: 'Build the future, one tap at a time.', offers: ['Starter app', 'Game night pass', 'Code club session'] },
+  { k: 'tech', re: /\bapp\b|tech|coding|code\b|games?\b|gaming|robot|website|web design|software|ai\b|computer|laptop|tablet|phone/, scene: 'tech', head: 'Build the future, one tap at a time.', offers: ['Starter app', 'Game night pass', 'Code club session'] },
   { k: 'beauty', re: /nails?\b|makeup|beauty|skincare|lip ?gloss|salon|hair\b|braid|lashes|glow/, scene: 'beauty', head: 'Glow on your own terms.', offers: ['Signature nail set', 'Glow skincare kit', 'Braid and style'] },
   { k: 'art', re: /\bart\b|paint|draw|craft|sticker|bead|zine|poster|illustrat|sketch|creative|maker|handmade/, scene: 'art', head: 'Make something only you could make.', offers: ['Handmade kit', 'Sticker pack', 'Weekend workshop'] },
   { k: 'pets', re: /pet\b|pets\b|dog|cat\b|puppy|kitten|grooming|walking|animal/, scene: 'pets', head: 'Happy pets, happy hearts.', offers: ['Dog walks', 'Pet sitting', 'Treat bundles'] },
@@ -617,6 +617,7 @@ const DEFAULT_T = {
   o1t: 'Signature Studio Drop', o1p: 'Small-batch goods built around a clear audience and story.', o1$: 'From $12',
   o2t: 'Creator Starter Bundle', o2p: 'Everything you need to begin, in one beautiful box.', o2$: 'From $24',
   o3t: 'Launch & Workshop Pass', o3p: 'Hands-on community time shaped by real feedback.', o3$: 'From $18',
+  o4t: '', o4p: '', o4$: '', o5t: '', o5p: '', o5$: '', o6t: '', o6p: '', o6$: '',
   foot: 'Made with care in The AI Lab',
 };
 const DEFAULT_STATE = () => ({
@@ -628,14 +629,14 @@ const DEFAULT_STATE = () => ({
 /* ---------- node list (draggable blocks) ---------- */
 const NODES = {
   brand: 'Brand name', nav: 'Top button', badge: 'Badge', headline: 'Hero headline', sub: 'Hero paragraph', cta1: 'Main button', cta2: 'Second button', art: 'Illustration',
-  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o3: 'Offering 3', foot: 'Footer',
+  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o4: 'Offering 4', o5: 'Offering 5', o6: 'Offering 6', o3: 'Offering 3', foot: 'Footer',
 };
-const TEXT_NODES = new Set(['brand', 'nav', 'badge', 'headline', 'sub', 'cta1', 'cta2', 'charter', 'who', 'reach', 'offersH', 'o1', 'o2', 'o3', 'foot']);
+const TEXT_NODES = new Set(['brand', 'nav', 'badge', 'headline', 'sub', 'cta1', 'cta2', 'charter', 'who', 'reach', 'offersH', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'foot']);
 const KEY_NODE = {};
 Object.keys(DEFAULT_T).forEach((k) => {
   KEY_NODE[k] = /^(charter|who|reach)/.test(k) ? k.replace(/[TP]$/, '') : /^o\d/.test(k) ? k.slice(0, 2) : k;
 });
-const MAXLEN = { brand: 28, nav: 26, badge: 40, headline: 90, sub: 170, cta1: 26, cta2: 26, charterT: 28, charterP: 130, whoT: 28, whoP: 130, reachT: 28, reachP: 130, offersH: 34, o1t: 32, o1p: 100, o1$: 14, o2t: 32, o2p: 100, o2$: 14, o3t: 32, o3p: 100, o3$: 14, foot: 60 };
+const MAXLEN = { brand: 28, nav: 26, badge: 40, headline: 90, sub: 170, cta1: 26, cta2: 26, charterT: 28, charterP: 130, whoT: 28, whoP: 130, reachT: 28, reachP: 130, offersH: 34, o1t: 32, o1p: 100, o1$: 14, o2t: 32, o2p: 100, o2$: 14, o3t: 32, o3p: 100, o3$: 14, o4t: 32, o4p: 100, o4$: 14, o5t: 32, o5p: 100, o5$: 14, o6t: 32, o6p: 100, o6$: 14, foot: 60 };
 
 /* ---------- AI-drawn pictures: rebuild from an allowlist, so only plain shapes can ever reach the page ---------- */
 const SVG_TAGS = new Set(['svg', 'g', 'rect', 'circle', 'ellipse', 'path', 'polygon', 'polyline', 'line']);
@@ -704,6 +705,10 @@ const ICONS = {
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
   gummy: '<circle cx="12" cy="7" r="3.2"/><circle cx="9" cy="4.2" r="1.3"/><circle cx="15" cy="4.2" r="1.3"/><path d="M8.6 11.5c0-1.3 1.5-2 3.4-2s3.4.7 3.4 2v5.5c0 2-1.5 3-3.4 3s-3.4-1-3.4-3z"/><path d="M8.6 12.5l-2.4 1.6M15.4 12.5l2.4 1.6M10 19.6l-.8 1.8M14 19.6l.8 1.8"/>',
   laptop: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 18h18M9.5 18l.6-1.6h3.8l.6 1.6"/>',
+  cookie: '<circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/><circle cx="10.5" cy="14.5" r="1"/><circle cx="15" cy="15" r=".8"/>',
+  croissant: '<path d="M4 15c2-6 6-9 8-9s6 3 8 9c-2 1-4 1-5-1-1 2-5 2-6 0-1 2-3 2-5 1z"/><path d="M9.5 8.5l1.5 5M14.5 8.5l-1.5 5"/>',
+  slice: '<path d="M4 17l16-6v6z"/><path d="M4 17l16-6"/><path d="M4 13.5l14-5.3"/><circle cx="17.5" cy="7" r="1.2"/>',
+  pastry: '<rect x="5" y="6" width="14" height="12" rx="2"/><path d="M8 9.5c1 .8 2 .8 3 0s2-.8 3 0 2 .8 2 0M8 13.5c1 .8 2 .8 3 0s2-.8 3 0 2 .8 2 0"/>',
   donut: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M8 8.5l1 .6M15 7.5l-.6 1M16.5 13l-1 .2M9 15.5l.8-.8M12 17.5v-1"/>',
   lollipop: '<circle cx="12" cy="9" r="6"/><path d="M12 9a2.4 2.4 0 1 1 2.4 2.4M12 15v7"/>',
   icecream: '<path d="M8 11a4 4 0 1 1 8 0z"/><path d="M8 11l4 10 4-10"/><path d="M10 14l4 3"/>',
@@ -712,7 +717,7 @@ const ICONS = {
 };
 const ICON_WORDS = [
   [/tea|coffee|cup|drink|lemonade|boba|smoothie|juice|cocoa/, 'cup'], [/plant|leaf|herb|garden|flower|candle|soap/, 'leaf'],
-  [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/gummy|gummies|bear/, 'gummy'], [/candy|candies|sweets|taffy|chocolate/, 'candy'],
+  [/cookie/, 'cookie'], [/croissant/, 'croissant'], [/slice|cheesecake/, 'slice'], [/strudel|pop-?tart|toaster|turnover|danish/, 'pastry'], [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/gummy|gummies|bear/, 'gummy'], [/candy|candies|sweets|taffy|chocolate/, 'candy'],
   [/cake|cookie|cupcake|brownie|bake|bread|treat|snack|pastry|dessert/, 'cake'], [/paint|art\b|draw|craft|sticker|brush|zine|poster|print|design/, 'brush'],
   [/photo|camera|video|film|picture/, 'camera'], [/music|song|beat|dance|band|sing|podcast|record/, 'note'],
   [/book|journal|read|tutor|study|notebook|planner|homework|class\b|lesson/, 'book'], [/pet|dog|cat|puppy|paw|walk|groom/, 'paw'],
@@ -898,7 +903,7 @@ function siteMarkup(st, edit) {
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
-<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}</div></section>
+<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div></section>
 <footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
@@ -938,10 +943,49 @@ ${cleanMarkup(st)}
 </div>
 </div>
 ${credit}
+${CHECKOUT_JS}
 </body>
 </html>
 `;
 }
+
+/* practice checkout: in Preview / the downloaded site, tapping a treat or the top button opens a pretend
+   order card. No names, no payment, nothing is sent or saved. Plain strings only (no template literals). */
+const CHECKOUT_JS = ['<style>',
+  '.co-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}',
+  '.co{background:var(--card,#fff);color:var(--ink,#222);border-radius:var(--rc,16px);max-width:420px;width:100%;padding:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);font-family:var(--bf,sans-serif)}',
+  '.co h3{margin:0 0 4px;font-family:var(--hf,serif);font-size:1.5em}.co .tag{font-size:.75em;opacity:.7;margin-bottom:12px}',
+  '.co .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line,#eee)}.co .row b{flex:1}',
+  '.co .q{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2,#ccc);background:var(--soft,#f4f4f4);color:var(--ink,#222);font-weight:700;cursor:pointer}',
+  '.co .more{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.co .more button{border:1px solid var(--line2,#ccc);background:var(--soft,#f4f4f4);color:var(--ink,#222);border-radius:999px;padding:5px 11px;cursor:pointer}',
+  '.co .tot{display:flex;justify-content:space-between;font-weight:700;margin:10px 0 14px}',
+  '.co .go{width:100%;border:0;border-radius:var(--rb,999px);background:var(--accent,#c36);color:var(--accent-ink,#fff);padding:12px;font-weight:700;cursor:pointer}',
+  '.co .x{float:right;border:0;background:none;font-size:1.3em;cursor:pointer;color:var(--ink,#222)}.offer{cursor:pointer}',
+  '</style>',
+  '<script>',
+  '(function(){',
+  'function items(){return Array.prototype.map.call(document.querySelectorAll(".offer"),function(o){var h=o.querySelector("h3"),p=o.querySelector(".price, [class*=price], span:last-child");return{n:h?h.textContent.trim():"Treat",p:p?p.textContent.trim():""};}).filter(function(i){return i.n;});}',
+  'function money(s){var m=String(s).match(/\\$\\s*(\\d+(?:\\.\\d{1,2})?)/);return m?parseFloat(m[1]):null;}',
+  'var cart={},bg=null;',
+  'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}',
+  'function draw(){var all=items(),h="<button class=x aria-label=Close>&times;</button><h3>Your order \\uD83D\\uDED2</h3><div class=tag>Practice checkout: no names, no payment.</div>",tot=0,ok=true,any=false;',
+  ' Object.keys(cart).forEach(function(k){if(!cart[k])return;any=true;var it=all.filter(function(i){return i.n===k;})[0]||{p:""},v=money(it.p);if(v==null)ok=false;else tot+=v*cart[k];',
+  '  h+="<div class=row><b>"+esc(k)+"</b><span>"+esc(it.p)+"</span><button class=q data-m=\\""+esc(k)+"\\">&minus;</button><span>"+cart[k]+"</span><button class=q data-p=\\""+esc(k)+"\\">+</button></div>";});',
+  ' if(!any)h+="<p>Tap a treat below to add it.</p>";',
+  ' h+="<div class=more>"+all.map(function(i){return "<button data-p=\\""+esc(i.n)+"\\">+ "+esc(i.n)+"</button>";}).join("")+"</div>";',
+  ' h+="<div class=tot><span>Total</span><span>"+(any?(ok?"$"+tot.toFixed(2):"Ask the shop"):"$0.00")+"</span></div><button class=go>Check out</button>";',
+  ' bg.firstChild.innerHTML=h;}',
+  'function open(name){if(!bg){bg=document.createElement("div");bg.className="co-bg";bg.innerHTML="<div class=co role=dialog aria-label=\\"Your order\\"></div>";document.body.appendChild(bg);',
+  ' bg.addEventListener("click",function(e){var t=e.target;if(t===bg||t.className==="x"){bg.style.display="none";return;}',
+  '  if(t.getAttribute("data-p")){var k=t.getAttribute("data-p");cart[k]=(cart[k]||0)+1;draw();}',
+  '  else if(t.getAttribute("data-m")){var k2=t.getAttribute("data-m");cart[k2]=Math.max(0,(cart[k2]||0)-1);draw();}',
+  '  else if(t.className==="go"){bg.firstChild.innerHTML="<button class=x aria-label=Close>&times;</button><h3>Order placed! \\uD83C\\uDF89</h3><p>This was a practice checkout. Nothing was ordered and no information was needed.</p><button class=go data-close=1>Back to the shop</button>";}',
+  '  if(t.getAttribute("data-close")){bg.style.display="none";cart={};}});}',
+  ' if(name)cart[name]=(cart[name]||0)+1;bg.style.display="flex";draw();}',
+  'document.addEventListener("click",function(e){var o=e.target.closest&&e.target.closest(".offer");if(o){var h=o.querySelector("h3");e.preventDefault();open(h?h.textContent.trim():"");return;}',
+  ' var a=e.target.closest&&e.target.closest("a.btn, .hd a, header a");if(a&&/order|cart|buy|shop|checkout|deal/i.test(a.textContent)){e.preventDefault();open("");}});',
+  '})();',
+  '</scr' + 'ipt>'].join('\n');
 
 /* =====================================================================
    CORE: state, saving, privacy guard, reading prompts, "what changed"
@@ -1108,6 +1152,18 @@ function interpret(raw, d) {
   const bigPicOn = new RegExp('\\b' + OWN + '\\b[^.]{0,30}\\b' + PIC + '\\b[^.]{0,20}\\b(?:big|bigger|large|larger|huge)\\b|\\b(?:big|bigger|large|larger|huge)\\b[^.]{0,12}\\b' + OWN + '\\s+' + PIC + '\\b').test(low);
   const bigPicOff = new RegExp('\\b' + OWN + '\\b[^.]{0,30}\\b' + PIC + '\\b[^.]{0,20}\\b(?:small|smaller|tiny|little)\\b').test(low);
   if (bigPicOn || bigPicOff) { d.bigPics = bigPicOn; seen.detail = 1; ops.push('bigPics'); touch('bigPics'); }
+  /* more treats: "Add cookies, toaster strudels and croissants" fills a second row (up to 3 more) */
+  const addM = (bigPicOn || bigPicOff) ? null : rest.match(/\badd\s+(?:more\s+)?(?:(?:treats|products|items|things|offerings)\s*(?::|like|such as)?\s*)?([^.!?\n]+)/i);
+  if (addM && !/\b(?:picture|photo|image|icon|font|color|colour|button|headline|slogan|title|word|space|border|shadow)s?\b/i.test(addM[1])) {
+    const more = addM[1].replace(/\s+(?:to|on|at|for|under|below)\s.*$/i, '').split(/\s*,\s*|\s+and\s+/).map((x) => x.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((x) => x.length > 1).slice(0, 3);
+    if (more.length) {
+      const blurbs = ['Fresh and made with care.', 'A sweet new favorite.', 'Made small batch, just for you.'];
+      let start = [4, 5, 6].find((n) => !T['o' + n + 't']) || 4; /* fill the next open spots in the second row */
+      if (start + more.length > 7) start = 4;
+      more.forEach((x, i) => { const n = start + i; if (n > 6) return; T['o' + n + 't'] = titleCase(x.toLowerCase()).slice(0, 32); T['o' + n + 'p'] = blurbs[i % 3]; T['o' + n + '$'] = 'Ask for price'; d.icons[n - 1] = iconFor(x, n); });
+      seen.offers = (seen.offers || 0) + more.length; ops.push('offers'); touch('offers'); rest = rest.replace(addM[0], " ");
+    }
+  }
   /* offerings */
   let offerText = '';
   const om = (bigPicOn || bigPicOff) ? null : text.match(/\b(?:sell(?:s|ing)?|offer(?:s|ing)?|we have|we do|we make|we bake|menu|services?|products?)\s*(?:is|are|include|includes|:)?\s+([^.!?\n]+)/i);
@@ -1267,7 +1323,7 @@ function diffStates(a, b) {
   const out = [], push = (cat, label, from, to, sw, node) => { if (from !== to) out.push({ cat, label, from, to, sw, node }); };
   const lbl = { brand: 'Brand name', nav: 'Top button', badge: 'Badge', headline: 'Headline', sub: 'Paragraph', cta1: 'Main button', cta2: 'Second button', charterT: 'Charter title', charterP: 'Brand Charter', whoT: 'Who title', whoP: 'Who We Serve', reachT: 'Reach title', reachP: 'Reach', offersH: 'Offerings title', foot: 'Footer' };
   Object.keys(lbl).forEach((k) => push('layout', lbl[k], a.t[k], b.t[k], 0, KEY_NODE[k]));
-  [1, 2, 3].forEach((n) => { push('layout', 'Offering ' + n, a.t['o' + n + 't'], b.t['o' + n + 't'], 0, 'o' + n); push('layout', 'Offering ' + n + ' price', a.t['o' + n + '$'], b.t['o' + n + '$'], 0, 'o' + n); });
+  [1, 2, 3, 4, 5, 6].forEach((n) => { push('layout', 'Offering ' + n, a.t['o' + n + 't'], b.t['o' + n + 't'], 0, 'o' + n); push('layout', 'Offering ' + n + ' price', a.t['o' + n + '$'], b.t['o' + n + '$'], 0, 'o' + n); });
   push('layout', 'Illustration', a.scene, b.scene, 0, 'art');
   if ((a.artSvg || '') !== (b.artSvg || '')) out.push({ cat: 'layout', label: 'Picture', from: a.artSvg ? 'AI drawing' : 'built-in', to: b.artSvg ? 'new AI drawing' : 'built-in', sw: 0, node: 'art' });
   push('layout', 'Alignment', a.align, b.align, 0, 'headline');
@@ -1315,9 +1371,9 @@ let K = 1, styleEl = null, editing = null, codeDirty = true, lastUndoAt = 0, las
 const NODE_KEYS = {
   brand: ['brand'], nav: ['nav'], badge: ['badge'], headline: ['headline'], sub: ['sub'], cta1: ['cta1'], cta2: ['cta2'],
   charter: ['charterT', 'charterP'], who: ['whoT', 'whoP'], reach: ['reachT', 'reachP'], offersH: ['offersH'],
-  o1: ['o1t', 'o1p', 'o1$'], o2: ['o2t', 'o2p', 'o2$'], o3: ['o3t', 'o3p', 'o3$'], foot: ['foot'],
+  o1: ['o1t', 'o1p', 'o1$'], o2: ['o2t', 'o2p', 'o2$'], o3: ['o3t', 'o3p', 'o3$'], o4: ['o4t', 'o4p', 'o4$'], o5: ['o5t', 'o5p', 'o5$'], o6: ['o6t', 'o6p', 'o6$'], foot: ['foot'],
 };
-const PRIMARY = { charter: 'charterP', who: 'whoP', reach: 'reachP', o1: 'o1t', o2: 'o2t', o3: 'o3t' };
+const PRIMARY = { charter: 'charterP', who: 'whoP', reach: 'reachP', o1: 'o1t', o2: 'o2t', o3: 'o3t', o4: 'o4t', o5: 'o5t', o6: 'o6t' };
 const SCENES = ['studio', 'botanical', 'bakery', 'fashion', 'tech', 'art', 'pets', 'music', 'beauty', 'books'];
 const SCENE_LABELS = { studio: 'Creative studio', botanical: 'Plants & wellness', bakery: 'Bakery', fashion: 'Fashion', tech: 'Apps & devices', art: 'Creative design', pets: 'Pets', music: 'Music', beauty: 'Beauty', books: 'Books & learning' };
 const INDUSTRY_SCENES = {
@@ -1371,7 +1427,7 @@ function sanitizeState(o) {
   if (typeof o.industry === 'string') d.industry = o.industry.slice(0, 80);
   if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
   if (typeof o.audience === 'string') d.audience = o.audience.replace(/\\s+/g, ' ').trim().slice(0, 60);
-  if (Array.isArray(o.icons)) d.icons = [0, 1, 2].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : d.icons[i]));
+  if (Array.isArray(o.icons)) d.icons = [0, 1, 2, 3, 4, 5].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : (d.icons[i] || 'sparkle')));
   [['headF', 'headF'], ['bodyF', 'bodyF']].forEach(([a]) => { const f = typeof o[a] === 'string' && FONT[o[a].toLowerCase()]; if (f) d[a] = f.n; });
   ['accent', 'surface', 'ink', 'soft'].forEach((k) => { const h = normHex(o[k]); if (h) d[k] = h; });
   d.dark = !!o.dark;
@@ -1501,7 +1557,7 @@ function codeLines(st) {
   plain('b5', '</section>', 't');
   plain('b6', '<section class="offers">', 't');
   el('t:offersH', '  ', '<h2>', t.offersH, '</h2>');
-  [1, 2, 3].forEach((n) => {
+  [1, 2, 3, 4, 5, 6].filter((n) => n < 4 || t['o' + n + 't']).forEach((n) => {
     add('icon:' + n, `  <div class="offer" data-icon="${st.icons[n - 1]}">`, `  ${sp('t', '<div class="offer" data-icon="' + st.icons[n - 1] + '">')}`);
     el('t:o' + n + 't', '    ', '<h3>', t['o' + n + 't'], '</h3>');
     el('t:o' + n + 'p', '    ', '<p>', t['o' + n + 'p'], '</p>');
