@@ -2817,7 +2817,6 @@ ACT.clsJoin = (btn) => {
   if (!p || p.code !== clsCodeVal()) return clsErr('The class code changed. Tap Next again.');
   if (!p.grade || p.grades.indexOf(p.grade) < 0) return clsErr('Pick your grade first.');
   const bad = teamCheck(team); if (bad) return clsErr(bad);
-  if (!exportGuard()) return;
   p.team = team;
   joinQuiz = { role: 'Software & app development', offer: quizExamples('Software & app development').join(', '), brand: quizNameIdea('Software & app development'), approved: false, audience: 'Students who want to stay organized', style: 'playful', ownStyle: '', colors: ['#D47A6A', '#3567B0'], question: 'What feature would help my audience most?' };
   renderBusinessQuiz();
