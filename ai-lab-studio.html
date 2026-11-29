@@ -1702,9 +1702,18 @@ function replyHTML(res, diff, o) {
     if (res.visualRequest) {
       return '<p><b>This mock site uses original Studio illustrations.</b> Tap the picture to choose one for this business, or ask for a subject such as an app, robot, data dashboard, book, plant, pet, bakery, fashion, music, or art illustration.</p>';
     }
+    const low = String(res.text || '').toLowerCase();
+    const pick = (q, list) => `<p><b>${q}</b> Tap one to try it:</p><div class="addrow">${list.map((t) => `<button type="button" class="chip" data-act="go" data-t="${esc(t)}">${esc(t)}</button>`).join('')}<button type="button" class="chip" data-act="ins" data-t="The headline should say: ">✏️ Type new words</button></div>`;
+    if (/\b(head(ing|line|er)?|title|big words)\b/.test(low)) return pick('🤔 What should change on the heading?', ['Make the headline bigger', 'Use a bubbly font for the headline', 'Use a handwriting font for the headline', 'Center the headline']);
+    if (/\bfont|letters|lettering\b/.test(low)) return pick('🔤 Which kind of font?', ['Use a bubbly font for the headline', 'Use a handwriting font for the headline', 'Use a retro font for the headline', 'Use a chunky font for the headline']);
+    if (/\bcolou?rs?\b/.test(low)) return pick('🎨 Which colors?', ['Use pink and purple', 'Use blue and green', 'Use teal and gold', 'Use orange and yellow']);
+    if (meta.grade === '5th Grade') return `<p><b>🤔 Hmm, tell me what to change!</b> Try: “Use pink and purple” or “Make the headline bigger”.</p>`;
     h += `<p><b>I could not find a business detail in that.</b> I am a practice builder, so I look for things like a name, who it is for, what you sell, colors, fonts, and sizes.</p><p class="tipl">${esc(P.formula)}</p>`;
     h += `<div class="addrow">${P.ideas.slice(0, 3).map((t) => `<button type="button" class="chip" data-act="ins" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     return h;
+  }
+  if (meta.grade === '5th Grade' && o.sample == null && !o.ex && diff.length) {
+    return `<p><b>⭐ ${esc(lead())}</b></p><details class="fx"><summary>See what changed</summary>${changesHTML(diff)}${powerHTML(pw)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
   }
   h += `<p><b>${esc(lead())}</b>${o.sample != null ? ' Compared with the starter shop (Atelier Soleil):' : ''}</p>`;
   if (o.sample != null) h += `<div class="fx"><b>${esc(P.samples[o.sample].star)}.</b> ${esc(P.samples[o.sample].note)}</div>`;
@@ -1765,10 +1774,10 @@ function runPrompt(raw, o) {
   const th = addMsg('sd', '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Reading your prompt&hellip;</div>', { noLog: true });
   setTimeout(() => {
     th.remove();
-    meta.prompts.unshift({ id: meta.nextId++, t: text, g: meta.grade, ts: Date.now(), src: o.sample != null ? 'sample' : o.ex ? 'example' : o.wheel ? 'wheel' : 'own' });
-    if (meta.prompts.length > 60) meta.prompts.length = 60;
     let diff = [];
     if (res.found) {
+      meta.prompts.unshift({ id: meta.nextId++, t: text, g: meta.grade, ts: Date.now(), src: o.sample != null ? 'sample' : o.ex ? 'example' : o.wheel ? 'wheel' : 'own' });
+      if (meta.prompts.length > 60) meta.prompts.length = 60;
       if (o.ex) d.touched = Object.assign({}, base.touched);
       pushUndo(o.sample != null ? 'sample prompt' : 'prompt');
       const cmp = o.fresh ? DEFAULT_STATE() : prev;
@@ -1821,6 +1830,7 @@ ACT.sample = (el) => { const i = parseInt(el.dataset.i, 10); const s = gr().samp
 ACT.startGuided = () => startGuided();
 ACT.takeover = () => enterTakeover('skip');
 ACT.ins = (el) => insertText(el.dataset.t || '');
+ACT.go = (el) => runPrompt(el.dataset.t || '');
 ACT.undo = () => { undo(); };
 ACT.see = () => { $('split').querySelector('.canvaspane').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); };
 ACT.code = () => { setView('code'); if (window.innerWidth < 900) ACT.see(); };
@@ -2770,11 +2780,17 @@ ${q.role === 'Something else in tech' ? `<input class="inp" id="bizOtherRole" ma
 function applyBusinessQuiz(q) {
   const d = clone(state), role = q.role === 'Something else in tech' ? q.otherRole : q.role;
   const offer = q.offer.replace(/\s+/g, ' ').trim(), audience = q.audience.replace(/\s+/g, ' ').trim(), name = q.brand.replace(/\s+/g, ' ').trim();
-  const items = offer.split(/\s*[,;]\s*/).filter(Boolean).slice(0, 3);
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const parts = q.offer.split(/\s*(?:[,;\n]|\s-\s)\s*/).map((x) => x.replace(/\s+/g, ' ').replace(/^[-•*\d.)\s]+/, '').replace(/[.!]+$/, '').trim()).filter(Boolean);
+  const isSentence = (x) => x.split(' ').length > 5;
+  const story = parts.filter(isSentence).join('. ');
+  const items = parts.filter((x) => !isSentence(x)).map(cap).slice(0, 3);
+  const aud = audience ? audience.charAt(0).toLowerCase() + audience.slice(1) : 'our community';
   while (items.length < 3) { const idea = quizExamples(q.role).find((x) => !items.some((v) => v.toLowerCase() === x.toLowerCase())); if (!idea) break; items.push(idea); }
   d.scene = 'tech'; d.industry = role.slice(0, 80); d.industryGroup = (TECH_PATH_MAP[q.role] || {}).group || 'Make your own tech path';
   d.t.brand = name; d.t.badge = ('Student-founded · ' + role).slice(0, 40); d.t.nav = 'Explore the idea'; d.t.offersH = 'What we’re building';
-  d.t.headline = (items[0] || offer).slice(0, 90); d.t.sub = `${name} is building ${offer} for ${audience}.`.slice(0, 170);
+  d.t.headline = `Smart help for ${aud}`.slice(0, 60);
+  d.t.sub = (story ? cap(story.replace(/^I want\b/i, 'We want').replace(/\bI\b/g, 'we')) + '.' : `${name} builds ${items.map((x) => x.charAt(0).toLowerCase() + x.slice(1)).join(', ')} for ${aud}.`).slice(0, 170);
   d.t.whoP = `Made for ${audience}, with care and a lot of thought.`.slice(0, 130);
   d.audience = audience;
   items.forEach((item, i) => { d.t['o' + (i + 1) + 't'] = item.slice(0, 32); d.t['o' + (i + 1) + 'p'] = `A helpful idea for ${audience}.`.slice(0, 100); d.t['o' + (i + 1) + '$'] = 'Learn more'; d.icons[i] = iconFor(item, i); });
