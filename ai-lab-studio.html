@@ -333,7 +333,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     <form class="composer" id="form" autocomplete="off">
       <div id="privErr" class="perr" role="alert" hidden></div>
       <div class="cbox">
-        <textarea id="ta" rows="2" maxlength="700" spellcheck="true" aria-label="Type your prompt" placeholder="Describe your brand, audience, vibe, font size (px), colors, or what you're offering..."></textarea>
+        <textarea id="ta" rows="2" maxlength="700" spellcheck="true" aria-label="Type your prompt" placeholder="Tell me what to build, like: I sell slime for kids, make it purple"></textarea>
         <button type="submit" class="send" id="send">Send</button>
       </div>
       <div class="cmeta"><span id="cnt">0 / 700</span><span class="hide-sm">Enter to send &middot; Shift+Enter for a new line</span></div>
@@ -636,6 +636,34 @@ Object.keys(DEFAULT_T).forEach((k) => {
 });
 const MAXLEN = { brand: 28, nav: 26, badge: 40, headline: 90, sub: 170, cta1: 26, cta2: 26, charterT: 28, charterP: 130, whoT: 28, whoP: 130, reachT: 28, reachP: 130, offersH: 34, o1t: 32, o1p: 100, o1$: 14, o2t: 32, o2p: 100, o2$: 14, o3t: 32, o3p: 100, o3$: 14, foot: 60 };
 
+/* ---------- AI-drawn pictures: rebuild from an allowlist, so only plain shapes can ever reach the page ---------- */
+const SVG_TAGS = new Set(['svg', 'g', 'rect', 'circle', 'ellipse', 'path', 'polygon', 'polyline', 'line']);
+const SVG_ATTRS = new Set(['viewBox', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'd', 'points', 'x1', 'y1', 'x2', 'y2', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'opacity', 'fill-opacity', 'stroke-opacity', 'transform', 'fill-rule']);
+function cleanSvg(src) {
+  try {
+    if (typeof src !== 'string' || src.length > 12000 || !/^\s*<svg[\s>]/i.test(src)) return '';
+    const doc = new DOMParser().parseFromString(src, 'image/svg+xml');
+    const root = doc.documentElement;
+    if (!root || root.nodeName.toLowerCase() !== 'svg' || doc.getElementsByTagName('parsererror').length) return '';
+    let n = 0;
+    const walk = (el) => {
+      const tag = el.nodeName;
+      if (!SVG_TAGS.has(tag) || ++n > 120) return '';
+      let a = '';
+      for (const at of Array.from(el.attributes)) {
+        if (!SVG_ATTRS.has(at.name)) continue;
+        const v = at.value;
+        if (v.length > 4000 || !/^[#0-9a-zA-Z .,\-%()]*$/.test(v) || /url|script|expression/i.test(v)) continue;
+        a += ` ${at.name}="${v}"`;
+      }
+      const kids = Array.from(el.children).map(walk).join('');
+      return tag === 'svg' ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Picture drawn by AI">${kids}</svg>` : `<${tag}${a}>${kids}</${tag}>`;
+    };
+    const out = walk(root);
+    return n > 1 ? out : '';
+  } catch (e) { return ''; }
+}
+
 /* ---------- editorial illustrations (inline SVG, never emoji) ---------- */
 function artSVG(kind, c) {
   const A = c.accent, I = c.ink, F = c.soft, S = c.surface;
@@ -856,7 +884,7 @@ function siteMarkup(st, edit) {
   const offer = (n) => `<div ${dr('o' + n, 'card offer')}><div class="oi" data-ico="${n - 1}">${iconSVG(st.icons[n - 1])}</div><h3 ${k('o' + n + 't')}>${esc(t['o' + n + 't'])}</h3><p ${k('o' + n + 'p')}>${esc(t['o' + n + 'p'])}</p><span class="price" ${k('o' + n + '$')}>${esc(t['o' + n + '$'])}</span></div>`;
   const info = (id, key) => `<div ${dr(id, 'card')}><div class="eyebrow" ${k(key + 'T')}>${esc(t[key + 'T'])}</div><p ${k(key + 'P')}>${esc(t[key + 'P'])}</p></div>`;
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">Offerings</a><a href="#about">About</a><a href="#reach">Reach</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
-<section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${artSVG(st.scene, derive(st))}</div></div></section>
+<section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
 <section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}</div></section>
 <footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
@@ -1220,6 +1248,7 @@ function diffStates(a, b) {
   Object.keys(lbl).forEach((k) => push('layout', lbl[k], a.t[k], b.t[k], 0, KEY_NODE[k]));
   [1, 2, 3].forEach((n) => { push('layout', 'Offering ' + n, a.t['o' + n + 't'], b.t['o' + n + 't'], 0, 'o' + n); push('layout', 'Offering ' + n + ' price', a.t['o' + n + '$'], b.t['o' + n + '$'], 0, 'o' + n); });
   push('layout', 'Illustration', a.scene, b.scene, 0, 'art');
+  if ((a.artSvg || '') !== (b.artSvg || '')) out.push({ cat: 'layout', label: 'Picture', from: a.artSvg ? 'AI drawing' : 'built-in', to: b.artSvg ? 'new AI drawing' : 'built-in', sw: 0, node: 'art' });
   push('layout', 'Alignment', a.align, b.align, 0, 'headline');
   push('layout', 'Corners', a.radius, b.radius, 0, 'cta1');
   push('type', 'Heading font', a.headF, b.headF, 0, 'headline');
@@ -1316,6 +1345,7 @@ function sanitizeState(o) {
     if (typeof t[k] === 'string') { const v = t[k].replace(/\s+/g, ' ').trim().slice(0, MAXLEN[k] || 120); if (v) d.t[k] = v; }
   });
   if (SCENES.includes(o.scene)) d.scene = o.scene;
+  if (typeof o.artSvg === 'string' && o.artSvg) d.artSvg = cleanSvg(o.artSvg);
   if (typeof o.industry === 'string') d.industry = o.industry.slice(0, 80);
   if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
   if (typeof o.audience === 'string') d.audience = o.audience.replace(/\\s+/g, ' ').trim().slice(0, 60);
@@ -1778,7 +1808,10 @@ function runPrompt(raw, o) {
   // Real AI first when it is on for this class (and this is the kid's own prompt); practice builder otherwise or on any failure.
   if (aiOn && cls() && !o.fresh && !o.ex && o.sample == null) {
     askAI(text).then((r) => {
-      const d = sanitizeState(Object.assign(clone(base), r.changes, { t: Object.assign({}, base.t, r.changes.t || {}) }));
+      const ch = Object.assign({}, r.changes);
+      if (ch.scene && !ch.artSvg) ch.artSvg = '';
+      if (ch.artSvg && !cleanSvg(ch.artSvg)) delete ch.artSvg; // a drawing that fails the check is thrown out; the old picture stays
+      const d = sanitizeState(Object.assign(clone(base), ch, { t: Object.assign({}, base.t, ch.t || {}) }));
       const bad = Object.keys(d.t).find((k) => priv(d.t[k]));
       if (bad) throw new Error('private');
       d.touched = Object.assign({}, base.touched, { ai: true });
@@ -1824,7 +1857,7 @@ const AI_URL = 'https://qlgnstoesdzmkcmyaqyw.supabase.co/functions/v1/studio-ai'
 let aiOn = false, aiFell = false;
 function aiSnapshot() {
   const st = state;
-  return { t: st.t, accent: st.accent, surface: st.surface, ink: st.ink, soft: st.soft, dark: st.dark, headF: st.headF, bodyF: st.bodyF, scene: st.scene, icons: st.icons, radius: st.radius, align: st.align, sizes: st.sizes };
+  return { t: st.t, accent: st.accent, surface: st.surface, ink: st.ink, soft: st.soft, dark: st.dark, headF: st.headF, bodyF: st.bodyF, scene: st.scene, customPicture: !!st.artSvg, icons: st.icons, radius: st.radius, align: st.align, sizes: st.sizes };
 }
 function aiCheck() {
   const c = cls();
@@ -1835,7 +1868,6 @@ function aiCheck() {
 function setAI(on) {
   aiOn = on;
   document.body.classList.toggle('ai-on', on);
-  document.querySelectorAll('.sdt').forEach((e) => { e.textContent = on ? 'Real AI' : 'practice builder'; });
 }
 function askAI(text) {
   const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
@@ -2263,7 +2295,7 @@ function openArtPicker() {
 ACT.artScene = (el) => {
   const scene = el.dataset.scene;
   if (!SCENES.includes(scene)) return;
-  closeModal(); commit('change illustration', (st) => { st.scene = scene; }, { flash: ['art'] });
+  closeModal(); commit('change illustration', (st) => { st.scene = scene; st.artSvg = ''; }, { flash: ['art'] });
   toast('Illustration changed');
 };
 function closeModal() {
