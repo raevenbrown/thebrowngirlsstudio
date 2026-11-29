@@ -1,36 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parent Card | The AI Lab</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Take-Home Card | The AI Lab</title>
+<meta name="robots" content="noindex">
 <style>
-@page{size:letter;margin:.4in}
+@page{size:5.5in 4.25in;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Public Sans',sans-serif;background:#f4ead8;color:#2A160E;padding:16px}
-.tools{max-width:7.7in;margin:0 auto 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.tools button{background:#2A160E;color:#F3E8D6;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
-.tools span{font-size:13px;color:#5a3a26}
-.sheet{width:7.7in;margin:0 auto;display:grid;grid-template-rows:1fr 1fr;gap:.25in}
-.card{border:2px solid #C7994F;border-radius:16px;background:#fff9ee;padding:.28in;display:grid;grid-template-columns:1fr 2.1in;gap:.3in;align-items:center;height:4.6in;page-break-inside:avoid}
-.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A9792F;font-weight:800}
-h1{font-family:Fraunces,serif;font-size:27px;line-height:1.12;margin:6px 0 10px}
-p{font-size:14px;line-height:1.5;margin-bottom:8px}
-ul{padding-left:18px;font-size:13.5px;line-height:1.5}
-.qr{text-align:center}.qr img{width:2.1in;height:2.1in;border:6px solid #fff;border-radius:10px}
-.qr b{display:block;margin-top:6px;font-size:13px}
-.code{font-size:16px;font-weight:700;margin:4px 0 12px}.code span{display:inline-block;width:2.2in;border-bottom:2px solid #2A160E;margin-left:6px}
-.ft{font-size:11px;color:#5a3a26;margin-top:8px}
-@media print{body{background:#fff;padding:0}.tools{display:none}.sheet{width:100%}}
+body{font-family:Arial,sans-serif;background:#2A160E;color:#EFDFD0;padding:24px}
+.tools{max-width:900px;margin:0 auto 18px;font-size:15px;line-height:1.5}
+.tools button{background:#EFDFD0;color:#462512;border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;margin-right:10px}
+.card{display:block;width:100%;max-width:900px;margin:0 auto 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+h2{max-width:900px;margin:0 auto 8px;font-size:14px;letter-spacing:.15em;text-transform:uppercase;opacity:.8}
+@media print{body{background:#fff;padding:0}.tools,h2{display:none}.card{width:5.5in;height:4.25in;max-width:none;margin:0;border-radius:0;box-shadow:none;page-break-after:always}}
 </style></head><body>
-<div class="tools"><button onclick="window.print()">Print (2 cards per page)</button><span>Hand these out only after the school OKs the take-home card. Girls write their 6-letter site code on the line.</span></div>
-<div class="sheet">
-<div class="card"><div><div class="k">The AI Lab &middot; InspiHER 2026</div><h1>She built a business website with AI today.</h1>
-<p class="code">My site code: <span></span></p>
-<ul><li><b>See what she built:</b> scan, tap "See what she built" and type her site code</li><li><b>Save her a spot</b> at the next free AI Lab class</li><li>Small groups by grade, guided by an adult</li></ul>
-<div class="ft">Raeven Brown, Founder &middot; The Brown Girls Creative Studio | The AI Lab</div></div>
-<div class="qr"><img src="inspiher-qr.png" alt="QR code to see her site and save a spot at the next free class"><b>Scan me</b><div class="ft">Free. No payment.</div></div></div>
-<div class="card"><div><div class="k">The AI Lab &middot; InspiHER 2026</div><h1>She built a business website with AI today.</h1>
-<p class="code">My site code: <span></span></p>
-<ul><li><b>See what she built:</b> scan, tap "See what she built" and type her site code</li><li><b>Save her a spot</b> at the next free AI Lab class</li><li>Small groups by grade, guided by an adult</li></ul>
-<div class="ft">Raeven Brown, Founder &middot; The Brown Girls Creative Studio | The AI Lab</div></div>
-<div class="qr"><img src="inspiher-qr.png" alt="QR code to see her site and save a spot at the next free class"><b>Scan me</b><div class="ft">Free. No payment.</div></div></div>
-</div></body></html>
+<div class="tools"><button onclick="window.print()">Print (front, then back)</button>Take-home card, 5.5 &times; 4.25 in. Each girl writes her 6-letter site code on the back. Hand these out only after the school OKs the card.</div>
+<h2>Front</h2><img class="card" src="inspiher-card-front.png" alt="The Brown Girls Creative Studio logo">
+<h2>Back</h2><img class="card" src="inspiher-card-back.png" alt="She didn't just use AI today. She bossed it. My site code line, and a QR code to see her website and save her spot at the next free AI Lab class.">
+</body></html>
