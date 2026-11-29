@@ -889,7 +889,7 @@ function siteMarkup(st, edit) {
   const mark = esc((t.brand.trim()[0] || 'A').toUpperCase());
   const offer = (n) => `<div ${dr('o' + n, 'card offer')}><div class="oi" data-ico="${n - 1}">${iconSVG(st.icons[n - 1])}</div><h3 ${k('o' + n + 't')}>${esc(t['o' + n + 't'])}</h3><p ${k('o' + n + 'p')}>${esc(t['o' + n + 'p'])}</p><span class="price" ${k('o' + n + '$')}>${esc(t['o' + n + '$'])}</span></div>`;
   const info = (id, key) => `<div ${dr(id, 'card')}><div class="eyebrow" ${k(key + 'T')}>${esc(t[key + 'T'])}</div><p ${k(key + 'P')}>${esc(t[key + 'P'])}</p></div>`;
-  return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">Offerings</a><a href="#about">About</a><a href="#reach">Reach</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
+  return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
 <section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}</div></section>
@@ -1054,7 +1054,10 @@ function interpret(raw, d) {
   if ((m = text.match(/\b(?:top button|nav button|menu button)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
     T.nav = sentence(m[1].trim()); touch('nav'); seen.btn = 1; ops.push('nav'); rest = rest.replace(m[0], ' ');
   }
-  if ((m = text.match(/\b(?:main button|button|call to action|cta)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
+  if ((m = rest.match(/\b(?:second button|2nd button|other button|charter button)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
+    T.cta2 = sentence(m[1].trim()); touch('cta2'); seen.btn = 1; ops.push('cta2'); rest = rest.replace(m[0], ' ');
+  }
+  if ((m = rest.match(/\b(?:main button|button|call to action|cta)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
     T.cta1 = sentence(m[1].trim()); touch('cta1'); seen.btn = 1; ops.push('cta1'); rest = rest.replace(m[0], ' ');
   }
 
@@ -2183,11 +2186,14 @@ function nodeIdOf(rect, S) {
 }
 
 /* ---------- inline text editing ---------- */
+/* menu links show her own section names once she renames them (short, so the menu fits) */
+function navLink(v, k, dflt) { v = String(v || '').trim(); if (!v || v === DEFAULT_T[k]) return dflt; return v.length > 18 ? v.slice(0, 17).replace(/\s+\S*$/, '') : v; }
 function startEdit(id, keyEl) {
   if (!TEXT_NODES.has(id) || editing) return;
   const root = nodeEl(id);
   if (!root) return;
   let el = keyEl && root.contains(keyEl) ? keyEl : null;
+  if (!el && keyEl && keyEl.dataset && keyEl.dataset.k) el = root.matches('[data-k="' + keyEl.dataset.k + '"]') ? root : root.querySelector('[data-k="' + keyEl.dataset.k + '"]');
   if (!el) { const key = PRIMARY[id] || id; el = root.matches('[data-k="' + key + '"]') ? root : root.querySelector('[data-k="' + key + '"]'); }
   if (!el) return;
   selectNode(id);
@@ -2243,7 +2249,8 @@ siteEl.addEventListener('paste', (e) => {
 siteEl.addEventListener('dblclick', (e) => {
   const dr = e.target.closest && e.target.closest('.dr');
   if (!dr || editing) return;
-  startEdit(dr.dataset.id, e.target.closest('[data-k]'));
+  const hit = document.elementFromPoint(e.clientX, e.clientY);
+  startEdit(dr.dataset.id, (hit && hit.closest && hit.closest('[data-k]')) || e.target.closest('[data-k]'));
 });
 
 /* =====================================================================
