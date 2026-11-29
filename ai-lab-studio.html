@@ -538,6 +538,66 @@ const TYPES = [
   { k: 'books', re: /book|reading|tutor|homework|study|school supplies|\bwriting\b|journal|planner|library/, scene: 'books', head: 'Every page makes you braver.', offers: ['Study buddy session', 'Journal kit', 'Book club pass'] },
 ];
 
+/* ---------- first-time tech business quiz ---------- */
+const TECH_PATHS = [
+  { group: 'Software & Engineering', items: [
+    ['Software & app development', 'A homework planner app, a class game, a neighborhood website'],
+    ['Frontend development', 'A welcoming website, a student club page, an online shop'],
+    ['Backend & API development', 'A safe sign-up service, a booking tool, a class project tracker'],
+    ['Full-stack development', 'A complete club website, a community app, an online marketplace'],
+    ['Mobile app development', 'A chore helper app, a sports practice app, a local events guide'],
+    ['Embedded software & robotics', 'A helpful classroom robot, a plant-watering sensor, a smart backpack alert'],
+    ['DevOps & site reliability', 'A site uptime service, a safe launch checklist, a cloud setup helper'],
+    ['Quality assurance & software testing', 'An app testing service, a bug-finding club, a friendly website checkup'],
+  ] },
+  { group: 'Data, AI & Analytics', items: [
+    ['Data science', 'A data story website, a community trends report, a school survey dashboard'],
+    ['AI & machine learning', 'A study helper, an image sorter, a helpful question-answer app'],
+    ['Data & business intelligence', 'A small-business dashboard, a sports stats guide, a class progress chart'],
+    ['Database design', 'A library finder, a club member organizer, a simple inventory tracker'],
+    ['GIS & mapping technology', 'A safe walking map, a local places guide, a neighborhood garden map'],
+  ] },
+  { group: 'Cybersecurity & Infrastructure', items: [
+    ['Information security', 'A password safety guide, a privacy checkup, a security learning game'],
+    ['Cloud security', 'A cloud safety checklist, a secure file-sharing guide, a privacy learning tool'],
+    ['Computer networking', 'A network setup guide, a Wi-Fi learning tool, a connected classroom plan'],
+    ['Systems administration', 'A device setup service, a classroom tech checklist, a computer care guide'],
+    ['Computer & desktop support', 'A friendly tech help service, a device setup guide, a troubleshooting hub'],
+  ] },
+  { group: 'Product, Design & Management', items: [
+    ['UX / UI & product design', 'A student-friendly app design, a website makeover, a simple prototype'],
+    ['Product management', 'A project idea planner, a feature voting tool, a product roadmap service'],
+    ['Technical project management', 'A team project planner, a launch checklist, a group progress dashboard'],
+    ['Engineering & IT management', 'A tech team organizer, a project planning service, a helpful workflow guide'],
+  ] },
+  { group: 'Make your own tech path', items: [
+    ['Something else in tech', 'A tech idea that solves a problem you care about'],
+  ] },
+];
+const TECH_PATH_MAP = Object.fromEntries(TECH_PATHS.flatMap((g) => g.items.map(([name, examples]) => [name, { examples, group: g.group }])));
+const VISUAL_SCENES = [
+  { scene: 'tech', re: /\b(?:tech|technology|computer|laptop|tablet|phone|device|screen|app|website|software|code|coding|robot|circuit|cybersecurity|security|network|dashboard|data|ai)\b/i },
+  { scene: 'pets', re: /\b(?:pet|pets|dog|dogs|cat|cats|puppy|puppies|kitten|kittens|animal|animals)\b/i },
+  { scene: 'bakery', re: /\b(?:bakery|bake|baking|cookie|cookies|cupcake|cupcakes|cake|cakes|bread|dessert|pastry)\b/i },
+  { scene: 'botanical', re: /\b(?:plant|plants|flower|flowers|garden|leaf|leaves|herb|tea|wellness)\b/i },
+  { scene: 'fashion', re: /\b(?:fashion|clothing|clothes|jewelry|bracelet|necklace|sneaker|outfit|accessory)\b/i },
+  { scene: 'music', re: /\b(?:music|song|songs|dance|dancing|band|podcast|instrument|beat)\b/i },
+  { scene: 'beauty', re: /\b(?:beauty|makeup|nails|hair|braids|skincare|salon)\b/i },
+  { scene: 'books', re: /\b(?:book|books|reading|study|learning|tutor|planner|journal|school)\b/i },
+  { scene: 'art', re: /\b(?:art|paint|painting|drawing|design|creative|craft|sticker|poster|zine)\b/i },
+];
+const QUIZ_COLORS = [
+  ['Coral', '#D47A6A'], ['Pink', '#E0689A'], ['Purple', '#7A55B0'], ['Blue', '#3567B0'],
+  ['Teal', '#2A8F8A'], ['Green', '#4F8F5B'], ['Gold', '#B88A44'], ['Orange', '#E07B2D'],
+  ['Yellow', '#E8B923'], ['Lavender', '#9C88D0'], ['Mint', '#3FB79A'], ['Espresso', '#4A3226'],
+];
+const QUIZ_STYLES = [
+  ['playful', 'Playful & colorful', 'playful'], ['futuristic', 'Futuristic & techy', 'futuristic'],
+  ['modern', 'Clean & modern', 'clean modern'], ['bold', 'Bold & confident', 'bright and sunny'],
+  ['calm', 'Calm & focused', 'calm botanical'], ['editorial', 'Elegant & editorial', 'bold editorial'],
+  ['dreamy', 'Dreamy & imaginative', 'dreamy'], ['own', 'My own style', ''],
+];
+
 /* ---------- start content (placeholder business) ---------- */
 const DEFAULT_T = {
   brand: 'Atelier Soleil', nav: 'Start Your Project', badge: 'Student-founded • The AI Lab',
@@ -554,7 +614,7 @@ const DEFAULT_T = {
   foot: 'Made with care in The AI Lab',
 };
 const DEFAULT_STATE = () => ({
-  v: 1, t: Object.assign({}, DEFAULT_T), scene: 'studio', icons: ['sparkle', 'bag', 'star'],
+  v: 1, t: Object.assign({}, DEFAULT_T), scene: 'studio', industry: '', industryGroup: '', icons: ['sparkle', 'bag', 'star'],
   headF: 'Playfair Display', bodyF: 'DM Sans', sizes: {}, accent: '#B88A44', surface: '#FFFDF9', ink: '#1F1B18', soft: '#F3E5E2', dark: false,
   radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden',
 });
@@ -790,7 +850,7 @@ function siteMarkup(st, edit) {
   const mark = esc((t.brand.trim()[0] || 'A').toUpperCase());
   const offer = (n) => `<div ${dr('o' + n, 'card offer')}><div class="oi" data-ico="${n - 1}">${iconSVG(st.icons[n - 1])}</div><h3 ${k('o' + n + 't')}>${esc(t['o' + n + 't'])}</h3><p ${k('o' + n + 'p')}>${esc(t['o' + n + 'p'])}</p><span class="price" ${k('o' + n + '$')}>${esc(t['o' + n + '$'])}</span></div>`;
   const info = (id, key) => `<div ${dr(id, 'card')}><div class="eyebrow" ${k(key + 'T')}>${esc(t[key + 'T'])}</div><p ${k(key + 'P')}>${esc(t[key + 'P'])}</p></div>`;
-  return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">Offerings</a><a href="#about">About</a><a href="#reach">Reach</a></nav><a ${dr('nav', 'btn dark')}><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
+  return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">Offerings</a><a href="#about">About</a><a href="#reach">Reach</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
 <section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}</div></section>
@@ -937,6 +997,10 @@ function nameFromText(text) {
 function interpret(raw, d) {
   const text = raw.replace(/\s+/g, ' ').trim(), low = text.toLowerCase();
   const seen = {}, ops = [];
+  const question = /\?\s*$/.test(text) || /^(what|why|how|where|when|who|can|could|should|would|is|are|do|does)\b/i.test(text);
+  if (question && !/\b(?:make|change|set|use|add|remove|move|center|align|replace|rename|bigger|smaller|increase|decrease|choose|pick)\b/i.test(text)) {
+    return { seen, ops, text, question: true, found: false, visualRequest: false, visualChanged: false };
+  }
   const T = d.t, oldBrand = T.brand, touch = (k) => { d.touched[k] = true; };
   let rest = text;
 
@@ -1065,17 +1129,23 @@ function interpret(raw, d) {
     }
   }
 
-  /* business type and mood */
+  /* business type, mood, and picture requests */
   /* what they SELL decides the business type; who they sell TO does not */
+  const visualRequest = /\b(?:photo|picture|image|illustration|artwork|drawing|graphic)\b/.test(low);
+  const visualOnly = visualRequest && !/\b(?:business|brand|name|sell|selling|offer|offers|service|product|audience|customer|customers)\b/.test(low);
+  const visualScene = visualRequest ? ((VISUAL_SCENES.find((x) => x.re.test(low)) || {}).scene || null) : null;
   let type = null;
   const typeSrc = (offerText || low).replace(aud ? aud.toLowerCase() : '\u0000', ' ');
-  for (const ty of TYPES) if (ty.re.test(typeSrc)) { type = ty; break; }
-  if (!type && offerText) for (const ty of TYPES) if (ty.re.test(low)) { type = ty; break; }
+  if (!visualOnly) {
+    for (const ty of TYPES) if (ty.re.test(typeSrc)) { type = ty; break; }
+    if (!type && offerText) for (const ty of TYPES) if (ty.re.test(low)) { type = ty; break; }
+  }
   let mood = null;
   const moodLow = low.replace(/\b(?:[a-z\-]+\s+){0,3}(?:fonts?|typeface|handwriting|lettering|script)\b/g, ' ').replace(aud ? aud.toLowerCase() : '\u0000', ' ');
-  for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
+  if (!visualOnly || visualScene) for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
   if (type) { d.scene = type.scene; seen.type = type.k; ops.push('scene'); }
-  if (mood) { seen.mood = mood.label; if (mood.scene && !type) { d.scene = mood.scene; ops.push('scene'); } }
+  if (visualOnly && visualScene) { d.scene = visualScene; seen.image = visualScene; ops.push('scene'); }
+  if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly) { d.scene = mood.scene; ops.push('scene'); } }
 
   /* colors */
   const hexes = [...text.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)].map((x) => normHex(x[1])).filter(Boolean);
@@ -1119,7 +1189,7 @@ function interpret(raw, d) {
     touch('mood'); ops.push('mood');
   }
   /* a business type fills in starter words only where the student has not written their own */
-  if (type) {
+  if (type && !visualOnly) {
     if (!d.touched.headline && !seen.headline) { T.headline = type.head; }
     if (!d.touched.offers && !seen.offers) {
       type.offers.forEach((o, i) => { T['o' + (i + 1) + 't'] = o; T['o' + (i + 1) + 'p'] = ['Made with care for you.', 'A favorite pick, made your way.', 'Small batch, big heart.'][i]; d.icons[i] = iconFor(o, i); });
@@ -1134,7 +1204,7 @@ function interpret(raw, d) {
   Object.keys(MAXLEN).forEach((k) => {
     if (typeof T[k] === 'string' && T[k].length > MAXLEN[k]) T[k] = T[k].slice(0, MAXLEN[k] - 1).replace(/[\s,;:]+\S*$/, '').replace(/[.,;:]+$/, '') + '…';
   });
-  return { seen, ops, found: Object.keys(seen).length > 0 || ops.length > 0 };
+  return { seen, ops, text, question, found: Object.keys(seen).length > 0 || ops.length > 0, visualRequest, visualChanged: !!visualScene };
 }
 
 /* ---------- what changed ---------- */
@@ -1193,6 +1263,14 @@ const NODE_KEYS = {
 };
 const PRIMARY = { charter: 'charterP', who: 'whoP', reach: 'reachP', o1: 'o1t', o2: 'o2t', o3: 'o3t' };
 const SCENES = ['studio', 'botanical', 'bakery', 'fashion', 'tech', 'art', 'pets', 'music', 'beauty', 'books'];
+const SCENE_LABELS = { studio: 'Creative studio', botanical: 'Plants & wellness', bakery: 'Bakery', fashion: 'Fashion', tech: 'Apps & devices', art: 'Creative design', pets: 'Pets', music: 'Music', beauty: 'Beauty', books: 'Books & learning' };
+const INDUSTRY_SCENES = {
+  'Software & Engineering': ['tech', 'studio', 'art'],
+  'Data, AI & Analytics': ['tech', 'books', 'studio'],
+  'Cybersecurity & Infrastructure': ['tech', 'studio', 'books'],
+  'Product, Design & Management': ['tech', 'art', 'studio'],
+  'Make your own tech path': SCENES,
+};
 const OWN_OF_KEY = { brand: 'name', whoP: 'aud', charterP: 'promise', o1t: 'offers', o2t: 'offers', o3t: 'offers' };
 
 function toast(m) {
@@ -1233,6 +1311,9 @@ function sanitizeState(o) {
     if (typeof t[k] === 'string') { const v = t[k].replace(/\s+/g, ' ').trim().slice(0, MAXLEN[k] || 120); if (v) d.t[k] = v; }
   });
   if (SCENES.includes(o.scene)) d.scene = o.scene;
+  if (typeof o.industry === 'string') d.industry = o.industry.slice(0, 80);
+  if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
+  if (typeof o.audience === 'string') d.audience = o.audience.replace(/\\s+/g, ' ').trim().slice(0, 60);
   if (Array.isArray(o.icons)) d.icons = [0, 1, 2].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : d.icons[i]));
   [['headF', 'headF'], ['bodyF', 'bodyF']].forEach(([a]) => { const f = typeof o[a] === 'string' && FONT[o[a].toLowerCase()]; if (f) d[a] = f.n; });
   ['accent', 'surface', 'ink', 'soft'].forEach((k) => { const h = normHex(o[k]); if (h) d[k] = h; });
@@ -1470,8 +1551,9 @@ function welcomeHTML() {
   const hello = g === '5th Grade' ? 'Hi, designer! I am your Studio Director. Today you will build a real website, and you are the boss.'
     : g === '6–8' ? 'Welcome to the Studio. I am your Studio Director. You will build a live website by describing it, then refine it.'
       : 'Welcome to the Studio. I am your Studio Director. You will direct a live build with prompts, then verify it in the code.';
-  return `<p><b>${esc(hello)}</b> The site on the right is a practice shop called Atelier Soleil. Everything you type changes it.</p>
+  return `<p><b>${esc(hello)}</b> The site on the right is a practice shop called Atelier Soleil. Describe a supported website change and I will show what changed.</p>
 <div class="lesson"><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></div>
+<p class="tipl"><b>About this Studio:</b> this is a rules-based practice builder, not a live AI model. It recognizes supported website requests so you can practice giving clear directions and checking the result. Your teacher can demonstrate a real AI separately.</p>
 <p><b>Try these 3 sample prompts.</b> Each one changes a different part of the site, and I will show you exactly what changed.</p>
 <div class="samples">${P.samples.map((s, i) => `<button type="button" class="sbtn${meta.tested.indexOf(i) >= 0 ? ' done' : ''}" data-act="sample" data-i="${i}"><span class="t">${i + 1}. ${esc(s.star)}</span><span class="d">${esc(s.t)}</span></button>`).join('')}</div>
 <div class="addrow"><button type="button" class="chip dk" data-act="startGuided">Start 5-minute guided practice</button><button type="button" class="chip" data-act="takeover">Skip to Full Takeover</button></div>`;
@@ -1602,7 +1684,24 @@ const powerHTML = (pw) => `<div class="pw"><b>Prompt power ${pw.n}/6</b>${POWER.
 function replyHTML(res, diff, o) {
   const P = gr(), pw = powerOf(res.seen), tip = tipFor(meta.grade, pw);
   let h = '';
+  if (!res.found && res.question) {
+    const q = String(res.text || '').toLowerCase();
+    const audience = esc(state.audience || 'your audience');
+    const offer = esc(state.t.o1t || 'your main idea');
+    let answer;
+    if (/feature|what should my app|help people do first/.test(q)) {
+      answer = `Start with one clear action ${audience} needs. Your first idea is <b>${offer}</b>. Decide what someone should do first, then make that easy to spot on the page.`;
+    } else if (/easier|easy to use|usability/.test(q)) {
+      answer = `Make the next step obvious for ${audience}: use a clear headline, one easy-to-find button, and readable colors. You can try a change and check the result on the right.`;
+    } else {
+      answer = `Good question. This Studio is a guided practice builder, not a live AI advisor. It can help you test website choices such as words, colors, layout, and illustrations. Ask your teacher about questions outside those choices.`;
+    }
+    return `<p><b>Let’s think it through.</b> ${answer}</p><p class="tipl"><b>Your turn:</b> Try one visible change in your own words. Or start with this supported example:</p><div class="addrow"><button type="button" class="chip dk" data-act="ins" data-t="Make the headline bigger and center it.">Make the headline bigger and center it</button></div>`;
+  }
   if (!res.found) {
+    if (res.visualRequest) {
+      return '<p><b>This mock site uses original Studio illustrations.</b> Tap the picture to choose one for this business, or ask for a subject such as an app, robot, data dashboard, book, plant, pet, bakery, fashion, music, or art illustration.</p>';
+    }
     h += `<p><b>I could not find a business detail in that.</b> I am a practice builder, so I look for things like a name, who it is for, what you sell, colors, fonts, and sizes.</p><p class="tipl">${esc(P.formula)}</p>`;
     h += `<div class="addrow">${P.ideas.slice(0, 3).map((t) => `<button type="button" class="chip" data-act="ins" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     return h;
@@ -1906,7 +2005,15 @@ function endDrag(e, cancel) {
 }
 siteEl.addEventListener('pointerup', (e) => endDrag(e, false));
 siteEl.addEventListener('pointercancel', (e) => endDrag(e, true));
-siteEl.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('a')) e.preventDefault(); });
+siteEl.addEventListener('click', (e) => {
+  const art = e.target.closest && e.target.closest('[data-id="art"]');
+  if (art) { e.preventDefault(); openArtPicker(); return; }
+  const link = e.target.closest && e.target.closest('a[href^="#"]');
+  if (!link) return;
+  e.preventDefault();
+  const target = siteEl.querySelector(link.getAttribute('href'));
+  if (target) target.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+});
 siteEl.addEventListener('focusin', (e) => {
   const el = e.target.closest && e.target.closest('.dr');
   if (el && !editing && el.dataset.id !== meta.sel) selectNode(el.dataset.id);
@@ -1922,6 +2029,7 @@ siteEl.addEventListener('keydown', (e) => {
   const el = e.target.closest && e.target.closest('.dr');
   if (!el) return;
   const id = el.dataset.id;
+  if (e.key === 'Enter' && id === 'art') { e.preventDefault(); openArtPicker(); return; }
   if (e.key === 'Enter') { e.preventDefault(); startEdit(id); return; }
   const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (!k) return;
@@ -2082,6 +2190,20 @@ function openModal(title, html, o) {
   c.focus();
   return $('mbody');
 }
+function openArtPicker() {
+  const group = state.industryGroup;
+  const choices = (INDUSTRY_SCENES[group] || SCENES).slice();
+  if (choices.indexOf(state.scene) < 0) choices.unshift(state.scene);
+  const current = state.industry ? ' for ' + esc(state.industry) : '';
+  const cards = choices.map((scene) => `<button type="button" class="pcard" data-act="artScene" data-scene="${scene}" aria-label="Choose ${esc(SCENE_LABELS[scene] || scene)} illustration" style="display:flex;flex-direction:column;gap:7px;cursor:pointer"><span style="display:block;width:100%">${artSVG(scene, derive(state))}</span><b>${esc(SCENE_LABELS[scene] || scene)}</b>${scene === state.scene ? '<small>Current illustration</small>' : ''}</button>`).join('');
+  openModal('Choose an illustration', `<p>These are original Studio illustrations${current}. Tap one to change the picture. You can also describe a picture change in Vibe Chat.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${cards}</div>`, { wide: true });
+}
+ACT.artScene = (el) => {
+  const scene = el.dataset.scene;
+  if (!SCENES.includes(scene)) return;
+  closeModal(); commit('change illustration', (st) => { st.scene = scene; }, { flash: ['art'] });
+  toast('Illustration changed');
+};
 function closeModal() {
   if ($('modal').hidden) return;
   $('modal').hidden = true; $('mbody').innerHTML = ''; document.body.style.overflow = '';
@@ -2200,7 +2322,7 @@ function openAbout() {
   openModal('How this works', `<div class="tilegrid">
 <div class="tile"><b>The Studio Director</b><p>It is a <b>practice builder</b>. It follows rules to read what you type (names, colors, fonts, sizes, offers) and changes the site. It is not a live AI model, but writing good prompts is the same skill you use with real AI.</p></div>
 <div class="tile"><b>Real AI, with your teacher</b><p>Your teacher can run a class prompt through a real AI and show what it does, then you compare.</p></div>
-<div class="tile"><b>Private by design</b><p>No accounts. Nothing leaves this computer. Use made-up names. Never type real names, emails, links, phone numbers, or addresses.</p></div>
+<div class="tile"><b>What your class can see</b><p>Your prompts stay in this browser. If you join a class, your site design and group name are saved to the class gallery so your teacher can view them. Use made-up business names. Never type real names, emails, links, phone numbers, or addresses.</p></div>
 <div class="tile"><b>Saved for you</b><p>Your work saves on this computer as you go. Use <b>Save project file</b> in the menu to move it to another computer.</p></div>
 <div class="tile"><b>Move things around</b><p>Tap a block, then drag it. Guide lines show the center, margins, and other blocks. Arrow keys nudge. Hold Alt to turn snapping off.</p></div>
 <div class="tile"><b>Fonts</b><p>Fonts come from Google Fonts and need the internet. If they are blocked, your picks are still saved and you will see backup fonts.</p></div>
@@ -2516,7 +2638,7 @@ function teamCheck(t) {
   const p = priv(t); if (p) return 'Take out ' + p + '. Keep it private.';
   return '';
 }
-let clsPend = null;
+let clsPend = null, joinQuiz = null;
 function cloudSave(manual) {
   const c = cls(); if (!c) return Promise.resolve(false);
   if (scanSite()) { clsBtn('not saved'); if (manual) exportGuard(); return Promise.resolve(false); }
@@ -2580,18 +2702,125 @@ function renderClsStep2() {
   (p.grade ? $('clsTeam') : box.querySelector('[data-act="clsPick"]')).focus();
 }
 ACT.clsPick = (btn) => { if (!clsPend) return; clsPend.grade = btn.dataset.g; renderClsStep2(); };
+function quizRoleOptions() {
+  return TECH_PATHS.map((g) => `<optgroup label="${esc(g.group)}">${g.items.map(([name]) => `<option value="${esc(name)}"${joinQuiz.role === name ? ' selected' : ''}>${esc(name)}</option>`).join('')}</optgroup>`).join('');
+}
+function quizNameIdea(role) {
+  const group = (TECH_PATH_MAP[role] || {}).group || '';
+  if (/AI|Data/.test(group)) return 'Curious Current Lab';
+  if (/Cybersecurity|Infrastructure/.test(group)) return 'Bright Shield Tech';
+  if (/Product|Design/.test(group)) return 'Pixel & Purpose';
+  if (/Make your own/.test(group)) return 'Future Forge Studio';
+  return 'Bright Byte Studio';
+}
+function quizExamples(role) { return (TECH_PATH_MAP[role] || TECH_PATH_MAP['Something else in tech']).examples; }
+function quizReadForm() {
+  if (!joinQuiz) return;
+  const val = (id) => $(id) ? $(id).value.trim() : '';
+  joinQuiz.role = val('bizIndustry') || joinQuiz.role;
+  joinQuiz.otherRole = val('bizOtherRole');
+  joinQuiz.offer = val('bizOffer'); joinQuiz.brand = val('bizName'); joinQuiz.audience = val('bizAudience');
+  joinQuiz.style = val('bizStyle'); joinQuiz.ownStyle = val('bizOwnStyle'); joinQuiz.question = val('bizQuestion');
+  joinQuiz.approved = !!($('bizNameApproved') && $('bizNameApproved').checked);
+}
+function renderBusinessQuiz() {
+  const q = joinQuiz; if (!q) return;
+  const path = TECH_PATH_MAP[q.role] || TECH_PATH_MAP['Something else in tech'];
+  const palette = QUIZ_COLORS.map(([name, hex]) => `<label class="pcard" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-quiz-color="${hex}"${q.colors.includes(hex) ? ' checked' : ''}><i style="width:19px;height:19px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);flex:none"></i><span>${name}</span></label>`).join('');
+  const styles = QUIZ_STYLES.map(([value, label]) => `<option value="${value}"${q.style === value ? ' selected' : ''}>${label}</option>`).join('');
+  const html = `<p><b>You’re the founder.</b> We’ll plan a first version of your tech business together. You can change anything later with vibe prompts. There are no wrong ideas.</p>
+<div class="lesson"><p><b>What this Studio does:</b> this is a guided, rules-based practice builder, not a live AI model. It applies supported website changes so you can practice directing a build and checking the result. Your teacher can show a real AI separately. When you join, your site and group name are saved to the class gallery for your teacher.</p></div>
+<h3>1. What kind of tech work interests you?</h3><select class="inp" id="bizIndustry" style="width:100%">${quizRoleOptions()}</select>
+${q.role === 'Something else in tech' ? `<input class="inp" id="bizOtherRole" maxlength="80" placeholder="Describe your tech idea or role" aria-label="Your tech idea" value="${esc(q.otherRole)}" style="width:100%;margin-top:7px">` : ''}
+<p class="tipl">Pick a role to explore, or choose “Something else” and describe your own idea.</p>
+<h3>2. What will your business build, sell, or provide?</h3><textarea class="inp" id="bizOffer" maxlength="180" aria-label="What your tech business will offer" placeholder="For example: ${esc(path.examples[0])}">${esc(q.offer)}</textarea>
+<p class="tipl">You can use these examples or write your own: ${path.examples.map(esc).join(' · ')}</p>
+<h3>3. What is your business name?</h3><div class="row"><input class="inp" id="bizName" maxlength="28" aria-label="Business name" value="${esc(q.brand)}" style="width:min(100%,360px)"><label class="flex items-center gap-2"><input type="checkbox" id="bizNameApproved"${q.approved ? ' checked' : ''}> I approve this name for my first draft</label></div>
+<p class="tipl">This is a name idea, not a final decision. Edit it or approve it as your working name.</p>
+<h3>4. Who is your app, website, or service for?</h3><input class="inp" id="bizAudience" list="bizAudienceIdeas" maxlength="60" placeholder="Students, families, teachers, small businesses…" value="${esc(q.audience)}" style="width:100%"><datalist id="bizAudienceIdeas"><option>Kids who want help studying</option><option>Teens who play team sports</option><option>Adults learning new skills</option><option>Older adults who need tech help</option><option>Families who need to stay organized</option><option>Teachers and students</option><option>Small businesses</option><option>Local organizations</option><option>People who love games</option><option>My own audience</option></datalist>
+<h3>5. What style should your business app or website have?</h3><select class="inp" id="bizStyle" style="width:100%">${styles}</select>${q.style === 'own' ? `<input class="inp" id="bizOwnStyle" maxlength="80" placeholder="Describe the style you imagine" value="${esc(q.ownStyle)}" style="width:100%;margin-top:7px">` : ''}
+<h3>6. Pick up to 3 colors</h3><p class="tipl">Choose 1, 2, or 3. We’ll use them for the accent, soft details, and page background.</p><div id="bizColors" class="palgrid">${palette}</div><p id="bizColorCount" class="tipl">${q.colors.length} of 3 colors picked</p>
+<h3>7. What question will you ask your Studio coach?</h3><input class="inp" id="bizQuestion" maxlength="180" placeholder="Ask about your idea, audience, or a feature…" value="${esc(q.question)}" style="width:100%"><p class="tipl">Start with one of these, or write your own. After your site opens, this question will be ready in Vibe Chat for you to send.</p><div class="addrow"><button type="button" class="chip" data-act="quizQuestion" data-q="What should my app help people do first?">What should my app do first?</button><button type="button" class="chip" data-act="quizQuestion" data-q="What feature would help my audience most?">What feature would help my audience?</button><button type="button" class="chip" data-act="quizQuestion" data-q="How can I make this easier to use?">How can I make it easier to use?</button></div>
+<p id="bizQuizErr" class="fontnote" hidden></p><div class="row"><button type="button" class="mb go" data-act="quizFinish">Build my first version</button><button type="button" class="mb sec" data-act="modalNo">Not now</button></div>`;
+  openModal('Plan your tech business', html, { wide: true });
+  $('bizIndustry').addEventListener('change', () => {
+    const oldRole = q.role, oldOffer = $('bizOffer').value.trim(), oldName = $('bizName').value.trim();
+    quizReadForm();
+    q.role = $('bizIndustry').value;
+    if (!oldOffer || oldOffer === (TECH_PATH_MAP[oldRole] || TECH_PATH_MAP['Something else in tech']).examples.join(', ')) q.offer = quizExamples(q.role).join(', ');
+    if (!oldName || oldName === quizNameIdea(oldRole)) q.brand = quizNameIdea(q.role);
+    renderBusinessQuiz(); $('bizIndustry').focus();
+  });
+  $('bizStyle').addEventListener('change', () => {
+    quizReadForm(); renderBusinessQuiz();
+    const focus = joinQuiz.style === 'own' ? $('bizOwnStyle') : $('bizStyle'); if (focus) focus.focus();
+  });
+  $('mbody').querySelectorAll('[data-quiz-color]').forEach((el) => el.addEventListener('change', () => {
+    if (el.checked && q.colors.length >= 3) { el.checked = false; toast('Pick up to 3 colors'); return; }
+    const hex = el.dataset.quizColor;
+    q.colors = el.checked ? q.colors.concat(hex) : q.colors.filter((x) => x !== hex);
+    $('bizColorCount').textContent = q.colors.length + ' of 3 colors picked';
+  }));
+}
+function applyBusinessQuiz(q) {
+  const d = clone(state), role = q.role === 'Something else in tech' ? q.otherRole : q.role;
+  const offer = q.offer.replace(/\s+/g, ' ').trim(), audience = q.audience.replace(/\s+/g, ' ').trim(), name = q.brand.replace(/\s+/g, ' ').trim();
+  const items = offer.split(/\s*[,;]\s*/).filter(Boolean).slice(0, 3);
+  while (items.length < 3) { const idea = quizExamples(q.role).find((x) => !items.some((v) => v.toLowerCase() === x.toLowerCase())); if (!idea) break; items.push(idea); }
+  d.scene = 'tech'; d.industry = role.slice(0, 80); d.industryGroup = (TECH_PATH_MAP[q.role] || {}).group || 'Make your own tech path';
+  d.t.brand = name; d.t.badge = ('Student-founded · ' + role).slice(0, 40); d.t.nav = 'Explore the idea'; d.t.offersH = 'What we’re building';
+  d.t.headline = (items[0] || offer).slice(0, 90); d.t.sub = `${name} is building ${offer} for ${audience}.`.slice(0, 170);
+  d.t.whoP = `Made for ${audience}, with care and a lot of thought.`.slice(0, 130);
+  d.audience = audience;
+  items.forEach((item, i) => { d.t['o' + (i + 1) + 't'] = item.slice(0, 32); d.t['o' + (i + 1) + 'p'] = `A helpful idea for ${audience}.`.slice(0, 100); d.t['o' + (i + 1) + '$'] = 'Learn more'; d.icons[i] = iconFor(item, i); });
+  const styleText = q.style === 'own' ? q.ownStyle : (QUIZ_STYLES.find((x) => x[0] === q.style) || [])[2];
+  const mood = MOODS.find((x) => x.label === styleText) || MOODS.find((x) => styleText && x.re.test(styleText)) || MOODS.find((x) => x.label === 'clean modern');
+  if (mood) { setPalette(d, PAL[mood.pal]); d.headF = mood.head; d.bodyF = mood.body; d.radius = mood.radius; }
+  if (q.colors.length) setAccent(d, q.colors[0]);
+  if (q.colors.length > 1) d.soft = mix(q.colors[1], d.surface, 0.78);
+  if (q.colors.length > 2) {
+    d.dark = false; d.surface = mix(q.colors[2], '#FFFFFF', 0.86); d.ink = mix('#1F1B18', d.accent, 0.06); d.pal = null;
+    d.soft = mix(q.colors[1] || q.colors[0], d.surface, 0.78);
+  }
+  d.touched = Object.assign({}, d.touched, { brand: true, headline: true, sub: true, whoP: true, offers: true, color: true, font: true, mood: true });
+  return d;
+}
+ACT.quizQuestion = (el) => { if (!joinQuiz) return; quizReadForm(); joinQuiz.question = el.dataset.q || ''; renderBusinessQuiz(); $('bizQuestion').focus(); };
+ACT.quizFinish = (btn) => {
+  const q = joinQuiz, p = clsPend; if (!q || !p) return;
+  quizReadForm();
+  const err = $('bizQuizErr'); if (err) { err.hidden = true; err.textContent = ''; }
+  if (!q.role || (q.role === 'Something else in tech' && !q.otherRole)) return clsQuizErr('Add the tech idea you want to explore.');
+  if (!q.offer) return clsQuizErr('Tell us what your business will build or provide. Try an example or write your own.');
+  if (!q.brand || !q.approved) return clsQuizErr('Choose a business name and check the box to approve it as your working name.');
+  if (!q.audience) return clsQuizErr('Tell us who your business will help.');
+  if (!q.style || (q.style === 'own' && !q.ownStyle)) return clsQuizErr('Choose or describe a style for your app or website.');
+  if (q.colors.length < 1 || q.colors.length > 3) return clsQuizErr('Pick 1 to 3 colors for your first version.');
+  if (!q.question) return clsQuizErr('Choose or write a question to ask your Studio coach.');
+  const privateText = [q.otherRole, q.offer, q.brand, q.audience, q.ownStyle, q.question].map(priv).find(Boolean);
+  if (privateText) return clsQuizErr('Take out ' + privateText + ' and try again. Keep private information out of your business idea.');
+  btn.disabled = true;
+  setGrade(p.grade); state = applyBusinessQuiz(q); refresh();
+  const { code, grade } = p, team = p.team;
+  rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
+    .then((site) => {
+      clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll();
+      const firstQuestion = q.question; joinQuiz = null; openClass();
+      addMsg('sd', '<p><b>Your first draft is ready.</b> I put your question in the prompt box. Send it to get a guided design suggestion, then try one change in your own words and watch the site update.</p>', { top: true });
+      $('ta').value = firstQuestion; updateCount(); toast('Your first coach question is ready in Vibe Chat');
+    })
+    .catch((e) => { btn.disabled = false; clsQuizErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
+};
+function clsQuizErr(message) { const e = $('bizQuizErr'); if (e) { e.textContent = message; e.hidden = false; } else toast(message); }
 ACT.clsJoin = (btn) => {
   const p = clsPend, team = $('clsTeam').value.trim(), m = $('clsMsg'); if (m) m.hidden = true;
   if (!p || p.code !== clsCodeVal()) return clsErr('The class code changed. Tap Next again.');
   if (!p.grade || p.grades.indexOf(p.grade) < 0) return clsErr('Pick your grade first.');
   const bad = teamCheck(team); if (bad) return clsErr(bad);
   if (!exportGuard()) return;
-  btn.disabled = true;
-  const { code, grade } = p;
-  meta.cls = null; setGrade(grade);
-  rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
-    .then((site) => { clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); openClass(); toast('Saved to the class gallery'); })
-    .catch((e) => { btn.disabled = false; clsErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
+  p.team = team;
+  joinQuiz = { role: 'Software & app development', offer: quizExamples('Software & app development').join(', '), brand: quizNameIdea('Software & app development'), approved: false, audience: 'Students who want to stay organized', style: 'playful', ownStyle: '', colors: ['#D47A6A', '#3567B0'], question: 'What feature would help my audience most?' };
+  renderBusinessQuiz();
 };
 ACT.clsOpenGo = (btn) => {
   const site = $('clsOpen').value.trim().toUpperCase();
