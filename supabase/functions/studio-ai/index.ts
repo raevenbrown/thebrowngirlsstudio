@@ -3,7 +3,7 @@
 // Works only for a site whose class code is active AND has ai_enabled = true.
 // Nothing a student types is stored here. Logs hold status codes only.
 // Secrets (set in Supabase, never in this file): ANTHROPIC_API_KEY
-// Optional: STUDIO_AI_MODEL (default claude-haiku-5-5), STUDIO_AI_SITE_CAP (default 80 per site per day)
+// Optional: STUDIO_AI_MODEL (default claude-haiku-5-5), STUDIO_AI_EFFORT (low|medium|high), STUDIO_AI_SITE_CAP (default 80 per site per day)
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -189,7 +189,9 @@ Deno.serve(async (req: Request) => {
     headers: { "x-api-key": apiKey!, "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({
       model: Deno.env.get("STUDIO_AI_MODEL") || "claude-haiku-5-5",
-      max_tokens: 3000,
+      max_tokens: 6000,
+      // Haiku 5.5 defaults to medium effort (enough for good drawings). Optional override: STUDIO_AI_EFFORT=high
+      ...(Deno.env.get("STUDIO_AI_EFFORT") ? { output_config: { effort: Deno.env.get("STUDIO_AI_EFFORT") } } : {}),
       system: SYSTEM,
       messages: [{ role: "user", content: `Grade: ${grade}\nCurrent website: ${current}\nStudent request: ${prompt}` }],
     }),
