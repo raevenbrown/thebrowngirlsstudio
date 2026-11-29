@@ -133,6 +133,10 @@ button{cursor:pointer;touch-action:manipulation}
 .perr{background:#FBE9E7;border:1px solid #F2C4BE;color:#7C1D14;border-radius:10px;padding:6px 10px;font-size:.76rem;margin-bottom:7px}
 
 /* ---------- canvas toolbar ---------- */
+/* kid mode (default, every grade): hide the designer controls until "Designer tools" is on */
+body:not(.tools) #tbar,body:not(.tools) #grades,body:not(.tools) .clock,body:not(.tools) #bPrev,body:not(.tools) #bRefresh,body:not(.tools) #gstrip{display:none!important}
+body.tools #bTools{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
+body.ai-on .sdt{background:#E9F6EC;color:#2F6B3A}
 .tbar{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:7px;flex:none;position:relative;z-index:20}
 .trow{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 .seg{display:inline-flex;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:3px}
@@ -316,6 +320,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     <span id="labBadge" class="labb" hidden aria-live="polite"></span>
     <button type="button" class="hbtn" id="bClass">Save to Class</button>
     <button type="button" class="hbtn brass" id="bExport" aria-haspopup="menu" aria-expanded="false">Export Site</button>
+    <button type="button" class="hbtn" id="bTools" aria-pressed="false" title="Show or hide the designer controls">&#128736; Designer tools</button>
     <button type="button" class="hbtn icon" id="bMore" aria-haspopup="menu" aria-expanded="false" aria-label="More options"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
   </div>
 </header>
@@ -1528,7 +1533,7 @@ function scrollFeed(el) {
 function mkMsg(kind, html) {
   const el = document.createElement('div');
   el.className = 'msg ' + kind;
-  el.innerHTML = kind === 'sd' ? '<div class="sdh"><span class="sdav">SD</span><span class="sdn">Studio Director</span><span class="sdt">practice builder</span></div>' + html : html;
+  el.innerHTML = kind === 'sd' ? '<div class="sdh"><span class="sdav">SD</span><span class="sdn">Studio Director</span><span class="sdt">' + (aiOn && !aiFell ? 'Real AI' : 'practice builder') + '</span></div>' + html : html;
   return el;
 }
 function addMsg(kind, html, o) {
@@ -1547,17 +1552,12 @@ function restoreFeed() {
 
 /* ---------- lesson, samples, guided steps ---------- */
 function welcomeHTML() {
-  const g = meta.grade, P = gr();
-  const hello = g === '5th Grade' ? 'Hi, designer! I am your Studio Director. Today you will build a real website, and you are the boss.'
-    : g === '6–8' ? 'Welcome to the Studio. I am your Studio Director. You will build a live website by describing it, then refine it.'
-      : 'Welcome to the Studio. I am your Studio Director. You will direct a live build with prompts, then verify it in the code.';
-  return `<p><b>${esc(hello)}</b> The site on the right is a practice shop called Atelier Soleil. Describe a supported website change and I will show what changed.</p>
-<div class="lesson"><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></div>
-<p class="tipl"><b>About this Studio:</b> this is a rules-based practice builder, not a live AI model. It recognizes supported website requests so you can practice giving clear directions and checking the result. Your teacher can demonstrate a real AI separately.</p>
-<p><b>Try these 3 sample prompts.</b> Each one changes a different part of the site, and I will show you exactly what changed.</p>
-<div class="samples">${P.samples.map((s, i) => `<button type="button" class="sbtn${meta.tested.indexOf(i) >= 0 ? ' done' : ''}" data-act="sample" data-i="${i}"><span class="t">${i + 1}. ${esc(s.star)}</span><span class="d">${esc(s.t)}</span></button>`).join('')}</div>
-<div class="addrow"><button type="button" class="chip dk" data-act="startGuided">Start 5-minute guided practice</button><button type="button" class="chip" data-act="takeover">Skip to Full Takeover</button></div>`;
+  const P = gr();
+  return `<p><b>👋 Hi! Type what you want and I'll build your website.</b> Tell me what your business sells, who it's for, and the colors you love. 👇</p>
+<p class="tipl">Not sure what to say? Tap one:</p><div class="addrow">${['Use pink and purple', 'Use a bubbly font for the headline', 'Center the headline'].map((t) => `<button type="button" class="chip" data-act="go" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+<details class="fx"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p><p class="tipl">If the label on my messages says <b>Real AI</b>, an AI model reads your words. If it says <b>practice builder</b>, I follow rules instead.</p><div class="addrow"><button type="button" class="chip" data-act="startGuided">5-minute guided practice</button></div></details>`;
 }
+function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
   meta.log = []; feed.innerHTML = '';
   addMsg('sd', welcomeHTML(), { top: true });
@@ -1773,10 +1773,27 @@ function runPrompt(raw, o) {
   hidePriv();
   busy = true; $('send').disabled = true;
   addMsg('me', esc(text));
-  const prev = clone(state), base = o.fresh ? DEFAULT_STATE() : clone(state), d = clone(base);
-  const res = interpret(text, d);
+  const prev = clone(state), base = o.fresh ? DEFAULT_STATE() : clone(state);
   const th = addMsg('sd', '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Reading your prompt&hellip;</div>', { noLog: true });
-  setTimeout(() => {
+  // Real AI first when it is on for this class (and this is the kid's own prompt); practice builder otherwise or on any failure.
+  if (aiOn && cls() && !o.fresh && !o.ex && o.sample == null) {
+    askAI(text).then((r) => {
+      const d = sanitizeState(Object.assign(clone(base), r.changes, { t: Object.assign({}, base.t, r.changes.t || {}) }));
+      const bad = Object.keys(d.t).find((k) => priv(d.t[k]));
+      if (bad) throw new Error('private');
+      d.touched = Object.assign({}, base.touched, { ai: true });
+      finishPrompt(text, o, prev, base, d, { found: diffStates(base, d).length > 0, seen: {}, text }, r.reply, th);
+    }).catch(() => { const d = clone(base); aiFell = true; finishPrompt(text, o, prev, base, d, interpret(text, d), null, th); aiFell = false; });
+    return true;
+  }
+  const d = clone(base);
+  const res = interpret(text, d);
+  setTimeout(() => finishPrompt(text, o, prev, base, d, res, null, th), reduceMotion ? 0 : 480);
+  return true;
+}
+
+function finishPrompt(text, o, prev, base, d, res, aiReply, th) {
+  {
     th.remove();
     let diff = [];
     if (res.found) {
@@ -1794,13 +1811,44 @@ function runPrompt(raw, o) {
       diff.forEach((x) => { if (x.node && flash.indexOf(x.node) < 0) flash.push(x.node); });
       refresh({ flash });
     }
-    addMsg('sd', replyHTML(res, diff, o), { top: true });
+    addMsg('sd', aiReply != null ? aiReplyHTML(aiReply, diff) : replyHTML(res, diff, o), { top: true });
     advanceGuided(res, o);
     checkGoals(); renderStrip(); updateBookCount();
     busy = false; $('send').disabled = false; save();
     if (o.sample != null && window.innerWidth < 900) toast('Scroll down to see your site change');
-  }, reduceMotion ? 0 : 480);
-  return true;
+  }
+}
+
+/* ---------- Real AI (studio-ai edge function). Off unless the teacher turned it on for this class. ---------- */
+const AI_URL = 'https://qlgnstoesdzmkcmyaqyw.supabase.co/functions/v1/studio-ai';
+let aiOn = false, aiFell = false;
+function aiSnapshot() {
+  const st = state;
+  return { t: st.t, accent: st.accent, surface: st.surface, ink: st.ink, soft: st.soft, dark: st.dark, headF: st.headF, bodyF: st.bodyF, scene: st.scene, icons: st.icons, radius: st.radius, align: st.align, sizes: st.sizes };
+}
+function aiCheck() {
+  const c = cls();
+  if (!c) { setAI(false); return; }
+  fetch(AI_URL, { method: 'POST', headers: lvHdr(), body: JSON.stringify({ site_code: c.site, ping: true }) })
+    .then((r) => r.json()).then((j) => setAI(!!(j && j.ai))).catch(() => setAI(false));
+}
+function setAI(on) {
+  aiOn = on;
+  document.body.classList.toggle('ai-on', on);
+  document.querySelectorAll('.sdt').forEach((e) => { e.textContent = on ? 'Real AI' : 'practice builder'; });
+}
+function askAI(text) {
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+  return fetch(AI_URL, { method: 'POST', headers: lvHdr(), signal: ctl.signal, body: JSON.stringify({ site_code: cls().site, prompt: text, site: aiSnapshot() }) })
+    .then((r) => r.json()).then((j) => {
+      clearTimeout(timer);
+      if (!j || !j.ai || typeof j.reply !== 'string' || !j.changes || typeof j.changes !== 'object') throw new Error('ai');
+      return j;
+    });
+}
+function aiReplyHTML(reply, diff) {
+  if (!diff.length) return `<p><b>${esc(reply)}</b></p>`;
+  return `<p><b>${esc(reply)}</b></p><details class="fx"><summary>See what changed</summary>${changesHTML(diff)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
 }
 
 /* ---------- clock ---------- */
@@ -2807,6 +2855,9 @@ function applyBusinessQuiz(q) {
     d.dark = false; d.surface = mix(q.colors[2], '#FFFFFF', 0.86); d.ink = mix('#1F1B18', d.accent, 0.06); d.pal = null;
     d.soft = mix(q.colors[1] || q.colors[0], d.surface, 0.78);
   }
+  // Clear the leftover starter-shop words (Atelier Soleil, Peach City, prices) so the whole site is theirs.
+  Object.assign(d.t, { cta1: 'See what we make', cta2: 'Our story', charterT: 'Our Promise', charterP: `${name} is made with care, kindness, and big ideas.`.slice(0, 130),
+    reachT: 'Find Us', reachP: 'Pop-up days at school events. Say hi any time!', foot: `${name} · Made in The AI Lab`.slice(0, 60) });
   d.touched = Object.assign({}, d.touched, { brand: true, headline: true, sub: true, whoP: true, offers: true, color: true, font: true, mood: true });
   return d;
 }
@@ -2829,7 +2880,7 @@ ACT.quizFinish = (btn) => {
   const { code, grade } = p, team = p.team;
   rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
     .then((site) => {
-      clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll();
+      clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const firstQuestion = q.question; joinQuiz = null; openClass();
       addMsg('sd', '<p><b>Your first draft is ready.</b> I put your question in the prompt box. Send it to get a guided design suggestion, then try one change in your own words and watch the site update.</p>', { top: true });
       $('ta').value = firstQuestion; updateCount(); toast('Your first coach question is ready in Vibe Chat');
@@ -2857,14 +2908,14 @@ ACT.clsOpenGo = (btn) => {
     const next = sanitizeState(r.state || {});
     for (const k of Object.keys(next.t)) { if (priv(next.t[k])) { btn.disabled = false; return clsErr('That site has private info in it, so it did not open.'); } }
     meta.cls = null; if (GRADES[r.grade]) setGrade(r.grade);
-    meta.cls = { code: r.class_code, grade: r.grade || meta.grade, group: r.group_name, site: r.site_code, at: Date.now() };
+    meta.cls = { code: r.class_code, grade: r.grade || meta.grade, group: r.group_name, site: r.site_code, at: Date.now() }; setTimeout(aiCheck, 0);
     commit('open class site', () => { state = next; });
     lastCloudState = JSON.stringify(state);
     clsBtn('saved'); startHelpPoll(); closeModal(); toast('Opened ' + r.group_name + '’s site');
   }).catch((e) => { btn.disabled = false; clsErr('Could not open: ' + e.message); });
 };
 ACT.clsSaveNow = () => { cloudSave(true).then((ok) => { const m = $('clsMsg'); if (m && ok) m.textContent = 'Saved just now.'; }); };
-ACT.clsUnlink = () => { clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; labNo = 0; labHot = false; labBadge(); save(); refresh(); clsBtn(); closeModal(); toast('This device stopped saving to class. Your code still works.'); };
+ACT.clsUnlink = () => { clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; setAI(false); labNo = 0; labHot = false; labBadge(); save(); refresh(); clsBtn(); closeModal(); toast('This device stopped saving to class. Your code still works.'); };
 
 /* ---------- help chat ---------- */
 function helpBadge(n) { const b = $('bHelp'); if (b) b.classList.toggle('new', !!n); }
@@ -2938,7 +2989,7 @@ function frontDoor() {
 }
 ACT.fdNew = (el) => {
   const code = el.dataset.code;
-  clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; labNo = 0; labHot = false; labBadge();
+  clearTimeout(cloudT); stopHelpPoll(); meta.cls = null; setAI(false); labNo = 0; labHot = false; labBadge();
   commit('start fresh', () => { state = DEFAULT_STATE(); }); meta.own = {};
   save(); refresh(); clsBtn(); lastCloudState = JSON.stringify(state);
   openClass({ front: true, code });
@@ -2951,6 +3002,8 @@ function init() {
   const had = load();
   if (!had) state = DEFAULT_STATE();
   wireToolbar();
+  setTools(!!meta.tools);
+  $('bTools').addEventListener('click', () => { setTools(!meta.tools); save(); toast(meta.tools ? 'Designer tools on: fonts, sizes, code, timer.' : 'Designer tools hidden.'); });
   setView('site');
   syncStyle(); renderSite(); layoutBoard(); syncToolbar();
   if (meta.log.length) restoreFeed(); else renderWelcome();
@@ -2958,7 +3011,7 @@ function init() {
   renderStrip(); drawClock(); updateCount(); updateBookCount();
   clockT = setInterval(tick, 1000);
   checkFonts();
-  lastCloudState = JSON.stringify(state); clsBtn(); startHelpPoll();
+  lastCloudState = JSON.stringify(state); clsBtn(); startHelpPoll(); aiCheck();
   frontDoor();
   window.__studio = { get state() { return state; }, get meta() { return meta; }, runPrompt, interpret, DEFAULT_STATE, buildExport, codeLines, priv };
 }
