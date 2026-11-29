@@ -574,7 +574,7 @@ const TECH_PATHS = [
     ['Something else in tech', 'A tech idea that solves a problem you care about'],
   ] },
 ];
-const TECH_PATH_MAP = Object.fromEntries(TECH_PATHS.flatMap((g) => g.items.map(([name, examples]) => [name, { examples, group: g.group }])));
+const TECH_PATH_MAP = Object.fromEntries(TECH_PATHS.flatMap((g) => g.items.map(([name, examples]) => [name, { examples: (Array.isArray(examples) ? examples : String(examples || '').split(',')).map((x) => String(x).trim()).filter(Boolean), group: g.group }])));
 const VISUAL_SCENES = [
   { scene: 'tech', re: /\b(?:tech|technology|computer|laptop|tablet|phone|device|screen|app|website|software|code|coding|robot|circuit|cybersecurity|security|network|dashboard|data|ai)\b/i },
   { scene: 'pets', re: /\b(?:pet|pets|dog|dogs|cat|cats|puppy|puppies|kitten|kittens|animal|animals)\b/i },
