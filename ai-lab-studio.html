@@ -2713,7 +2713,12 @@ function quizNameIdea(role) {
   if (/Make your own/.test(group)) return 'Future Forge Studio';
   return 'Bright Byte Studio';
 }
-function quizExamples(role) { return (TECH_PATH_MAP[role] || TECH_PATH_MAP['Something else in tech']).examples; }
+function quizExamples(role) {
+  const examples = TECH_PATH_MAP[role] && TECH_PATH_MAP[role].examples;
+  if (Array.isArray(examples)) return examples.filter((example) => typeof example === 'string').map((example) => example.trim()).filter(Boolean);
+  if (typeof examples !== 'string') return [];
+  return examples.split(',').map((example) => example.trim()).filter(Boolean);
+}
 function quizReadForm() {
   if (!joinQuiz) return;
   const val = (id) => $(id) ? $(id).value.trim() : '';
