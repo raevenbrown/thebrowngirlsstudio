@@ -515,12 +515,12 @@ const NEUTRALS = new Set(['cream', 'beige', 'ivory', 'white', 'black', 'charcoal
 /* ---------- moods: words that set a whole vibe ---------- */
 const MOODS = [
   { re: /botanical|wellness|calm|herbal|natural|nature|leafy|plant|spa\b|zen|peaceful/, pal: 'sage', head: 'Fraunces', body: 'DM Sans', scene: 'botanical', radius: 'soft', label: 'calm botanical' },
-  { re: /velvet|editorial|magazine|fancy|bold luxury|blush-?gold/, pal: 'velvet', head: 'Abril Fatface', body: 'DM Sans', radius: 'sharp', label: 'bold editorial' },
+  { re: /velvet|editorial|magazine|fancy|bold luxury|blush-?gold|bold and dark|dark and bold|dramatic/, pal: 'velvet', head: 'Abril Fatface', body: 'DM Sans', radius: 'sharp', label: 'bold editorial' },
   { re: /luxury|luxe|elegant|classy|premium|upscale/, pal: 'midnight', head: 'Cormorant Garamond', body: 'Montserrat', radius: 'sharp', label: 'elegant luxe' },
   { re: /playful|bubbly|bouncy|fun\b|happy|joyful|cheery|silly/, pal: 'coral', head: 'Fredoka', body: 'Nunito', radius: 'round', label: 'playful' },
   { re: /modern|clean|minimal|simple|sleek/, pal: 'slate', head: 'Space Grotesk', body: 'DM Sans', radius: 'soft', label: 'clean modern' },
   { re: /neon|futur|cyber|sci-?fi|gaming|robot|techy|hacker/, pal: 'neon', head: 'Space Grotesk', body: 'Space Mono', radius: 'soft', label: 'futuristic' },
-  { re: /cute|girly|sweet|bubblegum|princess|cotton candy/, pal: 'candy', head: 'Pacifico', body: 'Quicksand', radius: 'round', label: 'cute and sweet' },
+  { re: /cute|girly|sweet|bubblegum|princess|candy/, pal: 'candy', head: 'Pacifico', body: 'Quicksand', radius: 'round', label: 'cute and sweet' },
   { re: /sunset|sunrise|cozy|warm glow/, pal: 'coral', head: 'Playfair Display', body: 'DM Sans', radius: 'soft', label: 'sunset warm' },
   { re: /ocean|beach|waves|water|cool breeze|sea\b/, pal: 'ocean', head: 'Montserrat', body: 'DM Sans', radius: 'soft', label: 'ocean cool' },
   { re: /berry|jam|raspberry/, pal: 'berry', head: 'Playfair Display', body: 'DM Sans', radius: 'soft', label: 'berry bright' },
@@ -1015,7 +1015,7 @@ function nameFromText(text) {
   const STOP = "(?=\\s+(?:for|with|using|use|that|which|where|and|so|to|because|in|on|at|who|selling|sells|sell|offering|offers|offer|but|is|are|it|we)\\b|[.,;!?\"\\u201D]|$)";
   const NAME = "([A-Za-z0-9][A-Za-z0-9&'\\u2019.\\-]*(?:\\s+[A-Za-z0-9&'\\u2019.\\-]+){0,4}?)";
   const tries = [
-    new RegExp("\\b(?:called|named|name it|name is|rename (?:it|my \\w+) to|change (?:the )?name to)\\s+[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
+    new RegExp("\\b(?:called|named|name it|call it|call my (?:business|shop|store|brand|club|company) |name is|rename (?:it|my \\w+) to|change (?:the )?name to)\\s+[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
     new RegExp("\\b(?:business|brand|company|studio|shop|store|club|bakery|salon|team) is\\s+(?:called\\s+)?[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
     new RegExp("\\b(?:i run|i own|i started|i'm starting|i am starting|we are|we're)\\s+(?:a |an |the )?[\"\\u201C']?" + NAME + "[\"\\u201D']?" + STOP, 'i'),
   ];
@@ -1039,16 +1039,16 @@ function interpret(raw, d) {
 
   /* quoted headline / button / tagline */
   let m;
-  if ((m = text.match(/\b(?:headline|heading|title|big words)\b[^"“.!?]{0,28}["“]([^"”]{3,90})["”]/i)) || (m = text.match(/\b(?:headline|heading|title|big words)\s*(?:should say|says|is|to say|reads|:)\s+([^.!?\n"“”]{3,90})/i))) {
+  if ((m = text.match(/\b(?:headline|heading|title|big words)\b[^"“.!?]{0,28}["“]([^"”]{3,90})["”]/i)) || (m = text.match(/\b(?:headline|heading|title|big words)\s*(?:should say|says|say|is|to say|reads|:)\s+([^.!?\n"“”]{3,90})/i))) {
     T.headline = sentence(m[1].replace(/\s+(and|then)\s+(use|sell|make|add|center)\b.*$/i, '').trim()); touch('headline'); seen.headline = 1; ops.push('headline'); rest = rest.replace(m[0], ' ');
   }
   if ((m = text.match(/\b(?:tagline|slogan|motto|subtitle|sub-?headline|paragraph|description)\s*(?:should say|says|is|reads|:)\s*["“']?([^"”.!?\n]{3,170})/i))) {
     T.sub = sentence(m[1].trim()); touch('sub'); seen.sub = 1; ops.push('sub'); rest = rest.replace(m[0], ' ');
   }
-  if ((m = text.match(/\b(?:top button|nav button|menu button)\s*(?:should say|says|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
+  if ((m = text.match(/\b(?:top button|nav button|menu button)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
     T.nav = sentence(m[1].trim()); touch('nav'); seen.btn = 1; ops.push('nav'); rest = rest.replace(m[0], ' ');
   }
-  if ((m = text.match(/\b(?:main button|button|call to action|cta)\s*(?:should say|says|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
+  if ((m = text.match(/\b(?:main button|button|call to action|cta)\s*(?:should say|says|say|to say|is|reads|:)\s*["“']?([^"”.,!?\n]{2,26})/i))) {
     T.cta1 = sentence(m[1].trim()); touch('cta1'); seen.btn = 1; ops.push('cta1'); rest = rest.replace(m[0], ' ');
   }
 
@@ -1178,7 +1178,7 @@ function interpret(raw, d) {
   if (!visualOnly || visualScene) for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
   if (type) { d.scene = type.scene; seen.type = type.k; ops.push('scene'); }
   if (visualOnly && visualScene) { d.scene = visualScene; seen.image = visualScene; ops.push('scene'); }
-  if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly) { d.scene = mood.scene; ops.push('scene'); } }
+  if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly && d.scene === 'studio') { d.scene = mood.scene; ops.push('scene'); } }
 
   /* colors */
   const hexes = [...text.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)].map((x) => normHex(x[1])).filter(Boolean);
@@ -1200,7 +1200,7 @@ function interpret(raw, d) {
     let acc = hexes.length ? (bgHex || inkHex ? hexes.filter((h) => h !== normHex(bgHex) && h !== normHex(inkHex))[0] : hexes[0]) : chroma.length ? chroma[0].hex : null;
     if (!acc && !chroma.length && neut.length && !wantsDark && !wantsLight) acc = null;
     if (acc) { setAccent(d, acc); colorTouched = true; if (hexes.length) { seen.hex = 1; } }
-    if (chroma.length > 1 && !hexes.length) { d.soft = d.dark ? mix(d.surface, chroma[1].hex, 0.2) : mix(chroma[1].hex, d.surface, 0.8); colorTouched = true; }
+    if (chroma.length > 1 && !hexes.length) { d.soft = d.dark ? mix(d.surface, chroma[1].hex, 0.2) : mix(chroma[1].hex, d.surface, 0.6); colorTouched = true; }
     /* neutrals decide the page color */
     const light = neut.find((c) => ['cream', 'beige', 'ivory', 'white'].includes(c.n));
     const darkN = neut.find((c) => ['black', 'charcoal', 'navy', 'espresso', 'dark brown'].includes(c.n));
