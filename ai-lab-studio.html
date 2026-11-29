@@ -47,6 +47,7 @@ button{cursor:pointer;touch-action:manipulation}
 .hbtn.brass{background:var(--brass);border-color:var(--brass);color:var(--espresso)}
 .hbtn.brass:hover{background:var(--brass2)}
 .hbtn.icon{padding:7px 9px}
+a.hbtn{text-decoration:none}
 .cnt{background:var(--espresso);color:var(--cream);border-radius:999px;font-size:.66rem;padding:1px 7px;min-width:18px;text-align:center}
 
 /* ---------- split layout ---------- */
@@ -315,6 +316,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
       <button type="button" id="tStart" class="mini dk">Start</button>
       <button type="button" id="tReset" class="mini">Reset</button>
     </div>
+    <a class="hbtn brass" id="bGuide" href="inspiher-guide.html" target="_blank" rel="noopener" title="Open your Prompt Guide, word bank and colors in a new tab">&#128214; Prompt Guide</a>
     <button type="button" class="hbtn" id="bBook">Prompt Book <span class="cnt" id="bookN">0</span></button>
     <button type="button" class="hbtn" id="bPrev"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Preview</button>
     <button type="button" class="hbtn" id="bRefresh" title="Load the newest version. Your work is saved first.">&#8635; Refresh</button>
@@ -1708,7 +1710,7 @@ function restoreFeed() {
 /* ---------- lesson, samples, guided steps ---------- */
 function welcomeHTML() {
   const P = gr();
-  return `<p><b>👋 Hi! Type what you want and I'll build your website.</b> Tell me what your business sells, who it's for, and the colors you love. 👇</p>
+  return `<p><b>👋 Hi! Type what you want and I'll build your website.</b> Open your <b>📖 Prompt Guide</b> (top bar) and start with step 1. Tell me what your business sells, who it's for, and the colors you love. 👇</p>
 <p class="tipl">Not sure what to say? Tap one:</p><div class="addrow">${['Use pink and purple', 'Use a bubbly font for the headline', 'Center the headline'].map((t) => `<button type="button" class="chip" data-act="go" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
 <details class="fx"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p><p class="tipl">If the label on my messages says <b>Real AI</b>, an AI model reads your words. If it says <b>practice builder</b>, I follow rules instead.</p><div class="addrow"><button type="button" class="chip" data-act="startGuided">5-minute guided practice</button></div></details>`;
 }
@@ -1745,6 +1747,7 @@ function checkGoals() {
 /* ---------- strip + badge ---------- */
 function renderStrip() {
   const el = $('gstrip'), P = gr();
+  const gb = $('bGuide'); if (gb) gb.href = 'inspiher-guide.html?g=' + P.key;
   $('modeBadge').textContent = (meta.stage === 'guided' ? 'Guided Practice' : meta.stage === 'takeover' ? 'Full Takeover' : 'Guided Lesson') + ' • ' + meta.grade;
   document.querySelectorAll('#grades button').forEach((b) => { const on = b.dataset.grade === meta.grade, lk = !!(meta.cls && meta.cls.grade && !on); b.classList.toggle('on', on); b.classList.toggle('lk', lk); b.title = lk ? 'Locked: your site is saved as ' + meta.cls.grade : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   const gs = goalState();
