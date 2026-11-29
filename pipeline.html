@@ -6549,6 +6549,8 @@ function galRenderCodes() {
       '<span class="font-mono font-bold text-slate-100">' + escHtml(c.code) + '</span><span class="text-slate-400">' + escHtml((c.grades || []).join(' + ')) + ' &middot; ' + n + ' group' + (n === 1 ? '' : 's') + '</span>' +
       '<button type="button" onclick="galShowClass(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold bg-amber-500 text-slate-950" title="Big screen with the code, QR and link to screen-share">Show to class</button>' +
       '<button type="button" onclick="galToggleCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.active ? 'bg-dark-600 text-slate-200' : 'bg-emerald-600 text-white') + '">' + (c.active ? 'Close' : 'Reopen') + '</button>' +
+      (c.active ? '<button type="button" onclick="galQuizToggle(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.quiz_open ? 'bg-rose-600 text-white animate-pulse' : 'bg-violet-600 text-white') + '" title="Pops the class quiz up on every live Studio in this class within 10 seconds">' + (c.quiz_open ? 'End quiz' : 'Start quiz') + '</button>' : '') +
+      '<button type="button" onclick="galQuizResults(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold bg-dark-600 text-slate-200">Quiz results</button>' +
       (n ? '' : '<button type="button" onclick="galDelCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg text-rose-400" title="Delete code">&#10005;</button>') + '</div>';
   }).join('');
 }
@@ -6596,6 +6598,24 @@ async function galToggleCode(code) {
   if (c.active && !confirm('Close ' + code + '? Students in this class will stop saving and asking for help. Their sites stay in your gallery.')) return;
   try { await galFetch('class_codes?code=eq.' + encodeURIComponent(code), { method: 'PATCH', body: { active: !c.active }, headers: { Prefer: 'return=minimal' } }); galLoad(true); } catch (e) { sxEl('galCodeMsg').textContent = 'Could not update: ' + e.message; }
 }
+async function galQuizToggle(code) {
+  var c = GAL.codes.filter(function (x) { return x.code === code; })[0]; if (!c) return;
+  if (!c.quiz_open && !confirm('Start the class quiz for ' + code + '? It pops up on every saved Studio in this class within 10 seconds.')) return;
+  try { await galFetch('class_codes?code=eq.' + encodeURIComponent(code), { method: 'PATCH', body: { quiz_open: !c.quiz_open }, headers: { Prefer: 'return=minimal' } }); sxEl('galCodeMsg').textContent = c.quiz_open ? 'Quiz ended for ' + code + '.' : 'Quiz is live for ' + code + '. It pops up on their screens within 10 seconds.'; galLoad(true); } catch (e) { sxEl('galCodeMsg').textContent = 'Could not update: ' + e.message; }
+}
+async function galQuizResults(code) {
+  var rows;
+  try { rows = await galFetch('class_quiz?class_code=eq.' + encodeURIComponent(code) + '&select=grade,liked,fav,come_back,best_prompt,better,created_at&order=created_at.asc') || []; } catch (e) { sxEl('galCodeMsg').textContent = 'Could not load quiz: ' + e.message; return; }
+  var cnt = function (k, v) { return rows.filter(function (r) { return r[k] === v; }).length; };
+  var avg = rows.length ? (rows.reduce(function (a, r) { return a + (r.liked || 0); }, 0) / rows.filter(function (r) { return r.liked; }).length || 0).toFixed(1) : '-';
+  var h = '<div style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.remove()">' +
+    '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-5 text-slate-100 text-sm" style="max-width:720px;width:100%;max-height:88vh;overflow:auto">' +
+    '<div class="flex items-center justify-between mb-3"><b class="text-lg">Quiz results &middot; ' + escHtml(code) + '</b><button type="button" class="px-3 py-1 rounded-lg bg-dark-600" onclick="this.closest(\'[style*=fixed]\').remove()">Close</button></div>' +
+    '<p class="mb-3"><b>' + rows.length + '</b> answered &middot; liked it <b>' + avg + '</b>/5 &middot; come back: <b>' + cnt('come_back', 'Yes') + '</b> yes, ' + cnt('come_back', 'Maybe') + ' maybe, ' + cnt('come_back', 'No') + ' no &middot; better prompt: A ' + cnt('better', 'A') + ', <b>B ' + cnt('better', 'B') + '</b></p>' +
+    (rows.length ? rows.map(function (r, i) { return '<div class="border-t border-dark-600 py-2"><span class="text-slate-400">#' + (i + 1) + ' &middot; ' + escHtml(r.grade || '') + ' &middot; ' + (r.liked || '-') + '/5 &middot; ' + escHtml(r.come_back || '') + '</span><br><b>Favorite:</b> ' + escHtml(r.fav || '') + '<br><b>Best prompt:</b> ' + escHtml(r.best_prompt || '') + '</div>'; }).join('') : '<p class="text-slate-400 italic">No answers yet.</p>') +
+    '</div></div>';
+  document.body.insertAdjacentHTML('beforeend', h);
+}
 async function galDelCode(code) {
   if (!confirm('Delete class code ' + code + '?')) return;
   try { await galFetch('class_codes?code=eq.' + encodeURIComponent(code), { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); galLoad(true); } catch (e) { sxEl('galCodeMsg').textContent = 'Could not delete: ' + e.message; }
@@ -6625,7 +6645,7 @@ async function galLoad(force) {
   GAL.busy = true;
   try {
     GAL.rows = await galFetch('class_sites?select=id,updated_at,class_code,grade,lab_no,group_name,site_code,title,approved,needs_help&order=updated_at.desc&limit=200') || [];
-    GAL.codes = await galFetch('class_codes?select=code,grades,active,created_at&order=created_at.desc') || [];
+    GAL.codes = await galFetch('class_codes?select=code,grades,active,quiz_open,created_at&order=created_at.desc') || [];
     var stale = GAL.rows.filter(function (r) { return GAL.stamp[r.id] !== r.updated_at; }).map(function (r) { return r.id; });
     for (var i = 0; i < stale.length; i += 10) {
       var part = stale.slice(i, i + 10);
