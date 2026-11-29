@@ -702,6 +702,8 @@ const ICONS = {
   gem: '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5"/>',
   shirt: '<path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  gummy: '<circle cx="12" cy="7" r="3.2"/><circle cx="9" cy="4.2" r="1.3"/><circle cx="15" cy="4.2" r="1.3"/><path d="M8.6 11.5c0-1.3 1.5-2 3.4-2s3.4.7 3.4 2v5.5c0 2-1.5 3-3.4 3s-3.4-1-3.4-3z"/><path d="M8.6 12.5l-2.4 1.6M15.4 12.5l2.4 1.6M10 19.6l-.8 1.8M14 19.6l.8 1.8"/>',
+  laptop: '<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 18h18M9.5 18l.6-1.6h3.8l.6 1.6"/>',
   donut: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M8 8.5l1 .6M15 7.5l-.6 1M16.5 13l-1 .2M9 15.5l.8-.8M12 17.5v-1"/>',
   lollipop: '<circle cx="12" cy="9" r="6"/><path d="M12 9a2.4 2.4 0 1 1 2.4 2.4M12 15v7"/>',
   icecream: '<path d="M8 11a4 4 0 1 1 8 0z"/><path d="M8 11l4 10 4-10"/><path d="M10 14l4 3"/>',
@@ -710,12 +712,12 @@ const ICONS = {
 };
 const ICON_WORDS = [
   [/tea|coffee|cup|drink|lemonade|boba|smoothie|juice|cocoa/, 'cup'], [/plant|leaf|herb|garden|flower|candle|soap/, 'leaf'],
-  [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/candy|candies|gummy|gummies|sweets|taffy|chocolate/, 'candy'],
+  [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/gummy|gummies|bear/, 'gummy'], [/candy|candies|sweets|taffy|chocolate/, 'candy'],
   [/cake|cookie|cupcake|brownie|bake|bread|treat|snack|pastry|dessert/, 'cake'], [/paint|art\b|draw|craft|sticker|brush|zine|poster|print|design/, 'brush'],
   [/photo|camera|video|film|picture/, 'camera'], [/music|song|beat|dance|band|sing|podcast|record/, 'note'],
   [/book|journal|read|tutor|study|notebook|planner|homework|class\b|lesson/, 'book'], [/pet|dog|cat|puppy|paw|walk|groom/, 'paw'],
   [/jewel|bead|ring|necklace|bracelet|earring|gem/, 'gem'], [/shirt|dress|hoodie|cloth|tee\b|hat\b|scarf|outfit|style/, 'shirt'],
-  [/app\b|code|game|website|robot|tech|program/, 'code'], [/nail|makeup|lip|gloss|hair|braid|skin|glow|beauty/, 'sparkle'],
+  [/laptop|computer|tablet|phone/, 'laptop'], [/app\b|code|game|website|robot|tech|program/, 'code'], [/nail|makeup|lip|gloss|hair|braid|skin|glow|beauty/, 'sparkle'],
   [/kit|box|bundle|pack|bag|shop|order|gift/, 'bag'], [/care|love|heart|friend|kind/, 'heart'], [/pass|workshop|club|session|event|show/, 'star'],
 ];
 const iconFor = (txt, i) => { const t = String(txt).toLowerCase(); for (const [re, k] of ICON_WORDS) if (re.test(t)) return k; return ['sparkle', 'bag', 'star'][i % 3]; };
@@ -853,6 +855,10 @@ const SITE_CSS = `
 .site .offers h2{font-family:var(--hf);font-size:1.9em;line-height:1.15;margin-bottom:16px;letter-spacing:-.01em;display:block;width:fit-content;max-width:100%}
 .site .ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .site .offer .oi{width:2.6em;height:2.6em;border-radius:calc(var(--rc) * .7);background:var(--soft);color:var(--accent);display:grid;place-items:center;margin-bottom:12px}
+.site.bigpic .offer .oi{width:100%;height:9.5em;border-radius:var(--rc);margin-bottom:14px;position:relative;overflow:hidden}
+.site.bigpic .offer .oi svg{width:5.6em;height:5.6em;stroke-width:1.3;position:relative;z-index:1}
+.site.bigpic .offer .oi::before{content:'';position:absolute;width:3.4em;height:3.4em;border-radius:50%;background:var(--accent);opacity:.2;right:.9em;top:.8em}
+.site.bigpic .offer .oi::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-1.6em;height:3.4em;border-radius:50%;background:var(--accent);opacity:.12}
 .site .offer h3{font-family:var(--hf);font-size:1.15em;line-height:1.25;margin-bottom:4px}
 .site .offer p{font-size:.9em;color:var(--muted)}
 .site .offer .price{margin-top:12px;font-size:.78em;font-weight:700;letter-spacing:.06em;display:inline-block;background:var(--soft);color:var(--ink);padding:4px 11px;border-radius:999px}
@@ -927,7 +933,7 @@ ${css}
 </head>
 <body>
 <div class="page">
-<div class="site${st.align === 'center' ? ' ac' : ''}" id="site">
+<div class="site${st.align === 'center' ? ' ac' : ''}${st.bigPics ? ' bigpic' : ''}" id="site">
 ${cleanMarkup(st)}
 </div>
 </div>
@@ -1097,9 +1103,14 @@ function interpret(raw, d) {
     d.audience = aud; seen.aud = aud; ops.push('aud');
   }
 
+  /* big product pictures: "Make my product pictures big" (or treat/item/menu pictures); "small" turns them back */
+  const PIC = '(?:pictures?|pics?|icons?|images?)', OWN = '(?:product|treat|offer|item|menu|card)s?';
+  const bigPicOn = new RegExp('\\b' + OWN + '\\b[^.]{0,30}\\b' + PIC + '\\b[^.]{0,20}\\b(?:big|bigger|large|larger|huge)\\b|\\b(?:big|bigger|large|larger|huge)\\b[^.]{0,12}\\b' + OWN + '\\s+' + PIC + '\\b').test(low);
+  const bigPicOff = new RegExp('\\b' + OWN + '\\b[^.]{0,30}\\b' + PIC + '\\b[^.]{0,20}\\b(?:small|smaller|tiny|little)\\b').test(low);
+  if (bigPicOn || bigPicOff) { d.bigPics = bigPicOn; seen.detail = 1; ops.push('bigPics'); touch('bigPics'); }
   /* offerings */
   let offerText = '';
-  const om = text.match(/\b(?:sell(?:s|ing)?|offer(?:s|ing)?|we have|we do|we make|we bake|menu|services?|products?)\s*(?:is|are|include|includes|:)?\s+([^.!?\n]+)/i);
+  const om = (bigPicOn || bigPicOff) ? null : text.match(/\b(?:sell(?:s|ing)?|offer(?:s|ing)?|we have|we do|we make|we bake|menu|services?|products?)\s*(?:is|are|include|includes|:)?\s+([^.!?\n]+)/i);
   if (om) {
     let list = om[1].replace(/\s+(?:and )?(?:use|using|with|make|center|align|in|on|for(?!\s*\$\d)|so|that)\s.*$/i, '').replace(/^(?:a |an |some |the |lots of |many )/i, '');
     const items = list.split(/\s*,\s*|\s*;\s*|\s+and\s+|\s+&\s+(?=[A-Za-z]+\s+[A-Za-z])/).map((s) => s.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((s) => s.length > 1).slice(0, 3);
@@ -1174,7 +1185,7 @@ function interpret(raw, d) {
   /* business type, mood, and picture requests (ignore words she put inside her headline, button or slogan) */
   const lowR = rest.toLowerCase();
   /* what they SELL decides the business type; who they sell TO does not */
-  const visualRequest = /\b(?:photo|picture|image|illustration|artwork|drawing|graphic)\b/.test(low);
+  const visualRequest = !(bigPicOn || bigPicOff) && /\b(?:photo|picture|image|illustration|artwork|drawing|graphic)\b/.test(low);
   const visualOnly = visualRequest && !/\b(?:business|brand|name|sell|selling|offer|offers|service|product|audience|customer|customers)\b/.test(low);
   const visualScene = visualRequest ? ((VISUAL_SCENES.find((x) => x.re.test(low)) || {}).scene || null) : null;
   let type = null;
@@ -1260,6 +1271,7 @@ function diffStates(a, b) {
   push('layout', 'Illustration', a.scene, b.scene, 0, 'art');
   if ((a.artSvg || '') !== (b.artSvg || '')) out.push({ cat: 'layout', label: 'Picture', from: a.artSvg ? 'AI drawing' : 'built-in', to: b.artSvg ? 'new AI drawing' : 'built-in', sw: 0, node: 'art' });
   push('layout', 'Alignment', a.align, b.align, 0, 'headline');
+  push('layout', 'Product pictures', a.bigPics ? 'big' : 'small', b.bigPics ? 'big' : 'small', 0, 'o1');
   push('layout', 'Corners', a.radius, b.radius, 0, 'cta1');
   push('type', 'Heading font', a.headF, b.headF, 0, 'headline');
   push('type', 'Body font', a.bodyF, b.bodyF, 0, 'sub');
@@ -1365,6 +1377,7 @@ function sanitizeState(o) {
   d.dark = !!o.dark;
   if (RADIUS[o.radius]) d.radius = o.radius;
   d.align = o.align === 'center' ? 'center' : 'left';
+  d.bigPics = !!o.bigPics;
   d.pal = typeof o.pal === 'string' && PAL[o.pal] ? o.pal : null;
   if (o.sizes && typeof o.sizes === 'object') Object.keys(o.sizes).forEach((id) => { if (NODES[id] && id !== 'art') { const n = parseInt(o.sizes[id], 10); if (n >= 10 && n <= 120) d.sizes[id] = n; } });
   if (o.pos && typeof o.pos === 'object') Object.keys(o.pos).forEach((id) => {
@@ -1396,7 +1409,7 @@ function applySel() {
 }
 function renderSite(o) {
   if (editing) return;
-  siteEl.className = 'site' + (state.align === 'center' ? ' ac' : '');
+  siteEl.className = 'site' + (state.align === 'center' ? ' ac' : '') + (state.bigPics ? ' bigpic' : '');
   siteEl.innerHTML = siteMarkup(state, true);
   applySel();
   ((o && o.flash) || []).forEach((id) => { const e = nodeEl(id); if (e) { e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); } });
