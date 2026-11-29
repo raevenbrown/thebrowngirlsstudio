@@ -1712,6 +1712,10 @@ function replyHTML(res, diff, o) {
     h += `<div class="addrow">${P.ideas.slice(0, 3).map((t) => `<button type="button" class="chip" data-act="ins" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     return h;
   }
+  if (meta.grade === '5th Grade' && o.sample == null && !o.ex && !diff.length) {
+    return `<p><b>👀 Your site already looks like that!</b> Try something new, like “Use teal and gold” or “Make the headline bigger”.</p>`;
+  }
+  if (!diff.length) return `<p><b>Your site already has that.</b> Nothing changed. Try a different detail.</p>`;
   if (meta.grade === '5th Grade' && o.sample == null && !o.ex && diff.length) {
     return `<p><b>⭐ ${esc(lead())}</b></p><details class="fx"><summary>See what changed</summary>${changesHTML(diff)}${powerHTML(pw)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
   }
