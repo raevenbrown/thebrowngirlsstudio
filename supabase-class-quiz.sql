@@ -17,7 +17,6 @@ create table if not exists public.class_quiz (
   created_at timestamptz not null default now()
 );
 alter table public.class_quiz enable row level security;
-drop policy if exists "owner manages class quiz" on public.class_quiz;
 create policy "owner manages class quiz" on public.class_quiz for all to authenticated
   using ((select auth.uid()) = '0963ed31-f130-4994-a18f-cd8d6e6a2529'::uuid)
   with check ((select auth.uid()) = '0963ed31-f130-4994-a18f-cd8d6e6a2529'::uuid);
