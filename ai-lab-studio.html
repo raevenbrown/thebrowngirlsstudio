@@ -702,11 +702,16 @@ const ICONS = {
   gem: '<path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18M9 4l3 5 3-5"/>',
   shirt: '<path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+  donut: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M8 8.5l1 .6M15 7.5l-.6 1M16.5 13l-1 .2M9 15.5l.8-.8M12 17.5v-1"/>',
+  lollipop: '<circle cx="12" cy="9" r="6"/><path d="M12 9a2.4 2.4 0 1 1 2.4 2.4M12 15v7"/>',
+  icecream: '<path d="M8 11a4 4 0 1 1 8 0z"/><path d="M8 11l4 10 4-10"/><path d="M10 14l4 3"/>',
+  candy: '<path d="M8 12a4 4 0 0 1 8 0 4 4 0 0 1-8 0z"/><path d="M8 12l-4-3v6zM16 12l4-3v6z"/>',
   paw: '<circle cx="7" cy="10" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M12 19c-3.2 0-5-1.4-5-3.2 0-2 3-4.8 5-4.8s5 2.8 5 4.8c0 1.8-1.8 3.2-5 3.2z"/>',
 };
 const ICON_WORDS = [
   [/tea|coffee|cup|drink|lemonade|boba|smoothie|juice|cocoa/, 'cup'], [/plant|leaf|herb|garden|flower|candle|soap/, 'leaf'],
-  [/cake|cookie|cupcake|brownie|bake|bread|treat|snack|donut|pastry|dessert/, 'cake'], [/paint|art\b|draw|craft|sticker|brush|zine|poster|print|design/, 'brush'],
+  [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/candy|candies|gummy|gummies|sweets|taffy|chocolate/, 'candy'],
+  [/cake|cookie|cupcake|brownie|bake|bread|treat|snack|pastry|dessert/, 'cake'], [/paint|art\b|draw|craft|sticker|brush|zine|poster|print|design/, 'brush'],
   [/photo|camera|video|film|picture/, 'camera'], [/music|song|beat|dance|band|sing|podcast|record/, 'note'],
   [/book|journal|read|tutor|study|notebook|planner|homework|class\b|lesson/, 'book'], [/pet|dog|cat|puppy|paw|walk|groom/, 'paw'],
   [/jewel|bead|ring|necklace|bracelet|earring|gem/, 'gem'], [/shirt|dress|hoodie|cloth|tee\b|hat\b|scarf|outfit|style/, 'shirt'],
