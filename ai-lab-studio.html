@@ -538,6 +538,55 @@ const TYPES = [
   { k: 'books', re: /book|reading|tutor|homework|study|school supplies|\bwriting\b|journal|planner|library/, scene: 'books', head: 'Every page makes you braver.', offers: ['Study buddy session', 'Journal kit', 'Book club pass'] },
 ];
 
+/* ---------- first-time tech business quiz ---------- */
+const TECH_PATHS = [
+  { group: 'Software & Engineering', items: [
+    ['Software & app development', 'A homework planner app, a class game, a neighborhood website'],
+    ['Frontend development', 'A welcoming website, a student club page, an online shop'],
+    ['Backend & API development', 'A safe sign-up service, a booking tool, a class project tracker'],
+    ['Full-stack development', 'A complete club website, a community app, an online marketplace'],
+    ['Mobile app development', 'A chore helper app, a sports practice app, a local events guide'],
+    ['Embedded software & robotics', 'A helpful classroom robot, a plant-watering sensor, a smart backpack alert'],
+    ['DevOps & site reliability', 'A site uptime service, a safe launch checklist, a cloud setup helper'],
+    ['Quality assurance & software testing', 'An app testing service, a bug-finding club, a friendly website checkup'],
+  ] },
+  { group: 'Data, AI & Analytics', items: [
+    ['Data science', 'A data story website, a community trends report, a school survey dashboard'],
+    ['AI & machine learning', 'A study helper, an image sorter, a helpful question-answer app'],
+    ['Data & business intelligence', 'A small-business dashboard, a sports stats guide, a class progress chart'],
+    ['Database design', 'A library finder, a club member organizer, a simple inventory tracker'],
+    ['GIS & mapping technology', 'A safe walking map, a local places guide, a neighborhood garden map'],
+  ] },
+  { group: 'Cybersecurity & Infrastructure', items: [
+    ['Information security', 'A password safety guide, a privacy checkup, a security learning game'],
+    ['Cloud security', 'A cloud safety checklist, a secure file-sharing guide, a privacy learning tool'],
+    ['Computer networking', 'A network setup guide, a Wi-Fi learning tool, a connected classroom plan'],
+    ['Systems administration', 'A device setup service, a classroom tech checklist, a computer care guide'],
+    ['Computer & desktop support', 'A friendly tech help service, a device setup guide, a troubleshooting hub'],
+  ] },
+  { group: 'Product, Design & Management', items: [
+    ['UX / UI & product design', 'A student-friendly app design, a website makeover, a simple prototype'],
+    ['Product management', 'A project idea planner, a feature voting tool, a product roadmap service'],
+    ['Technical project management', 'A team project planner, a launch checklist, a group progress dashboard'],
+    ['Engineering & IT management', 'A tech team organizer, a project planning service, a helpful workflow guide'],
+  ] },
+  { group: 'Make your own tech path', items: [
+    ['Something else in tech', 'A tech idea that solves a problem you care about'],
+  ] },
+];
+const TECH_PATH_MAP = Object.fromEntries(TECH_PATHS.flatMap((g) => g.items.map(([name, examples]) => [name, { examples, group: g.group }])));
+const QUIZ_COLORS = [
+  ['Coral', '#D47A6A'], ['Pink', '#E0689A'], ['Purple', '#7A55B0'], ['Blue', '#3567B0'],
+  ['Teal', '#2A8F8A'], ['Green', '#4F8F5B'], ['Gold', '#B88A44'], ['Orange', '#E07B2D'],
+  ['Yellow', '#E8B923'], ['Lavender', '#9C88D0'], ['Mint', '#3FB79A'], ['Espresso', '#4A3226'],
+];
+const QUIZ_STYLES = [
+  ['playful', 'Playful & colorful', 'playful'], ['futuristic', 'Futuristic & techy', 'futuristic'],
+  ['modern', 'Clean & modern', 'clean modern'], ['bold', 'Bold & confident', 'bright and sunny'],
+  ['calm', 'Calm & focused', 'calm botanical'], ['editorial', 'Elegant & editorial', 'bold editorial'],
+  ['dreamy', 'Dreamy & imaginative', 'dreamy'], ['own', 'My own style', ''],
+];
+
 /* ---------- start content (placeholder business) ---------- */
 const DEFAULT_T = {
   brand: 'Atelier Soleil', nav: 'Start Your Project', badge: 'Student-founded • The AI Lab',
@@ -2516,7 +2565,7 @@ function teamCheck(t) {
   const p = priv(t); if (p) return 'Take out ' + p + '. Keep it private.';
   return '';
 }
-let clsPend = null;
+let clsPend = null, joinQuiz = null;
 function cloudSave(manual) {
   const c = cls(); if (!c) return Promise.resolve(false);
   if (scanSite()) { clsBtn('not saved'); if (manual) exportGuard(); return Promise.resolve(false); }
@@ -2580,18 +2629,121 @@ function renderClsStep2() {
   (p.grade ? $('clsTeam') : box.querySelector('[data-act="clsPick"]')).focus();
 }
 ACT.clsPick = (btn) => { if (!clsPend) return; clsPend.grade = btn.dataset.g; renderClsStep2(); };
+function quizRoleOptions() {
+  return TECH_PATHS.map((g) => `<optgroup label="${esc(g.group)}">${g.items.map(([name]) => `<option value="${esc(name)}"${joinQuiz.role === name ? ' selected' : ''}>${esc(name)}</option>`).join('')}</optgroup>`).join('');
+}
+function quizNameIdea(role) {
+  const group = (TECH_PATH_MAP[role] || {}).group || '';
+  if (/AI|Data/.test(group)) return 'Curious Current Lab';
+  if (/Cybersecurity|Infrastructure/.test(group)) return 'Bright Shield Tech';
+  if (/Product|Design/.test(group)) return 'Pixel & Purpose';
+  if (/Make your own/.test(group)) return 'Future Forge Studio';
+  return 'Bright Byte Studio';
+}
+function quizExamples(role) { return (TECH_PATH_MAP[role] || TECH_PATH_MAP['Something else in tech']).examples; }
+function quizReadForm() {
+  if (!joinQuiz) return;
+  const val = (id) => $(id) ? $(id).value.trim() : '';
+  joinQuiz.role = val('bizIndustry') || joinQuiz.role;
+  joinQuiz.otherRole = val('bizOtherRole');
+  joinQuiz.offer = val('bizOffer'); joinQuiz.brand = val('bizName'); joinQuiz.audience = val('bizAudience');
+  joinQuiz.style = val('bizStyle'); joinQuiz.ownStyle = val('bizOwnStyle'); joinQuiz.question = val('bizQuestion');
+  joinQuiz.approved = !!($('bizNameApproved') && $('bizNameApproved').checked);
+}
+function renderBusinessQuiz() {
+  const q = joinQuiz; if (!q) return;
+  const path = TECH_PATH_MAP[q.role] || TECH_PATH_MAP['Something else in tech'];
+  const palette = QUIZ_COLORS.map(([name, hex]) => `<label class="pcard" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-quiz-color="${hex}"${q.colors.includes(hex) ? ' checked' : ''}><i style="width:19px;height:19px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);flex:none"></i><span>${name}</span></label>`).join('');
+  const styles = QUIZ_STYLES.map(([value, label]) => `<option value="${value}"${q.style === value ? ' selected' : ''}>${label}</option>`).join('');
+  const html = `<p><b>You’re the founder.</b> We’ll plan a first version of your tech business together. You can change anything later with vibe prompts. There are no wrong ideas.</p>
+<h3>1. What kind of tech work interests you?</h3><select class="inp" id="bizIndustry" style="width:100%">${quizRoleOptions()}</select>
+${q.role === 'Something else in tech' ? `<input class="inp" id="bizOtherRole" maxlength="80" placeholder="Describe your tech idea or role" aria-label="Your tech idea" value="${esc(q.otherRole)}" style="width:100%;margin-top:7px">` : ''}
+<p class="tipl">Pick a role to explore, or choose “Something else” and describe your own idea.</p>
+<h3>2. What will your business build, sell, or provide?</h3><textarea class="inp" id="bizOffer" maxlength="180" aria-label="What your tech business will offer" placeholder="For example: ${esc(path.examples[0])}">${esc(q.offer)}</textarea>
+<p class="tipl">You can use these examples or write your own: ${path.examples.map(esc).join(' · ')}</p>
+<h3>3. What is your business name?</h3><div class="row"><input class="inp" id="bizName" maxlength="28" aria-label="Business name" value="${esc(q.brand)}" style="width:min(100%,360px)"><label class="flex items-center gap-2"><input type="checkbox" id="bizNameApproved"${q.approved ? ' checked' : ''}> I approve this name for my first draft</label></div>
+<p class="tipl">This is a name idea, not a final decision. Edit it or approve it as your working name.</p>
+<h3>4. Who is your app, website, or service for?</h3><input class="inp" id="bizAudience" list="bizAudienceIdeas" maxlength="60" placeholder="Students, families, teachers, small businesses…" value="${esc(q.audience)}" style="width:100%"><datalist id="bizAudienceIdeas"><option>Kids who want help studying</option><option>Teens who play team sports</option><option>Adults learning new skills</option><option>Older adults who need tech help</option><option>Families who need to stay organized</option><option>Teachers and students</option><option>Small businesses</option><option>Local organizations</option><option>People who love games</option><option>My own audience</option></datalist>
+<h3>5. What style should your business app or website have?</h3><select class="inp" id="bizStyle" style="width:100%">${styles}</select>${q.style === 'own' ? `<input class="inp" id="bizOwnStyle" maxlength="80" placeholder="Describe the style you imagine" value="${esc(q.ownStyle)}" style="width:100%;margin-top:7px">` : ''}
+<h3>6. Pick up to 3 colors</h3><p class="tipl">Choose 1, 2, or 3. We’ll use them for the accent, soft details, and page background.</p><div id="bizColors" class="palgrid">${palette}</div><p id="bizColorCount" class="tipl">${q.colors.length} of 3 colors picked</p>
+<h3>7. What question will you ask your Studio coach?</h3><input class="inp" id="bizQuestion" maxlength="180" placeholder="Ask about your idea, audience, or a feature…" value="${esc(q.question)}" style="width:100%"><p class="tipl">Start with one of these, or write your own. After your site opens, this question will be ready in Vibe Chat for you to send.</p><div class="addrow"><button type="button" class="chip" data-act="quizQuestion" data-q="What should my app help people do first?">What should my app do first?</button><button type="button" class="chip" data-act="quizQuestion" data-q="What feature would help my audience most?">What feature would help my audience?</button><button type="button" class="chip" data-act="quizQuestion" data-q="How can I make this easier to use?">How can I make it easier to use?</button></div>
+<p id="bizQuizErr" class="fontnote" hidden></p><div class="row"><button type="button" class="mb go" data-act="quizFinish">Build my first version</button><button type="button" class="mb sec" data-act="modalNo">Not now</button></div>`;
+  openModal('Plan your tech business', html, { wide: true });
+  $('bizIndustry').addEventListener('change', () => {
+    const oldRole = q.role, oldOffer = $('bizOffer').value.trim(), oldName = $('bizName').value.trim();
+    quizReadForm();
+    q.role = $('bizIndustry').value;
+    if (!oldOffer || oldOffer === (TECH_PATH_MAP[oldRole] || TECH_PATH_MAP['Something else in tech']).examples.join(', ')) q.offer = quizExamples(q.role).join(', ');
+    if (!oldName || oldName === quizNameIdea(oldRole)) q.brand = quizNameIdea(q.role);
+    renderBusinessQuiz(); $('bizIndustry').focus();
+  });
+  $('bizStyle').addEventListener('change', () => {
+    quizReadForm(); renderBusinessQuiz();
+    const focus = joinQuiz.style === 'own' ? $('bizOwnStyle') : $('bizStyle'); if (focus) focus.focus();
+  });
+  $('mbody').querySelectorAll('[data-quiz-color]').forEach((el) => el.addEventListener('change', () => {
+    if (el.checked && q.colors.length >= 3) { el.checked = false; toast('Pick up to 3 colors'); return; }
+    const hex = el.dataset.quizColor;
+    q.colors = el.checked ? q.colors.concat(hex) : q.colors.filter((x) => x !== hex);
+    $('bizColorCount').textContent = q.colors.length + ' of 3 colors picked';
+  }));
+}
+function applyBusinessQuiz(q) {
+  const d = clone(state), role = q.role === 'Something else in tech' ? q.otherRole : q.role;
+  const offer = q.offer.replace(/\s+/g, ' ').trim(), audience = q.audience.replace(/\s+/g, ' ').trim(), name = q.brand.replace(/\s+/g, ' ').trim();
+  const items = offer.split(/\s*[,;]\s*/).filter(Boolean).slice(0, 3);
+  while (items.length < 3) { const idea = quizExamples(q.role).find((x) => !items.some((v) => v.toLowerCase() === x.toLowerCase())); if (!idea) break; items.push(idea); }
+  d.scene = 'tech'; d.t.brand = name; d.t.badge = ('Student-founded · ' + role).slice(0, 40); d.t.nav = 'Explore the idea'; d.t.offersH = 'What we’re building';
+  d.t.headline = (items[0] || offer).slice(0, 90); d.t.sub = `${name} is building ${offer} for ${audience}.`.slice(0, 170);
+  d.t.whoP = `Made for ${audience}, with care and a lot of thought.`.slice(0, 130);
+  d.audience = audience;
+  items.forEach((item, i) => { d.t['o' + (i + 1) + 't'] = item.slice(0, 32); d.t['o' + (i + 1) + 'p'] = `A helpful idea for ${audience}.`.slice(0, 100); d.t['o' + (i + 1) + '$'] = 'Learn more'; d.icons[i] = iconFor(item, i); });
+  const styleText = q.style === 'own' ? q.ownStyle : (QUIZ_STYLES.find((x) => x[0] === q.style) || [])[2];
+  const mood = MOODS.find((x) => x.label === styleText) || MOODS.find((x) => styleText && x.re.test(styleText)) || MOODS.find((x) => x.label === 'clean modern');
+  if (mood) { setPalette(d, PAL[mood.pal]); d.headF = mood.head; d.bodyF = mood.body; d.radius = mood.radius; }
+  if (q.colors.length) setAccent(d, q.colors[0]);
+  if (q.colors.length > 1) d.soft = mix(q.colors[1], d.surface, 0.78);
+  if (q.colors.length > 2) {
+    d.dark = false; d.surface = mix(q.colors[2], '#FFFFFF', 0.86); d.ink = mix('#1F1B18', d.accent, 0.06); d.pal = null;
+    d.soft = mix(q.colors[1] || q.colors[0], d.surface, 0.78);
+  }
+  d.touched = Object.assign({}, d.touched, { brand: true, headline: true, sub: true, whoP: true, offers: true, color: true, font: true, mood: true });
+  return d;
+}
+ACT.quizQuestion = (el) => { if (!joinQuiz) return; quizReadForm(); joinQuiz.question = el.dataset.q || ''; renderBusinessQuiz(); $('bizQuestion').focus(); };
+ACT.quizFinish = (btn) => {
+  const q = joinQuiz, p = clsPend; if (!q || !p) return;
+  quizReadForm();
+  const err = $('bizQuizErr'); if (err) { err.hidden = true; err.textContent = ''; }
+  if (!q.role || (q.role === 'Something else in tech' && !q.otherRole)) return clsQuizErr('Add the tech idea you want to explore.');
+  if (!q.offer) return clsQuizErr('Tell us what your business will build or provide. Try an example or write your own.');
+  if (!q.brand || !q.approved) return clsQuizErr('Choose a business name and check the box to approve it as your working name.');
+  if (!q.audience) return clsQuizErr('Tell us who your business will help.');
+  if (!q.style || (q.style === 'own' && !q.ownStyle)) return clsQuizErr('Choose or describe a style for your app or website.');
+  if (q.colors.length < 1 || q.colors.length > 3) return clsQuizErr('Pick 1 to 3 colors for your first version.');
+  if (!q.question) return clsQuizErr('Choose or write a question to ask your Studio coach.');
+  const privateText = [q.otherRole, q.offer, q.brand, q.audience, q.ownStyle, q.question].map(priv).find(Boolean);
+  if (privateText) return clsQuizErr('Take out ' + privateText + ' and try again. Keep private information out of your business idea.');
+  btn.disabled = true;
+  setGrade(p.grade); state = applyBusinessQuiz(q); refresh();
+  const { code, grade } = p, team = p.team;
+  rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
+    .then((site) => {
+      clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll();
+      const firstQuestion = q.question; joinQuiz = null; openClass(); $('ta').value = firstQuestion; updateCount(); toast('Your first coach question is ready in Vibe Chat');
+    })
+    .catch((e) => { btn.disabled = false; clsQuizErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
+};
+function clsQuizErr(message) { const e = $('bizQuizErr'); if (e) { e.textContent = message; e.hidden = false; } else toast(message); }
 ACT.clsJoin = (btn) => {
   const p = clsPend, team = $('clsTeam').value.trim(), m = $('clsMsg'); if (m) m.hidden = true;
   if (!p || p.code !== clsCodeVal()) return clsErr('The class code changed. Tap Next again.');
   if (!p.grade || p.grades.indexOf(p.grade) < 0) return clsErr('Pick your grade first.');
   const bad = teamCheck(team); if (bad) return clsErr(bad);
   if (!exportGuard()) return;
-  btn.disabled = true;
-  const { code, grade } = p;
-  meta.cls = null; setGrade(grade);
-  rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
-    .then((site) => { clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); openClass(); toast('Saved to the class gallery'); })
-    .catch((e) => { btn.disabled = false; clsErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
+  p.team = team;
+  joinQuiz = { role: 'Software & app development', offer: quizExamples('Software & app development').join(', '), brand: quizNameIdea('Software & app development'), approved: false, audience: 'Students who want to stay organized', style: 'playful', ownStyle: '', colors: ['#D47A6A', '#3567B0'], question: 'What feature would help my audience most?' };
+  renderBusinessQuiz();
 };
 ACT.clsOpenGo = (btn) => {
   const site = $('clsOpen').value.trim().toUpperCase();
