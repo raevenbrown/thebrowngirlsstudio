@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-27",
+ "generated": "2026-11-28",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -400,14 +400,14 @@
        "mid": "1a2087ded297b186"
       },
       {
-       "d": "2026-11-27",
+       "d": "2026-11-28",
        "dir": "note",
        "who": "Draft waiting",
        "sub": "Re: InspiHER Session",
-       "sum": "Draft waiting. Not sent. Follow-up to Dr. Bowden with the student link to test (still a placeholder) and the AI tools answer, then asks for rooms and times, a check-in contact, photo and parent take-home card approval, and payment timing.",
+       "sum": "Draft waiting. Not sent. Updated Sat Nov 28. Follow-up to Dr. Bowden for the InspiHER sessions this Wednesday and Thursday: the student link to test (still a placeholder), the AI tools answer, then asks for rooms and times, a check-in contact, photo policy and parent take-home card approval, payment timing, whether classrooms use Apple Classroom, and OK for saving group sites to the class gallery.",
        "tag": "draft",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
-       "mid": "1a21e3093bd5d1b7"
+       "mid": "1a222b16e2fc2fec"
       }
      ]
     }
