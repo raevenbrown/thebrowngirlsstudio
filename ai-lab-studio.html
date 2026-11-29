@@ -951,41 +951,87 @@ ${CHECKOUT_JS}
 
 /* practice checkout: in Preview / the downloaded site, tapping a treat or the top button opens a pretend
    order card. No names, no payment, nothing is sent or saved. Plain strings only (no template literals). */
+/* Runs inside her Preview / downloaded site only (never in the Studio editor). */
+function shopRuntime() {
+  var cart = {}, bg = null, box = null;
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var money = function (s) { var m = String(s).match(/\$\s*(\d+(?:\.\d{1,2})?)/); return m ? parseFloat(m[1]) : null; };
+  function items() {
+    return Array.prototype.map.call(document.querySelectorAll('.offer'), function (o, i) {
+      var h = o.querySelector('h3'), p = o.querySelector('p'), pr = o.querySelector('.price, [class*=price], span:last-child'), ic = o.querySelector('.oi');
+      return { i: i, n: h ? h.textContent.trim() : 'Treat', d: p ? p.textContent.trim() : '', p: pr ? pr.textContent.trim() : '', ic: ic ? ic.innerHTML : '' };
+    });
+  }
+  function ingredients() { var c = document.querySelector('#about p'); return c ? c.textContent.trim() : ''; }
+  function shell() {
+    if (bg) return;
+    bg = document.createElement('div'); bg.className = 'co-bg'; bg.innerHTML = '<div class="co" role="dialog" aria-modal="true"></div>';
+    (document.getElementById('site') || document.body).appendChild(bg); box = bg.firstChild; bg.addEventListener('click', onClick);
+  }
+  function show(h) { shell(); box.innerHTML = '<button class="x" aria-label="Close">&times;</button>' + h; bg.style.display = 'flex'; }
+  function hide() { if (bg) bg.style.display = 'none'; }
+  function product(i) {
+    var it = items()[i]; if (!it) return; var ing = ingredients();
+    show('<div class="pic">' + it.ic + '</div><h3>' + esc(it.n) + '</h3>' + (it.d ? '<p>' + esc(it.d) + '</p>' : '') +
+      (ing ? '<p class="ing"><b>Ingredients:</b> ' + esc(ing) + '</p>' : '') +
+      '<div class="tot"><span>Price</span><span>' + esc(it.p || 'Ask the shop') + '</span></div>' +
+      '<button class="go" data-add="' + i + '">Add to order</button><button class="ghost" data-close="1">Keep shopping</button>');
+  }
+  function cartView() {
+    var all = items(), h = '<h3>Your order \uD83D\uDED2</h3><div class="tag">Practice shop: no names, no payment.</div>', tot = 0, ok = true, any = false;
+    all.forEach(function (it) {
+      var q = cart[it.n] || 0; if (!q) return; any = true; var v = money(it.p); if (v == null) ok = false; else tot += v * q;
+      h += '<div class="row"><b>' + esc(it.n) + '</b><span>' + esc(it.p) + '</span><button class="q" data-m="' + esc(it.n) + '">&minus;</button><span>' + q + '</span><button class="q" data-p="' + esc(it.n) + '">+</button></div>';
+    });
+    if (!any) h += '<p>Your order is empty. Tap a treat to add it.</p>';
+    h += '<div class="more">' + all.map(function (it) { return '<button data-p="' + esc(it.n) + '">+ ' + esc(it.n) + '</button>'; }).join('') + '</div>';
+    h += '<div class="tot"><span>Total</span><span>' + (any ? (ok ? '$' + tot.toFixed(2) : 'Ask the shop') : '$0.00') + '</span></div>';
+    h += '<button class="go" data-checkout="1"' + (any ? '' : ' disabled') + '>Place order</button>';
+    show(h);
+  }
+  function done() {
+    show('<h3>Your order is ready! \uD83C\uDF89</h3><p>This is a practice shop, so checkout stops here. Nothing was ordered: no payment and no information needed.</p><button class="go" data-close="1" data-clear="1">Back to the shop</button>');
+  }
+  function onClick(e) {
+    var t = (e.target.closest && e.target.closest('button')) || e.target, a;
+    if (e.target === bg || t.className === 'x') { hide(); return; }
+    if ((a = t.getAttribute('data-add')) != null) { var it = items()[+a]; if (it) cart[it.n] = (cart[it.n] || 0) + 1; cartView(); return; }
+    if ((a = t.getAttribute('data-p'))) { cart[a] = (cart[a] || 0) + 1; cartView(); return; }
+    if ((a = t.getAttribute('data-m'))) { cart[a] = Math.max(0, (cart[a] || 0) - 1); cartView(); return; }
+    if (t.getAttribute('data-checkout')) { done(); return; }
+    if (t.getAttribute('data-close')) { if (t.getAttribute('data-clear')) cart = {}; hide(); }
+  }
+  document.addEventListener('click', function (e) {
+    if (bg && bg.contains(e.target)) return;
+    var o = e.target.closest && e.target.closest('.offer');
+    if (o) { e.preventDefault(); product(Array.prototype.indexOf.call(document.querySelectorAll('.offer'), o)); return; }
+    var a = e.target.closest && e.target.closest('a'); if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (/order|cart|checkout|buy/i.test(a.textContent)) { e.preventDefault(); cartView(); return; }
+    if (href.charAt(0) === '#') {
+      e.preventDefault();
+      var el = document.getElementById(href.slice(1));
+      if (el && getComputedStyle(el).display === 'contents') el = el.firstElementChild;
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(function () { el.classList.remove('flash'); }, 1600); }
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+}
 const CHECKOUT_JS = ['<style>',
   '.co-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}',
-  '.co{background:var(--card,#fff);color:var(--ink,#222);border-radius:var(--rc,16px);max-width:420px;width:100%;padding:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);font-family:var(--bf,sans-serif)}',
-  '.co h3{margin:0 0 4px;font-family:var(--hf,serif);font-size:1.5em}.co .tag{font-size:.75em;opacity:.7;margin-bottom:12px}',
+  '.co{background:var(--card,#fff);color:var(--ink,#222);border-radius:var(--rc,16px);max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);font-family:var(--bf,sans-serif)}',
+  '.co h3{margin:0 0 6px;font-family:var(--hf,serif);font-size:1.6em}.co .tag{font-size:.75em;opacity:.7;margin-bottom:12px}.co p{margin:6px 0;line-height:1.5}.co .ing{font-size:.9em;opacity:.85}',
+  '.co .pic{height:10em;border-radius:var(--rc,16px);background:var(--soft,#f4f4f4);color:var(--accent,#c36);display:grid;place-items:center;margin-bottom:14px}.co .pic svg{width:6em;height:6em;stroke-width:1.3}',
   '.co .row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line,#eee)}.co .row b{flex:1}',
   '.co .q{width:28px;height:28px;border-radius:50%;border:1px solid var(--line2,#ccc);background:var(--soft,#f4f4f4);color:var(--ink,#222);font-weight:700;cursor:pointer}',
   '.co .more{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.co .more button{border:1px solid var(--line2,#ccc);background:var(--soft,#f4f4f4);color:var(--ink,#222);border-radius:999px;padding:5px 11px;cursor:pointer}',
-  '.co .tot{display:flex;justify-content:space-between;font-weight:700;margin:10px 0 14px}',
-  '.co .go{width:100%;border:0;border-radius:var(--rb,999px);background:var(--accent,#c36);color:var(--accent-ink,#fff);padding:12px;font-weight:700;cursor:pointer}',
-  '.co .x{float:right;border:0;background:none;font-size:1.3em;cursor:pointer;color:var(--ink,#222)}.offer{cursor:pointer}',
+  '.co .tot{display:flex;justify-content:space-between;font-weight:700;margin:12px 0 14px}',
+  '.co .go{width:100%;border:0;border-radius:var(--rb,999px);background:var(--accent,#c36);color:var(--accent-ink,#fff);padding:12px;font-weight:700;cursor:pointer}.co .go[disabled]{opacity:.45;cursor:default}',
+  '.co .ghost{width:100%;margin-top:8px;border:1px solid var(--line2,#ccc);border-radius:var(--rb,999px);background:transparent;color:var(--ink,#222);padding:10px;font-weight:600;cursor:pointer}',
+  '.co .x{float:right;border:0;background:none;font-size:1.4em;line-height:1;cursor:pointer;color:var(--ink,#222)}.offer{cursor:pointer}',
+  '.flash{outline:4px solid var(--accent,#c36);outline-offset:8px;border-radius:var(--rc,16px);transition:outline-color .4s}',
   '</style>',
-  '<script>',
-  '(function(){',
-  'function items(){return Array.prototype.map.call(document.querySelectorAll(".offer"),function(o){var h=o.querySelector("h3"),p=o.querySelector(".price, [class*=price], span:last-child");return{n:h?h.textContent.trim():"Treat",p:p?p.textContent.trim():""};}).filter(function(i){return i.n;});}',
-  'function money(s){var m=String(s).match(/\\$\\s*(\\d+(?:\\.\\d{1,2})?)/);return m?parseFloat(m[1]):null;}',
-  'var cart={},bg=null;',
-  'function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;","\\"":"&quot;"}[c];});}',
-  'function draw(){var all=items(),h="<button class=x aria-label=Close>&times;</button><h3>Your order \\uD83D\\uDED2</h3><div class=tag>Practice checkout: no names, no payment.</div>",tot=0,ok=true,any=false;',
-  ' Object.keys(cart).forEach(function(k){if(!cart[k])return;any=true;var it=all.filter(function(i){return i.n===k;})[0]||{p:""},v=money(it.p);if(v==null)ok=false;else tot+=v*cart[k];',
-  '  h+="<div class=row><b>"+esc(k)+"</b><span>"+esc(it.p)+"</span><button class=q data-m=\\""+esc(k)+"\\">&minus;</button><span>"+cart[k]+"</span><button class=q data-p=\\""+esc(k)+"\\">+</button></div>";});',
-  ' if(!any)h+="<p>Tap a treat below to add it.</p>";',
-  ' h+="<div class=more>"+all.map(function(i){return "<button data-p=\\""+esc(i.n)+"\\">+ "+esc(i.n)+"</button>";}).join("")+"</div>";',
-  ' h+="<div class=tot><span>Total</span><span>"+(any?(ok?"$"+tot.toFixed(2):"Ask the shop"):"$0.00")+"</span></div><button class=go>Check out</button>";',
-  ' bg.firstChild.innerHTML=h;}',
-  'function open(name){if(!bg){bg=document.createElement("div");bg.className="co-bg";bg.innerHTML="<div class=co role=dialog aria-label=\\"Your order\\"></div>";document.body.appendChild(bg);',
-  ' bg.addEventListener("click",function(e){var t=e.target;if(t===bg||t.className==="x"){bg.style.display="none";return;}',
-  '  if(t.getAttribute("data-p")){var k=t.getAttribute("data-p");cart[k]=(cart[k]||0)+1;draw();}',
-  '  else if(t.getAttribute("data-m")){var k2=t.getAttribute("data-m");cart[k2]=Math.max(0,(cart[k2]||0)-1);draw();}',
-  '  else if(t.className==="go"){bg.firstChild.innerHTML="<button class=x aria-label=Close>&times;</button><h3>Order placed! \\uD83C\\uDF89</h3><p>This was a practice checkout. Nothing was ordered and no information was needed.</p><button class=go data-close=1>Back to the shop</button>";}',
-  '  if(t.getAttribute("data-close")){bg.style.display="none";cart={};}});}',
-  ' if(name)cart[name]=(cart[name]||0)+1;bg.style.display="flex";draw();}',
-  'document.addEventListener("click",function(e){var o=e.target.closest&&e.target.closest(".offer");if(o){var h=o.querySelector("h3");e.preventDefault();open(h?h.textContent.trim():"");return;}',
-  ' var a=e.target.closest&&e.target.closest("a.btn, .hd a, header a");if(a&&/order|cart|buy|shop|checkout|deal/i.test(a.textContent)){e.preventDefault();open("");}});',
-  '})();',
-  '</scr' + 'ipt>'].join('\n');
+  '<script>(' + shopRuntime.toString() + ')();</scr' + 'ipt>'].join('\n');
 
 /* =====================================================================
    CORE: state, saving, privacy guard, reading prompts, "what changed"
