@@ -997,6 +997,10 @@ function nameFromText(text) {
 function interpret(raw, d) {
   const text = raw.replace(/\s+/g, ' ').trim(), low = text.toLowerCase();
   const seen = {}, ops = [];
+  const question = /\?\s*$/.test(text) || /^(what|why|how|where|when|who|can|could|should|would|is|are|do|does)\b/i.test(text);
+  if (question && !/\b(?:make|change|set|use|add|remove|move|center|align|replace|rename|bigger|smaller|increase|decrease|choose|pick)\b/i.test(text)) {
+    return { seen, ops, text, question: true, found: false, visualRequest: false, visualChanged: false };
+  }
   const T = d.t, oldBrand = T.brand, touch = (k) => { d.touched[k] = true; };
   let rest = text;
 
@@ -1200,7 +1204,7 @@ function interpret(raw, d) {
   Object.keys(MAXLEN).forEach((k) => {
     if (typeof T[k] === 'string' && T[k].length > MAXLEN[k]) T[k] = T[k].slice(0, MAXLEN[k] - 1).replace(/[\s,;:]+\S*$/, '').replace(/[.,;:]+$/, '') + '…';
   });
-  return { seen, ops, text, question: /\?\s*$/.test(text) || /^(what|why|how|where|when|who|can|could|should|would|is|are|do|does)\b/i.test(text), found: Object.keys(seen).length > 0 || ops.length > 0, visualRequest, visualChanged: !!visualScene };
+  return { seen, ops, text, question, found: Object.keys(seen).length > 0 || ops.length > 0, visualRequest, visualChanged: !!visualScene };
 }
 
 /* ---------- what changed ---------- */
