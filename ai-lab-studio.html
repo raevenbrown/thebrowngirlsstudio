@@ -285,9 +285,25 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
 .pv{position:fixed;inset:0;z-index:180;background:#2A2420;display:flex;flex-direction:column}
 .pvbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--cream);border-bottom:1px solid var(--line);flex:none}
 .pvhint{font-size:.7rem;color:var(--muted);margin-left:auto}
-.pvstage{flex:1;min-height:0;display:flex;justify-content:center;background:repeating-linear-gradient(45deg,#2A2420,#2A2420 12px,#251F1B 12px,#251F1B 24px)}
-.pvstage iframe{border:0;background:#fff;width:100%;height:100%;transition:width .25s}
-.pvstage.dv iframe{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 20px 60px rgba(0,0,0,.5)}
+.pvstage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3A322C,#221C18 70%)}
+.dsz{position:relative;flex:none}
+.dfr{position:absolute;left:0;top:0;transform-origin:0 0}
+.dfr .scr{position:relative;background:#141414;box-shadow:0 0 0 2px #3C3C3E,0 30px 80px rgba(0,0,0,.55)}
+.dfr iframe{display:block;border:0;background:#fff}
+.dfr.phone .scr{padding:48px 14px 18px;border-radius:56px}
+.dfr.phone iframe{border-radius:4px 4px 38px 38px}
+.dfr.phone .scr::before{content:'';position:absolute;top:12px;left:50%;width:104px;height:30px;margin-left:-52px;background:#000;border-radius:20px;z-index:2;pointer-events:none}
+.dfr.phone .scr::after{content:'';position:absolute;right:-5px;top:170px;width:4px;height:70px;border-radius:0 3px 3px 0;background:#3C3C3E}
+.dfr.tablet .scr{padding:24px;border-radius:40px}
+.dfr.tablet iframe{border-radius:12px}
+.dfr.tablet .scr::before{content:'';position:absolute;top:9px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#2C3A44}
+.dfr.laptop{padding:0 70px}
+.dfr.laptop .scr{padding:18px 16px 22px;border-radius:20px 20px 4px 4px}
+.dfr.laptop iframe{border-radius:3px}
+.dfr.laptop .scr::before{content:'';position:absolute;top:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2C3A44}
+.dfr .base{display:none}
+.dfr.laptop .base{display:block;height:20px;margin:0 -70px;border-radius:2px 2px 16px 16px;background:linear-gradient(#D9D9DE,#A6A6AD);position:relative;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.dfr.laptop .base::before{content:'';position:absolute;top:0;left:50%;width:140px;height:8px;margin-left:-70px;border-radius:0 0 10px 10px;background:#9A9AA1}
 
 /* ---------- class wheel (teacher) ---------- */
 .wheelbox{position:relative;width:min(320px,80vw);aspect-ratio:1;margin:6px auto}
@@ -432,13 +448,13 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
   <div class="pvbar">
     <button type="button" class="hbtn brass" id="pvBack">&larr; Back to Studio</button>
     <div class="seg dev" role="group" aria-label="Preview size">
-      <button type="button" data-w="100%" class="on">Desktop</button><button type="button" data-w="820px">Tablet</button><button type="button" data-w="390px">Phone</button>
+      <button type="button" data-dev="laptop" class="on">&#128187; Desktop</button><button type="button" data-dev="tablet">Tablet</button><button type="button" data-dev="phone">&#128241; Phone</button>
     </div>
     <button type="button" class="hbtn" id="pvOne">Download one-pager</button>
     <button type="button" class="hbtn" id="pvSite">Download website</button>
     <span class="pvhint hide-md">Esc to go back</span>
   </div>
-  <div class="pvstage"><iframe id="pvFrame" title="Full-screen preview of your website" sandbox="allow-scripts"></iframe></div>
+  <div class="pvstage"><div class="dsz" id="pvSz"><div class="dfr laptop" id="pvDev"><div class="scr"><iframe id="pvFrame" title="Preview of your website" sandbox="allow-scripts"></iframe></div><div class="base"></div></div></div></div>
 </div>
 
 <script>
@@ -778,6 +794,36 @@ const SHOP_ICONS = {
   'Pet shop': ['paw', 'fish', 'heart', 'leaf', 'bag', 'star', 'cookie', 'sparkle', 'gem']
 };
 const SHOP_SCENES = { 'Candy shop': ['bakery', 'beauty', 'art'], 'Bakery': ['bakery', 'botanical', 'studio'], 'Coffee shop': ['bakery', 'books', 'botanical'], 'Clothing shop': ['fashion', 'beauty', 'art'], 'Tech shop': ['tech', 'music', 'studio'], 'After-school club': ['books', 'art', 'tech', 'music'], 'Craft shop': ['art', 'beauty', 'studio'], 'Pet shop': ['pets', 'botanical', 'studio'] };
+/* background patterns: subtle, tinted with her accent, behind the page only (cards stay solid so words stay readable) */
+const PATTERNS = {
+  sprinkles: { n: 'Sprinkles', w: 64, svg: (c, c2) => `<g stroke-linecap="round" stroke-width="3.2" fill="none"><path d="M8 10l7 3" stroke="${c}"/><path d="M40 6l3 7" stroke="${c2}"/><path d="M26 30l-6 4" stroke="${c2}"/><path d="M52 34l7-2" stroke="${c}"/><path d="M12 48l2 7" stroke="${c}"/><path d="M36 52l6 3" stroke="${c2}"/></g>` },
+  dots: { n: 'Polka dots', w: 40, svg: (c) => `<g fill="${c}"><circle cx="10" cy="10" r="3.4"/><circle cx="30" cy="30" r="3.4"/></g>` },
+  paws: { n: 'Paw prints', w: 84, svg: (c) => { const paw = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})" fill="${c}"><ellipse cx="0" cy="4" rx="6" ry="5"/><circle cx="-6.5" cy="-4" r="2.4"/><circle cx="-2.2" cy="-7.5" r="2.4"/><circle cx="2.2" cy="-7.5" r="2.4"/><circle cx="6.5" cy="-4" r="2.4"/></g>`; return paw(20, 22, -18) + paw(62, 62, 16); } },
+  zebra: { n: 'Soft zebra', w: 90, svg: (c) => `<g fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"><path d="M-4 18c18-8 26 10 44 2s28-10 54 0"/><path d="M8 48c14-6 22 6 38 0"/><path d="M52 44c10-4 20 4 42-2"/><path d="M-4 76c20-10 30 8 50 0s26-8 48 2"/></g>` },
+  waves: { n: 'Waves', w: 80, svg: (c) => `<g fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"><path d="M0 20c10-8 20-8 30 0s20 8 30 0 20-8 20 0"/><path d="M0 60c10-8 20-8 30 0s20 8 30 0 20-8 20 0"/></g>` },
+  stars: { n: 'Sparkles', w: 72, svg: (c, c2) => { const st = (x, y, r, f) => `<path transform="translate(${x} ${y})" fill="${f}" d="M0 ${-r}Q${r * 0.18} ${-r * 0.18} ${r} 0Q${r * 0.18} ${r * 0.18} 0 ${r}Q${-r * 0.18} ${r * 0.18} ${-r} 0Q${-r * 0.18} ${-r * 0.18} 0 ${-r}Z"/>`; return st(16, 18, 7, c) + st(54, 50, 5, c2) + st(50, 14, 3, c) + st(18, 58, 3.5, c2); } },
+  hearts: { n: 'Hearts', w: 72, svg: (c) => { const h = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" fill="${c}" d="M0 3C-6-3-12 1-8 6L0 13 8 6C12 1 6-3 0 3Z"/>`; return h(18, 16, 0.85) + h(54, 52, 0.85); } },
+  stripes: { n: 'Notebook lines', w: 32, svg: (c) => `<path d="M0 30.5H32" stroke="${c}" stroke-width="1.6"/>` },
+  circuit: { n: 'Circuits', w: 80, svg: (c) => `<g fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M0 20h24l10 10h20M54 30v24h26M14 80V60l12-12M66 0v14"/></g><g fill="${c}"><circle cx="54" cy="30" r="3"/><circle cx="26" cy="48" r="3"/><circle cx="66" cy="14" r="3"/></g>` },
+};
+const SHOP_PATTERN = { 'Candy shop': 'sprinkles', 'Bakery': 'dots', 'Coffee shop': 'waves', 'Clothing shop': 'zebra', 'Tech shop': 'circuit', 'After-school club': 'stripes', 'Craft shop': 'stars', 'Pet shop': 'paws' };
+const SHOP_PATTERNS = { 'Candy shop': ['sprinkles', 'dots', 'hearts', 'stars'], 'Bakery': ['dots', 'sprinkles', 'hearts', 'stripes'], 'Coffee shop': ['waves', 'dots', 'stripes', 'stars'], 'Clothing shop': ['zebra', 'dots', 'stars', 'stripes'], 'Tech shop': ['circuit', 'dots', 'waves', 'stripes'], 'After-school club': ['stripes', 'stars', 'dots', 'hearts'], 'Craft shop': ['stars', 'sprinkles', 'hearts', 'dots'], 'Pet shop': ['paws', 'dots', 'hearts', 'waves'] };
+/* st.pat: undefined/'auto' = the shop's pattern, 'none' = off, or a PATTERNS key */
+function patKey(st) {
+  if (st.pat === 'none') return '';
+  if (PATTERNS[st.pat]) return st.pat;
+  return SHOP_PATTERN[st.industry] || '';
+}
+function patCSS(st) {
+  const k = patKey(st); if (!k) return '';
+  const P = PATTERNS[k], d = derive(st);
+  /* keep body text readable: lower the strength until her text color still passes 4.5 on the darkest spot */
+  let a = d.dark ? 0.14 : 0.16;
+  while (a > 0.05 && contrast(d.ink, mix(d.surface, d.accent, a)) < 4.5) a -= 0.02;
+  const c = mix(d.surface, d.accent, a), c2 = mix(d.surface, d.ink, a * 0.6);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${P.w}" height="${P.w}" viewBox="0 0 ${P.w} ${P.w}">${P.svg(c, c2)}</svg>`;
+  return `.site{background-image:url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}");background-size:${P.w}px ${P.w}px}`;
+}
 const ICON_WORDS = [
   [/tea|coffee|cup|drink|lemonade|boba|smoothie|juice|cocoa/, 'cup'], [/plant|leaf|herb|garden|flower|candle|soap/, 'leaf'],
   [/cookie/, 'cookie'], [/croissant/, 'croissant'], [/slice|cheesecake/, 'slice'], [/strudel|pop-?tart|toaster|turnover|danish/, 'pastry'], [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/gummy|gummies|bear/, 'gummy'], [/candy|candies|sweets|taffy|chocolate/, 'candy'],
@@ -966,7 +1012,7 @@ function siteMarkup(st, edit) {
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
-<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit && [4, 5, 6].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="margin:14px auto 0;display:block;padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.75">+ Add a product</button>' : ''}</section>
+<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product</button>' : '') + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
 <footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
@@ -983,7 +1029,7 @@ function buildExport(st, opt) {
   opt = opt || {};
   const fonts = [st.headF, st.bodyF], d = derive(st);
   const desc = String(st.t.sub || '').slice(0, 160);
-  const css = siteVars(st) + SITE_CSS + sizesCSS(st) + (opt.one ? ONEPAGER_CSS : PAGE_CSS) + posCSS(st, opt.artW, opt.one) + `:root{--page-bg:${mix(d.surface, d.ink, 0.07)}}`;
+  const css = siteVars(st) + SITE_CSS + patCSS(st) + sizesCSS(st) + (opt.one ? ONEPAGER_CSS : PAGE_CSS) + posCSS(st, opt.artW, opt.one) + `:root{--page-bg:${mix(d.surface, d.ink, 0.07)}}`;
   const credit = opt.one ? `<p class="credit">Built by a student in The AI Lab · The Brown Girls Creative Studio</p>` : '';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1160,7 +1206,7 @@ function scanSite() {
 /* ---------- small helpers for reading prompts ---------- */
 const titleCase = (s) => s.replace(/\b([a-z])([a-z']*)/g, (m, a, b) => (/^(and|of|the|a|an|to|in|on|for)$/.test(m) ? m : a.toUpperCase() + b));
 const sentence = (s) => { s = s.trim().replace(/\s+/g, ' '); return s ? s[0].toUpperCase() + s.slice(1) : s; };
-const NOT_AUD = /^(the |my |our |a |an )?(headline|title|heading|text|button|buttons|font|fonts|color|colors|colour|size|name|brand|page|site|website|whole|everything|it|them|now|today|me|body|paragraph|hero|top)\b/i;
+const NOT_AUD = /^(the |my |our |a |an )?(headline|title|heading|text|button|buttons|font|fonts|color|colors|colour|size|name|brand|page|site|website|whole|everything|it|them|now|today|me|body|paragraph|hero|top|background|pattern|backdrop)\b/i;
 const FONT_NAMES = FONTS.map((f) => f.n);
 
 function setPalette(d, p, soft) {
@@ -1226,7 +1272,7 @@ function interpret(raw, d) {
   const nm = nameFromText(rest);
   if (nm) {
     T.brand = /[A-Z]/.test(nm) && /[a-z]/.test(nm) ? nm : titleCase(nm.toLowerCase()); touch('brand'); seen.name = 1; ops.push('brand');
-  } else if (!Object.keys(seen).length && text.split(' ').length <= 4 && /^[A-Z0-9]/.test(text) && !/\b(use|make|add|sell|set|put|change|center|bigger|smaller|font|color|please)\b/i.test(text) && /^[A-Za-z0-9&'’.\- ]+$/.test(text)) {
+  } else if (!Object.keys(seen).length && text.split(' ').length <= 4 && /^[A-Z0-9]/.test(text) && !/\b(use|make|add|sell|set|put|change|center|bigger|smaller|font|color|please|pattern|patterns|background|backdrop)\b/i.test(text) && /^[A-Za-z0-9&'’.\- ]+$/.test(text)) {
     T.brand = text.replace(/[.!?]+$/, ''); touch('brand'); seen.name = 1; ops.push('brand');
   }
 
@@ -1258,6 +1304,15 @@ function interpret(raw, d) {
     d.audience = aud; seen.aud = aud; ops.push('aud');
   }
 
+  /* background pattern: "Add a sprinkles pattern", "Use paw prints on the background", "No pattern" */
+  if (/\b(?:patterns?|backgrounds?|backdrop|wallpaper|prints?)\b/.test(low)) {
+    const PW = [[/sprinkle/, 'sprinkles'], [/polka|\bdots?\b|dotted|spots?\b/, 'dots'], [/paw/, 'paws'], [/zebra|animal print|tiger|leopard|cheetah/, 'zebra'], [/wave|wavy|ocean|water/, 'waves'], [/star|sparkl|glitter/, 'stars'], [/heart/, 'hearts'], [/stripe|lines|notebook|lined/, 'stripes'], [/circuit|tech|robot|computer/, 'circuit']];
+    const off = /\b(?:no|remove|delete|without|plain|clear|turn off|take (?:off|away)|get rid of|stop)\b[^.]{0,24}\b(?:patterns?|prints?)\b|\bpatterns?\b[^.]{0,12}\b(?:off|away|gone)\b|\bplain (?:background|page|white|color)\b/.test(low);
+    const hit = PW.find(([re]) => re.test(low));
+    if (off) { d.pat = 'none'; seen.detail = 1; ops.push('pat'); touch('pat'); }
+    else if (hit && /\b(?:patterns?|backgrounds?|backdrop|wallpaper|prints?|all over)\b/.test(low)) { d.pat = hit[1]; seen.detail = 1; ops.push('pat'); touch('pat'); }
+    else if (/\b(?:add|use|put|give|want|make)\b[^.]{0,20}\bpatterns?\b/.test(low)) { const opts = SHOP_PATTERNS[d.industry] || ['dots', 'stars', 'waves']; const cur = patKey(d); d.pat = opts.find((x) => x !== cur) || opts[0]; seen.detail = 1; ops.push('pat'); touch('pat'); }
+  }
   /* big product pictures: "Make my product pictures big" (or treat/item/menu pictures); "small" turns them back */
   const PIC = '(?:pictures?|pics?|icons?|images?)', OWN = '(?:product|treat|offer|item|menu|card)s?';
   const bigPicOn = new RegExp('\\b' + OWN + '\\b[^.]{0,30}\\b' + PIC + '\\b[^.]{0,20}\\b(?:big|bigger|large|larger|huge)\\b|\\b(?:big|bigger|large|larger|huge)\\b[^.]{0,12}\\b' + OWN + '\\s+' + PIC + '\\b').test(low);
@@ -1265,7 +1320,7 @@ function interpret(raw, d) {
   if (bigPicOn || bigPicOff) { d.bigPics = bigPicOn; seen.detail = 1; ops.push('bigPics'); touch('bigPics'); }
   /* more treats: "Add cookies, toaster strudels and croissants" fills a second row (up to 3 more) */
   const addM = (bigPicOn || bigPicOff) ? null : rest.match(/\badd\s+(?:more\s+)?(?:(?:treats|products|items|things|offerings)\s*(?::|like|such as)?\s*)?([^.!?\n]+)/i);
-  if (addM && !/\b(?:picture|photo|image|icon|font|color|colour|button|headline|slogan|title|word|space|border|shadow)s?\b/i.test(addM[1])) {
+  if (addM && !/\b(?:picture|photo|image|icon|font|color|colour|button|headline|slogan|title|word|space|border|shadow|pattern|background|backdrop|wallpaper|print)s?\b/i.test(addM[1])) {
     const more = addM[1].replace(/\s+(?:to|on|at|for|under|below)\s.*$/i, '').split(/\s*,\s*|\s+and\s+/i).map((x) => x.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((x) => x.length > 1).slice(0, 3);
     if (more.length) {
       const blurbs = ['Fresh and made with care.', 'A sweet new favorite.', 'Made small batch, just for you.'];
@@ -1447,6 +1502,7 @@ function diffStates(a, b) {
   push('layout', 'Illustration', a.scene, b.scene, 0, 'art');
   if ((a.artSvg || '') !== (b.artSvg || '')) out.push({ cat: 'layout', label: 'Picture', from: a.artSvg ? 'AI drawing' : 'built-in', to: b.artSvg ? 'new AI drawing' : 'built-in', sw: 0, node: 'art' });
   push('layout', 'Alignment', a.align, b.align, 0, 'headline');
+  push('layout', 'Background pattern', (PATTERNS[patKey(a)] || { n: 'none' }).n, (PATTERNS[patKey(b)] || { n: 'none' }).n, 0, 'headline');
   push('layout', 'Product pictures', a.bigPics ? 'big' : 'small', b.bigPics ? 'big' : 'small', 0, 'o1');
   push('layout', 'Corners', a.radius, b.radius, 0, 'cta1');
   push('type', 'Heading font', a.headF, b.headF, 0, 'headline');
@@ -1556,6 +1612,7 @@ function sanitizeState(o) {
   if (RADIUS[o.radius]) d.radius = o.radius;
   d.align = o.align === 'center' ? 'center' : 'left';
   d.bigPics = !!o.bigPics;
+  if (o.pat === 'none' || PATTERNS[o.pat]) d.pat = o.pat;
   d.pal = typeof o.pal === 'string' && PAL[o.pal] ? o.pal : null;
   if (o.sizes && typeof o.sizes === 'object') Object.keys(o.sizes).forEach((id) => { if (NODES[id] && id !== 'art') { const n = parseInt(o.sizes[id], 10); if (n >= 10 && n <= 120) d.sizes[id] = n; } });
   if (o.pos && typeof o.pos === 'object') Object.keys(o.pos).forEach((id) => {
@@ -1575,7 +1632,7 @@ function studioStyle() {
     const p = state.pos[id], x = Math.round(p.x), y = Math.round(p.y);
     if (x || y) { any = true; pos += `.site [data-id="${id}"]{transform:translate(${x}px,${y}px)}`; }
   });
-  return siteVars(state) + SITE_CSS + sizesCSS(state) + (pos ? `@container (min-width:701px){${pos}}` : '');
+  return siteVars(state) + SITE_CSS + patCSS(state) + sizesCSS(state) + (pos ? `@container (min-width:701px){${pos}}` : '');
 }
 function syncStyle() {
   if (!styleEl) { styleEl = document.createElement('style'); styleEl.id = 'siteStyle'; document.head.appendChild(styleEl); }
@@ -2001,7 +2058,7 @@ function pgAdvance(dir) {
     if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow();
     if (dir > 0 && meta.pgStep >= n && !meta.pgFinished) {
       meta.pgFinished = true;
-      addMsg('sd', '<p><b>You did all ' + n + ' steps! 🎉</b> Now make it yours: tap the big picture or a product icon to pick a new one, double-click words or prices to change them, and try new colors. Tap <b>Preview site</b> at the top to try your buttons and shop your site like a customer.</p>');
+      addMsg('sd', '<p><b>You did all ' + n + ' steps! 🎉</b> Now make it yours: tap the big picture or a product icon to pick a new one, double-click words or prices to change them, and try new colors or a new <b>Background</b> pattern (button under your products). Tap <b>Preview site</b> at the top to try your buttons and shop your site like a customer.</p>');
       feed.appendChild(pgEl); meta.pgAt = meta.log.length;
     }
     save(); scrollFeed();
@@ -2558,6 +2615,8 @@ siteEl.addEventListener('click', (e) => {
     toast('Added! Double-click the words to change them. Tap the icon to pick a new one.');
     return;
   }
+  const patb = e.target.closest && e.target.closest('[data-pat]');
+  if (patb) { e.preventDefault(); openPatPicker(); return; }
   const ico = e.target.closest && e.target.closest('[data-ico]');
   if (ico) { e.preventDefault(); openIconPicker(+ico.dataset.ico); return; }
   const link = e.target.closest && e.target.closest('a[href^="#"]');
@@ -2753,6 +2812,20 @@ function openArtPicker() {
   const cards = choices.map((scene) => `<button type="button" class="pcard" data-act="artScene" data-scene="${scene}" aria-label="Choose ${esc(SCENE_LABELS[scene] || scene)} illustration" style="display:flex;flex-direction:column;gap:7px;cursor:pointer"><span style="display:block;width:100%">${artSVG(scene, derive(state))}</span><b>${esc(SCENE_LABELS[scene] || scene)}</b>${scene === state.scene ? '<small>Current illustration</small>' : ''}</button>`).join('');
   openModal('Choose an illustration', `<p>These are original Studio illustrations${current}. Tap one to change the picture. You can also describe a picture change in Vibe Chat.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${cards}</div>`, { wide: true });
 }
+function openPatPicker() {
+  const best = SHOP_PATTERNS[state.industry] || [], cur = patKey(state) || 'none';
+  const order = best.concat(Object.keys(PATTERNS)).filter((x, i, a) => a.indexOf(x) === i);
+  const card = (k) => {
+    const tmp = Object.assign(clone(state), { pat: k }), css = k === 'none' ? '' : patCSS(tmp).replace(/^\.site\{|\}$/g, '');
+    return `<button type="button" class="pcard" data-act="pickPat" data-pat="${k}" aria-label="${k === 'none' ? 'No pattern' : esc(PATTERNS[k].n)}" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;${cur === k ? 'outline:3px solid #E8368F' : ''}"><span style="display:block;width:100%;height:64px;border-radius:10px;border:1px solid #DFD5C7;background-color:${state.surface};${css}"></span><b>${k === 'none' ? 'Plain (off)' : esc(PATTERNS[k].n)}</b></button>`;
+  };
+  openModal('Background pattern', `<p>Pick a pattern for the back of your page. Your cards stay solid so words are easy to read.${best.length ? ' The first ones match your ' + esc(state.industry.toLowerCase()) + '.' : ''}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">${order.map(card).join('')}${card('none')}</div>`, { wide: true });
+}
+ACT.pickPat = (el) => {
+  const k = el.dataset.pat; if (k !== 'none' && !PATTERNS[k]) return;
+  closeModal(); commit('change pattern', (st) => { st.pat = k; st.touched.pat = true; }, { flash: [] });
+  toast(k === 'none' ? 'Pattern off' : PATTERNS[k].n + ' pattern');
+};
 function openIconPicker(n) {
   if (!(n >= 0 && n < 6)) return;
   const best = SHOP_ICONS[state.industry] || [], all = Object.keys(ICONS);
@@ -2835,18 +2908,31 @@ $('bExport').addEventListener('click', (e) => {
 <button type="button" class="mi" data-act="copyPage">Copy page code<small>Paste it into any HTML file or editor.</small></button>`);
 });
 
-function setDevice(w) {
-  const f = $('pvFrame');
-  f.style.width = w; f.style.maxWidth = '100%';
-  $('pv').querySelector('.pvstage').classList.toggle('dv', w !== '100%');
-  document.querySelectorAll('#pv .dev button').forEach((b) => b.classList.toggle('on', b.dataset.w === w));
+/* preview inside a drawn device: the site gets the real screen width (so phone = phone layout), then the whole device is scaled to fit */
+const DEVICES = { phone: { w: 390, h: 800, pad: [48, 14, 18, 14] }, tablet: { w: 820, h: 1180, pad: [24, 24, 24, 24] }, laptop: { w: 1280, h: 800, pad: [18, 16, 22, 16], side: 70, base: 20 } };
+let pvDev = 'laptop';
+function fitDevice() {
+  const D = DEVICES[pvDev], st = $('pv').querySelector('.pvstage');
+  const ow = D.w + D.pad[1] + D.pad[3] + 2 * (D.side || 0), oh = D.h + D.pad[0] + D.pad[2] + (D.base || 0);
+  const s = Math.min(1, (st.clientWidth - 32) / ow, (st.clientHeight - 32) / oh);
+  $('pvDev').style.transform = 'scale(' + s + ')';
+  $('pvSz').style.width = Math.round(ow * s) + 'px'; $('pvSz').style.height = Math.round(oh * s) + 'px';
 }
+function setDevice(k) {
+  if (!DEVICES[k]) k = 'laptop';
+  pvDev = k; const D = DEVICES[k], f = $('pvFrame');
+  $('pvDev').className = 'dfr ' + k;
+  f.style.width = D.w + 'px'; f.style.height = D.h + 'px';
+  document.querySelectorAll('#pv .dev button').forEach((b) => b.classList.toggle('on', b.dataset.dev === k));
+  fitDevice();
+}
+window.addEventListener('resize', () => { if (!$('pv').hidden) fitDevice(); });
 function openPreview() {
   closePop(); closeModal(); $('toast').classList.remove('on');
   if (editing) endEdit(true);
   $('pvFrame').srcdoc = exportHTML(false);
   $('pv').hidden = false; document.body.style.overflow = 'hidden';
-  setDevice('100%');
+  setDevice(window.innerWidth < 700 ? 'phone' : 'laptop');
   $('pvBack').focus();
 }
 function closePreview() {
@@ -2856,7 +2942,7 @@ function closePreview() {
 }
 $('bPrev').addEventListener('click', openPreview);
 $('pvBack').addEventListener('click', closePreview);
-document.querySelectorAll('#pv .dev button').forEach((b) => b.addEventListener('click', () => setDevice(b.dataset.w)));
+document.querySelectorAll('#pv .dev button').forEach((b) => b.addEventListener('click', () => setDevice(b.dataset.dev)));
 $('pvOne').addEventListener('click', () => ACT.dlOne());
 $('pvSite').addEventListener('click', () => ACT.dlSite());
 
