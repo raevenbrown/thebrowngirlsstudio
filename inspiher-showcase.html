@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InspiHER 2026 Student Showcase | The AI Lab</title>
+<meta name="description" content="Websites built by the girls of InspiHER 2026 with Newton County Schools and The AI Lab.">
+<meta name="theme-color" content="#402E2A">
+<meta property="og:title" content="InspiHER 2026 Student Showcase | The AI Lab">
+<meta property="og:description" content="Her idea. Her brand. Her website. See what the girls of InspiHER built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#402E2A;--card:rgba(64,46,42,0.86);--gold:#E18498;--gold-light:#FFD7DB;--text:#F5EADC;--muted:#F5EADCCC;--border:rgba(225,132,152,0.25)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Public Sans',sans-serif;background:radial-gradient(circle at 10% 8%,rgba(225,132,152,0.09),transparent 32%),var(--bg);color:var(--text);line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--border)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand{font-family:'Fraunces',serif;font-weight:700;color:var(--gold-light);text-decoration:none;font-size:1.05rem}
+  nav a{color:var(--muted);text-decoration:none;font-size:.9rem;margin-left:16px}
+  nav a:hover{color:var(--gold-light)}
+  .hero{padding:52px 0 26px}
+  .kicker{color:var(--gold);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+  h1{font-family:'Fraunces',serif;font-size:clamp(2rem,6vw,3.1rem);line-height:1.12;margin:10px 0 16px}
+  h2{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:12px}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:660px}
+  section{padding:26px 0}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:1.9rem;color:var(--gold-light);line-height:1.15}
+  .stat span{color:var(--muted);font-size:.9rem}
+  .stat.pending b{font-size:1.35rem;color:var(--gold)}
+  .note{font-size:.86rem;color:var(--muted);margin-top:10px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .filters button{font:inherit;font-size:.9rem;background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:7px 14px;cursor:pointer}
+  .filters button.on{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:700}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .site{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
+  .site:hover,.site:focus-visible{border-color:var(--gold);outline:none}
+  .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#fff}
+  .thumb iframe{position:absolute;top:0;left:0;width:400%;height:400%;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none}
+  .meta{padding:12px 14px}
+  .meta h3{font-size:1rem;color:var(--gold-light);line-height:1.3}
+  .meta p{font-size:.86rem;color:var(--muted)}
+  .empty{background:var(--card);border:1px dashed var(--border);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+  .btn{display:inline-block;background:var(--gold);color:var(--bg);font-weight:700;text-decoration:none;padding:13px 22px;border-radius:10px;margin:14px 12px 0 0}
+  .btn.alt{background:transparent;color:var(--gold-light);border:1px solid var(--gold)}
+  .modal{position:fixed;inset:0;background:rgba(20,12,10,.97);display:none;flex-direction:column;z-index:50;padding:14px}
+  .modal.open{display:flex}
+  .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 4px 10px;color:var(--text)}
+  .bar b{font-family:'Fraunces',serif;font-size:1.1rem}
+  .bar button{font:inherit;background:var(--gold);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+  .modal iframe{flex:1;width:100%;border:0;border-radius:10px;background:#fff}
+  footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.88rem;margin-top:20px}
+  footer a{color:var(--gold-light)}
+</style>
+<link rel="stylesheet" href="brand.css?v=2">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html">The Brown Girls Creative Studio</a>
+  <nav><a href="showcase.html">All schools</a><a href="season2.html">For families</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">InspiHER 2026 &middot; Newton County Schools</p>
+    <h1>Her idea. Her brand. Her website.</h1>
+    <p class="lead">At InspiHER, girls in grades 5 through 12 each invented a business, wrote the prompts, and built a website for it with The AI Lab. Here is what they made.</p>
+  </section>
+
+  <section aria-labelledby="score-h">
+    <h2 id="score-h">Event scorecard</h2>
+    <div class="stats" id="stats"></div>
+    <p class="note" id="scoreNote"></p>
+  </section>
+
+  <section aria-labelledby="gal-h">
+    <h2 id="gal-h">Student websites</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by grade"></div>
+    <div id="gallery" class="gallery" aria-live="polite"></div>
+    <p class="note">Only websites approved by Mrs. Brown are shown, with first names only. Looking for your daughter's site? Use the site code on her card: <a style="color:var(--gold-light)" href="season2.html#her-site">see what she built</a>.</p>
+  </section>
+
+  <section>
+    <h2>The next class</h2>
+    <p class="lead">Want her to keep building? Join the waitlist. It is free, and no payment is taken.</p>
+    <a class="btn" href="https://forms.gle/EsHCzdzKTUwTjp7g8" target="_blank" rel="noopener">Join the waitlist</a>
+    <a class="btn alt" href="showcase.html">See every school</a>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="bar"><b id="mTitle"></b><button type="button" id="mClose">Close</button></div>
+  <iframe id="mFrame" title="Student website" sandbox="allow-scripts allow-popups"></iframe>
+</div>
+
+<footer><div class="wrap">
+  Mrs. Brown, Founder &middot; <a href="index.html">The Brown Girls Creative Studio</a> | <a href="labs.html">The AI Lab</a> &middot; <a href="showcase.html">Student showcase</a>
+</div></footer>
+
+<script>
+/* ===== Edit here after the event =====
+   Keep published:false until all four sessions are done.
+   On Dec 3 set published:true and fill in the numbers. */
+var SCORE = {
+  published: false,
+  students: '',        // e.g. '78'
+  satisfaction: '',    // e.g. '96%'
+  comeBack: '',        // e.g. '88% want to come back'
+  pendingText: 'Final scores are posted after all four sessions finish on December 3, 2026.'
+};
+var EVENT = 'inspiher-2026';
+var SB_URL = 'https://qlgnstoesdzmkcmyaqyw.supabase.co';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsZ25zdG9lc2R6bWtjbXlhcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczNjg2NDgsImV4cCI6MjEwMjk0NDY0OH0.7p3zQALq-208_CLcHEsHAEePx0QoA4AN8BxCrzJ9CuQ';
+
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function renderStats() {
+  var box = document.getElementById('stats');
+  var items = [['4', 'one-hour sessions'], ['5–12', 'grades, all girls'], ['Dec 2–3', '2026']];
+  if (SCORE.published) {
+    if (SCORE.students) items.push([SCORE.students, 'students built a site']);
+    if (SCORE.satisfaction) items.push([SCORE.satisfaction, 'liked the class']);
+    if (SCORE.comeBack) items.push([SCORE.comeBack, '']);
+  }
+  items.forEach(function (it) { var s = el('div', 'stat'); s.appendChild(el('b', null, it[0])); if (it[1]) s.appendChild(el('span', null, it[1])); box.appendChild(s); });
+  if (!SCORE.published) {
+    var p = el('div', 'stat pending'); p.appendChild(el('b', null, 'Overall score: pending')); p.appendChild(el('span', null, 'Results after the last session')); box.appendChild(p);
+    document.getElementById('scoreNote').textContent = SCORE.pendingText;
+  }
+}
+
+var ROWS = [], GRADE = 'all';
+var GRADES = [['all', 'All'], ['5th Grade', '5th grade'], ['6–8', 'Grades 6–8'], ['9–12', 'Grades 9–12']];
+
+function renderFilters() {
+  var box = document.getElementById('filters'); box.innerHTML = '';
+  GRADES.forEach(function (g) {
+    var b = el('button', g[0] === GRADE ? 'on' : '', g[1]); b.type = 'button';
+    b.setAttribute('aria-pressed', g[0] === GRADE ? 'true' : 'false');
+    b.onclick = function () { GRADE = g[0]; renderFilters(); renderGallery(); };
+    box.appendChild(b);
+  });
+}
+
+function gradeLabel(g) { var m = GRADES.filter(function (x) { return x[0] === g; })[0]; return m ? m[1] : (g || ''); }
+
+function renderGallery(msg) {
+  var box = document.getElementById('gallery'); box.innerHTML = '';
+  if (msg) { box.appendChild(el('div', 'empty', msg)); return; }
+  var rows = ROWS.filter(function (r) { return GRADE === 'all' || r.grade === GRADE; });
+  if (!rows.length) { box.appendChild(el('div', 'empty', ROWS.length ? 'No approved websites for this grade yet. Check back soon.' : 'Websites appear here as Mrs. Brown approves them after each session. Check back soon.')); return; }
+  rows.forEach(function (r) {
+    var card = el('button', 'site'); card.type = 'button';
+    var t = el('div', 'thumb'); var f = document.createElement('iframe');
+    f.setAttribute('sandbox', 'allow-scripts'); f.setAttribute('loading', 'lazy'); f.setAttribute('tabindex', '-1'); f.setAttribute('aria-hidden', 'true');
+    f.srcdoc = r.page_html; t.appendChild(f); card.appendChild(t);
+    var m = el('div', 'meta'); m.appendChild(el('h3', null, r.title || 'Untitled business'));
+    m.appendChild(el('p', null, (r.first_name || 'Student') + ' · ' + gradeLabel(r.grade))); card.appendChild(m);
+    card.setAttribute('aria-label', 'Open ' + (r.title || 'website') + ' by ' + (r.first_name || 'a student'));
+    card.onclick = function () { openSite(r); };
+    box.appendChild(card);
+  });
+}
+
+function openSite(r) {
+  document.getElementById('mTitle').textContent = (r.title || 'Untitled business') + ' · ' + (r.first_name || 'Student');
+  document.getElementById('mFrame').srcdoc = r.page_html;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('mClose').focus();
+}
+function closeSite() { document.getElementById('modal').classList.remove('open'); document.getElementById('mFrame').srcdoc = ''; }
+document.getElementById('mClose').onclick = closeSite;
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSite(); });
+
+async function load() {
+  renderGallery('Loading websites…');
+  try {
+    var res = await fetch(SB_URL + '/rest/v1/rpc/get_class_showcase', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_event: EVENT }) });
+    if (!res.ok) throw new Error(res.status);
+    ROWS = await res.json(); renderGallery();
+  } catch (e) { renderGallery('The showcase could not load right now. Please refresh in a minute.'); }
+}
+
+renderStats(); renderFilters(); load();
+</script>
+<script src="tracker.js" defer></script>
+</body>
+</html>
