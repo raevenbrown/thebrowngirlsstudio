@@ -644,9 +644,9 @@
   var SITE = 'https://raevenbrown.github.io/thebrowngirlsstudio/';
   var GM = 'https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com';
   var LINK_GROUPS = [
-    { id: 'site', t: 'Main website: The Brown Girls Creative Studio', s: 'The studio site and this app.' },
-    { id: 'lab', t: 'The AI Lab', s: 'The program pages, the student pages, the showcase and the waitlist forms. Event materials (slides, guides, quiz results) live in Classes & Events.' },
-    { id: 'google', t: 'Email, calendar and Drive', s: 'All under creativemetrixbgcs@gmail.com.' },
+    { id: 'site', t: 'Main website: The Brown Girls Creative Studio', s: 'The studio site and this app.', open: SITE + 'index.html' },
+    { id: 'lab', t: 'The AI Lab', s: 'The program pages, the student pages, the showcase and the waitlist forms. Event materials (slides, guides, quiz results) live in Classes & Events.', open: SITE + 'labs.html' },
+    { id: 'google', t: 'Email, calendar and Drive', s: 'All under creativemetrixbgcs@gmail.com.', open: GM + '#inbox' },
     { id: 'demo', t: 'Studio demos', s: 'Live demos linked from your Lab Projects page.' },
     { id: 'back', t: 'Behind the scenes', s: 'The code, the cloud sync, the database and the Live AI setup. You rarely need these. GitHub, Supabase and Claude Console ask you to sign in first.' }
   ];
@@ -727,19 +727,17 @@
       (mine ? '<button class="hx-btn" onclick="hxLinkDel(' + l.id + ')" aria-label="Remove ' + E(l.n) + '">Remove</button>' : '') + '</div></div>';
   }
   function linksBody() {
-    var top = LINKS.filter(function (l) { return l.top; });
-    var quick = '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px">' + top.map(function (l) { return '<a class="hx-btn pri" href="' + E(l.u) + '" target="_blank" rel="noopener">' + E(l.n.replace(' (this app)', '')) + '</a>'; }).join('') + '</div>';
     var evBox = '<div class="hx-lkg" style="margin-top:10px;border:1px solid rgba(225,132,152,0.45);border-radius:16px;padding:14px 16px"><div class="hx-k" style="margin:0">Classes &amp; Events</div><p class="hx-mu" style="margin:4px 0 10px">Every event in one place: Newton County STEAM Academy Career Day, InspiHER and the next one. Each has its slides, pages, videos, quiz results and notes.</p><button class="hx-btn pri" onclick="switchMainView(\'events\')">Open Classes &amp; Events</button></div>';
     var groups = LINK_GROUPS.map(function (g, gi) {
       var items = LINKS.filter(function (l) { return l.g === g.id; });
-      return '<details class="hx-lkg" style="margin-top:10px"' + (gi === 0 ? ' open' : '') + '><summary><div class="hx-k" style="margin:0">' + E(g.t) + ' &middot; ' + items.length + '</div></summary><p class="hx-mu" style="margin:6px 0 4px">' + E(g.s) + '</p>' + items.map(function (l) { return linkRow(l); }).join('') + '</details>';
+      return '<details class="hx-lkg" style="margin-top:10px"' + (gi === 0 ? ' open' : '') + '><summary><div class="hx-k" style="margin:0;flex:1;min-width:0">' + E(g.t) + ' &middot; ' + items.length + '</div>' + (g.open ? '<a class="hx-btn pri" href="' + E(gacct(g.open)) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open ' + E(g.t) + '" style="flex:none">Open</a>' : '') + '</summary><p class="hx-mu" style="margin:6px 0 4px">' + E(g.s) + '</p>' + items.map(function (l) { return linkRow(l); }).join('') + '</details>';
     }).join('');
     var mine = linksCustom();
     var mineHtml = '<div class="hx-lkg" style="margin-top:14px"><div class="hx-k">Links you added &middot; ' + mine.length + '</div>' +
       (mine.length ? mine.map(function (l) { return linkRow(l, true); }).join('') : '<p class="hx-mu">Nothing yet. Add any link you use for the business below, like a Canva design, a sheet or a social page.</p>') +
       '<form onsubmit="return hxLinkAdd(event)" style="margin-top:10px;display:grid;gap:8px"><input name="n" placeholder="Name (example: Canva flyer)" maxlength="80" style="padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px"><input name="u" inputmode="url" placeholder="Link (https://...)" style="padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px"><button class="hx-btn pri" type="submit" style="justify-content:center">Save this link</button></form></div>';
     var gaps = '<div class="hx-lkg" style="margin-top:14px"><div class="hx-k">Not connected yet</div>' + LINK_GAPS.map(function (g) { return '<div class="hx-row"><div class="hx-mu" style="color:#F5EADC">' + E(g) + '</div></div>'; }).join('') + '</div>';
-    return '<input type="search" placeholder="Search your links" oninput="hxLinkFilter(this.value)" value="' + E(S.linkQ || '') + '" style="width:100%;padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px;margin-bottom:10px" aria-label="Search your links">' + quick + evBox + groups + mineHtml + gaps;
+    return '<input type="search" placeholder="Search your links" oninput="hxLinkFilter(this.value)" value="' + E(S.linkQ || '') + '" style="width:100%;padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px;margin-bottom:10px" aria-label="Search your links">' + evBox + groups + mineHtml + gaps;
   }
   function linksCard(plain) {
     return '<div class="hx-card' + (plain ? '' : ' fx-tilt hx-in') + '"><div class="hx-k">Every link for the business</div><p class="hx-mu" style="margin-bottom:6px">One place for the site, the forms, Gmail, Drive and the demos. Tap Open, or Copy to paste into an email.</p>' + linksBody() + '</div>';
