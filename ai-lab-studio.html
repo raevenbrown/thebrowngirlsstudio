@@ -84,6 +84,24 @@ a.hbtn{text-decoration:none}
 .chip.go{background:var(--brass);border-color:var(--brass);color:var(--espresso)}
 
 /* ---------- chat feed (fixed height, scrolls inside) ---------- */
+/* Prompt Guide + Word Bank live inside the chat (Nov 30, 2026) */
+.pguide{flex:0 1 auto;max-height:48%;overflow-y:auto;overscroll-behavior:contain;margin:8px 12px 0;padding:10px 12px;border-radius:14px;background:#FFF8F3;border:1px solid #F0D9CF;font-size:13.5px;line-height:1.4}
+.pguide[hidden]{display:none}
+.pguide .pg-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.pguide .pg-top b{font-size:14px;margin-right:auto}
+.pguide .pg-tab{border:1px solid #E6CFC4;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.pguide .pg-tab.on{background:#2B1E1A;color:#fff;border-color:#2B1E1A}
+.pguide .pg-pane{display:none}.pguide .pg-pane.on{display:block}
+.pguide ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pguide .st{display:flex;gap:9px;align-items:flex-start;padding:8px;border-radius:10px;background:#fff;border:1px solid #F0E2DA}
+.pguide .n{flex:none;width:24px;height:24px;border-radius:50%;background:#E8368F;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+.pguide .lab{font-weight:800}.pguide .fr{font-weight:600;margin-top:2px}.pguide .ex,.pguide .how,.pguide .tip,.pguide .bh{font-size:12.5px;opacity:.8;margin-top:2px}
+.pguide .bh{font-weight:700;opacity:1;margin-top:8px}
+.pguide h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:10px 0 4px}
+.pguide .chips,.pguide .cps{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.pguide [data-c]{border:1px solid #E6CFC4;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
+.pguide [data-c]:hover{border-color:#E8368F}
+.pguide .cp{background:#FCE4EF;border-color:#F3B6CF;font-weight:700}
 .feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
 .feed:focus-visible{outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}}
@@ -316,7 +334,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
       <button type="button" id="tStart" class="mini dk">Start</button>
       <button type="button" id="tReset" class="mini">Reset</button>
     </div>
-    <a class="hbtn brass" id="bGuide" href="inspiher-guide.html" target="_blank" rel="noopener" title="Open your Prompt Guide, word bank and colors in a new tab">&#128214; Prompt Guide</a>
+    <button type="button" class="hbtn brass" id="bGuide" aria-pressed="true" title="Show or hide your Prompt Guide in the chat">&#128214; Prompt Guide</button>
     <button type="button" class="hbtn" id="bBook">Prompt Book <span class="cnt" id="bookN">0</span></button>
     <button type="button" class="hbtn" id="bPrev"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Preview</button>
     <button type="button" class="hbtn" id="bRefresh" title="Load the newest version. Your work is saved first.">&#8635; Refresh</button>
@@ -332,6 +350,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
   <section class="chatpane" aria-label="Studio Director and Vibe Chat">
     <div class="phead"><div class="ph-l"><i></i><span>Studio Director &bull; Vibe Chat</span></div><button type="button" class="linkb" id="bAbout">How this works</button><button type="button" class="helpb" id="bHelp" title="Send a message to your teacher">&#128587; Help</button><span id="modeBadge" class="mode">Guided Lesson &bull; 5th Grade</span></div>
     <div class="gstrip" id="gstrip"></div>
+    <div class="pguide" id="pguide" aria-label="Your Prompt Guide and Word Bank"><p class="pg-load">Loading your Prompt Guide…</p></div>
     <div class="feed" id="feed" role="log" aria-live="polite" aria-label="Conversation with the Studio Director" tabindex="0"></div>
     <form class="composer" id="form" autocomplete="off">
       <div id="privErr" class="perr" role="alert" hidden></div>
@@ -1718,6 +1737,8 @@ function addMsg(kind, html, o) {
 }
 function restoreFeed() {
   feed.innerHTML = '';
+  meta.log = (meta.log || []).filter((m) => !(m && typeof m.h === 'string' && /Try these 3 sample prompts|Welcome to the Studio\. I am your Studio Director/.test(m.h)));
+  if (!meta.log.length) { renderWelcome(); return; }
   (meta.log || []).forEach((m) => { if (m && (m.k === 'me' || m.k === 'sd') && typeof m.h === 'string') { const el = document.createElement('div'); el.className = 'msg ' + m.k; el.innerHTML = m.h; feed.appendChild(el); } });
   scrollFeed();
 }
@@ -1725,10 +1746,55 @@ function restoreFeed() {
 /* ---------- lesson, samples, guided steps ---------- */
 function welcomeHTML() {
   const P = gr();
-  return `<p><b>👋 Hi! Type what you want and I'll build your website.</b> Open your <b>📖 Prompt Guide</b> (top bar) and start with step 1. Tell me what your business sells, who it's for, and the colors you love. 👇</p>
-<p class="tipl">Not sure what to say? Tap one:</p><div class="addrow">${['Use pink and purple', 'Use a bubbly font for the headline', 'Center the headline'].map((t) => `<button type="button" class="chip" data-act="go" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
-<details class="fx"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p><p class="tipl">If the label on my messages says <b>Real AI</b>, an AI model reads your words. If it says <b>practice builder</b>, I follow rules instead.</p><div class="addrow"><button type="button" class="chip" data-act="startGuided">5-minute guided practice</button></div></details>`;
+  return `<p><b>👋 Hi! Your Prompt Guide is right above.</b> Go step by step: tap a word or an example to put it in the box, change it to your idea, then press <b>Send</b>.</p>
+<details class="fx"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
 }
+/* Prompt Guide inside the chat: loads the same Prompt Guide page (steps + word bank + colors) for the student's grade. */
+let pgDoc = null, pgKey = '', pgTab = 'steps', pgLoading = false;
+function guideKey() { return (gr() && gr().key) || '5'; }
+function renderGuide(force) {
+  const box = $('pguide'); if (!box) return;
+  const key = guideKey();
+  if (!pgDoc) {
+    if (pgLoading) return; pgLoading = true;
+    fetch('inspiher-guide.html', { cache: 'no-cache' }).then((r) => r.text()).then((t) => { pgDoc = new DOMParser().parseFromString(t, 'text/html'); pgLoading = false; renderGuide(true); })
+      .catch(() => { pgLoading = false; box.innerHTML = '<p class="pg-load">Could not load the Prompt Guide. Tap Refresh.</p>'; });
+    return;
+  }
+  if (!force && key === pgKey && box.childElementCount > 1) return;
+  pgKey = key;
+  const g = pgDoc.querySelector('.grade[data-g="' + key + '"]') || pgDoc.querySelector('.grade');
+  if (!g) { box.innerHTML = '<p class="pg-load">Prompt Guide not found.</p>'; return; }
+  const tabs = [...g.querySelectorAll('.tab')].map((t) => [t.dataset.t, t.textContent.trim()]);
+  if (!tabs.some((t) => t[0] === pgTab)) pgTab = tabs.length ? tabs[0][0] : 'steps';
+  const panes = [...g.querySelectorAll('.pane')].map((pn) => {
+    const c = pn.cloneNode(true);
+    c.querySelectorAll('.cp').forEach((b) => { b.textContent = 'Use: ' + b.dataset.c; });
+    c.querySelectorAll('script,style').forEach((x) => x.remove());
+    return `<div class="pg-pane${pn.dataset.t === pgTab ? ' on' : ''}" data-pane="${esc(pn.dataset.t)}">${c.innerHTML}</div>`;
+  }).join('');
+  const pill = g.querySelector('.pill');
+  box.innerHTML = `<div class="pg-top"><b>📖 Prompt Guide${pill ? ' · ' + esc(pill.textContent.trim()) : ''}</b>${tabs.map(([t, l]) => `<button type="button" class="pg-tab${t === pgTab ? ' on' : ''}" data-pgtab="${esc(t)}">${esc(l)}</button>`).join('')}</div>${panes}`;
+}
+function pgInsert(text, full) {
+  const v = ta.value;
+  const parts = text.split(/\s*,\s*/);
+  if (full || /\.$/.test(text.trim()) || !v.trim()) ta.value = text;
+  else if (parts.length === 3 && /_{2,},\s*_{2,}\s+and\s+_{2,}/.test(v)) ta.value = v.replace(/_{2,},\s*_{2,}\s+and\s+_{2,}/, parts[0] + ', ' + parts[1] + ' and ' + parts[2]);
+  else if (/_{2,}/.test(v)) ta.value = v.replace(/_{2,}/, text);
+  else ta.value = v.replace(/\s*$/, '') + (/[,(]$/.test(v.trim()) ? ' ' : ' ') + text;
+  updateCount(); ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+}
+document.addEventListener('click', (e) => {
+  const box = $('pguide'); if (!box || !box.contains(e.target)) return;
+  const t = e.target.closest('[data-pgtab]');
+  if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
+  const c = e.target.closest('[data-c]'); if (!c) return;
+  e.preventDefault();
+  const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
+  pgInsert(c.dataset.c, c.classList.contains('cp'));
+  if (fr && c.classList.contains('cp')) toast('Now change it to your idea, then Send');
+});
 function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
   meta.log = []; feed.innerHTML = '';
@@ -1762,7 +1828,7 @@ function checkGoals() {
 /* ---------- strip + badge ---------- */
 function renderStrip() {
   const el = $('gstrip'), P = gr();
-  const gb = $('bGuide'); if (gb) gb.href = 'inspiher-guide.html?g=' + P.key;
+  renderGuide(false);
   $('modeBadge').textContent = (meta.stage === 'guided' ? 'Guided Practice' : meta.stage === 'takeover' ? 'Full Takeover' : 'Guided Lesson') + ' • ' + meta.grade;
   document.querySelectorAll('#grades button').forEach((b) => { const on = b.dataset.grade === meta.grade, lk = !!(meta.cls && meta.cls.grade && !on); b.classList.toggle('on', on); b.classList.toggle('lk', lk); b.title = lk ? 'Locked: your site is saved as ' + meta.cls.grade : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   const gs = goalState();
@@ -3242,6 +3308,8 @@ function init() {
   if (!had) state = DEFAULT_STATE();
   wireToolbar();
   setTools(!!meta.tools);
+  $('bGuide').addEventListener('click', () => { const g = $('pguide'), b = $('bGuide'); g.hidden = !g.hidden; b.setAttribute('aria-pressed', String(!g.hidden)); if (!g.hidden) { renderGuide(true); g.scrollTop = 0; } });
+  renderGuide(true);
   $('bTools').addEventListener('click', () => { setTools(!meta.tools); save(); toast(meta.tools ? 'Designer tools on: fonts, sizes, code, timer.' : 'Designer tools hidden.'); });
   setView('site');
   syncStyle(); renderSite(); layoutBoard(); syncToolbar();
