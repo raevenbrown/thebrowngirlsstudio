@@ -644,37 +644,31 @@
   var SITE = 'https://raevenbrown.github.io/thebrowngirlsstudio/';
   var GM = 'https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com';
   var LINK_GROUPS = [
-    { id: 'insp', t: 'InspiHER week (Dec 2 to 3)', s: 'Everything for the four sessions. The student page is unlisted, so keep it off the site for now.' },
-    { id: 'site', t: 'Your website and pages', s: 'These live on your site.' },
-    { id: 'forms', t: 'Google Forms and sign-ups', s: 'Where parents and schools sign up.' },
-    { id: 'google', t: 'Gmail, calendar and Drive', s: 'All under creativemetrixbgcs@gmail.com.' },
-    { id: 'back', t: 'Behind the scenes', s: 'The code, the cloud sync, the database and the Live AI setup. You rarely need these. GitHub, Supabase and Claude Console ask you to sign in first.' },
-    { id: 'demo', t: 'Lab project demos', s: 'Live demos linked from your Lab Projects page.' }
+    { id: 'site', t: 'Main website: The Brown Girls Creative Studio', s: 'The studio site and this app.' },
+    { id: 'lab', t: 'The AI Lab', s: 'The program pages, the student pages, the showcase and the waitlist forms. Event materials (slides, guides, quiz results) live in Classes & Events.' },
+    { id: 'google', t: 'Email, calendar and Drive', s: 'All under creativemetrixbgcs@gmail.com.' },
+    { id: 'demo', t: 'Studio demos', s: 'Live demos linked from your Lab Projects page.' },
+    { id: 'back', t: 'Behind the scenes', s: 'The code, the cloud sync, the database and the Live AI setup. You rarely need these. GitHub, Supabase and Claude Console ask you to sign in first.' }
   ];
   var LINKS = [
-    { g: 'insp', n: 'InspiHER class page', u: SITE + 'inspiher-class.html', w: 'The four session pages. Students enter with the code on their card. The adult view has the Live AI box for the big screen.', note: 'Unlisted. Keep it off the site and do not share it until the district says yes.', top: 1 },
-    { g: 'insp', n: 'Vibe City game (new, still in testing)', u: SITE + 'inspiher-game.html', w: 'The interactive coding game for the four sessions. The class page above stays the live one until you say to switch.', note: 'Unlisted. Class codes: spark1, spark2, spark3, spark4. Adult view: teacher26.' },
-    { g: 'insp', n: 'Student sharing agreement (draft)', u: 'https://claude.ai/artifact/4oZCZswnxzDy8UGJqKmfC7', w: 'Parent permission form, student privacy note and the questions for Newton County Schools.', note: 'A draft for the district and an attorney to review. It is not legal advice.' },
     { g: 'back', n: 'Live AI setup: Supabase secrets', u: 'https://supabase.com/dashboard/project/qlgnstoesdzmkcmyaqyw/functions/secrets', w: 'Where the AI key and the Live AI passphrase go. If the link does not open, use Edge Functions, then Secrets.', note: 'Add ANTHROPIC_API_KEY (it may already be there for the pipeline coach) and INSPIHER_PASSPHRASE.' },
     { g: 'back', n: 'Live AI setup: Supabase functions', u: 'https://supabase.com/dashboard/project/qlgnstoesdzmkcmyaqyw/functions', w: 'Shows inspiher-live and pipeline-chat, with logs if something breaks.' },
     { g: 'back', n: 'Live AI setup: Claude Console API keys', u: 'https://platform.claude.com/settings/keys', w: 'Create the AI key here. Never paste it into a chat or an email.' },
     { g: 'back', n: 'Live AI setup: Claude Console workspaces and spend limits', u: 'https://platform.claude.com/settings/workspaces', w: 'Make a workspace called InspiHER and set a small monthly spend limit on it.' },
     { g: 'site', n: 'Pipeline (this app)', u: SITE + 'pipeline.html', w: 'Your pipeline, coach and email trail.', top: 1 },
     { g: 'site', n: 'Main website', u: SITE, w: 'The Brown Girls Creative Studio home page.', top: 1 },
-    { g: 'site', n: 'The AI Lab', u: SITE + 'labs.html', w: 'Program page: classes, December cohort and waitlist buttons.', top: 1 },
-    { g: 'site', n: 'Student Studio', u: SITE + 'portal.html', w: 'Student page. Its button goes to the Spring 2027 waitlist.' },
-    { g: 'site', n: 'Free Family AI Event page', u: SITE + 'free-event.html', w: 'Event page with a parent waitlist button.' },
-    { g: 'site', n: 'Season 2 interest page', u: SITE + 'season2.html', w: 'The page the InspiHER QR opens. It points to the interest form.', note: 'Hold this one back from Newton families until the district approves it.' },
-    { g: 'site', n: 'Season 2 interest page (QR version)', u: SITE + 'season2.html?src=inspiher', w: 'Same page, tagged so you know the visit came from the QR code.' },
-    { g: 'insp', n: 'Parent card', u: SITE + 'parent-card.html', w: 'The printable card with the QR code on it.' },
-    { g: 'insp', n: 'InspiHER QR code image', u: SITE + 'inspiher-qr.png', w: 'The QR itself, for flyers, slides and the table sign.' },
-    { g: 'insp', n: 'InspiHER session plan', u: SITE + 'inspiher-plan.html', w: 'The game plan for each InspiHER session.' },
+    { g: 'lab', n: 'The AI Lab page', u: SITE + 'labs.html', w: 'Program page: classes and the waitlist button.', top: 1 },
+    { g: 'lab', n: 'After school program page', u: SITE + 'after-school.html', w: 'For schools: how it works, FAQ and Book a free class.' },
+    { g: 'lab', n: 'Student Studio', u: SITE + 'portal.html', w: 'Student page. Its button goes to the waitlist.' },
+    { g: 'lab', n: 'Free Family AI Event page', u: SITE + 'free-event.html', w: 'Event page with a parent waitlist button.' },
+    { g: 'lab', n: 'Season 2 interest page', u: SITE + 'season2.html', w: 'The page the InspiHER QR opens. It points to the interest form.', note: 'Hold this one back from Newton families until the district approves it.' },
+    { g: 'lab', n: 'Season 2 interest page (QR version)', u: SITE + 'season2.html?src=inspiher', w: 'Same page, tagged so you know the visit came from the QR code.' },
     { g: 'site', n: 'Lab projects', u: SITE + 'lab-projects.html', w: 'Applied AI labs and engines you can show to schools.' },
-    { g: 'site', n: 'Student project showcase', u: SITE + 'class-projects.html', w: 'NCSA student project showcase.' },
+    { g: 'lab', n: 'Student project showcase', u: SITE + 'class-projects.html', w: 'What Newton County STEAM Academy students built at Career Day.' },
 
-    { g: 'forms', n: 'Waitlist form (short link)', u: 'https://forms.gle/EsHCzdzKTUwTjp7g8', w: 'The link on the AI Lab page, the free event page and the Season 2 page.', top: 1 },
-    { g: 'forms', n: 'Spring 2027 waitlist form', u: 'https://docs.google.com/forms/d/e/1FAIpQLSc3iR7g3Suo_yJnBKXmLaYNYc2sHLgG4pxm6IsJuq1nZ6Rvfw/viewform', w: 'The link on the Student Studio page.' },
-    { g: 'forms', n: 'December 2026 Cohort Waitlist (edit and responses)', u: 'https://docs.google.com/forms/d/11LHu_5zcZ7uFfi06kSMV-ViG7eQqvu7iCAvoDB3apo8/edit', w: 'The only form in your Drive. Open it here to see who signed up.', note: 'I could not tell from here whether this is the same form as the short link above. Open both once and check the title.' },
+    { g: 'lab', n: 'Waitlist form (short link)', u: 'https://forms.gle/EsHCzdzKTUwTjp7g8', w: 'The link on the AI Lab page, the free event page and the Season 2 page.', top: 1 },
+    { g: 'lab', n: 'Student Studio waitlist form', u: 'https://docs.google.com/forms/d/e/1FAIpQLSc3iR7g3Suo_yJnBKXmLaYNYc2sHLgG4pxm6IsJuq1nZ6Rvfw/viewform', w: 'The link on the Student Studio page.' },
+    { g: 'lab', n: 'Cohort waitlist form (edit and see responses)', u: 'https://docs.google.com/forms/d/11LHu_5zcZ7uFfi06kSMV-ViG7eQqvu7iCAvoDB3apo8/edit', w: 'The only form in your Drive. Open it here to see who signed up.', note: 'I could not tell from here whether this is the same form as the short link above. Open both once and check the title.' },
 
     { g: 'google', n: 'Gmail inbox', u: GM + '#inbox', w: 'Replies come here.', top: 1 },
     { g: 'google', n: 'Gmail drafts', u: GM + '#drafts', w: 'The emails waiting for you to send.' },
@@ -735,6 +729,7 @@
   function linksBody() {
     var top = LINKS.filter(function (l) { return l.top; });
     var quick = '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px">' + top.map(function (l) { return '<a class="hx-btn pri" href="' + E(l.u) + '" target="_blank" rel="noopener">' + E(l.n.replace(' (this app)', '')) + '</a>'; }).join('') + '</div>';
+    var evBox = '<div class="hx-lkg" style="margin-top:10px;border:1px solid rgba(225,132,152,0.45);border-radius:16px;padding:14px 16px"><div class="hx-k" style="margin:0">Classes &amp; Events</div><p class="hx-mu" style="margin:4px 0 10px">Every event in one place: Newton County STEAM Academy Career Day, InspiHER and the next one. Each has its slides, pages, videos, quiz results and notes.</p><button class="hx-btn pri" onclick="switchMainView(\'events\')">Open Classes &amp; Events</button></div>';
     var groups = LINK_GROUPS.map(function (g, gi) {
       var items = LINKS.filter(function (l) { return l.g === g.id; });
       return '<details class="hx-lkg" style="margin-top:10px"' + (gi === 0 ? ' open' : '') + '><summary><div class="hx-k" style="margin:0">' + E(g.t) + ' &middot; ' + items.length + '</div></summary><p class="hx-mu" style="margin:6px 0 4px">' + E(g.s) + '</p>' + items.map(function (l) { return linkRow(l); }).join('') + '</details>';
@@ -744,7 +739,7 @@
       (mine.length ? mine.map(function (l) { return linkRow(l, true); }).join('') : '<p class="hx-mu">Nothing yet. Add any link you use for the business below, like a Canva design, a sheet or a social page.</p>') +
       '<form onsubmit="return hxLinkAdd(event)" style="margin-top:10px;display:grid;gap:8px"><input name="n" placeholder="Name (example: Canva flyer)" maxlength="80" style="padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px"><input name="u" inputmode="url" placeholder="Link (https://...)" style="padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px"><button class="hx-btn pri" type="submit" style="justify-content:center">Save this link</button></form></div>';
     var gaps = '<div class="hx-lkg" style="margin-top:14px"><div class="hx-k">Not connected yet</div>' + LINK_GAPS.map(function (g) { return '<div class="hx-row"><div class="hx-mu" style="color:#F5EADC">' + E(g) + '</div></div>'; }).join('') + '</div>';
-    return '<input type="search" placeholder="Search your links" oninput="hxLinkFilter(this.value)" value="' + E(S.linkQ || '') + '" style="width:100%;padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px;margin-bottom:10px" aria-label="Search your links">' + quick + groups + mineHtml + gaps;
+    return '<input type="search" placeholder="Search your links" oninput="hxLinkFilter(this.value)" value="' + E(S.linkQ || '') + '" style="width:100%;padding:11px 12px;border-radius:12px;background:rgba(64,46,42,0.28);border:1px solid rgba(255,215,219,0.3);color:#F5EADC;font-size:16px;margin-bottom:10px" aria-label="Search your links">' + quick + evBox + groups + mineHtml + gaps;
   }
   function linksCard(plain) {
     return '<div class="hx-card' + (plain ? '' : ' fx-tilt hx-in') + '"><div class="hx-k">Every link for the business</div><p class="hx-mu" style="margin-bottom:6px">One place for the site, the forms, Gmail, Drive and the demos. Tap Open, or Copy to paste into an email.</p>' + linksBody() + '</div>';

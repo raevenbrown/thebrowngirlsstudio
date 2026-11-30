@@ -66,6 +66,7 @@ document.documentElement.classList.add('is-authenticated');
 </script>
 <style>
 .is-authenticated #passwordModal { display: none !important; }
+#hxStats, #outreachSummaryCard, #hxFunnelWrap { display: none !important; } /* home ends at the Version line (Nov 29, 2026) */
 h1, h2, h3 { font-family: Fraunces, Georgia, serif; }
 .is-authenticated #mainDashboard { display: flex !important; }
 @media (min-width: 1024px) { #sidebarNav.sidebar-collapsed { display: none; } }
@@ -222,7 +223,7 @@ Meeting Outline
 <i data-lucide="receipt" class="w-4 h-4 mr-3 text-amber-400"></i> Expenses
 </a>
 
-<a href="#view=feedback" onclick="switchMainView('feedback')" id="nav-feedback" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
+<a href="#view=feedback" onclick="switchMainView('feedback')" id="nav-feedback" style="display:none" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="message-square" class="w-4 h-4 mr-3 text-emerald-400"></i> Feedback
 </a>
 <a href="#view=ailab" onclick="switchMainView('ailab')" id="nav-ailab" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
@@ -232,9 +233,9 @@ Meeting Outline
 <i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
 </a>
 <a href="#view=links" onclick="switchMainView('links')" id="nav-links" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="link" class="w-4 h-4 mr-3 text-amber-300"></i> Links
+<i data-lucide="link" class="w-4 h-4 mr-3 text-amber-300"></i> Links &amp; Files
 </a>
-<a href="#view=files" onclick="switchMainView('files')" id="nav-files" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
+<a href="#view=files" onclick="switchMainView('files')" id="nav-files" style="display:none" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="folder" class="w-4 h-4 mr-3 text-amber-300"></i> Files
 </a>
 <a href="#view=clipping" onclick="switchMainView('clipping')" id="nav-clipping" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
@@ -569,8 +570,8 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <p class="text-[11px] text-slate-500">Expenses are saved in this browser and included in your backup file. They do not sync between devices yet, so use one device to enter them or download the CSV.</p>
 </div>
 </div>
-<div id="mainView-links" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="linksPage"></div></div>
-<div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="filesPage"></div></div>
+<div id="mainView-links" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="linksPage"></div><div id="filesPage"></div></div>
+<div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"></div>
 <div id="mainView-clipping" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="clipPage"></div></div>
 <div id="mainView-events" class="p-4 sm:p-8 space-y-4 max-w-5xl mx-auto w-full hidden">
 <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Classes &amp; Events</h2>
@@ -1870,8 +1871,8 @@ function evSeedInspiher() {
   return { id: 'ev-inspiher-2026', name: 'InspiHER AI Lab', org: 'InspiHER', dates: ['2026-12-02', '2026-12-03'],
     sessions: '5th grade x2, Grades 6-8, Grades 9-12', contactQuery: 'inspiher|jen', notes: 'Molly runs the room; Jen is the contact. Courtney captures photos/video.', _u: t,
     deliverables: [
-      d('Class deck v2 (7 slides)', 'https://claude.ai/artifact/4jz4HhCv453mjKWc1DkAoB', 'Slides'),
-      d('Spin the Wheel (share slide)', 'https://claude.ai/artifact/VS71uAeQfRYcJpTL99L3fm', 'Slides', 'Manual count. Switch to AI Lab Sites > Spin the wheel once it ships.'),
+      d('Class deck v3 (10 slides + speaker scripts)', 'https://claude.ai/artifact/BMhf9L2eq9Df32be9xzzMK', 'Slides'),
+      d('Spin the wheel (AI Lab Sites > Spin the wheel)', 'pipeline.html#view=ailab', 'Slides'),
       d('Teacher page (Molly)', EV_SITE + 'inspiher-plan.html', 'Teacher'),
       d('Class kit doc (script + Courtney shot list)', 'https://docs.google.com/document/d/1KeJaDxJViDFRN71yF3t2x', 'Teacher'),
       d('Session link', 'https://tinyurl.com/yc4dd6p3', 'Student page'),
@@ -1889,12 +1890,47 @@ function evSeedInspiher() {
       d('How-to video: Grades 9-12', EV_SITE + 'inspiher-howto-9-12.mp4', 'Video')
     ] };
 }
+function evSeedNewton() {
+  var t = 1; var i = 0;
+  function d(n, u, cat, note) { i++; return { id: 'dl-ncsa-' + i, n: n, u: u, cat: cat, used: true, note: note || '', _u: t }; }
+  return { id: 'ev-ncsa-careerday-2026', name: 'Career Day: The AI Lab', org: 'Newton County STEAM Academy', dates: ['2026-09-25'],
+    sessions: '5 sessions, 8th grade (100 students, teams)', contactQuery: 'steam academy|bunting', _u: t,
+    notes: 'The first AI Lab event and the proof for everything after it. 100 eighth graders in 5 sessions imagined, prompted, built and pitched a business concept in teams. Results: 96% satisfaction, 5/5 teacher approval, 100% of teams finished, 54 students asked about the cohort. Path: Career Day speaker (Sept 25) > 5 sessions > Dr. Jennifer Williams (district) invited The AI Lab to InspiHER Dec 2-3. Add the deck, run of show and handouts you used (Drive: The AI Lab folder).',
+    deliverables: [
+      d('Student site showcase (what the teams built)', EV_SITE + 'class-projects.html', 'Student page'),
+      d('Results on the AI Lab page (100 students, 96%, 5/5)', EV_SITE + 'labs.html', 'Other'),
+      d('Drive: The AI Lab folder (run of show, facilitation guide, proposal, handouts)', 'https://drive.google.com/drive/folders/1qiitUCbCztSJMPoxMuisvIc3_mPpcFuy', 'Teacher'),
+      d('Contact file: Newton County STEAM Academy', 'pipeline.html#view=pipeline', 'Contact', 'Open from Where everyone is.')
+    ] };
+}
 var bgcsEvents = [];
 try { bgcsEvents = JSON.parse(localStorage.getItem('bgcs_class_events') || '[]'); } catch (e) { bgcsEvents = []; }
+if (!bgcsEvents.some(function (v) { return v.id === 'ev-ncsa-careerday-2026'; }) && !localStorage.getItem('bgcs_events_seeded_ncsa')) {
+  bgcsEvents.push(evSeedNewton());
+  try { localStorage.setItem('bgcs_events_seeded_ncsa', '1'); } catch (e) {}
+}
+
 if (!bgcsEvents.some(function (v) { return v.id === 'ev-inspiher-2026'; }) && !localStorage.getItem('bgcs_events_seeded')) {
   bgcsEvents.push(evSeedInspiher());
   try { localStorage.setItem('bgcs_events_seeded', '1'); } catch (e) {}
 }
+/* Nov 29 update: deck v3, Spin the wheel lives in the pipeline, and the extra InspiHER files from the Links page. */
+(function () {
+  var ev = bgcsEvents.find(function (v) { return v.id === 'ev-inspiher-2026'; }); if (!ev) return;
+  var now = Date.now(), changed = false; ev.deliverables = ev.deliverables || [];
+  ev.deliverables.forEach(function (x) {
+    if (/4jz4HhCv453mjKWc1DkAoB/.test(x.u || '')) { x.n = 'Class deck v3 (10 slides + speaker scripts)'; x.u = 'https://claude.ai/artifact/BMhf9L2eq9Df32be9xzzMK'; x._u = now; changed = true; }
+    if (/VS71uAeQfRYcJpTL99L3fm/.test(x.u || '')) { x.n = 'Spin the wheel (AI Lab Sites > Spin the wheel)'; x.u = 'pipeline.html#view=ailab'; x.note = ''; x._u = now; changed = true; }
+  });
+  [['Parent take-home card (print)', EV_SITE + 'parent-card.html', 'Family'],
+   ['InspiHER QR code image', EV_SITE + 'inspiher-qr.png', 'Family'],
+   ['Student sharing agreement (draft)', 'https://claude.ai/artifact/4oZCZswnxzDy8UGJqKmfC7', 'Family'],
+   ['InspiHER class page (unlisted)', EV_SITE + 'inspiher-class.html', 'Student page'],
+   ['Vibe City game (testing, unlisted)', EV_SITE + 'inspiher-game.html', 'Student page']].forEach(function (a, k) {
+    if (!ev.deliverables.some(function (x) { return x.u === a[1]; })) { ev.deliverables.push({ id: 'dl-insp-x' + k, n: a[0], u: a[1], cat: a[2], used: false, note: '', _u: now }); changed = true; }
+  });
+  if (changed) ev._u = now;
+})();
 function saveEventsLocal() { try { localStorage.setItem('bgcs_class_events', JSON.stringify(bgcsEvents)); } catch (e) {} }
 function saveEvents() { saveEventsLocal(); if (typeof scheduleGhSync === 'function') scheduleGhSync(800); }
 saveEventsLocal();
@@ -5260,6 +5296,8 @@ function switchMainView(viewName, updateHash = true) {
 if (viewName === 'coach') { viewName = 'advisor'; advSubCur = 'plan'; }   /* Revenue Coach and AI Advisor are now one page: AI Coach */
 if (viewName === 'financial') viewName = 'dashboard';   /* Financial Goal Tracker now lives on the Funnel & Dashboard page */
 if (viewName === 'prospects') viewName = 'pipeline';    /* Prospect To-Do page removed */
+if (viewName === 'files') viewName = 'links';           /* Files now live on the Links & Files page (Nov 29, 2026) */
+if (viewName === 'feedback') viewName = 'ailab';        /* Feedback tab retired: class quiz results live in AI Lab Sites */
 if (profileIsOpen() && !window.__bypassLeave) {
 requestLeaveProfile(function () {
 window.__bypassLeave = true;
@@ -5331,8 +5369,9 @@ document.getElementById('pageTitle').innerText = "Files";
 try { hxFilesPage(); } catch (e) {}
 }
 if (viewName === 'links') {
-document.getElementById('pageTitle').innerText = "All your links";
+document.getElementById('pageTitle').innerText = "Links & Files";
 try { hxLinksPage(); } catch (e) {}
+try { hxFilesPage(); } catch (e) {}
 }
 if (viewName === 'events') {
 document.getElementById('pageTitle').innerText = "Classes & Events";
@@ -6794,7 +6833,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.11.28-2"></script>
+<script src="pipeline-home.js?b=2026.11.29-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
