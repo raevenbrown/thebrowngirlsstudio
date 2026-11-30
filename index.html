@@ -721,13 +721,14 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     clients: { href: 'lab-projects.html',   label: 'Demo Labs',      kicker: 'Demo Labs',       title: 'See the demo platforms we build', text: 'Working demo dashboards and analytics engines built in our labs with sample data.', cta: 'View demo labs →' },
     lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'A hands-on 4-week studio where middle and high school students build working AI web apps. Now enrolling: the waitlist is open.', cta: 'Explore The AI Lab →' },
     after:   { href: 'after-school.html',   label: 'After School',   kicker: 'For schools',     title: 'Bring The AI Lab to your school', text: 'Start with a free class, then weekly one-hour classes for groups of about 20. No long-term contract.', cta: 'See the school program →' },
-    work:    { href: 'class-projects.html', label: 'Student Work',   kicker: 'Student showcase', title: 'What 100 students built in one day', text: 'Live concepts from Newton County STEAM Academy’s Career Day with The AI Lab.', cta: 'See the showcase →' }
+    work:    { href: 'showcase.html',       label: 'Student Work',   kicker: 'Student showcase', title: 'Student websites from every school', text: 'Newton County STEAM Academy, InspiHER 2026, and every school The AI Lab visits next.', cta: 'See the showcase →' }
   };
   var NAV = ['studio', 'metrix', 'clients', 'lab', 'work'];
   var STRIP = {
     'index.html':          ['lab', 'after', 'work'],
     'labs.html':           ['work', 'clients', 'studio'],
     'class-projects.html': ['lab', 'after', 'clients'],
+    'showcase.html':       ['lab', 'after', 'clients'],
     'lab-projects.html':   ['lab', 'after', 'work']
   };
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -820,7 +821,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
         <small>Parents and students</small>
         <b>Join The AI Lab</b>
         <span>A 4-week studio where middle and high school students build working AI apps. Now enrolling: the waitlist is open.</span>
-        <div class="bgx-path-links"><a href="labs.html#families">Join the waitlist</a><a href="class-projects.html">See student work</a></div>
+        <div class="bgx-path-links"><a href="labs.html#families">Join the waitlist</a><a href="showcase.html">See student work</a></div>
       </div>
       <div class="bgx-path">
         <small>Students and partners</small>
