@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="pipeline.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2A160E">
+<meta name="theme-color" content="#2A1408">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,14 +19,14 @@ darkMode: 'class',
 theme: {
 extend: {
 colors: (function () {
-/* Brand palette: warm browns, gold, copper and cream, used everywhere so the whole app matches the home screen. */
-var GOLD = { 50: '#fbf5e9', 100: '#f6ecd3', 200: '#efdcae', 300: '#E3BD79', 400: '#d6aa62', 500: '#C7994F', 600: '#a97f3c', 700: '#86632f', 800: '#634823', 900: '#42301a', 950: '#2a1d10' };
+/* Brand palette: espresso, hot pink #E8368F and cream #EFDFD0 (gold retired Nov 2026); warm browns, copper, used everywhere so the whole app matches the home screen. */
+var GOLD = { 50: '#fdeef5', 100: '#fbd8e9', 200: '#f7b4d4', 300: '#F27DB8', 400: '#ee5aa3', 500: '#E8368F', 600: '#c92274', 700: '#a0195c', 800: '#771346', 900: '#4f0d2f', 950: '#2e0719' }; /* hot pink (was gold) */
 var COPPER = { 50: '#fbf1ea', 100: '#f5dfd0', 200: '#ebc3a8', 300: '#e3a57c', 400: '#d28b5e', 500: '#b86f3f', 600: '#9a5a30', 700: '#774526', 800: '#58331d', 900: '#3c2316', 950: '#27160d' };
 var CREAM = { 50: '#fdfaf3', 100: '#f8f1e2', 200: '#f0e4cb', 300: '#e6d6b4', 400: '#d9c49a', 500: '#c3aa7b', 600: '#a08859', 700: '#7d6945', 800: '#5a4c33', 900: '#3b3223', 950: '#251f16' };
 var ROSE = { 50: '#fdf1ee', 100: '#fbdcd5', 200: '#f6c0b4', 300: '#f2a898', 400: '#ee917e', 500: '#d96f5a', 600: '#b9523f', 700: '#93402f', 800: '#6e3024', 900: '#4a211a', 950: '#2c120e' };
-var WARM = { 50: '#fbf6ec', 100: '#f3e8d6', 200: '#e4d6bd', 300: '#cdbea2', 400: '#a99a80', 500: '#857763', 600: '#62564a', 700: '#463c32', 800: '#2f2822', 900: '#1d1814', 950: '#120f0c' };
+var WARM = { 50: '#fbf6ec', 100: '#EFDFD0', 200: '#e4d6bd', 300: '#cdbea2', 400: '#a99a80', 500: '#857763', 600: '#62564a', 700: '#463c32', 800: '#2f2822', 900: '#1d1814', 950: '#120f0c' };
 return {
-dark: { 900: '#150e0a', 800: '#1d140e', 700: '#281b13', 600: '#3a2819', 500: '#57402a' },
+dark: { 900: '#170b04', 800: '#2A1408', 700: '#351c0e', 600: '#472816', 500: '#634028' },
 slate: WARM, gray: WARM, zinc: WARM, neutral: WARM, stone: WARM,
 amber: GOLD, yellow: GOLD, orange: COPPER, rose: ROSE, red: ROSE,
 purple: GOLD, violet: GOLD, indigo: GOLD, fuchsia: COPPER, pink: COPPER,
@@ -220,6 +220,9 @@ Meeting Outline
 </a>
 <a href="#view=ailab" onclick="switchMainView('ailab')" id="nav-ailab" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="rocket" class="w-4 h-4 mr-3 text-amber-400"></i> AI Lab Sites
+</a>
+<a href="#view=events" onclick="switchMainView('events')" id="nav-events" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
+<i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
 </a>
 <a href="#view=links" onclick="switchMainView('links')" id="nav-links" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="link" class="w-4 h-4 mr-3 text-amber-300"></i> Links
@@ -562,6 +565,12 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="mainView-links" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="linksPage"></div></div>
 <div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="filesPage"></div></div>
 <div id="mainView-clipping" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="clipPage"></div></div>
+<div id="mainView-events" class="p-4 sm:p-8 space-y-4 max-w-5xl mx-auto w-full hidden">
+<div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Classes &amp; Events</h2>
+<p class="text-xs text-slate-400 mt-1">Every class you teach, with the deliverables you made for it. Tick what you actually used, then copy the list into the next event.</p></div>
+<button type="button" onclick="evUpsert()" class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 text-sm font-bold">+ Add event</button></div>
+<div id="evList" class="space-y-4"></div>
+</div>
 <div id="mainView-ailab" class="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto w-full hidden">
 <!-- Live Class Gallery (Studio "Save to Class" -> Supabase class_sites / class_help) -->
 <div id="galCard" class="bg-dark-800 border border-amber-500/30 p-6 sm:p-8 rounded-2xl shadow-sm space-y-4">
@@ -1845,6 +1854,145 @@ try { bgcsSites = JSON.parse(localStorage.getItem('bgcs_site_submissions') || '[
 bgcsSites.forEach(function (s) { if (!s._u) s._u = Date.parse(s.submittedAt) || Date.now(); });
 function saveSitesLocal() { try { localStorage.setItem('bgcs_site_submissions', JSON.stringify(bgcsSites)); } catch (e) {} }
 function saveSites() { saveSitesLocal(); if (typeof scheduleGhSync === 'function') scheduleGhSync(800); }
+/* ===== Classes & Events: every class she teaches, past + upcoming, with its deliverables (reusable) ===== */
+var EV_CATS = ['Slides', 'Video', 'Student page', 'Handout', 'Teacher', 'Family', 'Contact', 'Other'];
+var EV_SITE = 'https://raevenbrown.github.io/thebrowngirlsstudio/';
+function evSeedInspiher() {
+  var t = 1; var i = 0; /* old timestamp so any synced edit wins over a fresh seed */
+  function d(n, u, cat, note) { i++; return { id: 'dl-insp-' + i, n: n, u: u, cat: cat, used: false, note: note || '', _u: t }; }
+  return { id: 'ev-inspiher-2026', name: 'InspiHER AI Lab', org: 'InspiHER', dates: ['2026-12-02', '2026-12-03'],
+    sessions: '5th grade x2, Grades 6-8, Grades 9-12', contactQuery: 'inspiher|jen', notes: 'Molly runs the room; Jen is the contact. Courtney captures photos/video.', _u: t,
+    deliverables: [
+      d('Class deck v2 (7 slides)', 'https://claude.ai/artifact/4jz4HhCv453mjKWc1DkAoB', 'Slides'),
+      d('Spin the Wheel (share slide)', 'https://claude.ai/artifact/VS71uAeQfRYcJpTL99L3fm', 'Slides', 'Manual count. Switch to AI Lab Sites > Spin the wheel once it ships.'),
+      d('Teacher page (Molly)', EV_SITE + 'inspiher-plan.html', 'Teacher'),
+      d('Class kit doc (script + Courtney shot list)', 'https://docs.google.com/document/d/1KeJaDxJViDFRN71yF3t2x', 'Teacher'),
+      d('Session link', 'https://tinyurl.com/yc4dd6p3', 'Student page'),
+      d('Prompt Guide page (steps + word bank)', EV_SITE + 'inspiher-guide.html', 'Student page'),
+      d('Prompt Guide PDF: 5th grade', EV_SITE + 'inspiher-prompt-guide-5th.pdf', 'Handout'),
+      d('Prompt Guide PDF: Grades 6-8', EV_SITE + 'inspiher-prompt-guide-6-8.pdf', 'Handout'),
+      d('Prompt Guide PDF: Grades 9-12', EV_SITE + 'inspiher-prompt-guide-9-12.pdf', 'Handout'),
+      d('Family page (Season 2)', EV_SITE + 'season2.html', 'Family'),
+      d('Season 2 waitlist form', 'https://forms.gle/EsHCzdzKTUwTjp7g8', 'Family'),
+      d('Class showcase', EV_SITE + 'class-projects.html', 'Student page'),
+      d('Exit quiz (AI Lab Sites > Start quiz, then Quiz report by grade)', 'pipeline.html#view=ailab', 'Other'),
+      d('Demo video', EV_SITE + 'inspiher-demo.mp4', 'Video'),
+      d('How-to video: 5th grade', '', 'Video', 'Waiting on approval before it goes in the repo.'),
+      d('How-to video: Grades 6-8', '', 'Video', 'Waiting on approval before it goes in the repo.'),
+      d('How-to video: Grades 9-12', '', 'Video', 'Waiting on approval before it goes in the repo.')
+    ] };
+}
+var bgcsEvents = [];
+try { bgcsEvents = JSON.parse(localStorage.getItem('bgcs_class_events') || '[]'); } catch (e) { bgcsEvents = []; }
+if (!bgcsEvents.some(function (v) { return v.id === 'ev-inspiher-2026'; }) && !localStorage.getItem('bgcs_events_seeded')) {
+  bgcsEvents.push(evSeedInspiher());
+  try { localStorage.setItem('bgcs_events_seeded', '1'); } catch (e) {}
+}
+function saveEventsLocal() { try { localStorage.setItem('bgcs_class_events', JSON.stringify(bgcsEvents)); } catch (e) {} }
+function saveEvents() { saveEventsLocal(); if (typeof scheduleGhSync === 'function') scheduleGhSync(800); }
+saveEventsLocal();
+/* ===== Classes & Events page ===== */
+var evOpenId = null;
+function evE(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function evGet(id) { return bgcsEvents.find(function (v) { return v.id === id; }); }
+function evLast(v) { var d = (v.dates || []).slice().sort(); return d.length ? d[d.length - 1] : ''; }
+function evToday() { var n = new Date(); return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+function evFmtDates(v) {
+  var d = (v.dates || []).slice().sort(); if (!d.length) return 'No date yet';
+  return d.map(function (x) { var p = x.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); }).join(' + ');
+}
+function evTouch(id, fn) { var v = evGet(id); if (!v) return; fn(v); v._u = Date.now(); saveEvents(); renderEventsPage(); }
+function evContact(id) {
+  var v = evGet(id); if (!v || !v.contactQuery) return;
+  var re; try { re = new RegExp(v.contactQuery, 'i'); } catch (e) { return; }
+  var p = financialProspects.find(function (x) { return re.test(x.org || '') || re.test(x.email || '') || (x.activities || []).some(function (a) { return re.test(a.person || ''); }); });
+  if (p) openProfile(p.id, 'comms'); else alert('No pipeline file matches "' + v.contactQuery + '". Edit the event to change the contact search.');
+}
+function evUpsert(id) {
+  var v = id ? evGet(id) : null;
+  var name = prompt('Class or event name', v ? v.name : ''); if (name == null || !name.trim()) return;
+  var org = prompt('Who is it for (organization)?', v ? v.org : ''); if (org == null) return;
+  var dates = prompt('Dates, comma separated (YYYY-MM-DD)', v ? (v.dates || []).join(', ') : ''); if (dates == null) return;
+  var sess = prompt('Sessions (e.g. 5th grade x2, Grades 6-8)', v ? v.sessions : ''); if (sess == null) return;
+  var cq = prompt('Contact search: words that find their file in the pipeline (use | for "or")', v ? v.contactQuery : org); if (cq == null) return;
+  var ds = dates.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s); });
+  if (v) { evTouch(id, function (x) { x.name = name.trim(); x.org = org.trim(); x.dates = ds; x.sessions = sess.trim(); x.contactQuery = cq.trim(); }); return; }
+  var nv = { id: 'ev-' + Date.now(), name: name.trim(), org: org.trim(), dates: ds, sessions: sess.trim(), contactQuery: cq.trim(), deliverables: [], notes: '', _u: Date.now() };
+  bgcsEvents.push(nv); evOpenId = nv.id; saveEvents(); renderEventsPage();
+}
+function evRemove(id) { if (confirm('Remove this event and its deliverables list?')) evTouch(id, function (v) { v.removed = true; }); }
+function evNotes(id) { var v = evGet(id); var t = prompt('Notes for ' + v.name, v.notes || ''); if (t != null) evTouch(id, function (x) { x.notes = t; }); }
+function evDlEdit(id, did) {
+  var v = evGet(id); var d = did ? (v.deliverables || []).find(function (x) { return x.id === did; }) : null;
+  var n = prompt('Deliverable name', d ? d.n : ''); if (n == null || !n.trim()) return;
+  var u = prompt('Link (leave blank if none yet)', d ? d.u : ''); if (u == null) return;
+  var cat = prompt('Type: ' + EV_CATS.join(', '), d ? d.cat : 'Other'); if (cat == null) return;
+  var note = prompt('Note (optional)', d ? d.note : ''); if (note == null) return;
+  evTouch(id, function (x) {
+    x.deliverables = x.deliverables || [];
+    var rec = d ? x.deliverables.find(function (y) { return y.id === did; }) : null;
+    if (!rec) { rec = { id: 'dl-' + Date.now(), used: false }; x.deliverables.push(rec); }
+    rec.n = n.trim(); rec.u = u.trim(); rec.cat = cat.trim() || 'Other'; rec.note = note.trim(); rec._u = Date.now();
+  });
+}
+function evDlDel(id, did) { if (confirm('Delete this deliverable?')) evTouch(id, function (x) { x.deliverables = (x.deliverables || []).filter(function (y) { return y.id !== did; }); }); }
+function evDlUsed(id, did) { evTouch(id, function (x) { var r = (x.deliverables || []).find(function (y) { return y.id === did; }); if (r) { r.used = !r.used; r._u = Date.now(); } }); }
+function evCopyFrom(id) {
+  var others = bgcsEvents.filter(function (v) { return v.id !== id && !v.removed && (v.deliverables || []).length; });
+  if (!others.length) { alert('No other event has deliverables to copy yet.'); return; }
+  var pick = prompt('Copy deliverables from which event? Type its number:\n' + others.map(function (v, i) { return (i + 1) + '. ' + v.name + ' (' + v.deliverables.length + ')'; }).join('\n'));
+  var src = others[(parseInt(pick, 10) || 0) - 1]; if (!src) return;
+  evTouch(id, function (x) {
+    x.deliverables = x.deliverables || []; var have = {}; x.deliverables.forEach(function (y) { have[y.n.toLowerCase()] = 1; });
+    src.deliverables.forEach(function (y, k) { if (have[y.n.toLowerCase()]) return; x.deliverables.push({ id: 'dl-' + Date.now() + '-' + k, n: y.n, u: y.u, cat: y.cat, used: false, note: y.note || '', _u: Date.now() }); });
+  });
+}
+function evCard(v, past) {
+  var dl = v.deliverables || []; var used = dl.filter(function (d) { return d.used; }).length; var open = evOpenId === v.id;
+  var groups = {}; dl.forEach(function (d) { (groups[d.cat || 'Other'] = groups[d.cat || 'Other'] || []).push(d); });
+  var cats = EV_CATS.filter(function (c) { return groups[c]; }).concat(Object.keys(groups).filter(function (c) { return EV_CATS.indexOf(c) < 0; }));
+  var b = 'px-3 py-1.5 rounded-xl border border-dark-600 text-slate-200 text-xs font-semibold hover:bg-dark-700';
+  var h = '<div class="bg-dark-800 border ' + (past ? 'border-dark-600' : 'border-amber-500/30') + ' rounded-2xl p-5 space-y-3">' +
+    '<div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="text-lg font-bold text-slate-100">' + evE(v.name) + '</h3>' +
+    '<p class="text-xs text-slate-400 mt-1">' + evE(v.org) + ' &middot; ' + evE(evFmtDates(v)) + (v.sessions ? ' &middot; ' + evE(v.sessions) : '') + '</p>' +
+    (v.notes ? '<p class="text-xs text-slate-300 mt-2">' + evE(v.notes) + '</p>' : '') + '</div>' +
+    '<span class="text-xs font-bold ' + (used === dl.length && dl.length ? 'text-emerald-400' : 'text-amber-300') + '">' + used + ' of ' + dl.length + ' used</span></div>' +
+    '<div class="flex flex-wrap gap-2">' +
+    '<button type="button" class="' + b + '" onclick="evOpenId=' + (open ? 'null' : '\'' + v.id + '\'') + ';renderEventsPage()">' + (open ? 'Hide deliverables' : 'Deliverables (' + dl.length + ')') + '</button>' +
+    (v.contactQuery ? '<button type="button" class="' + b + '" onclick="evContact(\'' + v.id + '\')">Open contact\'s file</button>' : '') +
+    '<button type="button" class="' + b + '" onclick="evUpsert(\'' + v.id + '\')">Edit</button>' +
+    '<button type="button" class="' + b + '" onclick="evNotes(\'' + v.id + '\')">Notes</button>' +
+    '<button type="button" class="' + b + ' text-rose-300" onclick="evRemove(\'' + v.id + '\')">Remove</button></div>';
+  if (open) {
+    h += '<div class="border-t border-dark-600 pt-3 space-y-3">';
+    if (!dl.length) h += '<p class="text-xs text-slate-400">No deliverables yet. Add one, or copy the list from another event.</p>';
+    cats.forEach(function (c) {
+      h += '<div><p class="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-1">' + evE(c) + '</p><ul class="space-y-1">';
+      groups[c].forEach(function (d) {
+        h += '<li class="flex flex-wrap items-center gap-2 text-sm"><label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 accent-amber-500" ' + (d.used ? 'checked' : '') + ' onchange="evDlUsed(\'' + v.id + '\',\'' + d.id + '\')" title="Tick when it was used in the class">' +
+          (d.u ? '<a href="' + evE(d.u) + '" target="_blank" rel="noopener" class="text-slate-100 underline decoration-dark-500 hover:text-amber-300">' + evE(d.n) + '</a>' : '<span class="text-slate-300">' + evE(d.n) + '</span>') + '</label>' +
+          (d.note ? '<span class="text-xs text-slate-500">' + evE(d.note) + '</span>' : '') +
+          '<span class="ml-auto flex gap-1"><button type="button" class="text-xs text-slate-400 hover:text-slate-100 px-1" onclick="evDlEdit(\'' + v.id + '\',\'' + d.id + '\')">Edit</button><button type="button" class="text-xs text-slate-500 hover:text-rose-300 px-1" onclick="evDlDel(\'' + v.id + '\',\'' + d.id + '\')">Delete</button></span></li>';
+      });
+      h += '</ul></div>';
+    });
+    h += '<div class="flex flex-wrap gap-2"><button type="button" class="px-3 py-1.5 rounded-xl bg-amber-500 text-dark-900 text-xs font-bold" onclick="evDlEdit(\'' + v.id + '\')">+ Add deliverable</button>' +
+      '<button type="button" class="' + b + '" onclick="evCopyFrom(\'' + v.id + '\')">Copy deliverables from another event</button></div></div>';
+  }
+  return h + '</div>';
+}
+function renderEventsPage() {
+  var box = document.getElementById('evList'); if (!box) return;
+  var today = evToday();
+  var live = bgcsEvents.filter(function (v) { return !v.removed; });
+  var up = live.filter(function (v) { return !evLast(v) || evLast(v) >= today; }).sort(function (a, b) { return evLast(a) < evLast(b) ? -1 : 1; });
+  var past = live.filter(function (v) { return evLast(v) && evLast(v) < today; }).sort(function (a, b) { return evLast(a) < evLast(b) ? 1 : -1; });
+  box.innerHTML =
+    '<h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Upcoming <span class="text-slate-500 font-normal">(' + up.length + ')</span></h2>' +
+    (up.length ? up.map(function (v) { return evCard(v, false); }).join('') : '<p class="text-sm text-slate-500">Nothing on the calendar yet.</p>') +
+    '<h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 pt-4">Past events <span class="text-slate-500 font-normal">(' + past.length + ')</span></h2>' +
+    (past.length ? past.map(function (v) { return evCard(v, true); }).join('') : '<p class="text-sm text-slate-500">Classes move here the day after their last date.</p>');
+}
 function sxEl(id) { return document.getElementById(id); }
 function sxErr(m) { var e = sxEl('sxErr'); e.textContent = m; e.classList.toggle('hidden', !m); }
 function buildSiteCats() {
@@ -2063,7 +2211,7 @@ var FUNNEL_STAGES = [
   { name: 'Prospect',         hint: 'Not contacted yet',                 color: '#8a7a5e' },
   { name: 'Email Drafted',    hint: 'Email written, not sent',           color: '#d28b5e' },
   { name: 'First Touch Sent', hint: 'Waiting on a reply',                color: '#d9c49a' },
-  { name: 'Lead',             hint: 'Speaking with us, not confirmed', color: '#d6aa62' },
+  { name: 'Lead',             hint: 'Speaking with us, not confirmed', color: '#ee5aa3' },
   { name: 'Invoice Pending',  hint: 'Confirmed, invoice sent, waiting on payment', color: '#efdcae' },
   { name: 'Closed Won',       hint: 'Paid or contract signed',           color: '#10b981' }
 ];
@@ -2116,7 +2264,7 @@ function renderFunnelPage() {
   var phases = GOAL_PHASES.map(function (ph) {
     var got = n.closed >= ph.amount, withPending = n.closed + n.pending >= ph.amount;
     var status = got ? 'Reached' : (withPending ? 'Reached once pending is paid' : fpMoney(Math.max(0, ph.amount - n.closed - n.pending)) + ' to go');
-    var color = got ? '#10b981' : (withPending ? '#E3BD79' : '#a99a80');
+    var color = got ? '#10b981' : (withPending ? '#F27DB8' : '#a99a80');
     return '<div class="rounded-xl border border-dark-600 bg-dark-700/40 p-3 text-xs"><div class="flex justify-between items-center"><p class="font-bold text-slate-100">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '/mo</p><span class="font-semibold" style="color:' + color + '">' + status + '</span></div><p class="text-[11px] text-slate-400 mt-1 leading-snug">' + ph.note + '</p></div>';
   }).join('');
   el.innerHTML =
@@ -2125,12 +2273,12 @@ function renderFunnelPage() {
     '<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">' + money(n.closed) + ' secured <span class="text-slate-400 font-semibold text-lg">of ' + fpMoney(goal) + ' a month</span></h2></div><p class="text-xs text-slate-400">As of ' + today + '</p></div>' +
     '<div class="pb-8"><div class="relative h-5 rounded-full bg-dark-600 overflow-visible">' +
     '<div class="absolute left-0 top-0 h-full rounded-l-full fp-keep" style="width:' + pc + '%;background:#10b981"></div>' +
-    '<div class="absolute top-0 h-full fp-keep" style="left:' + pc + '%;width:' + pp + '%;background:#E3BD79"></div>' + markers + '</div>' +
+    '<div class="absolute top-0 h-full fp-keep" style="left:' + pc + '%;width:' + pp + '%;background:#F27DB8"></div>' + markers + '</div>' +
     '<div class="flex flex-wrap gap-4 mt-10 text-[11px] text-slate-400"><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#10b981"></span> Closed / paid</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#a855f7"></span> Pending revenue</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-dark-600"></span> Still to win</span></div></div>' +
     '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
     card('Closed / paid', n.closed, n.by['Closed Won'] + ' deals won', '#10b981') +
-    card('Pending revenue', n.pending, (n.by['Lead'] + n.by['Invoice Pending']) + ' deal' + ((n.by['Lead'] + n.by['Invoice Pending']) === 1 ? '' : 's') + ' waiting on payment or signature', '#E3BD79') +
-    card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#d6aa62') +
+    card('Pending revenue', n.pending, (n.by['Lead'] + n.by['Invoice Pending']) + ' deal' + ((n.by['Lead'] + n.by['Invoice Pending']) === 1 ? '' : 's') + ' waiting on payment or signature', '#F27DB8') +
+    card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#ee5aa3') +
     card('Gap to ' + fpMoney(goal), gap, 'after closed and pending', '#ee917e') + '</div>' +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Sales funnel</p><div class="space-y-0">' + funnel + '</div>' +
     '<p class="text-[11px] text-slate-500 mt-3 text-center">Closed lost: ' + n.by['Closed Lost'] + ' &middot; Potential = classes x 20 students x price per student, or the flat event fee.</p></div>' +
@@ -2160,7 +2308,7 @@ var AUDIENCE_SEGMENTS = [
   { key: 'careerDaysDetail', title: 'Career Days & School Workshops', color: '#d9c49a', role: 'Entry point',
     prices: [['Career Day', 'Free', 'Lead generator that leads into the after school program'], ['Speaking engagement', '$750', 'Two-day event, flat fee']],
     facts: ['Goal: book 3-4 more career days', 'Each one feeds the after school waitlist'], monthly: '$750 per paid event' },
-  { key: 'afterSchoolDetail', title: 'After-School Programs & Districts', color: '#E3BD79', role: 'Core revenue',
+  { key: 'afterSchoolDetail', title: 'After-School Programs & Districts', color: '#F27DB8', role: 'Core revenue',
     prices: [['AI Lab after school', '$125', 'per student, per month'], ['One class of 20', '$2,500', 'per month, per school']],
     facts: ['6 to 12 month contract = $15,000 to $30,000 per school', 'Capped at 3 partner schools this cycle'], monthly: '$7,500 per month at 3 schools' },
   { key: 'privateSchoolsDetail', title: 'Private Schools & Community Centers', color: '#d28b5e', role: 'Core revenue',
@@ -2519,7 +2667,7 @@ function rptBuild(withMoney) {
   T.push('Gap to goal after closed and pending: ' + money(gap), '', 'SALES FUNNEL');
   var kpi = function (l, v, c) { return '<div class="k"><small>' + l + '</small><b style="color:' + c + '">' + v + '</b></div>'; };
   H.push('<h1>The Brown Girls Creative Studio</h1><p class="sub">Funnel &amp; Dashboard report &middot; ' + esc(today) + '</p>');
-  H.push('<div class="ks">' + kpi('Monthly goal', money(n.goal), '#2A160E') + kpi('Closed / paid', money(n.closed), '#0f7a4d') + kpi('Pending revenue', money(n.pending), '#b36b00') + kpi('Open pipeline', money(n.open), '#2a5db0') + kpi('Gap to goal', money(gap), '#a31c3c') + '</div>');
+  H.push('<div class="ks">' + kpi('Monthly goal', money(n.goal), '#2A1408') + kpi('Closed / paid', money(n.closed), '#0f7a4d') + kpi('Pending revenue', money(n.pending), '#b36b00') + kpi('Open pipeline', money(n.open), '#2a5db0') + kpi('Gap to goal', money(gap), '#a31c3c') + '</div>');
   var rows = FUNNEL_STAGES.map(function (st, i) { T.push('  ' + st.name + ': ' + n.by[st.name] + ' (' + money(n.val[st.name]) + ' potential)'); return '<tr><td>' + esc(st.name) + '</td><td>' + n.by[st.name] + '</td><td>' + n.reached[i] + '</td><td>' + money(n.val[st.name]) + '</td></tr>'; }).join('');
   T.push('  Closed lost: ' + n.by['Closed Lost'], '');
   H.push('<h2>Sales funnel</h2><table><tr><th>Stage</th><th>Now in stage</th><th>Reached this stage</th><th>Potential</th></tr>' + rows + '<tr><td>Closed Lost</td><td>' + n.by['Closed Lost'] + '</td><td></td><td></td></tr></table>');
@@ -2549,7 +2697,7 @@ function rptBuild(withMoney) {
   } catch (e) {}
   return { text: T.join('\n'), body: H.join('') };
 }
-var RPT_CSS = 'body{font-family:Helvetica,Arial,sans-serif;color:#222;margin:0;padding:28px;max-width:860px}h1{font-size:22px;margin:0;color:#2A160E}.sub{color:#777;font-size:12px;margin:4px 0 18px}h2{font-size:14px;margin:22px 0 8px;color:#2A160E;border-bottom:2px solid #C7994F;padding-bottom:4px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e3ddd2}th{background:#f5eee1;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.ks{display:flex;flex-wrap:wrap;gap:10px}.k{flex:1;min-width:120px;border:1px solid #e3ddd2;padding:10px 12px;border-radius:4px}.k small{display:block;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.k b{font-size:20px}';
+var RPT_CSS = 'body{font-family:Helvetica,Arial,sans-serif;color:#222;margin:0;padding:28px;max-width:860px}h1{font-size:22px;margin:0;color:#2A1408}.sub{color:#777;font-size:12px;margin:4px 0 18px}h2{font-size:14px;margin:22px 0 8px;color:#2A1408;border-bottom:2px solid #E8368F;padding-bottom:4px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e3ddd2}th{background:#f5eee1;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.ks{display:flex;flex-wrap:wrap;gap:10px}.k{flex:1;min-width:120px;border:1px solid #e3ddd2;padding:10px 12px;border-radius:4px}.k small{display:block;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.k b{font-size:20px}';
 function rptDoc(r) { return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>BGCS Funnel Report</title><style>' + RPT_CSS + '</style></head><body>' + r.body + '</body></html>'; }
 function rptRefresh() {
   var cb = document.getElementById('rptMoney'); RPT.money = cb ? cb.checked : true;
@@ -2595,7 +2743,7 @@ function rptShare() {
 }
 
 /* ===================== BACKUP & RESTORE (protects your pipeline data) ===================== */
-var BK_KEYS = ['bgcs_financial_prospects', 'bgcs_spirit_meeting_notes', 'bgcs_people', 'bgcs_site_submissions', 'bgcs_activity_log', 'bgcs_deleted', 'bgcs_expenses'];
+var BK_KEYS = ['bgcs_financial_prospects', 'bgcs_spirit_meeting_notes', 'bgcs_people', 'bgcs_site_submissions', 'bgcs_class_events', 'bgcs_activity_log', 'bgcs_deleted', 'bgcs_expenses'];
 function bkCollect() {
   var o = { app: 'bgcs-pipeline', at: new Date().toISOString(), data: {} };
   BK_KEYS.forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) o.data[k] = v; } catch (e) {} });
@@ -2876,6 +3024,7 @@ prospects: ps,
 notes: JSON.parse(JSON.stringify(spiritMeetingNotes || [])),
 people: bgcsPeople.slice(),
 sites: JSON.parse(JSON.stringify(bgcsSites)),
+events: JSON.parse(JSON.stringify(bgcsEvents)),
 activity: activityLog.map(function (e) { const c = Object.assign({}, e); delete c.s; return c; }),
 deleted: JSON.parse(JSON.stringify(bgcsDeleted))
 };
@@ -2891,6 +3040,7 @@ prospects: ghMergeById(local.prospects, remote.prospects || [], dp, ghReconcileT
 notes: ghMergeById(local.notes, remote.notes || [], dn),
 people: Array.from(new Set(local.people.concat(remote.people || []))),
 sites: ghMergeById(local.sites || [], remote.sites || [], {}),
+events: ghMergeById(local.events || [], remote.events || [], {}),
 activity: ghMergeActivity(local.activity, remote.activity || []),
 deleted: { p: dp, n: dn }
 };
@@ -2898,7 +3048,7 @@ deleted: { p: dp, n: dn }
 function ghCanon(s) {
 function byId(a) { return (a || []).slice().sort(function (x, y) { return String(x.id) < String(y.id) ? -1 : 1; }); }
 return stableStringify({
-p: byId(s.prospects), n: byId(s.notes), si: byId(s.sites).map(function (x) { return { id: x.id, u: x._u, f: !!x.onFront, r: !!x.removed }; }), pe: (s.people || []).slice().sort(),
+p: byId(s.prospects), n: byId(s.notes), si: byId(s.sites).map(function (x) { return { id: x.id, u: x._u, f: !!x.onFront, r: !!x.removed }; }), ev: byId(s.events).map(function (x) { return { id: x.id, u: x._u }; }), pe: (s.people || []).slice().sort(),
 a: byId(s.activity).map(function (e) { return { id: e.id, at: e.at, who: e.who, pid: e.pid, org: e.org || '', type: e.type, text: e.text }; }),
 d: { p: (s.deleted && s.deleted.p) || {}, n: (s.deleted && s.deleted.n) || {} }
 });
@@ -2922,6 +3072,7 @@ financialProspects = m.prospects;
 spiritMeetingNotes = m.notes;
 if (m.people && m.people.length) bgcsPeople = m.people;
 if (m.sites) { bgcsSites = m.sites; saveSitesLocal(); }
+if (m.events) { bgcsEvents = m.events; saveEventsLocal(); }
 bgcsDeleted = m.deleted;
 activityLog = m.activity.map(function (e) { return Object.assign({}, e, { s: false }); });
 saveFinancialProspectsLocal();
@@ -3206,6 +3357,7 @@ BGCS_CLOUD.pushTimer = setTimeout(pushToCloud, 15000);
 function refreshAllViews() {
 refreshActivityViews();
 if (typeof renderSiteSubmissions === 'function') renderSiteSubmissions();
+if (typeof renderEventsPage === 'function') renderEventsPage();
 if (typeof renderDashboardPipeline === 'function') renderDashboardPipeline();
 renderFinancialKanban();
 renderSpiritMeetingNotes();
@@ -5103,13 +5255,13 @@ document.getElementById('mobileSidebarOverlay').classList.add('hidden');
 }
 return;
 }
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
 document.getElementById('profileView').classList.add('hidden');
 document.getElementById('pipelineView').classList.add('hidden');
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
 const btn = document.getElementById('nav-' + v);
 if (btn) btn.className = "flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition";
 });
@@ -5157,6 +5309,10 @@ try { hxFilesPage(); } catch (e) {}
 if (viewName === 'links') {
 document.getElementById('pageTitle').innerText = "All your links";
 try { hxLinksPage(); } catch (e) {}
+}
+if (viewName === 'events') {
+document.getElementById('pageTitle').innerText = "Classes & Events";
+renderEventsPage();
 }
 if (viewName === 'ailab') {
 document.getElementById('pageTitle').innerText = "AI Lab Sites";
@@ -6020,7 +6176,7 @@ window.location.hash = `profile=${id}&tab=${tabToOpen}`;
 const lead = financialProspects.find(l => l.id === id);
 if(!lead) return;
 // Hide all views explicitly
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'feedback', 'dashboard', 'links', 'clipping'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
