@@ -1894,6 +1894,10 @@ if (!bgcsEvents.some(function (v) { return v.id === 'ev-inspiher-2026'; }) && !l
    ['Vibe City game (testing, unlisted)', EV_SITE + 'inspiher-game.html', 'Student page']].forEach(function (a, k) {
     if (!ev.deliverables.some(function (x) { return x.u === a[1]; })) { ev.deliverables.push({ id: 'dl-insp-x' + k, n: a[0], u: a[1], cat: a[2], used: false, note: '', _u: now }); changed = true; }
   });
+  /* Nov 30: the Prompt Guide now lives only inside the Studio chat (per student, per shop). The old guide page + PDFs were discarded. */
+  var before = ev.deliverables.length;
+  ev.deliverables = ev.deliverables.filter(function (x) { return !/inspiher-guide\.html|inspiher-prompt-guide/.test(x.u || ''); });
+  if (ev.deliverables.length !== before) changed = true;
   if (changed) ev._u = now;
 })();
 function saveEventsLocal() { try { localStorage.setItem('bgcs_class_events', JSON.stringify(bgcsEvents)); } catch (e) {} }
@@ -6888,7 +6892,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.11.30-2"></script>
+<script src="pipeline-home.js?b=2026.11.30-3"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
