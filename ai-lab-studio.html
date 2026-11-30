@@ -103,7 +103,8 @@ a.hbtn{text-decoration:none}
 .pguide [data-c]:hover{border-color:#E8368F}
 .pguide .cp{background:#FCE4EF;border-color:#F3B6CF;font-weight:700}
 .pguide .pg-wb{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.pguide .pg-wbh{width:100%;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9A5B3F}.pguide .pg-bh{font-size:12px;font-weight:700;margin-left:2px;min-width:92px}.pguide .pg-row{width:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pguide .pg-type{margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFF0F6;font-size:13.5px;font-weight:600;color:#2B1E1A}.pguide .pg-keep{display:flex;gap:6px;margin-top:6px}.pguide .pg-sub{margin-top:4px;font-size:12px;font-weight:800}.pguide .pg-ex{margin:4px 0 0;font-size:12.5px;opacity:.8;font-style:italic}
+.pguide .pg-type{margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFF0F6;font-size:13.5px;font-weight:600;color:#2B1E1A}.pguide .pg-keep{display:flex;gap:6px;margin-top:6px}.pguide .pg-sub{margin-top:4px;font-size:12px;font-weight:800}.pguide .pg-ex{margin:4px 0 0;font-size:12.5px;opacity:.8;font-style:italic}.pguide .pg-why{margin:4px 0 0;font-size:12.5px}
+.pguide .lab{font-size:15.5px}
 .pguide .fr{font-size:15px}
 .msg .pg-snap{display:flex;gap:9px;align-items:flex-start}.msg .pg-snap .n{flex:none;width:24px;height:24px;border-radius:50%;background:#E8368F;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 .pguide .pg-nav{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:8px}.pguide .pg-prog{margin-right:auto;font-weight:800;font-size:12.5px}
@@ -1781,63 +1782,69 @@ function pgSnapHTML(li) {
   const n = li.querySelector('.n'), lab = li.querySelector('.lab'), fr = li.querySelector('.fr');
   return '<div class="pg-snap"><span class="n">' + esc(n ? n.textContent : '') + '</span><div><b>' + esc(lab ? lab.textContent : '') + '</b>' + (fr ? '<div>' + esc(fr.textContent) + '</div>' : '') + '</div></div>';
 }
-const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> Follow the <b>Prompt Guide</b> below, one step at a time. Each step’s sentence is already in the box at the bottom. Fill in the blanks and press <b>Send</b>.</p>';
+const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> One step at a time: read the question, fill in the blanks in the box at the bottom, press <b>Send</b>.</p><p class="tipl">Need Mrs. Brown? Tap <b>Help</b> at the top.</p>';
 function guideKey() { return (gr() && gr().key) || '5'; }
+/* ---- The Prompt Guide steps, written for each grade (Nov 30, 2026). One question, one sentence, its own word bank. ---- */
+const PG_SHOPS = [['Candy shop', 'donuts, lollipops, gummy bears'], ['Bakery', 'cupcakes, cookies, cake slices'], ['Coffee shop', 'lattes, hot cocoa, croissants'], ['Clothing shop', 'T-shirts, hoodies, hair bows'], ['Tech shop', 'laptops, tablets, phone cases'], ['After-school club', 'homework help, art club, coding club'], ['Craft shop', 'slime, bracelets, stickers'], ['Pet shop', 'dog treats, collars, pet toys']];
+const PG_BTN = ['Shop now', 'Order today', 'See our menu', 'Join the club', 'Our story', 'Say hi'];
+const PG_HEX = [['Hot pink', 'E8368F'], ['Turquoise', '2BB5B0'], ['Purple', '7A55B0'], ['Gold', 'E8B923'], ['Navy', '1F3558'], ['Mint', '3FB79A'], ['Coral', 'D47A6A']];
+const PG_STEPS = {
+  '5': [
+    { q: 'What will you sell?', fr: ['I sell ____, ____ and ____ for ____.'], ex: 'I sell donuts, lollipops and gummy bears for kids.', bank: [{ h: 'Pick a shop', rows: PG_SHOPS }, { h: 'Who it is for', items: ['kids', 'teens', 'families', 'gamers', 'pet owners'] }] },
+    { q: 'What is your business name?', fr: ['Call it ____.'], ex: 'Call it Sugar Co.' },
+    { q: 'How should your site feel?', fr: ['Make it look ____.'], ex: 'Make it look cute.', bank: [{ h: 'Vibes', items: ['cute', 'bubbly', 'cozy', 'sporty', 'fancy', 'calm', 'neon'] }] },
+    { q: 'Pick 2 colors.', fr: ['Use ____ and ____.'], ex: 'Use hot pink and turquoise.', bank: [{ h: 'Colors', items: ['hot pink', 'turquoise', 'purple', 'gold', 'mint', 'pink', 'teal', 'blue', 'green', 'orange', 'yellow', 'lavender', 'coral', 'navy', 'red', 'sky blue'] }] },
+    { q: 'Put everything in the middle.', fr: ['Center everything.'] },
+    { q: 'Pick a fun font for your headline.', fr: ['Use a ____ font for the headline.'], ex: 'Use a bubbly font for the headline.', bank: [{ h: 'Fonts', items: ['bubbly', 'handwritten', 'retro', 'chunky', 'robot'] }] },
+    { q: 'What should your buttons say?', fr: ['Make the button say ____.', 'Make the top button say ____.', 'Make the second button say ____.'], ex: 'Make the button say Shop now.', bank: [{ h: 'Button words', items: PG_BTN }] },
+    { q: 'Make your pictures big.', fr: ['Make my product pictures big.'] },
+    { q: 'Add 3 more things to sell.', fr: ['Add ____, ____ and ____.'], ex: 'Add cookies, brownies and pies.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
+    { q: 'Change words and prices yourself.', fr: ['Double-click a product or a price on your site and type.'] }
+  ],
+  '68': [
+    { q: 'What do you sell, and who is it for?', fr: ['I sell ____, ____ and ____ for ____.'], ex: 'I sell T-shirts, hoodies and sneakers for teens who love basketball.', bank: [{ h: 'Pick a shop', rows: PG_SHOPS }, { h: 'Who it is for', items: ['middle schoolers', 'teens who love games', 'athletes', 'busy parents', 'families', 'artists'] }] },
+    { q: 'What is your business name?', fr: ['Call it ____.'], ex: 'Call it Glow Threads.' },
+    { q: 'What do you promise your customers?', fr: ['Our promise: We believe ____.'], ex: 'Our promise: We believe every kid deserves a sweet treat.', bank: [{ h: 'Promise ideas', items: ['every kid deserves a treat', 'style should be fun', 'learning can be fun', 'pets are family', 'everyone can create'] }] },
+    { q: 'How should your site feel? Pick 2 vibes.', fr: ['Make it look ____ and ____.'], ex: 'Make it look bold and modern.', bank: [{ h: 'Vibes', items: ['playful', 'modern', 'cozy', 'bold', 'dreamy', 'sporty', 'elegant', 'futuristic'] }] },
+    { q: 'Pick an exact color with a hex code.', fr: ['Use hex #______ as my accent.'], ex: 'Use hex #2BB5B0 as my accent.', how: 'A hex code is the exact name of a color, like #E8368F. Tap one below or type your own 6 characters.', bank: [{ h: 'Hex colors', items: PG_HEX }] },
+    { q: 'How big should your headline be?', fr: ['Set the headline to ____px.'], ex: 'Set the headline to 56px.', how: 'px means pixels, the size on the screen. Bigger number = bigger words.', bank: [{ h: 'Sizes', items: ['40', '48', '56', '64'] }] },
+    { q: 'Pick your fonts by name.', fr: ['Headline font ____.', 'Body font ____.'], ex: 'Headline font Lobster.', bank: [{ h: 'Headline fonts', items: ['Fredoka', 'Lobster', 'Abril Fatface', 'Bebas Neue', 'Pacifico', 'Space Grotesk'] }, { h: 'Body fonts', items: ['Nunito', 'DM Sans', 'Quicksand', 'Montserrat'] }] },
+    { q: 'What should your buttons say?', fr: ['Make the button say ____.', 'Make the top button say ____.', 'Make the second button say ____.'], ex: 'Make the button say Order today.', bank: [{ h: 'Button words', items: PG_BTN.concat(['Get yours', 'Book a class']) }] },
+    { q: 'Add 3 more products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
+    { q: 'Check it: AI can be wrong.', fr: ['Read your site like a customer. Double-click anything that is wrong and fix it.'] }
+  ],
+  '912': [
+    { q: 'Describe your brand in one prompt.', fr: ['Design a ____ brand called {brand} for ____.'], ex: 'Design a bold streetwear brand called Glow Threads for high school athletes.', how: 'A good prompt says WHAT it is and WHO it is for. Pick one from each list.', bank: [{ h: 'What it is', items: ['playful candy', 'bold streetwear', 'cozy coffee', 'modern tech', 'sweet bakery', 'bright after-school', 'creative craft', 'friendly pet'] }, { h: 'Who it is for', items: ['middle schoolers', 'high school athletes', 'busy parents', 'college students', 'gamers', 'small business owners'] }] },
+    { q: 'Check the AI’s work.', fr: ['Open “See what changed” under the last reply. Did the AI get anything wrong?'] },
+    { q: 'Set the tone. Pick 2 words.', fr: ['Make it look ____ and ____.'], ex: 'Make it look calm and elegant.', bank: [{ h: 'Tone', items: ['bold', 'modern', 'elegant', 'calm', 'playful', 'futuristic', 'earthy', 'dreamy'] }] },
+    { q: 'Pick your exact brand color.', fr: ['Use hex #______ as my accent.'], ex: 'Use hex #1F3558 as my accent.', how: 'Designers name colors with hex codes. Tap one or type your own 6 characters.', bank: [{ h: 'Hex colors', items: PG_HEX }] },
+    { q: 'Pick your fonts.', fr: ['Headline font ____.', 'Body font ____.'], ex: 'Headline font Abril Fatface.', bank: [{ h: 'Headline fonts', items: ['Abril Fatface', 'Bebas Neue', 'Space Grotesk', 'Lobster', 'Fredoka', 'Pacifico'] }, { h: 'Body fonts', items: ['DM Sans', 'Montserrat', 'Nunito', 'Quicksand'] }] },
+    { q: 'How big is your headline?', fr: ['Set the headline to ____px.'], ex: 'Set the headline to 64px.', bank: [{ h: 'Sizes', items: ['40', '48', '56', '64', '72'] }] },
+    { q: 'What does your brand promise?', fr: ['Our promise: We believe ____.'], ex: 'Our promise: We believe good style should be affordable.', bank: [{ h: 'Promise ideas', items: ['good style should be affordable', 'every student can succeed', 'great coffee builds community', 'tech should be easy', 'small businesses deserve big ideas'] }] },
+    { q: 'Write buttons that make people click.', fr: ['Make the button say ____.', 'Make the top button say ____.'], ex: 'Make the button say Shop the drop.', bank: [{ h: 'Calls to action', items: ['Shop the drop', 'Book a session', 'Order now', 'Join the waitlist', 'Get started'] }] },
+    { q: 'Add 3 products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
+    { q: 'Pitch it in 30 seconds.', fr: ['Say it out loud: This is ____ for ____. They need ____. I chose ____ because ____.'] }
+  ]
+};
+function guideKey() { const k = (gr() && gr().key) || '5'; return PG_STEPS[k] ? k : (/9/.test(k) ? '912' : /6/.test(k) ? '68' : '5'); }
 function renderGuide(force) {
-  pgMount(); const box = pgEl;
-  if (pgDoc && !force && guideKey() === pgKey && box.childElementCount > 1) { pgStepShow(); return; }
-  const key = guideKey();
-  if (!pgDoc) {
-    if (pgLoading) return; pgLoading = true;
-    fetch('inspiher-guide.html', { cache: 'no-cache' }).then((r) => r.text()).then((t) => { pgDoc = new DOMParser().parseFromString(t, 'text/html'); pgLoading = false; renderGuide(true); })
-      .catch(() => { pgLoading = false; box.innerHTML = '<p class="pg-load">Could not load the Prompt Guide. Tap Refresh.</p>'; });
-    return;
-  }
-  if (!force && key === pgKey && box.childElementCount > 1) return;
-  pgKey = key;
-  const g = pgDoc.querySelector('.grade[data-g="' + key + '"]') || pgDoc.querySelector('.grade');
-  if (!g) { box.innerHTML = '<p class="pg-load">Prompt Guide not found.</p>'; return; }
-  const tabs = [...g.querySelectorAll('.tab')].map((t) => [t.dataset.t, t.textContent.trim()]);
-  if (!tabs.some((t) => t[0] === pgTab)) pgTab = tabs.length ? tabs[0][0] : 'steps';
-  let panes = [...g.querySelectorAll('.pane')].map((pn) => {
-    const c = pn.cloneNode(true);
-    c.querySelectorAll('.cps').forEach((b) => { const x = b.querySelector('[data-c]'); const p2 = document.createElement('p'); p2.className = 'pg-ex'; p2.textContent = 'Example: ' + (x ? x.dataset.c : b.textContent); b.replaceWith(p2); });
-    c.querySelectorAll('script,style').forEach((x) => x.remove());
-    return `<div class="pg-pane${pn.dataset.t === pgTab ? ' on' : ''}" data-pane="${esc(pn.dataset.t)}">${c.innerHTML}</div>`;
+  pgMount(); const box = pgEl, key = guideKey();
+  if (!force && key === pgKey && box.childElementCount > 1) { pgStepShow(); return; }
+  pgKey = key; pgTab = 'steps';
+  const steps = PG_STEPS[key];
+  const chip = (label, val) => '<button type="button" data-c="' + esc(val == null ? label : val) + '">' + esc(label) + '</button>';
+  const lis = steps.map((st, i) => {
+    const fr = st.fr.map((f) => esc(f).replace('{brand}', '<span class="pg-brand">your name</span>')).join('<br>');
+    const banks = (st.bank || []).map((bk) => '<div class="pg-wb"><div class="pg-wbh">' + esc(bk.h) + '</div>' +
+      (bk.rows ? bk.rows.map((r) => '<div class="pg-row"><span class="pg-bh">' + esc(r[0]) + ':</span>' + chip(r[1]) + '</div>').join('')
+        : bk.items.map((it) => Array.isArray(it) ? chip(it[0] + ' #' + it[1], it[1]) : chip(it)).join('')) + '</div>').join('');
+    return '<li class="st"><span class="n">' + (i + 1) + '</span><div><div class="lab">' + esc(st.q) + '</div><div class="fr">' + fr + '</div>' +
+      (st.ex ? '<p class="pg-ex">Example: ' + esc(st.ex) + '</p>' : '') + (st.how ? '<p class="pg-why">' + esc(st.how) + '</p>' : '') + banks + '</div></li>';
   }).join('');
-  const pill = g.querySelector('.pill');
-  /* put each word-bank section inside the step it belongs to */
-  try {
-    const tmp = document.createElement('div'); tmp.innerHTML = panes;
-    const lis = [...tmp.querySelectorAll('.pg-pane[data-pane="steps"] li.st')];
-    const labOf = (li) => ((li.querySelector('.lab') || {}).textContent || '').toLowerCase();
-    const findStep = (h) => {
-      const m = h.match(/step\s*(\d+)/i); if (m) return lis[+m[1] - 1];
-      const x = h.toLowerCase();
-      const want = /·/.test(h) ? /client/ : /who|audience/.test(x) ? /sell|business idea|what you|brief/ : /font/.test(x) ? /font|refine|constraint/ : /call|button/.test(x) ? /button|call/ : /tone/.test(x) ? /promise|slogan|tone/ : /hex|colou?r/.test(x) ? /colou?r|refine|constraint/ : /vibe/.test(x) ? /vibe|refine/ : /story/.test(x) ? /story/ : null;
-      return want ? lis.find((li) => want.test(labOf(li))) : null;
-    };
-    tmp.querySelectorAll('.pg-pane[data-pane="briefs"] section.brief, .pg-pane[data-pane="bank"] section.bk, .pg-pane[data-pane="hex"] section.bk').forEach((sec) => {
-      const h = (sec.querySelector('h3') || {}).textContent || '', li = findStep(h); if (!li) return;
-      if (sec.classList.contains('brief')) {
-        const cp = sec.querySelector('[data-c]'); if (!cp) return;
-        let wb = li.querySelector('.pg-wb.briefs'); if (!wb) { wb = document.createElement('div'); wb.className = 'pg-wb briefs'; wb.innerHTML = '<div class="pg-wbh">Clients</div>'; (li.querySelector(':scope > div') || li).appendChild(wb); }
-        wb.insertAdjacentHTML('beforeend', '<button type="button" data-c="' + esc(cp.dataset.c) + '">' + esc(h) + '</button>'); return;
-      }
-      const box2 = document.createElement('div'); box2.className = 'pg-wb';
-      let hh = '<div class="pg-wbh">' + esc(h.replace(/\s*\(step\s*\d+\)/i, '')) + '</div>', open = false;
-      [...sec.querySelectorAll('.bh, [data-c]')].forEach((el) => {
-        if (el.classList.contains('bh')) { hh += (open ? '</div>' : '') + '<div class="pg-row"><span class="pg-bh">' + esc(el.textContent) + ':</span>'; open = true; }
-        else hh += '<button type="button" data-c="' + esc(el.dataset.c) + '">' + esc(el.textContent) + '</button>';
-      });
-      box2.innerHTML = hh + (open ? '</div>' : '');
-      (li.querySelector(':scope > div') || li).appendChild(box2);
-    });
-    panes = tmp.innerHTML;
-  } catch (e) { /* keep the plain guide */ }
   const P = gr();
   meta.pgStep = +meta.pgStep || 0;
-  box.innerHTML = `<div class="pg-top"><b>📖 Prompt Guide${pill ? ' · ' + esc(pill.textContent.trim()) : ''}</b>${tabs.map(([t, l]) => `<button type="button" class="pg-tab${t === pgTab ? ' on' : ''}" data-pgtab="${esc(t)}">${esc(l)}</button>`).join('')}</div>${panes}<details class="fx" style="margin-top:8px"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
+  box.innerHTML = '<div class="pg-top"><b>📖 Prompt Guide</b></div><div class="pg-pane on" data-pane="steps"><ol class="steps">' + lis + '</ol></div>' +
+    `<details class="fx" style="margin-top:8px"><summary>What is AI? What is a prompt?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
   pgStepShow();
 }
 function pgStepShow() {
@@ -1854,6 +1861,7 @@ function pgStepShow() {
     nav.innerHTML = '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back to step ' + n + '</button>';
   } else {
     done.hidden = true;
+    pgEl.querySelectorAll('.pg-brand').forEach((x) => { x.textContent = (state.t && state.t.brand) || 'your name'; });
     pgHow(lis[i]); pgPrefill(false);
     nav.innerHTML = '<span class="pg-prog">Step ' + (i + 1) + ' of ' + n + '</span>' + (i > 0 ? '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back</button>' : '') + '<button type="button" class="pg-tab on" data-pgnav="1">' + (i + 1 === n ? 'I’m done ✓' : 'Next step &rarr;') + '</button>';
   }
@@ -1865,7 +1873,7 @@ function pgFrs(li) {
   return out;
 }
 function pgIsName(t) { return /^call it\b|^name it\b/i.test(t || ''); }
-function pgSendable(t) { return t && !/^(double-click|read|choose|tap|check|list|this is|write)/i.test(t); }
+function pgSendable(t) { return t && !/^(double-click|read|choose|tap|check|list|this is|write|open|say it)/i.test(t); }
 function pgHow(li) {
   if (!li) return;
   const d = li.querySelector(':scope > div') || li;
@@ -1877,13 +1885,13 @@ function pgHow(li) {
   if (pgIsName(t) && brand) {
     how.innerHTML = 'Your business name is <b>' + esc(brand) + '</b>. Keep it or change it?<div class="pg-keep"><button type="button" class="pg-tab on" data-pgkeep="1">Keep my name ✓</button><button type="button" class="pg-tab" data-pgkeep="0">Change it</button></div>';
   } else if (/sell/.test(lab) && blanks >= 3) {
-    how.innerHTML = '👀 Look at the word bank below. Pick <b>3 products</b> and <b>who they are for</b>. Type them in the blanks in the box, then press <b>Send</b>.';
+    how.innerHTML = '👇 Pick <b>3 things</b> and <b>who they are for</b> from the word bank. Type them in the blanks in the box. Press <b>Send</b>.';
   } else if (blanks) {
-    how.innerHTML = '👀 Look at the choices below. Type yours in the blank' + (blanks > 1 ? 's' : '') + ' in the box, then press <b>Send</b>.';
+    how.innerHTML = '👇 Pick from the word bank. Type ' + (blanks > 1 ? 'them in the blanks' : 'it in the blank') + ' in the box. Press <b>Send</b>.';
   } else if (pgSendable(t)) {
-    how.innerHTML = '✅ It is already typed in the box. Just press <b>Send</b>.';
+    how.innerHTML = '✅ It is already in the box. Just press <b>Send</b>.';
   } else {
-    how.innerHTML = '🖱️ Do this on your website, then tap <b>Next step</b>.';
+    how.innerHTML = '🖱️ Do this, then tap <b>Next step</b>.';
   }
   if (frs.length > 1) how.innerHTML += '<div class="pg-sub">Part ' + (k + 1) + ' of ' + frs.length + '</div>';
 }
@@ -1915,6 +1923,8 @@ function pgInsert(text, full, tpl, aud) {
   const parts = text.split(/\s*,\s*/);
   if (full || /\.$/.test(text.trim()) || !v.trim()) ta.value = text;
   else if (parts.length === 3 && /_{2,},\s*_{2,}\s+and\s+_{2,}/.test(v)) ta.value = v.replace(/_{2,},\s*_{2,}\s+and\s+_{2,}/, parts[0] + ', ' + parts[1] + ' and ' + parts[2]);
+  /* one-blank sentence already filled: a new choice swaps the word instead of adding to the end */
+  else if (tpl && (tpl.match(/_{2,}/g) || []).length === 1 && v.toLowerCase().startsWith(tpl.slice(0, tpl.search(/_{2,}/)).trim().toLowerCase()) && !/_{2,}/.test(v)) ta.value = tpl.replace(/_{2,}/, text);
   /* a second shop choice swaps the products; it never lands in the "for ____" blank */
   else if (parts.length === 3 && /^\s*(i|we)\s+sell\s+.+?\s+for\b/i.test(v)) ta.value = v.replace(/^(\s*(?:i|we)\s+sell\s+).+?(\s+for\b)/i, '$1' + parts[0] + ', ' + parts[1] + ' and ' + parts[2] + '$2');
   else if (/_{2,}/.test(v)) ta.value = v.replace(/_{2,}/, text);
@@ -1952,7 +1962,7 @@ function pgAdvance(dir) {
       feed.appendChild(pgEl); meta.pgAt = meta.log.length;
     }
     const n = pgSteps().length || 10;
-    meta.pgSub = 0; if (ta.value.trim() === (meta.pgLast || '').trim()) { ta.value = ''; meta.pgLast = ''; }
+    meta.pgSub = 0; if (ta.value.trim() === (meta.pgLast || '').trim() || /_{2,}/.test(ta.value)) { ta.value = ''; meta.pgLast = ''; }
     meta.pgStep = Math.max(0, Math.min(n, (+meta.pgStep || 0) + dir));
     if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow();
     if (dir > 0 && meta.pgStep >= n && !meta.pgFinished) {
@@ -3388,7 +3398,7 @@ ACT.quizFinish = (btn) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const qs = (q.qs || []).slice(0, 8); joinQuiz = null; closeModal();
       meta.log = []; feed.innerHTML = ''; meta.pgStep = 0; meta.pgFinished = false;
-      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Each step’s sentence is already in the box at the bottom. Fill in the blanks and press <b>Send</b>.</p><p class="tipl">Your site code is <b>' + esc(String(site)) + '</b> (top bar). Write it on your card at the end.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true }); meta.pgAt = meta.log.length;
+      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> One step at a time: read the question, fill in the blanks in the box at the bottom, press <b>Send</b>.</p><p class="tipl">Need Mrs. Brown? Tap <b>Help</b> at the top.</p>', { top: true }); meta.pgAt = meta.log.length;
       pgMount(); renderGuide(true); feed.scrollTop = 0;
       toast('Your first draft is ready');
     })
