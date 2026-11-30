@@ -181,6 +181,8 @@ body.ai-on .sdt{background:#E9F6EC;color:#2F6B3A}
 .tb:disabled,.ib:disabled{opacity:.4;cursor:default}
 .fld{display:inline-flex;align-items:center;gap:6px;background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:2px 8px;min-height:32px}
 .fld>span:first-child{font-size:.66rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.fpick{border:0;background:transparent;font-size:.9rem;font-weight:600;max-width:150px;min-height:28px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit;padding:0 4px}.fpick::after{content:' \25BE';font:700 .7rem system-ui;opacity:.6}
+.fmenu{max-height:min(420px,70vh);overflow-y:auto;min-width:220px}.fmenu .mh{position:sticky;top:0;background:var(--card)}.fopt{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;font-size:1.15rem;border-radius:8px;cursor:pointer;color:inherit}.fopt:hover{background:var(--blush)}.fopt.on{background:var(--cream);outline:2px solid var(--brass)}
 .fld select{border:0;background:transparent;font-size:.76rem;font-weight:700;max-width:140px;outline:none;cursor:pointer;min-height:28px}
 .fld input[type=number]{width:46px;border:0;background:transparent;font:700 .76rem 'Space Mono',ui-monospace,monospace;outline:none;text-align:center;-moz-appearance:textfield}
 .fld input[type=number]::-webkit-inner-spin-button{display:none}
@@ -365,6 +367,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     <button type="button" class="hbtn" id="bRefresh" title="Load the newest version. Your work is saved first.">&#8635; Refresh</button>
     <span id="labBadge" class="labb" hidden aria-live="polite"></span>
     <button type="button" class="hbtn" id="bClass">Save to Class</button>
+    <button type="button" class="hbtn" id="bOut" hidden title="Sign out. Your site is saved to class first.">&#10005; Sign out</button>
     <button type="button" class="hbtn brass" id="bExport" aria-haspopup="menu" aria-expanded="false">Export Site</button>
     <button type="button" class="hbtn" id="bTools" aria-pressed="false" title="Show or hide the designer controls">&#128736; Designer tools</button>
     <button type="button" class="hbtn icon" id="bMore" aria-haspopup="menu" aria-expanded="false" aria-label="More options"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
@@ -679,7 +682,7 @@ const DEFAULT_T = {
   o1t: 'Signature Studio Drop', o1p: 'Small-batch goods built around a clear audience and story.', o1$: 'From $12',
   o2t: 'Creator Starter Bundle', o2p: 'Everything you need to begin, in one beautiful box.', o2$: 'From $24',
   o3t: 'Launch & Workshop Pass', o3p: 'Hands-on community time shaped by real feedback.', o3$: 'From $18',
-  o4t: '', o4p: '', o4$: '', o5t: '', o5p: '', o5$: '', o6t: '', o6p: '', o6$: '',
+  o4t: '', o4p: '', o4$: '', o5t: '', o5p: '', o5$: '', o6t: '', o6p: '', o6$: '', o7t: '', o7p: '', o7$: '',
   foot: 'Made with care in The AI Lab',
 };
 const DEFAULT_STATE = () => ({
@@ -691,14 +694,14 @@ const DEFAULT_STATE = () => ({
 /* ---------- node list (draggable blocks) ---------- */
 const NODES = {
   brand: 'Brand name', nav: 'Top button', badge: 'Badge', headline: 'Hero headline', sub: 'Hero paragraph', cta1: 'Main button', cta2: 'Second button', art: 'Illustration',
-  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o4: 'Offering 4', o5: 'Offering 5', o6: 'Offering 6', o3: 'Offering 3', foot: 'Footer',
+  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o4: 'Offering 4', o5: 'Offering 5', o6: 'Offering 6', o7: 'Offering 7', o3: 'Offering 3', foot: 'Footer',
 };
-const TEXT_NODES = new Set(['brand', 'nav', 'badge', 'headline', 'sub', 'cta1', 'cta2', 'charter', 'who', 'reach', 'offersH', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'foot']);
+const TEXT_NODES = new Set(['brand', 'nav', 'badge', 'headline', 'sub', 'cta1', 'cta2', 'charter', 'who', 'reach', 'offersH', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'foot']);
 const KEY_NODE = {};
 Object.keys(DEFAULT_T).forEach((k) => {
   KEY_NODE[k] = /^(charter|who|reach)/.test(k) ? k.replace(/[TP]$/, '') : /^o\d/.test(k) ? k.slice(0, 2) : k;
 });
-const MAXLEN = { brand: 28, nav: 26, badge: 40, headline: 90, sub: 170, cta1: 26, cta2: 26, charterT: 28, charterP: 130, whoT: 28, whoP: 130, reachT: 28, reachP: 130, offersH: 34, o1t: 32, o1p: 100, o1$: 14, o2t: 32, o2p: 100, o2$: 14, o3t: 32, o3p: 100, o3$: 14, o4t: 32, o4p: 100, o4$: 14, o5t: 32, o5p: 100, o5$: 14, o6t: 32, o6p: 100, o6$: 14, foot: 60 };
+const MAXLEN = { brand: 28, nav: 26, badge: 40, headline: 90, sub: 170, cta1: 26, cta2: 26, charterT: 28, charterP: 130, whoT: 28, whoP: 130, reachT: 28, reachP: 130, offersH: 34, o1t: 32, o1p: 100, o1$: 14, o2t: 32, o2p: 100, o2$: 14, o3t: 32, o3p: 100, o3$: 14, o4t: 32, o4p: 100, o4$: 14, o5t: 32, o5p: 100, o5$: 14, o6t: 32, o6p: 100, o6$: 14, o7t: 32, o7p: 100, o7$: 14, foot: 60 };
 
 /* ---------- AI-drawn pictures: rebuild from an allowlist, so only plain shapes can ever reach the page ---------- */
 const SVG_TAGS = new Set(['svg', 'g', 'rect', 'circle', 'ellipse', 'path', 'polygon', 'polyline', 'line']);
@@ -795,7 +798,7 @@ const SHOP_ICONS = {
   'Craft shop': ['palette', 'brush', 'scissors', 'gem', 'sparkle', 'star', 'heart', 'bag', 'gummy'],
   'Pet shop': ['paw', 'fish', 'heart', 'leaf', 'bag', 'star', 'cookie', 'sparkle', 'gem']
 };
-const SHOP_SCENES = { 'Candy shop': ['bakery', 'beauty', 'art'], 'Bakery': ['bakery', 'botanical', 'studio'], 'Coffee shop': ['bakery', 'books', 'botanical'], 'Clothing shop': ['fashion', 'beauty', 'art'], 'Tech shop': ['tech', 'music', 'studio'], 'After-school club': ['books', 'art', 'tech', 'music'], 'Craft shop': ['art', 'beauty', 'studio'], 'Pet shop': ['pets', 'botanical', 'studio'] };
+const SHOP_SCENES = { 'Candy shop': ['bakery'], 'Bakery': ['bakery'], 'Coffee shop': ['bakery', 'botanical'], 'Clothing shop': ['fashion', 'beauty'], 'Tech shop': ['tech', 'music'], 'After-school club': ['books', 'art', 'tech', 'music'], 'Craft shop': ['art'], 'Pet shop': ['pets'] };
 /* background patterns: subtle, tinted with her accent, behind the page only (cards stay solid so words stay readable) */
 const PATTERNS = {
   sprinkles: { n: 'Sprinkles', w: 64, svg: (c, c2) => `<g stroke-linecap="round" stroke-width="3.2" fill="none"><path d="M8 10l7 3" stroke="${c}"/><path d="M40 6l3 7" stroke="${c2}"/><path d="M26 30l-6 4" stroke="${c2}"/><path d="M52 34l7-2" stroke="${c}"/><path d="M12 48l2 7" stroke="${c}"/><path d="M36 52l6 3" stroke="${c2}"/></g>` },
@@ -934,12 +937,21 @@ function sizesCSS(st) {
   });
   return out;
 }
+/* Dragging a block lower makes the page longer: the biggest drop becomes space
+   under the products, so the buttons and footer slide down instead of being covered. */
+function growCSS(st) {
+  const ys = (ids) => ids.map((id) => Math.round(+(st.pos[id] || {}).y) || 0);
+  const drop = Math.max(0, ...ys(Object.keys(st.pos).filter((id) => id !== 'foot')));
+  const footDrop = Math.max(0, ...ys(['foot']));
+  return (drop ? `.site .ogrid{margin-bottom:${drop}px}` : '') + (footDrop ? `.site{padding-bottom:${footDrop}px}` : '');
+}
 function posCSS(st, artW, one) {
   const rules = Object.keys(st.pos).filter((id) => /^[a-zA-Z0-9]+$/.test(id)).map((id) => ({ id, p: st.pos[id] })).filter((o) => Math.round(o.p.x) || Math.round(o.p.y))
     .map((o) => `.site [data-id="${o.id}"]{transform:translate(${Math.round(o.p.x)}px,${Math.round(o.p.y)}px)}`);
   if (!rules.length) return '';
   const w = Math.round(artW || 980);
-  return `@media (min-width:${w}px){.page{max-width:${w}px}${rules.join('')}}`;
+  const grow = growCSS(st);
+  return `@media (min-width:${w}px){.page{max-width:${w}px}${rules.join('')}${grow}}`;
 }
 
 const SITE_CSS = `
@@ -969,7 +981,7 @@ const SITE_CSS = `
 .site .info p{font-size:.92em;color:var(--muted)}
 .site .offers{padding:6px 36px 36px}
 .site .offers h2{font-family:var(--hf);font-size:1.9em;line-height:1.15;margin-bottom:16px;letter-spacing:-.01em;display:block;width:fit-content;max-width:100%}
-.site .ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.site .ogrid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.site .ogrid>*{flex:0 1 calc((100% - 32px) / 3);min-width:0}
 .site .offer .oi{width:2.6em;height:2.6em;border-radius:calc(var(--rc) * .7);background:var(--soft);color:var(--accent);display:grid;place-items:center;margin-bottom:12px}
 .site.bigpic .offer .oi{width:100%;height:9.5em;border-radius:var(--rc);margin-bottom:14px;position:relative;overflow:hidden}
 .site.bigpic .offer .oi svg{width:5.6em;height:5.6em;stroke-width:1.3;position:relative;z-index:1}
@@ -990,10 +1002,10 @@ const SITE_CSS = `
 .site.ac .ft{justify-content:center;text-align:center}
 @container (max-width:700px){
  .site .hd{padding:14px 20px}.site .hero{grid-template-columns:1fr;padding:26px 20px;gap:22px}.site h1{font-size:min(var(--hs),10.5cqw)}
- .site .info{grid-template-columns:1fr;padding:0 20px 22px}.site .offers{padding:4px 20px 26px}.site .ogrid{grid-template-columns:1fr}.site .ft{margin:0 20px 22px}
+ .site .info{grid-template-columns:1fr;padding:0 20px 22px}.site .offers{padding:4px 20px 26px}.site .ogrid>*{flex-basis:100%}.site .ft{margin:0 20px 22px}
  .site .navl{display:none}.site .offers h2{font-size:1.5em}
 }
-@container (min-width:701px) and (max-width:860px){ .site .ogrid{grid-template-columns:repeat(2,1fr)} }
+@container (min-width:701px) and (max-width:860px){ .site .ogrid>*{flex-basis:calc((100% - 16px) / 2)} }
 `;
 
 const ONEPAGER_CSS = `
@@ -1014,7 +1026,7 @@ function siteMarkup(st, edit) {
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
-<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product</button>' : '') + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
+<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
 <footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
@@ -1326,9 +1338,9 @@ function interpret(raw, d) {
     const more = addM[1].replace(/\s+(?:to|on|at|for|under|below)\s.*$/i, '').split(/\s*,\s*|\s+and\s+/i).map((x) => x.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((x) => x.length > 1).slice(0, 3);
     if (more.length) {
       const blurbs = ['Fresh and made with care.', 'A sweet new favorite.', 'Made small batch, just for you.'];
-      let start = [4, 5, 6].find((n) => !T['o' + n + 't']) || 4; /* fill the next open spots in the second row */
-      if (start + more.length > 7) start = 4;
-      more.forEach((x, i) => { const n = start + i; if (n > 6) return; T['o' + n + 't'] = titleCase(x.toLowerCase()).slice(0, 32); T['o' + n + 'p'] = blurbs[i % 3]; T['o' + n + '$'] = 'Ask for price'; d.icons[n - 1] = iconFor(x, n); });
+      let start = [4, 5, 6, 7].find((n) => !T['o' + n + 't']) || 4; /* fill the next open spots in the second row */
+      if (start + more.length > 8) start = 4;
+      more.forEach((x, i) => { const n = start + i; if (n > 7) return; T['o' + n + 't'] = titleCase(x.toLowerCase()).slice(0, 32); T['o' + n + 'p'] = blurbs[i % 3]; T['o' + n + '$'] = 'Ask for price'; d.icons[n - 1] = iconFor(x, n); });
       seen.offers = (seen.offers || 0) + more.length; ops.push('offers'); touch('offers'); rest = rest.replace(addM[0], " ");
     }
   }
@@ -1500,7 +1512,7 @@ function diffStates(a, b) {
   const out = [], push = (cat, label, from, to, sw, node) => { if (from !== to) out.push({ cat, label, from, to, sw, node }); };
   const lbl = { brand: 'Brand name', nav: 'Top button', badge: 'Badge', headline: 'Headline', sub: 'Paragraph', cta1: 'Main button', cta2: 'Second button', charterT: 'Charter title', charterP: 'Brand Charter', whoT: 'Who title', whoP: 'Who We Serve', reachT: 'Reach title', reachP: 'Reach', offersH: 'Offerings title', foot: 'Footer' };
   Object.keys(lbl).forEach((k) => push('layout', lbl[k], a.t[k], b.t[k], 0, KEY_NODE[k]));
-  [1, 2, 3, 4, 5, 6].forEach((n) => { push('layout', 'Offering ' + n, a.t['o' + n + 't'], b.t['o' + n + 't'], 0, 'o' + n); push('layout', 'Offering ' + n + ' price', a.t['o' + n + '$'], b.t['o' + n + '$'], 0, 'o' + n); });
+  [1, 2, 3, 4, 5, 6, 7].forEach((n) => { push('layout', 'Offering ' + n, a.t['o' + n + 't'], b.t['o' + n + 't'], 0, 'o' + n); push('layout', 'Offering ' + n + ' price', a.t['o' + n + '$'], b.t['o' + n + '$'], 0, 'o' + n); });
   push('layout', 'Illustration', a.scene, b.scene, 0, 'art');
   if ((a.artSvg || '') !== (b.artSvg || '')) out.push({ cat: 'layout', label: 'Picture', from: a.artSvg ? 'AI drawing' : 'built-in', to: b.artSvg ? 'new AI drawing' : 'built-in', sw: 0, node: 'art' });
   push('layout', 'Alignment', a.align, b.align, 0, 'headline');
@@ -1550,9 +1562,9 @@ let K = 1, styleEl = null, editing = null, codeDirty = true, lastUndoAt = 0, las
 const NODE_KEYS = {
   brand: ['brand'], nav: ['nav'], badge: ['badge'], headline: ['headline'], sub: ['sub'], cta1: ['cta1'], cta2: ['cta2'],
   charter: ['charterT', 'charterP'], who: ['whoT', 'whoP'], reach: ['reachT', 'reachP'], offersH: ['offersH'],
-  o1: ['o1t', 'o1p', 'o1$'], o2: ['o2t', 'o2p', 'o2$'], o3: ['o3t', 'o3p', 'o3$'], o4: ['o4t', 'o4p', 'o4$'], o5: ['o5t', 'o5p', 'o5$'], o6: ['o6t', 'o6p', 'o6$'], foot: ['foot'],
+  o1: ['o1t', 'o1p', 'o1$'], o2: ['o2t', 'o2p', 'o2$'], o3: ['o3t', 'o3p', 'o3$'], o4: ['o4t', 'o4p', 'o4$'], o5: ['o5t', 'o5p', 'o5$'], o6: ['o6t', 'o6p', 'o6$'], o7: ['o7t', 'o7p', 'o7$'], foot: ['foot'],
 };
-const PRIMARY = { charter: 'charterP', who: 'whoP', reach: 'reachP', o1: 'o1t', o2: 'o2t', o3: 'o3t', o4: 'o4t', o5: 'o5t', o6: 'o6t' };
+const PRIMARY = { charter: 'charterP', who: 'whoP', reach: 'reachP', o1: 'o1t', o2: 'o2t', o3: 'o3t', o4: 'o4t', o5: 'o5t', o6: 'o6t', o7: 'o7t' };
 const SCENES = ['studio', 'botanical', 'bakery', 'fashion', 'tech', 'art', 'pets', 'music', 'beauty', 'books'];
 const SCENE_LABELS = { studio: 'Creative studio', botanical: 'Plants & wellness', bakery: 'Bakery', fashion: 'Fashion', tech: 'Apps & devices', art: 'Creative design', pets: 'Pets', music: 'Music', beauty: 'Beauty', books: 'Books & learning' };
 const INDUSTRY_SCENES = {
@@ -1607,7 +1619,7 @@ function sanitizeState(o) {
   if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
   if (typeof o.audience === 'string') d.audience = o.audience.replace(/\\s+/g, ' ').trim().slice(0, 60);
   if (Array.isArray(o.learn)) d.learn = o.learn.filter((x) => typeof x === 'string' && x.trim()).slice(0, 12).map((x) => x.trim().slice(0, 180));
-  if (Array.isArray(o.icons)) d.icons = [0, 1, 2, 3, 4, 5].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : (d.icons[i] || 'sparkle')));
+  if (Array.isArray(o.icons)) d.icons = [0, 1, 2, 3, 4, 5, 6].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : (d.icons[i] || 'sparkle')));
   [['headF', 'headF'], ['bodyF', 'bodyF']].forEach(([a]) => { const f = typeof o[a] === 'string' && FONT[o[a].toLowerCase()]; if (f) d[a] = f.n; });
   ['accent', 'surface', 'ink', 'soft'].forEach((k) => { const h = normHex(o[k]); if (h) d[k] = h; });
   d.dark = !!o.dark;
@@ -1634,7 +1646,7 @@ function studioStyle() {
     const p = state.pos[id], x = Math.round(p.x), y = Math.round(p.y);
     if (x || y) { any = true; pos += `.site [data-id="${id}"]{transform:translate(${x}px,${y}px)}`; }
   });
-  return siteVars(state) + SITE_CSS + patCSS(state) + sizesCSS(state) + (pos ? `@container (min-width:701px){${pos}}` : '');
+  return siteVars(state) + SITE_CSS + patCSS(state) + sizesCSS(state) + (pos ? `@container (min-width:701px){${pos}${growCSS(state)}}` : '');
 }
 function syncStyle() {
   if (!styleEl) { styleEl = document.createElement('style'); styleEl.id = 'siteStyle'; document.head.appendChild(styleEl); }
@@ -1669,9 +1681,29 @@ function fillFontSelects() {
     });
   });
 }
+/* Font picker: a button + list where every name is drawn in its own font
+   (like Canva). The real <select> stays hidden and keeps the value. */
+function fontBtns() {
+  ['fHead', 'fBody'].forEach((id) => {
+    const sel = $(id); let b = $(id + 'B');
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.id = id + 'B'; b.className = 'fpick';
+      b.setAttribute('aria-haspopup', 'listbox'); b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', sel.getAttribute('aria-label'));
+      sel.hidden = true; sel.parentNode.insertBefore(b, sel);
+      b.addEventListener('click', () => {
+        if (popAnchor === b) { closePop(); return; }
+        const groups = {}; FONTS.forEach((f) => { (groups[f.g] = groups[f.g] || []).push(f); });
+        openPop(b, '<div class="fmenu" role="listbox">' + Object.keys(groups).map((g) => '<div class="mh">' + esc(g) + '</div>' + groups[g].map((f) =>
+          `<button type="button" role="option" class="fopt${f.n === sel.value ? ' on' : ''}" aria-selected="${f.n === sel.value}" data-act="pickFont" data-sel="${id}" data-f="${esc(f.n)}" style="font-family:${esc(fontStack(f.n))}">${esc(f.n)}</button>`).join('')).join('') + '</div>');
+        const on = pop.querySelector('.fopt.on'); if (on) on.scrollIntoView({ block: 'center' });
+      });
+    }
+    b.textContent = sel.value; b.style.fontFamily = fontStack(sel.value);
+  });
+}
 function setIfIdle(el, v) { if (document.activeElement !== el) el.value = v; }
 function syncToolbar() {
-  $('fHead').value = state.headF; $('fBody').value = state.bodyF;
+  $('fHead').value = state.headF; $('fBody').value = state.bodyF; fontBtns();
   const id = meta.sel, e = nodeEl(id);
   $('seltag').textContent = 'Selected: ' + (NODES[id] || 'nothing');
   const noSize = id === 'art' || !e;
@@ -1738,7 +1770,7 @@ function codeLines(st) {
   plain('b5', '</section>', 't');
   plain('b6', '<section class="offers">', 't');
   el('t:offersH', '  ', '<h2>', t.offersH, '</h2>');
-  [1, 2, 3, 4, 5, 6].filter((n) => n < 4 || t['o' + n + 't']).forEach((n) => {
+  [1, 2, 3, 4, 5, 6, 7].filter((n) => n < 4 || t['o' + n + 't']).forEach((n) => {
     add('icon:' + n, `  <div class="offer" data-icon="${st.icons[n - 1]}">`, `  ${sp('t', '<div class="offer" data-icon="' + st.icons[n - 1] + '">')}`);
     el('t:o' + n + 't', '    ', '<h3>', t['o' + n + 't'], '</h3>');
     el('t:o' + n + 'p', '    ', '<p>', t['o' + n + 'p'], '</p>');
@@ -1808,6 +1840,10 @@ function commit(label, fn, o) {
    ===================================================================== */
 const feed = $('feed'), ta = $('ta');
 const ACT = {};
+ACT.pickFont = (el) => {
+  const sel = $(el.dataset.sel); if (!sel || !FONT[String(el.dataset.f).toLowerCase()]) return;
+  closePop(); sel.value = el.dataset.f; sel.dispatchEvent(new Event('change', { bubbles: true })); fontBtns();
+};
 const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const gr = () => GRADES[meta.grade];
 const GUIDE_SECS = 300;
@@ -2607,7 +2643,7 @@ siteEl.addEventListener('pointermove', (e) => {
   let dx = ddx, dy = ddy;
   const R0 = drag.r0, W = drag.W, H = drag.H;
   let R = { l: R0.l + dx, t: R0.t + dy, r: R0.r + dx, b: R0.b + dy };
-  if (R.l < 0) dx -= R.l; if (R.r > W) dx -= R.r - W; if (R.t < 0) dy -= R.t; if (R.b > H) dy -= R.b - H;
+  if (R.l < 0) dx -= R.l; if (R.r > W) dx -= R.r - W; if (R.t < 0) dy -= R.t; if (R.b > H + 240) dy -= R.b - (H + 240);
   R = { l: R0.l + dx, t: R0.t + dy, r: R0.r + dx, b: R0.b + dy };
   let info = null;
   if (!e.altKey) {
@@ -2640,10 +2676,10 @@ siteEl.addEventListener('click', (e) => {
   const add = e.target.closest && e.target.closest('[data-addprod]');
   if (add) {
     e.preventDefault();
-    const n = [4, 5, 6].find((x) => !state.t['o' + x + 't']); if (!n) { toast('You can have up to 6 products.'); return; }
+    const n = [4, 5, 6, 7].find((x) => !state.t['o' + x + 't']); if (!n) { toast('7 products is the max. Change one instead.'); return; }
     const best = SHOP_ICONS[state.industry] || [];
     commit('add product', (st) => { st.t['o' + n + 't'] = 'New product'; st.t['o' + n + 'p'] = 'Double-click to tell people about it.'; st.t['o' + n + '$'] = 'Ask for price'; st.icons[n - 1] = best[n - 1] || 'sparkle'; }, { flash: ['o' + n] });
-    toast('Added! Double-click the words to change them. Tap the icon to pick a new one.');
+    toast('Added! ' + (n === 7 ? 'That is 7 of 7, the max.' : n + ' of 7 products.') + ' Double-click the words to change them.');
     return;
   }
   const patb = e.target.closest && e.target.closest('[data-pat]');
@@ -2838,16 +2874,16 @@ function openModal(title, html, o) {
 }
 function openArtPicker() {
   const best = SHOP_SCENES[state.industry] || [];
-  const choices = [state.scene].concat(best, SCENES).filter((x, i, a) => SCENES.includes(x) && a.indexOf(x) === i);
+  const choices = (best.length ? best : [state.scene].concat(SCENES)).filter((x, i, a) => SCENES.includes(x) && a.indexOf(x) === i);
   const current = state.industry ? ' for ' + esc(state.industry) : '';
   const cards = choices.map((scene) => `<button type="button" class="pcard" data-act="artScene" data-scene="${scene}" aria-label="Choose ${esc(SCENE_LABELS[scene] || scene)} illustration" style="display:flex;flex-direction:column;gap:7px;cursor:pointer"><span style="display:block;width:100%">${artSVG(scene, derive(state))}</span><b>${esc(SCENE_LABELS[scene] || scene)}</b>${scene === state.scene ? '<small>Current illustration</small>' : ''}</button>`).join('');
-  openModal('Choose an illustration', `<p>These are original Studio illustrations${current}. Tap one to change the picture. You can also describe a picture change in Vibe Chat.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${cards}</div>`, { wide: true });
+  openModal('Choose an illustration', `<p>${best.length ? 'Pictures made for your ' + esc(state.industry.toLowerCase()) + '.' : 'These are original Studio illustrations.'} Tap one to use it. You can also describe a picture change in Vibe Chat.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${cards}</div>`, { wide: true });
 }
 function openPatPicker() {
   const best = SHOP_PATTERNS[state.industry] || [], cur = patKey(state) || 'none';
   const order = best.concat(Object.keys(PATTERNS)).filter((x, i, a) => a.indexOf(x) === i);
   const card = (k) => {
-    const tmp = Object.assign(clone(state), { pat: k }), css = k === 'none' ? '' : patCSS(tmp).replace(/^\.site\{|\}$/g, '');
+    const tmp = Object.assign(clone(state), { pat: k }), css = k === 'none' ? '' : patCSS(tmp).replace(/^\.site\{|\}$/g, '').replace(/"/g, "'");
     return `<button type="button" class="pcard" data-act="pickPat" data-pat="${k}" aria-label="${k === 'none' ? 'No pattern' : esc(PATTERNS[k].n)}" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;${cur === k ? 'outline:3px solid #E8368F' : ''}"><span style="display:block;width:100%;height:64px;border-radius:10px;border:1px solid #DFD5C7;background-color:${state.surface};${css}"></span><b>${k === 'none' ? 'Plain (off)' : esc(PATTERNS[k].n)}</b></button>`;
   };
   openModal('Background pattern', `<p>Pick a pattern for the back of your page. Your cards stay solid so words are easy to read.${best.length ? ' The first ones match your ' + esc(state.industry.toLowerCase()) + '.' : ''}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">${order.map(card).join('')}${card('none')}</div>`, { wide: true });
@@ -2858,7 +2894,7 @@ ACT.pickPat = (el) => {
   toast(k === 'none' ? 'Pattern off' : PATTERNS[k].n + ' pattern');
 };
 function openIconPicker(n) {
-  if (!(n >= 0 && n < 6)) return;
+  if (!(n >= 0 && n < 7)) return;
   const best = SHOP_ICONS[state.industry] || [], all = Object.keys(ICONS);
   const order = best.concat(all).filter((x, i, a) => ICONS[x] && a.indexOf(x) === i);
   const btn = (k) => `<button type="button" class="pcard" data-act="pickIcon" data-n="${n}" data-icon="${k}" aria-label="Use the ${k} icon" style="display:flex;align-items:center;justify-content:center;padding:12px;${state.icons[n] === k ? 'outline:3px solid #E8368F' : ''}">${iconSVG(k)}</button>`;
@@ -2866,7 +2902,7 @@ function openIconPicker(n) {
   openModal('Pick an icon', `<p>Pick a new icon for <b>${title}</b>.</p>${best.length ? '<h3>Best for your ' + esc(state.industry.toLowerCase()) + '</h3>' : ''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">${order.slice(0, best.length || order.length).map(btn).join('')}</div>${best.length ? '<h3>More icons</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">' + order.slice(best.length).map(btn).join('') + '</div>' : ''}`);
 }
 ACT.pickIcon = (el) => {
-  const n = +el.dataset.n, k = el.dataset.icon; if (!ICONS[k] || !(n >= 0 && n < 6)) return;
+  const n = +el.dataset.n, k = el.dataset.icon; if (!ICONS[k] || !(n >= 0 && n < 7)) return;
   closeModal(); commit('change icon', (st) => { st.icons[n] = k; }, { flash: ['o' + (n + 1)] });
   toast('Icon changed');
 };
@@ -3347,6 +3383,7 @@ ACT.cqSend = (b) => {
 function clsBtn(status) {
   const b = $('bClass'); if (!b) return;
   const c = cls();
+  const o = $('bOut'); if (o) o.hidden = !c;
   b.innerHTML = c ? ('&#9729; ' + esc(c.site) + (status ? ' <small class="cst">' + esc(status) + '</small>' : '')) : 'Save to Class';
   b.title = c ? ('Saved to class ' + c.code + ' as ' + c.group + '. Tap for your My site code.') : 'Put your site in the class gallery';
 }
@@ -3670,6 +3707,7 @@ function frontDoor() {
   } catch (e) { /* old browser: no link code */ }
   if (!/^[A-Z0-9-]{3,20}$/.test(code)) code = '';
   const c = cls();
+  if (c && !code && recentlyActive()) { toast('Welcome back, ' + c.group + '!'); return; }
   if (c) {
     if (code && code !== c.code) openModal('New class?', `<p>This iPad is still saved to class <b>${esc(c.code)}</b> as <b>${esc(c.group)}</b>.</p><p>Are you joining class <b>${esc(code)}</b>?</p>
 <div class="row"><button type="button" class="mb go" data-act="fdNew" data-code="${esc(code)}">Yes, start a new site for ${esc(code)}</button><button type="button" class="mb sec" data-act="modalNo">No, keep ${esc(c.group)}’s site</button></div>
@@ -3689,6 +3727,50 @@ ACT.fdNew = (el) => {
   save(); refresh(); clsBtn(); lastCloudState = JSON.stringify(state);
   openClass({ front: true, code });
 };
+/* ---------- sign out + idle ----------
+   Refresh keeps you signed in (if you were active in the last 10 min).
+   ✕ Sign out (or 10 min with no taps) saves to class, then clears this
+   device so the next student starts fresh. A "Still there?" box shows at
+   9 min. If the save fails (no wifi) it does NOT sign out. */
+const IDLE_MS = 10 * 60 * 1000, WARN_MS = 9 * 60 * 1000, LAST_KEY = 'ailab_last';
+let lastAct = Date.now(), lastWrite = 0, idleWarned = false;
+function recentlyActive() { try { const t = +localStorage.getItem(LAST_KEY) || 0; return Date.now() - t < IDLE_MS; } catch (e) { return false; } }
+function markActive() {
+  lastAct = Date.now();
+  if (idleWarned) { idleWarned = false; if ($('idleBox')) closeModal(); }
+  if (lastAct - lastWrite > 15000) { lastWrite = lastAct; try { localStorage.setItem(LAST_KEY, String(lastAct)); } catch (e) { /* fine */ } }
+}
+function signOut(why) {
+  const c = cls(); if (!c) return Promise.resolve(true);
+  clearTimeout(cloudT);
+  return Promise.race([cloudSave(false), new Promise((r) => setTimeout(() => r(false), 8000))]).then((ok) => {
+    if (!ok) { if (why !== 'idle') toast('Could not save, so you are still signed in. Check the wifi and try again.'); return false; }
+    stopHelpPoll(); meta.cls = null; setAI(false); labNo = 0; labHot = false; labBadge();
+    commit('sign out', () => { state = DEFAULT_STATE(); }); meta.own = {};
+    try { localStorage.removeItem(LAST_KEY); } catch (e) { /* fine */ }
+    save(); refresh(); clsBtn(); lastCloudState = JSON.stringify(state); closeModal();
+    openClass({ front: true });
+    toast(why === 'idle' ? 'Signed out after 10 minutes with no taps. Your site is saved.' : 'Signed out. Your site is saved.');
+    return true;
+  });
+}
+$('bOut').addEventListener('click', () => {
+  const c = cls(); if (!c) return;
+  openModal('Sign out?', `<p>Your site saves to class first. To open it again later, use your <b>My site code</b>:</p><p class="sitecode">${esc(c.site)}</p>
+<div class="row"><button type="button" class="mb go" data-act="outYes">Sign out</button><button type="button" class="mb sec" data-act="modalNo">Keep working</button></div>`);
+});
+ACT.outYes = (el) => { el.disabled = true; el.textContent = 'Saving…'; signOut('button').then((ok) => { if (!ok) { el.disabled = false; el.textContent = 'Sign out'; } }); };
+ACT.idleHere = () => { markActive(); closeModal(); };
+['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((ev) => document.addEventListener(ev, markActive, { passive: true, capture: true }));
+setInterval(() => {
+  if (!cls()) return;
+  const gone = Date.now() - lastAct;
+  if (gone >= IDLE_MS) { signOut('idle').then((ok) => { if (!ok) lastAct = Date.now() - WARN_MS; }); return; }
+  if (gone >= WARN_MS && !idleWarned) {
+    idleWarned = true;
+    openModal('Still there?', `<p id="idleBox">You will be signed out in about 1 minute. Your site is saved.</p><div class="row"><button type="button" class="mb go" data-act="idleHere">I'm here</button></div>`);
+  }
+}, 15000);
 ACT.practice = () => { try { sessionStorage.setItem('ailab_practice', '1'); } catch (e) { /* fine */ } closeModal(); toast('Practice mode. Your work stays on this device.'); };
 
 function init() {
