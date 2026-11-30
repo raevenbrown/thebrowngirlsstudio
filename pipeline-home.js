@@ -1568,7 +1568,7 @@
     var d = document.createElement('div'); d.id = 'hxDock';
     d.innerHTML =
       '<div id="hxPanel" role="dialog" aria-label="Pipeline coach">' +
-      '<div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(225,132,152,0.25)"><div><div style="font-family:Fraunces,Georgia,serif;font-weight:700;font-size:17px">Pipeline coach</div><div style="font-size:11px;color:#F5EADCCC">Knows your pipeline. Honest, short answers.</div></div><div style="display:flex;gap:6px"><button class="hx-chip" onclick="hxSettings()">Passcode</button><button class="hx-chip" onclick="hxClear()">Clear</button><button class="hx-chip" onclick="hxToggle()" aria-label="Close">&times;</button></div></div>' +
+      '<div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(225,132,152,0.25)"><div><div style="font-family:Fraunces,Georgia,serif;font-weight:700;font-size:17px">Pipeline coach</div><div style="font-size:11px;color:#F5EADCCC">Knows your pipeline. Honest, short answers.</div></div><div style="display:flex;gap:6px"><button class="hx-chip" onclick="hxClear()">Clear</button><button class="hx-chip" onclick="hxToggle()" aria-label="Close">&times;</button></div></div>' +
       '<div id="hxNote" style="display:none;margin:10px 14px 0;padding:10px 12px;border-radius:12px;background:rgba(255,215,219,0.12);border:1px solid rgba(255,215,219,0.35);font-size:12.5px;line-height:1.45"></div>' +
       '<div id="hxPass" style="display:none;margin:10px 14px 0"><input id="hxPassIn" class="hx-input" type="password" placeholder="Pipeline passcode" autocomplete="off"><div style="margin-top:8px;display:flex;gap:8px"><button class="hx-btn pri" onclick="hxSavePass()">Save</button><button class="hx-btn" onclick="hxSettings()">Cancel</button></div></div>' +
       '<div id="hxMsgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px"></div>' +
@@ -1587,24 +1587,27 @@
 
   function send(text) {
     if (sending) return;
-    var pass = ls.get('bgcs_home_pass', '');
     chat.push({ role: 'user', content: text }); chat = chat.slice(-30); ls.set('bgcs_home_chat', JSON.stringify(chat));
-    if (!pass) { drawChat(); setNote('Enter your pipeline passcode first (the Passcode button above). It stays on this device only.'); var p = document.getElementById('hxPass'); if (p) p.style.display = 'block'; return; }
     sending = true; setNote(''); drawChat();
-    fetch(CHAT_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'x-pipeline-pass': pass }, body: JSON.stringify({ messages: chat.slice(-10), context: buildContext() }) })
+    /* Signs in with her Supabase login (same as the pipeline). No separate passcode. */
+    Promise.resolve(typeof sbToken === 'function' ? sbToken() : null).catch(function () { return null; })
+      .then(function (tok) {
+        if (!tok) { var e = new Error('nologin'); e.nologin = 1; throw e; }
+        return fetch(CHAT_URL, { method: 'POST', headers: { 'content-type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ messages: chat.slice(-10), context: buildContext() }) });
+      })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, j: j }; }); })
       .then(function (x) {
         sending = false;
         if (x.status === 200 && x.j.reply) { chat.push({ role: 'assistant', content: x.j.reply }); chat = chat.slice(-30); ls.set('bgcs_home_chat', JSON.stringify(chat)); setNote(''); }
         else {
           chat.pop();
-          if (x.j.error === 'not_configured') setNote('The coach is built but not switched on yet. Two secrets need to be set once in Supabase: <b>ANTHROPIC_API_KEY</b> and <b>PIPELINE_PASS</b>.');
-          else if (x.j.error === 'bad_passcode') { ls.set('bgcs_home_pass', ''); setNote('That passcode did not match. Tap Passcode and try again.'); }
+          if (x.j.error === 'not_configured') setNote('The coach is not switched on yet. Add your Claude key as the <b>ANTHROPIC_API_KEY</b> secret in Supabase (Links &amp; Files, Behind the scenes, has the link).');
+          else if (x.j.error === 'not_signed_in' || x.status === 401) setNote('Your sign-in expired. Sign out of the pipeline, sign back in, then try again.');
           else setNote(E(x.j.message || 'Something went wrong. Try again in a moment.'));
         }
         ls.set('bgcs_home_chat', JSON.stringify(chat)); drawChat();
       })
-      .catch(function () { sending = false; chat.pop(); ls.set('bgcs_home_chat', JSON.stringify(chat)); setNote('Could not reach the coach. Check your connection and try again.'); drawChat(); });
+      .catch(function (e) { sending = false; chat.pop(); ls.set('bgcs_home_chat', JSON.stringify(chat)); setNote(e && e.nologin ? 'Sign out of the pipeline and sign back in with your email and password, then try again.' : 'Could not reach the coach. Check your connection and try again.'); drawChat(); });
   }
 
   /* ---------- stage chips for the board (phone) ---------- */

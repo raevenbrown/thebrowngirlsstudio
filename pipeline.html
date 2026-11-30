@@ -27,7 +27,7 @@ colors: (function () {
    Alpha versions of the four are used for muted text and lines. */
 var C = '#F5EADC', B = '#FFD7DB', R = '#E18498', D = '#402E2A';
 var ACC = { 50: B, 100: B, 200: B, 300: B, 400: B, 500: R, 600: R, 700: R, 800: R, 900: R, 950: D };
-var TXT = { 50: C, 100: C, 200: C, 300: C, 400: '#F5EADCB3', 500: '#F5EADC8C', 600: '#F5EADC40', 700: '#F5EADC1F', 800: D, 900: D, 950: D };
+var TXT = { 50: C, 100: C, 200: C, 300: C, 400: '#F5EADCD9', 500: '#F5EADCB3', 600: '#F5EADC40', 700: '#F5EADC1F', 800: D, 900: D, 950: D };
 var CRM = { 50: C, 100: C, 200: C, 300: C, 400: C, 500: '#F5EADCB3', 600: '#F5EADCB3', 700: R, 800: D, 900: D, 950: D };
 return {
 dark: { 900: D, 800: D, 700: '#F5EADC14', 600: '#E1849840', 500: '#E1849866' },
@@ -100,6 +100,10 @@ main { min-width: 0; }
   #funnelPage .fp-keep { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .no-print { display: none !important; }
 }
+/* Nov 29, 2026: crisp cards. Tailwind's opacity suffix turned the faint cream card fill into a milky 30-60% cream (the faded look). */
+.bg-dark-700\/30,.bg-dark-700\/40,.bg-dark-700\/50,.bg-dark-700\/60{background-color:rgba(245,234,220,0.06)!important}
+.bg-dark-800\/50,.bg-dark-800\/70,.bg-dark-800\/80{background-color:rgba(64,46,42,0.92)!important}
+#funnelPage .rounded-2xl.border,#mainView-goals .rounded-2xl.border,#mainView-goals .rounded-xl.border{border-color:rgba(225,132,152,0.45)!important}
 </style>
 </head>
 <body class="bg-dark-900 text-slate-100 min-h-screen font-sans flex antialiased">
@@ -325,10 +329,10 @@ space-y-8">
 <div class="border-b border-dark-600 pb-4 flex justify-between items-center">
 <div>
 <h2 class="text-xl font-bold text-slate-100">Offers &amp; Pricing</h2>
-<p class="text-xs text-slate-400 mt-1">Who we sell to, what each audience pays, and how many tracked prospects sit in each group. Click a group to see its companies.</p>
+<p class="text-xs text-slate-400 mt-1">Who we serve, why it matters, what we offer, one price list, the weekly schedule and extra opportunities. Prices here match the public website.</p>
 </div>
 </div>
-<div id="audienceMap" class="space-y-5"></div>
+<div id="audienceMap" class="space-y-8"></div>
 <div id="goalDetailBox" class="bg-dark-700/60 border border-dark-600 p-6
 rounded-2xl space-y-4 hidden text-xs">
 <div class="flex justify-between items-center border-b border-dark-600 pb-3">
@@ -343,52 +347,6 @@ class="text-slate-400 hover:text-slate-200"><i data-lucide="x" class="w-4 h-4"><
 </div>
 </div>
 
-</div>
-
-<div class="bg-dark-800 border border-dark-600 p-6 sm:p-8 rounded-2xl shadow-sm space-y-6">
-<div class="border-b border-dark-600 pb-4">
-<h2 class="text-xl font-bold text-slate-100">Services & Program Schedule</h2>
-<p class="text-xs text-slate-400 mt-1">Weekly session options and cohort availability for partner schools.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-<div class="bg-dark-700/40 border border-dark-600 p-4 rounded-xl space-y-1">
-<p class="font-bold text-rose-400 uppercase tracking-wider text-[11px]">Mon & Wed Session</p>
-<p class="text-slate-300 leading-relaxed">1-hour daily session focused on foundational AI development, prompt engineering, and project building.</p>
-</div>
-<div class="bg-dark-700/40 border border-dark-600 p-4 rounded-xl space-y-1">
-<p class="font-bold text-rose-400 uppercase tracking-wider text-[11px]">Tue & Thu Session</p>
-<p class="text-slate-300 leading-relaxed">1-hour daily session dedicated to intermediate coding, data workflows, and student-led entrepreneurship apps.</p>
-</div>
-<div class="bg-dark-700/40 border border-dark-600 p-4 rounded-xl space-y-1">
-<p class="font-bold text-rose-400 uppercase tracking-wider text-[11px]">Friday Deep-Dive Session</p>
-<p class="text-slate-300 leading-relaxed">2-hour intensive session focused on rapid prototyping, STEM integration, and final project showcases.</p>
-</div>
-<div class="bg-dark-700/40 border border-dark-600 p-4 rounded-xl space-y-1">
-<p class="font-bold text-rose-400 uppercase tracking-wider text-[11px]">Exclusive Availability Cap</p>
-<p class="text-slate-300 leading-relaxed">Strictly limited to 3 partner schools total for this cohort cycle to ensure high-touch implementation and individualized attention.</p>
-</div>
-</div>
-</div>
-
-<div class="bg-dark-800 border border-dark-600 p-6 sm:p-8 rounded-2xl shadow-sm space-y-6">
-<div class="border-b border-dark-600 pb-4">
-<h2 class="text-xl font-bold text-slate-100">Target Audience & Program Value Messaging</h2>
-<p class="text-xs text-slate-400 mt-1">Core offer, institutional value, and how capacity and selection are tracked.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-<div class="bg-dark-700/40 border border-dark-600 p-4 rounded-xl space-y-1">
-<p class="font-bold text-purple-400 uppercase tracking-wider text-[11px]">Core Service Offered</p>
-<p class="text-slate-300 leading-relaxed">Teaching students applied AI development—equipping them to build custom tools for academic tutoring, entrepreneurship ventures, data science, and advanced STEM projects.</p>
-</div>
-<div class="bg-dark-700/40 border border-dark-600 p-4 rounded-xl space-y-1">
-<p class="font-bold text-purple-400 uppercase tracking-wider text-[11px]">Institutional Value</p>
-<p class="text-slate-300 leading-relaxed">Instantly upgrades the school's after-school offerings with turnkey tech education, boosting student engagement, modern technical literacy, and future-readiness without adding workload to core faculty.</p>
-</div>
-<div class="bg-dark-700/40 border border-dark-600 p-4 rounded-xl space-y-1">
-<p class="font-bold text-purple-400 uppercase tracking-wider text-[11px]">Capacity & Selection Criteria</p>
-<p class="text-slate-300 leading-relaxed">Tracks school-funded vs. parent-funded models, student headcount limits, and mandatory agreement to the 6-month contract lock-in.</p>
-</div>
-</div>
 </div>
 </div>
 <!-- Main Section: Activity Log (every change, everyone) -->
@@ -2251,12 +2209,12 @@ return out;
 var DASH_VISITS = null;
 /* ===================== FUNNEL & DASHBOARD (Financial Goal Tracker merged in) ===================== */
 var FUNNEL_STAGES = [
-  { name: 'Prospect',         hint: 'Not contacted yet',                 color: '#F5EADCCC' },
-  { name: 'Email Drafted',    hint: 'Email written, not sent',           color: '#F5EADCCC' },
-  { name: 'First Touch Sent', hint: 'Waiting on a reply',                color: '#F5EADC' },
+  { name: 'Prospect',         hint: 'Not contacted yet',                 color: '#F5EADC' },
+  { name: 'Email Drafted',    hint: 'Email written, not sent',           color: '#F5EADC' },
+  { name: 'First Touch Sent', hint: 'Waiting on a reply',                color: '#FFD7DB' },
   { name: 'Lead',             hint: 'Speaking with us, not confirmed', color: '#FFD7DB' },
-  { name: 'Invoice Pending',  hint: 'Confirmed, invoice sent, waiting on payment', color: '#F5EADC' },
-  { name: 'Closed Won',       hint: 'Paid or contract signed',           color: '#FFD7DB' }
+  { name: 'Invoice Pending',  hint: 'Confirmed, invoice sent, waiting on payment', color: '#E18498' },
+  { name: 'Closed Won',       hint: 'Paid or contract signed',           color: '#E18498' }
 ];
 var GOAL_PHASES = [
   { label: 'Phase 1', amount: 7000,  note: '1 event ($750) + 3 schools (1 class each, $2,500). Mon/Wed | Tue/Thu | 2-hr Fri.' },
@@ -2297,10 +2255,10 @@ function renderFunnelPage() {
     var conv = '';
     if (i > 0) {
       var prev = n.reached[i - 1], cur = n.reached[i];
-      conv = '<div class="text-center text-[10px] text-slate-500 py-1">' + (prev ? Math.round(cur / prev * 100) + '% of those moved on' : 'no data yet') + '</div>';
+      conv = '<div class="text-center text-[11px] text-slate-300 py-1.5">&darr; ' + (prev ? Math.round(cur / prev * 100) + '% of those moved on' : 'no data yet') + '</div>';
     }
     var label = st.name === 'Lead' ? 'Lead / Pending revenue' : st.name;
-    return conv + '<div class="mx-auto fp-keep rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2" style="width:' + w + '%;min-width:260px;background:' + st.color + '22;border:1px solid ' + st.color + '99">' +
+    return conv + '<div class="mx-auto fp-keep rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2" style="width:' + w + '%;min-width:260px;background:linear-gradient(90deg,' + st.color + '1F,' + st.color + '33);border:1.5px solid ' + st.color + 'B3;box-shadow:0 6px 18px -10px rgba(0,0,0,0.6)">' +
       '<div><p class="text-sm font-bold" style="color:' + st.color + '">' + label + '</p><p class="text-[11px] text-slate-400">' + st.hint + '</p></div>' +
       '<div class="text-right"><p class="text-lg font-extrabold text-slate-100">' + cnt + ' <span class="text-[11px] font-medium text-slate-400">now here</span></p><p class="text-[11px] text-slate-300">' + money(v) + ' potential</p></div></div>';
   }).join('');
@@ -2346,21 +2304,29 @@ function copyFunnelSummary() {
   else window.prompt('Copy this summary:', txt);
 }
 
-/* ===================== TARGET AUDIENCE MAP (with prices) ===================== */
+/* ===================== OFFERS & PRICING (rebuilt Nov 29, 2026) =====================
+   Order: 1 Who we serve, 2 Why it matters, 3 What we offer, 4 One price list, 5 Weekly schedule, 6 Extra opportunities.
+   ONE source of truth for prices: OFFER_PRICES. Public site: $125/student/month (labs, after-school), business tiers $950/$1,250/$2,500 (index). */
 var AUDIENCE_SEGMENTS = [
-  { key: 'careerDaysDetail', title: 'Career Days & School Workshops', color: '#F5EADC', role: 'Entry point',
-    prices: [['Career Day', 'Free', 'Lead generator that leads into the after school program'], ['Speaking engagement', '$750', 'Two-day event, flat fee']],
-    facts: ['Goal: book 3-4 more career days', 'Each one feeds the after school waitlist'], monthly: '$750 per paid event' },
-  { key: 'afterSchoolDetail', title: 'After-School Programs & Districts', color: '#FFD7DB', role: 'Core revenue',
-    prices: [['AI Lab after school', '$125', 'per student, per month'], ['One class of 20', '$2,500', 'per month, per school']],
-    facts: ['6 to 12 month contract = $15,000 to $30,000 per school', 'Capped at 3 partner schools this cycle'], monthly: '$7,500 per month at 3 schools' },
-  { key: 'privateSchoolsDetail', title: 'Private Schools & Community Centers', color: '#F5EADCCC', role: 'Core revenue',
-    prices: [['AI Lab after school', '$125', 'per student, per month (school or parent funded)'], ['One class of 20', '$2,500', 'per month, per site']],
-    facts: ['6-month contract lock-in', 'Shares the 3-school cap with districts'], monthly: 'Counts toward the same 3 schools' }
+  { key: 'careerDaysDetail', title: 'Schools: Career Days & workshops', color: '#F5EADC', what: 'A free Career Day or a paid speaking event. This is how schools meet us.' },
+  { key: 'afterSchoolDetail', title: 'After-school programs & districts', color: '#FFD7DB', what: 'Weekly AI Lab classes for their students.' },
+  { key: 'privateSchoolsDetail', title: 'Private schools & community centers', color: '#E18498', what: 'Weekly AI Lab classes, school-funded or parent-funded.' }
 ];
-var AUDIENCE_ALSO = [
-  { title: 'Business owners (Studio services)', color: '#F5EADCCC', prices: [['Tier 1', '$950/mo', 'Foundations & Systems Training'], ['Tier 2', '$1,250/mo', 'Managed Growth Engine'], ['Tier 3', '$2,500/mo', 'Full-Scale Operations + Marketing']] },
-  { title: 'Families (Saturday AI Lab cohort)', color: '#F5EADC', prices: [['December 2026 cohort', 'Price to be set', 'Paid program, shared with the waitlist before registration']] }
+var OFFER_PRICES = [
+  { grp: 'Students: The AI Lab', item: 'AI Lab class (Saturday core program or weekday school partner)', price: '$125', unit: 'per student, per month', note: '4 classes a month = $31.25 a class. Prorated when a month has fewer classes.' },
+  { grp: 'Students: The AI Lab', item: 'One full class of 20 students', price: '$2,500', unit: 'per month', note: '20 x $125.' },
+  { grp: 'Students: The AI Lab', item: 'Extra class, day or session beyond the standard 4', price: '$31.25', unit: 'per student, per class', note: 'Proposed: same per-class rate. Needs your OK before you quote it.', proposed: 1 },
+  { grp: 'Schools: events', item: 'Career Day', price: 'Free', unit: '', note: 'Lead generator that feeds the after-school waitlist.' },
+  { grp: 'Schools: events', item: 'Speaking engagement / event', price: '$750', unit: 'flat fee', note: 'Example: InspiHER, two days.' },
+  { grp: 'Business owners: Studio services', item: 'Tier 1: Foundations & Systems Training', price: '$950', unit: 'per month', note: 'Or $475 every 2 weeks.' },
+  { grp: 'Business owners: Studio services', item: 'Tier 2: Managed Growth Engine', price: '$1,250', unit: 'per month', note: 'Or $625 every 2 weeks.' },
+  { grp: 'Business owners: Studio services', item: 'Tier 3: Full-Scale Operations + Marketing', price: '$2,500', unit: 'per month', note: 'Or $1,250 every 2 weeks.' }
+];
+var OFFER_SCHEDULE = [
+  ['Monday & Wednesday', 'School Partner 1', 'AI Lab class at their school.'],
+  ['Tuesday & Thursday', 'School Partner 2', 'AI Lab class at their school.'],
+  ['Friday', 'Deep-dive sessions & extra opportunities', 'Longer build sessions, showcases, events. Extra revenue.'],
+  ['Saturday', 'Core student program', 'The $125/month family program: 4 Saturday classes.']
 ];
 function audienceOf(p) {
   if (p.audience) return p.audience;
@@ -2378,24 +2344,60 @@ function audienceStats() {
 function renderAudienceMap() {
   var el = document.getElementById('audienceMap'); if (!el) return;
   var st = audienceStats();
-  var chip = function (a, b, c, color) { return '<div class="rounded-lg border border-dark-600 bg-dark-800/70 p-3"><div class="flex items-baseline justify-between gap-2"><p class="text-[11px] font-semibold text-slate-300">' + a + '</p><p class="text-lg font-extrabold" style="color:' + color + '">' + b + '</p></div><p class="text-[10px] text-slate-400 mt-0.5">' + c + '</p></div>'; };
-  var cols = AUDIENCE_SEGMENTS.map(function (sg) {
+  var CARD = 'style="background:rgba(245,234,220,0.05);border:1px solid rgba(225,132,152,0.45);border-radius:16px"';
+  var head = function (n, t, sub) { return '<div class="flex items-baseline gap-3 mb-3"><span class="fp-keep inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold" style="background:#E18498;color:#402E2A">' + n + '</span><div><h3 class="text-base font-bold text-slate-100">' + t + '</h3>' + (sub ? '<p class="text-[11px] text-slate-400">' + sub + '</p>' : '') + '</div></div>'; };
+  /* 1 Who we serve */
+  var who = AUDIENCE_SEGMENTS.map(function (sg) {
     var s = st[sg.key];
-    return '<div class="flex flex-col items-stretch"><div class="mx-auto w-px h-6" style="background:' + sg.color + '88"></div>' +
-      '<div class="rounded-2xl border p-5 space-y-4 cursor-pointer hover:bg-dark-700/40 transition flex-1" style="border-color:' + sg.color + '66" onclick="toggleGoalDetail(\'' + sg.key + '\')">' +
-      '<div><p class="text-[10px] uppercase tracking-widest font-bold" style="color:' + sg.color + '">' + sg.role + '</p><h4 class="text-sm font-bold text-slate-100 mt-0.5">' + sg.title + '</h4></div>' +
-      '<div class="space-y-2">' + sg.prices.map(function (r) { return chip(r[0], r[1], r[2], sg.color); }).join('') + '</div>' +
-      '<ul class="text-[11px] text-slate-300 space-y-1 list-disc pl-4">' + sg.facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul>' +
-      '<div class="pt-3 border-t border-dark-600 text-[11px] space-y-0.5"><p class="font-bold text-slate-100">' + sg.monthly + '</p><p class="text-slate-400">' + s.list.length + ' tracked prospects &middot; <span class="privacy-field">' + fpMoney(s.pot) + '</span> potential</p><p class="font-semibold" style="color:' + sg.color + '">Click to see who is in this group</p></div></div></div>';
+    return '<div class="p-4 cursor-pointer transition hover:brightness-125" ' + CARD + ' onclick="toggleGoalDetail(\'' + sg.key + '\')">' +
+      '<div class="w-8 h-1 rounded-full mb-3 fp-keep" style="background:' + sg.color + '"></div>' +
+      '<h4 class="text-sm font-bold text-slate-100">' + sg.title + '</h4><p class="text-xs text-slate-300 mt-1">' + sg.what + '</p>' +
+      '<p class="text-[11px] text-slate-400 mt-3">' + s.list.length + ' prospects &middot; <span class="privacy-field">' + fpMoney(s.pot) + '</span> potential</p>' +
+      '<p class="text-[11px] font-semibold mt-1" style="color:' + sg.color + '">Tap to see who &rarr;</p></div>';
+  }).join('') +
+    '<div class="p-4" ' + CARD + '><div class="w-8 h-1 rounded-full mb-3 fp-keep" style="background:#F5EADC"></div><h4 class="text-sm font-bold text-slate-100">Families</h4><p class="text-xs text-slate-300 mt-1">Parents who sign their child up for the Saturday program.</p></div>' +
+    '<div class="p-4" ' + CARD + '><div class="w-8 h-1 rounded-full mb-3 fp-keep" style="background:#FFD7DB"></div><h4 class="text-sm font-bold text-slate-100">Business owners</h4><p class="text-xs text-slate-300 mt-1">Small businesses that want AI, systems and marketing help from the Studio.</p></div>';
+  /* 2 Why it matters */
+  var why = [
+    ['Affordable on purpose', '$125 a month for 4 classes. Parents should not pay a fortune for a tech program, so more students can join.'],
+    ['Turnkey for schools', 'We bring the lessons, the tools and the teacher. No extra work for their staff.'],
+    ['Students build real things', 'Vibe coding, prompt writing, creativity and business: every student leaves with a site they built.']
+  ].map(function (w) { return '<div class="p-4" ' + CARD + '><p class="text-sm font-bold" style="color:#FFD7DB">' + w[0] + '</p><p class="text-xs text-slate-300 mt-1 leading-relaxed">' + w[1] + '</p></div>'; }).join('');
+  /* 3 What we offer */
+  var offers = [
+    ['The AI Lab: Saturday core program', 'Grades 5 to 12. 4 Saturday classes a month.'],
+    ['The AI Lab: school partner classes', 'At the school, on its two weekdays.'],
+    ['Career Days & speaking events', 'One-day or two-day visits that introduce the program.'],
+    ['Friday deep dives', 'Longer build sessions, showcases and special projects.'],
+    ['Studio services for business owners', 'AI training, systems, data and marketing, in 3 tiers.']
+  ].map(function (o) { return '<li class="flex gap-3 items-start py-2 border-b border-dark-600 last:border-0"><span class="fp-keep mt-1 w-2 h-2 rounded-full flex-none" style="background:#E18498"></span><div><p class="text-sm font-semibold text-slate-100">' + o[0] + '</p><p class="text-[11px] text-slate-400">' + o[1] + '</p></div></li>'; }).join('');
+  /* 4 One price list */
+  var groups = []; OFFER_PRICES.forEach(function (r) { if (groups.indexOf(r.grp) < 0) groups.push(r.grp); });
+  var prices = groups.map(function (g) {
+    return '<div class="p-4" ' + CARD + '><p class="text-[11px] uppercase tracking-widest font-bold mb-2" style="color:#E18498">' + g + '</p>' +
+      OFFER_PRICES.filter(function (r) { return r.grp === g; }).map(function (r) {
+        return '<div class="flex flex-wrap items-baseline justify-between gap-2 py-2 border-b border-dark-600 last:border-0"><div class="min-w-0 flex-1"><p class="text-sm font-semibold text-slate-100">' + r.item + (r.proposed ? ' <span class="fp-keep text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#FFD7DB;color:#402E2A">PROPOSED</span>' : '') + '</p><p class="text-[11px] text-slate-400">' + r.note + '</p></div>' +
+          '<p class="text-right"><span class="text-xl font-extrabold" style="color:#FFD7DB">' + r.price + '</span>' + (r.unit ? '<br><span class="text-[11px] text-slate-400">' + r.unit + '</span>' : '') + '</p></div>';
+      }).join('') + '</div>';
   }).join('');
-  var also = AUDIENCE_ALSO.map(function (a) {
-    return '<div class="rounded-2xl border border-dark-600 bg-dark-700/30 p-4"><p class="text-xs font-bold text-slate-100 mb-2" style="color:' + a.color + '">' + a.title + '</p><div class="grid sm:grid-cols-' + Math.min(3, a.prices.length) + ' gap-2">' + a.prices.map(function (r) { return chip(r[0], r[1], r[2], a.color); }).join('') + '</div></div>';
-  }).join('');
+  /* 5 Weekly schedule */
+  var sched = '<div class="overflow-x-auto" ' + CARD + '><table class="w-full text-xs"><thead><tr class="text-left text-slate-400"><th class="p-3">Days</th><th class="p-3">Who</th><th class="p-3">What</th></tr></thead><tbody>' +
+    OFFER_SCHEDULE.map(function (r) { return '<tr class="border-t border-dark-600"><td class="p-3 font-bold text-slate-100 whitespace-nowrap">' + r[0] + '</td><td class="p-3 font-semibold" style="color:#FFD7DB">' + r[1] + '</td><td class="p-3 text-slate-300">' + r[2] + '</td></tr>'; }).join('') +
+    '</tbody></table></div>';
+  /* 6 Extra opportunities */
+  var extra = [
+    ['Extra days or classes', 'Anything beyond the standard schedule is billed on top (see the proposed rate above).'],
+    ['Friday deep dives & showcases', 'Price not set yet. Decide before you offer one.'],
+    ['Speaking events', '$750 flat. Good for conferences like InspiHER.'],
+    ['Business owner services', 'Tier 1 to Tier 3 from the price list.']
+  ].map(function (x) { return '<div class="p-4" ' + CARD + '><p class="text-sm font-bold text-slate-100">' + x[0] + '</p><p class="text-xs text-slate-300 mt-1">' + x[1] + '</p></div>'; }).join('');
   el.innerHTML =
-    '<div class="flex flex-col items-center"><div class="rounded-2xl border border-amber-500/50 bg-amber-500/10 px-6 py-3 text-center"><p class="text-[10px] uppercase tracking-widest font-bold text-amber-400">The AI Lab</p><p class="text-sm font-bold text-slate-100">Goal: $14,000 a month</p></div><div class="w-px h-4 bg-dark-600"></div>' +
-    '<div class="hidden md:block h-px bg-dark-600 w-2/3"></div></div>' +
-    '<div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">' + cols + '</div>' +
-    '<div><p class="text-xs font-bold text-slate-200 mt-2 mb-3 uppercase tracking-wider">Also on the map</p><div class="grid lg:grid-cols-2 gap-4">' + also + '</div></div>';
+    '<section>' + head(1, 'Who we serve', 'Tap a school group to see its prospects.') + '<div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">' + who + '</div></section>' +
+    '<section>' + head(2, 'Why it matters') + '<div class="grid md:grid-cols-3 gap-3">' + why + '</div></section>' +
+    '<section>' + head(3, 'What we offer') + '<ul class="p-4" ' + CARD + '>' + offers + '</ul></section>' +
+    '<section>' + head(4, 'Prices', 'One list. Matches the public website.') + '<div class="grid lg:grid-cols-3 gap-3">' + prices + '</div></section>' +
+    '<section>' + head(5, 'Weekly schedule') + sched + '</section>' +
+    '<section>' + head(6, 'Extra opportunities', 'Each of these is extra revenue.') + '<div class="grid sm:grid-cols-2 gap-3">' + extra + '</div></section>';
   if (typeof privacyModeActive !== 'undefined' && privacyModeActive) el.querySelectorAll('.privacy-field').forEach(function (f) { f.classList.add('privacy-mask'); });
 }
 function toggleGoalDetail(key) {
@@ -6833,7 +6835,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.11.29-2"></script>
+<script src="pipeline-home.js?b=2026.11.29-3"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
