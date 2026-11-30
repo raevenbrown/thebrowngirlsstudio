@@ -688,13 +688,13 @@ const DEFAULT_T = {
 const DEFAULT_STATE = () => ({
   v: 1, t: Object.assign({}, DEFAULT_T), scene: 'studio', industry: '', industryGroup: '', icons: ['sparkle', 'bag', 'star'],
   headF: 'Playfair Display', bodyF: 'DM Sans', sizes: {}, accent: '#B88A44', surface: '#FFFDF9', ink: '#1F1B18', soft: '#F3E5E2', dark: false,
-  radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden',
+  radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden', stickers: [],
 });
 
 /* ---------- node list (draggable blocks) ---------- */
 const NODES = {
   brand: 'Brand name', nav: 'Top button', badge: 'Badge', headline: 'Hero headline', sub: 'Hero paragraph', cta1: 'Main button', cta2: 'Second button', art: 'Illustration',
-  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o4: 'Offering 4', o5: 'Offering 5', o6: 'Offering 6', o7: 'Offering 7', o3: 'Offering 3', foot: 'Footer',
+  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o4: 'Offering 4', o5: 'Offering 5', o6: 'Offering 6', o7: 'Offering 7', o3: 'Offering 3', foot: 'Footer', s1: 'Sticker 1', s2: 'Sticker 2', s3: 'Sticker 3', s4: 'Sticker 4', s5: 'Sticker 5', s6: 'Sticker 6',
 };
 const TEXT_NODES = new Set(['brand', 'nav', 'badge', 'headline', 'sub', 'cta1', 'cta2', 'charter', 'who', 'reach', 'offersH', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'foot']);
 const KEY_NODE = {};
@@ -941,7 +941,7 @@ function sizesCSS(st) {
    under the products, so the buttons and footer slide down instead of being covered. */
 function growCSS(st) {
   const ys = (ids) => ids.map((id) => Math.round(+(st.pos[id] || {}).y) || 0);
-  const drop = Math.max(0, ...ys(Object.keys(st.pos).filter((id) => id !== 'foot')));
+  const drop = Math.max(0, ...ys(Object.keys(st.pos).filter((id) => id !== 'foot' && !/^s\d$/.test(id))));
   const footDrop = Math.max(0, ...ys(['foot']));
   return (drop ? `.site .ogrid{margin-bottom:${drop}px}` : '') + (footDrop ? `.site{padding-bottom:${footDrop}px}` : '');
 }
@@ -957,6 +957,9 @@ function posCSS(st, artW, one) {
 const SITE_CSS = `
 .site{container-type:inline-size;position:relative;background:var(--surface);color:var(--ink);font-family:var(--bf);line-height:1.55;overflow:hidden;font-size:16px;-webkit-text-size-adjust:100%}
 .site *{box-sizing:border-box}
+.site .stk{position:absolute;top:118px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:3;pointer-events:none}
+.site .sticker{pointer-events:auto;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);color:var(--accent);box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+.site .sticker svg{width:36px;height:36px}
 .site h1,.site h2,.site h3,.site p{margin:0}
 .site a{color:inherit;text-decoration:none}
 .site .hd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 36px;border-bottom:1px solid var(--line)}
@@ -1026,8 +1029,8 @@ function siteMarkup(st, edit) {
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
-<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
-<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
+<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-addstk style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">★ Stickers (' + (st.stickers || []).length + ' of 6)</button>' + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
+${(st.stickers || []).length ? '<div class="stk">' + st.stickers.map((x, i) => `<div ${dr('s' + (i + 1), 'sticker')} data-stk="${i}">${iconSVG(x)}</div>`).join('') + '</div>' : ''}<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
 
@@ -1626,6 +1629,7 @@ function sanitizeState(o) {
   if (RADIUS[o.radius]) d.radius = o.radius;
   d.align = o.align === 'center' ? 'center' : 'left';
   d.bigPics = !!o.bigPics;
+  d.stickers = Array.isArray(o.stickers) ? o.stickers.filter((k) => typeof k === 'string' && ICONS[k]).slice(0, 6) : [];
   if (o.pat === 'none' || PATTERNS[o.pat]) d.pat = o.pat;
   d.pal = typeof o.pal === 'string' && PAL[o.pal] ? o.pal : null;
   if (o.sizes && typeof o.sizes === 'object') Object.keys(o.sizes).forEach((id) => { if (NODES[id] && id !== 'art') { const n = parseInt(o.sizes[id], 10); if (n >= 10 && n <= 120) d.sizes[id] = n; } });
@@ -2643,7 +2647,7 @@ siteEl.addEventListener('pointermove', (e) => {
   let dx = ddx, dy = ddy;
   const R0 = drag.r0, W = drag.W, H = drag.H;
   let R = { l: R0.l + dx, t: R0.t + dy, r: R0.r + dx, b: R0.b + dy };
-  if (R.l < 0) dx -= R.l; if (R.r > W) dx -= R.r - W; if (R.t < 0) dy -= R.t; if (R.b > H + 240) dy -= R.b - (H + 240);
+  if (R.l < 0) dx -= R.l; if (R.r > W) dx -= R.r - W; const room = /^s\d$/.test(drag.id) ? 0 : 240; if (R.t < 0) dy -= R.t; if (R.b > H + room) dy -= R.b - (H + room);
   R = { l: R0.l + dx, t: R0.t + dy, r: R0.r + dx, b: R0.b + dy };
   let info = null;
   if (!e.altKey) {
@@ -2682,6 +2686,7 @@ siteEl.addEventListener('click', (e) => {
     toast('Added! ' + (n === 7 ? 'That is 7 of 7, the max.' : n + ' of 7 products.') + ' Double-click the words to change them.');
     return;
   }
+  if (e.target.closest && e.target.closest('[data-addstk]')) { e.preventDefault(); openStickers(); return; }
   const patb = e.target.closest && e.target.closest('[data-pat]');
   if (patb) { e.preventDefault(); openPatPicker(); return; }
   const ico = e.target.closest && e.target.closest('[data-ico]');
@@ -2888,6 +2893,28 @@ function openPatPicker() {
   };
   openModal('Background pattern', `<p>Pick a pattern for the back of your page. Your cards stay solid so words are easy to read.${best.length ? ' The first ones match your ' + esc(state.industry.toLowerCase()) + '.' : ''}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">${order.map(card).join('')}${card('none')}</div>`, { wide: true });
 }
+/* Stickers: icons from the picked shop that kids add and drag anywhere (max 6). */
+function openStickers() {
+  const best = SHOP_ICONS[state.industry] || Object.keys(ICONS).slice(0, 12), have = state.stickers || [];
+  const ico = (k) => `<span style="display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid ${state.accent};color:${state.accent};background:${state.surface}">${iconSVG(k).replace('width="22" height="22"', 'width="30" height="30"')}</span>`;
+  openModal('Stickers', `<p>${have.length >= 6 ? '6 of 6 stickers: that is the max. Remove one to add another.' : 'Tap a sticker to add it' + (state.industry ? ' to your ' + esc(state.industry.toLowerCase()) : '') + '. Then drag it anywhere on your page. You can have up to 6.'}</p>
+${have.length < 6 ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px">' + best.filter((k) => ICONS[k]).map((k) => `<button type="button" class="pcard" data-act="addStk" data-k="${k}" aria-label="Add ${k} sticker" style="display:grid;place-items:center;padding:10px;cursor:pointer">${ico(k)}</button>`).join('') + '</div>' : ''}
+${have.length ? '<h3>Your stickers</h3><div style="display:flex;flex-wrap:wrap;gap:10px">' + have.map((k, i) => `<button type="button" class="pcard" data-act="rmStk" data-i="${i}" aria-label="Remove sticker ${i + 1}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;cursor:pointer">${ico(k)}<small>✕ Remove</small></button>`).join('') + '</div>' : ''}`);
+}
+ACT.addStk = (el) => {
+  const k = el.dataset.k; if (!ICONS[k] || (state.stickers || []).length >= 6) return;
+  closeModal(); const n = (state.stickers || []).length + 1;
+  commit('add sticker', (st) => { st.stickers = (st.stickers || []).concat(k); delete st.pos['s' + n]; }, { flash: ['s' + n] });
+  toast('Sticker added (' + n + ' of 6). Drag it anywhere on your page.');
+};
+ACT.rmStk = (el) => {
+  const i = +el.dataset.i; if (!(i >= 0 && i < (state.stickers || []).length)) return;
+  commit('remove sticker', (st) => {
+    st.stickers.splice(i, 1);
+    for (let j = i + 1; j <= 6; j++) { if (st.pos['s' + (j + 1)]) st.pos['s' + j] = st.pos['s' + (j + 1)]; else delete st.pos['s' + j]; }
+  }, { flash: [] });
+  openStickers(); toast('Sticker removed');
+};
 ACT.pickPat = (el) => {
   const k = el.dataset.pat; if (k !== 'none' && !PATTERNS[k]) return;
   closeModal(); commit('change pattern', (st) => { st.pat = k; st.touched.pat = true; }, { flash: [] });
