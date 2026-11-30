@@ -343,7 +343,7 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
     </div>
     <button type="button" class="hbtn brass" id="bGuide" aria-pressed="true" title="Show or hide your Prompt Guide in the chat">&#128214; Prompt Guide</button>
     <button type="button" class="hbtn" id="bBook">Prompt Book <span class="cnt" id="bookN">0</span></button>
-    <button type="button" class="hbtn" id="bPrev"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Preview</button>
+    <button type="button" class="hbtn" id="bPrev"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg> Preview site</button>
     <button type="button" class="hbtn" id="bRefresh" title="Load the newest version. Your work is saved first.">&#8635; Refresh</button>
     <span id="labBadge" class="labb" hidden aria-live="polite"></span>
     <button type="button" class="hbtn" id="bClass">Save to Class</button>
@@ -758,7 +758,26 @@ const ICONS = {
   icecream: '<path d="M8 11a4 4 0 1 1 8 0z"/><path d="M8 11l4 10 4-10"/><path d="M10 14l4 3"/>',
   candy: '<path d="M8 12a4 4 0 0 1 8 0 4 4 0 0 1-8 0z"/><path d="M8 12l-4-3v6zM16 12l4-3v6z"/>',
   paw: '<circle cx="7" cy="10" r="1.8"/><circle cx="11" cy="6.5" r="1.8"/><circle cx="15.5" cy="7" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M12 19c-3.2 0-5-1.4-5-3.2 0-2 3-4.8 5-4.8s5 2.8 5 4.8c0 1.8-1.8 3.2-5 3.2z"/>',
+  headphones: '<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
+  gamepad: '<path d="M7 8h10a4 4 0 0 1 4 4l-1 5a2 2 0 0 1-3.6.9L15 16H9l-1.4 1.9A2 2 0 0 1 4 17l-1-5a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="15.5" cy="12" r=".8"/><circle cx="17.5" cy="13.5" r=".8"/>',
+  sneaker: '<path d="M3 16v-4l4-1 3 2 4-1 6 2a1 1 0 0 1 1 1v1H3z"/><path d="M3 18h18"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+  scissors: '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/>',
+  backpack: '<rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 14h6"/>',
+  fish: '<path d="M3 12c3-4 9-5 13 0-4 5-10 4-13 0z"/><path d="M16 12l5-3v6z"/><circle cx="8" cy="11" r=".8"/>',
 };
+/* icons that fit each shop first, in the icon picker */
+const SHOP_ICONS = {
+  'Candy shop': ['donut', 'lollipop', 'gummy', 'candy', 'icecream', 'cake', 'cookie', 'heart', 'star', 'gem'],
+  'Bakery': ['cake', 'cookie', 'croissant', 'slice', 'pastry', 'donut', 'cup', 'heart', 'star'],
+  'Coffee shop': ['cup', 'croissant', 'pastry', 'cookie', 'slice', 'leaf', 'book', 'heart', 'note'],
+  'Clothing shop': ['shirt', 'sneaker', 'bag', 'gem', 'backpack', 'star', 'sparkle', 'heart', 'scissors'],
+  'Tech shop': ['laptop', 'headphones', 'gamepad', 'code', 'camera', 'note', 'sparkle', 'star', 'bag'],
+  'After-school club': ['book', 'palette', 'code', 'note', 'backpack', 'brush', 'star', 'heart', 'gamepad'],
+  'Craft shop': ['palette', 'brush', 'scissors', 'gem', 'sparkle', 'star', 'heart', 'bag', 'gummy'],
+  'Pet shop': ['paw', 'fish', 'heart', 'leaf', 'bag', 'star', 'cookie', 'sparkle', 'gem']
+};
+const SHOP_SCENES = { 'Candy shop': ['bakery', 'beauty', 'art'], 'Bakery': ['bakery', 'botanical', 'studio'], 'Coffee shop': ['bakery', 'books', 'botanical'], 'Clothing shop': ['fashion', 'beauty', 'art'], 'Tech shop': ['tech', 'music', 'studio'], 'After-school club': ['books', 'art', 'tech', 'music'], 'Craft shop': ['art', 'beauty', 'studio'], 'Pet shop': ['pets', 'botanical', 'studio'] };
 const ICON_WORDS = [
   [/tea|coffee|cup|drink|lemonade|boba|smoothie|juice|cocoa/, 'cup'], [/plant|leaf|herb|garden|flower|candle|soap/, 'leaf'],
   [/cookie/, 'cookie'], [/croissant/, 'croissant'], [/slice|cheesecake/, 'slice'], [/strudel|pop-?tart|toaster|turnover|danish/, 'pastry'], [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/gummy|gummies|bear/, 'gummy'], [/candy|candies|sweets|taffy|chocolate/, 'candy'],
@@ -947,7 +966,7 @@ function siteMarkup(st, edit) {
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
-<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div></section>
+<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit && [4, 5, 6].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="margin:14px auto 0;display:block;padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.75">+ Add a product</button>' : ''}</section>
 <footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
@@ -1799,7 +1818,7 @@ const PG_STEPS = {
     { q: 'Put everything in the middle.', fr: ['Center everything.'] },
     { q: 'Pick a fun font for your headline.', fr: ['Use a ____ font for the headline.'], ex: 'Use a bubbly font for the headline.', bank: [{ h: 'Fonts', items: ['bubbly', 'handwritten', 'retro', 'chunky', 'robot'] }] },
     { q: 'What should your buttons say?', fr: ['Make the button say ____.', 'Make the top button say ____.', 'Make the second button say ____.'], ex: 'Make the button say Shop now.', bank: [{ h: 'Button words', items: PG_BTN }] },
-    { q: 'Make your pictures big.', fr: ['Make my product pictures big.'] },
+    { q: 'Make your pictures big.', fr: ['Make my product pictures big.'], how: 'Tip: tap the big picture or any product icon on your site to pick a new one.' },
     { q: 'Add 3 more things to sell.', fr: ['Add ____, ____ and ____.'], ex: 'Add cookies, brownies and pies.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
     { q: 'Change words and prices yourself.', fr: ['Double-click a product or a price on your site and type.'] }
   ],
@@ -1812,7 +1831,7 @@ const PG_STEPS = {
     { q: 'How big should your headline be?', fr: ['Set the headline to ____px.'], ex: 'Set the headline to 56px.', how: 'px means pixels, the size on the screen. Bigger number = bigger words.', bank: [{ h: 'Sizes', items: ['40', '48', '56', '64'] }] },
     { q: 'Pick your fonts by name.', fr: ['Headline font ____.', 'Body font ____.'], ex: 'Headline font Lobster.', bank: [{ h: 'Headline fonts', items: ['Fredoka', 'Lobster', 'Abril Fatface', 'Bebas Neue', 'Pacifico', 'Space Grotesk'] }, { h: 'Body fonts', items: ['Nunito', 'DM Sans', 'Quicksand', 'Montserrat'] }] },
     { q: 'What should your buttons say?', fr: ['Make the button say ____.', 'Make the top button say ____.', 'Make the second button say ____.'], ex: 'Make the button say Order today.', bank: [{ h: 'Button words', items: PG_BTN.concat(['Get yours', 'Book a class']) }] },
-    { q: 'Add 3 more products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
+    { q: 'Add 3 more products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', how: 'Tip: tap the big picture or any product icon on your site to pick a new one.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
     { q: 'Check it: AI can be wrong.', fr: ['Read your site like a customer. Double-click anything that is wrong and fix it.'] }
   ],
   '912': [
@@ -1824,7 +1843,7 @@ const PG_STEPS = {
     { q: 'How big is your headline?', fr: ['Set the headline to ____px.'], ex: 'Set the headline to 64px.', bank: [{ h: 'Sizes', items: ['40', '48', '56', '64', '72'] }] },
     { q: 'What does your brand promise?', fr: ['Our promise: We believe ____.'], ex: 'Our promise: We believe good style should be affordable.', bank: [{ h: 'Promise ideas', items: ['good style should be affordable', 'every student can succeed', 'great coffee builds community', 'tech should be easy', 'small businesses deserve big ideas'] }] },
     { q: 'Write buttons that make people click.', fr: ['Make the button say ____.', 'Make the top button say ____.'], ex: 'Make the button say Shop the drop.', bank: [{ h: 'Calls to action', items: ['Shop the drop', 'Book a session', 'Order now', 'Join the waitlist', 'Get started'] }] },
-    { q: 'Add 3 products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
+    { q: 'Add 3 products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', how: 'Tip: tap the big picture or any product icon on your site to pick a new one.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
     { q: 'Pitch it in 30 seconds.', fr: ['Say it out loud: This is ____ for ____. They need ____. I chose ____ because ____.'] }
   ]
 };
@@ -1982,7 +2001,7 @@ function pgAdvance(dir) {
     if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow();
     if (dir > 0 && meta.pgStep >= n && !meta.pgFinished) {
       meta.pgFinished = true;
-      addMsg('sd', '<p><b>You did all ' + n + ' steps! 🎉</b> Now make it yours: click anything on your site, double-click words or prices to change them, and try new colors. Tap <b>Preview</b> to shop your site like a customer.</p>');
+      addMsg('sd', '<p><b>You did all ' + n + ' steps! 🎉</b> Now make it yours: tap the big picture or a product icon to pick a new one, double-click words or prices to change them, and try new colors. Tap <b>Preview site</b> at the top to try your buttons and shop your site like a customer.</p>');
       feed.appendChild(pgEl); meta.pgAt = meta.log.length;
     }
     save(); scrollFeed();
@@ -2014,7 +2033,7 @@ function checkGoals() {
   if (gs.done.length === gs.ids.length && !meta.goalsAll) {
     meta.goalsAll = true;
     toast('All goals done! Try Preview, then Export Site.');
-    addMsg('sd', `<p><b>All ${gs.ids.length} goals done.</b> Your site is ready to show off. Press <b>Preview</b> to see it full screen, then <b>Export Site</b> to download it.</p>`);
+    addMsg('sd', `<p><b>All ${gs.ids.length} goals done.</b> Your site is ready to show off. Press <b>Preview site</b> to see it full screen, then <b>Export Site</b> to download it.</p>`);
   }
   return gs;
 }
@@ -2530,6 +2549,17 @@ siteEl.addEventListener('pointercancel', (e) => endDrag(e, true));
 siteEl.addEventListener('click', (e) => {
   const art = e.target.closest && e.target.closest('[data-id="art"]');
   if (art) { e.preventDefault(); openArtPicker(); return; }
+  const add = e.target.closest && e.target.closest('[data-addprod]');
+  if (add) {
+    e.preventDefault();
+    const n = [4, 5, 6].find((x) => !state.t['o' + x + 't']); if (!n) { toast('You can have up to 6 products.'); return; }
+    const best = SHOP_ICONS[state.industry] || [];
+    commit('add product', (st) => { st.t['o' + n + 't'] = 'New product'; st.t['o' + n + 'p'] = 'Double-click to tell people about it.'; st.t['o' + n + '$'] = 'Ask for price'; st.icons[n - 1] = best[n - 1] || 'sparkle'; }, { flash: ['o' + n] });
+    toast('Added! Double-click the words to change them. Tap the icon to pick a new one.');
+    return;
+  }
+  const ico = e.target.closest && e.target.closest('[data-ico]');
+  if (ico) { e.preventDefault(); openIconPicker(+ico.dataset.ico); return; }
   const link = e.target.closest && e.target.closest('a[href^="#"]');
   if (!link) return;
   e.preventDefault();
@@ -2717,13 +2747,25 @@ function openModal(title, html, o) {
   return $('mbody');
 }
 function openArtPicker() {
-  const group = state.industryGroup;
-  const choices = (INDUSTRY_SCENES[group] || SCENES).slice();
-  if (choices.indexOf(state.scene) < 0) choices.unshift(state.scene);
+  const best = SHOP_SCENES[state.industry] || [];
+  const choices = [state.scene].concat(best, SCENES).filter((x, i, a) => SCENES.includes(x) && a.indexOf(x) === i);
   const current = state.industry ? ' for ' + esc(state.industry) : '';
   const cards = choices.map((scene) => `<button type="button" class="pcard" data-act="artScene" data-scene="${scene}" aria-label="Choose ${esc(SCENE_LABELS[scene] || scene)} illustration" style="display:flex;flex-direction:column;gap:7px;cursor:pointer"><span style="display:block;width:100%">${artSVG(scene, derive(state))}</span><b>${esc(SCENE_LABELS[scene] || scene)}</b>${scene === state.scene ? '<small>Current illustration</small>' : ''}</button>`).join('');
   openModal('Choose an illustration', `<p>These are original Studio illustrations${current}. Tap one to change the picture. You can also describe a picture change in Vibe Chat.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${cards}</div>`, { wide: true });
 }
+function openIconPicker(n) {
+  if (!(n >= 0 && n < 6)) return;
+  const best = SHOP_ICONS[state.industry] || [], all = Object.keys(ICONS);
+  const order = best.concat(all).filter((x, i, a) => ICONS[x] && a.indexOf(x) === i);
+  const btn = (k) => `<button type="button" class="pcard" data-act="pickIcon" data-n="${n}" data-icon="${k}" aria-label="Use the ${k} icon" style="display:flex;align-items:center;justify-content:center;padding:12px;${state.icons[n] === k ? 'outline:3px solid #E8368F' : ''}">${iconSVG(k)}</button>`;
+  const title = esc(state.t['o' + (n + 1) + 't'] || 'this product');
+  openModal('Pick an icon', `<p>Pick a new icon for <b>${title}</b>.</p>${best.length ? '<h3>Best for your ' + esc(state.industry.toLowerCase()) + '</h3>' : ''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">${order.slice(0, best.length || order.length).map(btn).join('')}</div>${best.length ? '<h3>More icons</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">' + order.slice(best.length).map(btn).join('') + '</div>' : ''}`);
+}
+ACT.pickIcon = (el) => {
+  const n = +el.dataset.n, k = el.dataset.icon; if (!ICONS[k] || !(n >= 0 && n < 6)) return;
+  closeModal(); commit('change icon', (st) => { st.icons[n] = k; }, { flash: ['o' + (n + 1)] });
+  toast('Icon changed');
+};
 ACT.artScene = (el) => {
   const scene = el.dataset.scene;
   if (!SCENES.includes(scene)) return;
