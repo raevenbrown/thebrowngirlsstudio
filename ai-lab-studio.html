@@ -2997,14 +2997,14 @@ function renderBusinessQuiz() {
   const palette = QUIZ_COLORS.map(([name, hex]) => `<label class="pcard" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-quiz-color="${hex}"${q.colors.includes(hex) ? ' checked' : ''}><i style="width:19px;height:19px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);flex:none"></i><span>${name}</span></label>`).join('');
   const styles = QUIZ_STYLES.map(([value, label]) => `<option value="${value}"${q.style === value ? ' selected' : ''}>${label}</option>`).join('');
   const html = `<p><b>You’re the founder.</b> We’ll plan a first version of your tech business together. You can change anything later with vibe prompts. There are no wrong ideas.</p>
-<div class="lesson"><p><b>What this Studio does:</b> this is a guided, rules-based practice builder, not a live AI model. It applies supported website changes so you can practice directing a build and checking the result. Your teacher can show a real AI separately. When you join, your site and group name are saved to the class gallery for your teacher.</p></div>
+<div class="lesson"><p><b>What this Studio does:</b> this is a guided, rules-based practice builder, not a live AI model. It applies supported website changes so you can practice directing a build and checking the result. When you join, your site and group name are saved to the class gallery for your teacher.</p></div>
 <h3>1. What kind of tech work interests you?</h3><select class="inp" id="bizIndustry" style="width:100%">${quizRoleOptions()}</select>
 ${q.role === 'Something else in tech' ? `<input class="inp" id="bizOtherRole" maxlength="80" placeholder="Describe your tech idea or role" aria-label="Your tech idea" value="${esc(q.otherRole)}" style="width:100%;margin-top:7px">` : ''}
 <p class="tipl">Pick a role to explore, or choose “Something else” and describe your own idea.</p>
 <h3>2. What will your business build, sell, or provide?</h3><textarea class="inp" id="bizOffer" maxlength="180" aria-label="What your tech business will offer" placeholder="For example: ${esc(path.examples[0])}">${esc(q.offer)}</textarea>
 <p class="tipl">You can use these examples or write your own: ${path.examples.map(esc).join(' · ')}</p>
-<h3>3. What is your business name?</h3><div class="row"><input class="inp" id="bizName" maxlength="28" aria-label="Business name" value="${esc(q.brand)}" style="width:min(100%,360px)"><label class="flex items-center gap-2"><input type="checkbox" id="bizNameApproved"${q.approved ? ' checked' : ''}> I approve this name for my first draft</label></div>
-<p class="tipl">This is a name idea, not a final decision. Edit it or approve it as your working name.</p>
+<h3>3. What is your business name?</h3><div class="row"><input class="inp" id="bizName" maxlength="28" aria-label="Business name" value="${esc(q.brand)}" style="width:min(100%,360px)"></div>
+<p class="tipl">This is just an idea. Make up your own name, and change it any time.</p>
 <h3>4. Who is your app, website, or service for?</h3><input class="inp" id="bizAudience" list="bizAudienceIdeas" maxlength="60" placeholder="Students, families, teachers, small businesses…" value="${esc(q.audience)}" style="width:100%"><datalist id="bizAudienceIdeas"><option>Kids who want help studying</option><option>Teens who play team sports</option><option>Adults learning new skills</option><option>Older adults who need tech help</option><option>Families who need to stay organized</option><option>Teachers and students</option><option>Small businesses</option><option>Local organizations</option><option>People who love games</option><option>My own audience</option></datalist>
 <h3>5. What style should your business app or website have?</h3><select class="inp" id="bizStyle" style="width:100%">${styles}</select>${q.style === 'own' ? `<input class="inp" id="bizOwnStyle" maxlength="80" placeholder="Describe the style you imagine" value="${esc(q.ownStyle)}" style="width:100%;margin-top:7px">` : ''}
 <h3>6. Pick up to 3 colors</h3><p class="tipl">Choose 1, 2, or 3. We’ll use them for the accent, soft details, and page background.</p><div id="bizColors" class="palgrid">${palette}</div><p id="bizColorCount" class="tipl">${q.colors.length} of 3 colors picked</p>
@@ -3069,7 +3069,7 @@ ACT.quizFinish = (btn) => {
   const err = $('bizQuizErr'); if (err) { err.hidden = true; err.textContent = ''; }
   if (!q.role || (q.role === 'Something else in tech' && !q.otherRole)) return clsQuizErr('Add the tech idea you want to explore.');
   if (!q.offer) return clsQuizErr('Tell us what your business will build or provide. Try an example or write your own.');
-  if (!q.brand || !q.approved) return clsQuizErr('Choose a business name and check the box to approve it as your working name.');
+  if (!q.brand) return clsQuizErr('Type a business name. You can change it any time.');
   if (!q.audience) return clsQuizErr('Tell us who your business will help.');
   if (!q.style || (q.style === 'own' && !q.ownStyle)) return clsQuizErr('Choose or describe a style for your app or website.');
   if (q.colors.length < 1 || q.colors.length > 3) return clsQuizErr('Pick 1 to 3 colors for your first version.');
