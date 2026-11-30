@@ -162,6 +162,8 @@ a.hbtn{text-decoration:none}
 /* ---------- canvas toolbar ---------- */
 /* kid mode (default, every grade): hide the designer controls until "Designer tools" is on */
 body:not(.tools) #tbar,body:not(.tools) #grades,body:not(.tools) .clock,body:not(.tools) #bPrev,body:not(.tools) #bRefresh,body:not(.tools) #gstrip{display:none!important}
+/* HIDDEN Nov 30 at Raeven's request: old top strip (START HERE / 5-minute guided practice / Full Takeover). Delete this line to bring it back. */
+#gstrip{display:none!important}
 body.tools #bTools{background:var(--espresso);color:var(--cream);border-color:var(--espresso)}
 body.ai-on .sdt{background:#E9F6EC;color:#2F6B3A}
 .tbar{background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;display:flex;flex-direction:column;gap:7px;flex:none;position:relative;z-index:20}
