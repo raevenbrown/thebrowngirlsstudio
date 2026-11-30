@@ -222,12 +222,16 @@ body.ai-on .sdt{background:#E9F6EC;color:#2F6B3A}
 .dr:hover{outline:1.5px dashed rgba(184,138,68,.8);outline-offset:3px}
 .dr.sel{outline:2px solid var(--brass);outline-offset:3px;z-index:5}
 .dr.sel{touch-action:none}
+#site .els:has(.sel),#site .stk:has(.sel){z-index:12}
+.dr .rotk{display:none;position:absolute;top:-40px;left:50%;translate:-50% 0;gap:4px;z-index:9}.dr.sel .rotk{display:flex}
+.dr .rotk button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#E8368F;color:#fff;font:800 17px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.25);padding:0}
 .dr.drag{cursor:grabbing;z-index:30;box-shadow:0 18px 34px -12px rgba(31,27,24,.35)}
 .dr.flash{animation:flash 2.6s ease-out;outline:3px solid #E8368F;outline-offset:4px;z-index:6}
 .dr.flash::after{content:'✨ Changed';position:absolute;top:-14px;right:-6px;background:#E8368F;color:#fff;font:800 12px/1 system-ui,sans-serif;padding:5px 9px;border-radius:999px;white-space:nowrap;text-transform:none;letter-spacing:0;pointer-events:none;animation:flashTag 2.6s ease-out forwards;z-index:7}
 @keyframes flash{0%{box-shadow:0 0 0 0 rgba(232,54,143,.85);outline-color:#E8368F}35%{box-shadow:0 0 0 14px rgba(232,54,143,.25)}80%{outline-color:#E8368F}100%{box-shadow:0 0 0 18px rgba(232,54,143,0);outline-color:transparent}}
 @keyframes flashTag{0%,70%{opacity:1}100%{opacity:0}}
 #site.flashall{animation:flashAll 2.6s ease-out}
+#site .pflash{animation:flash 2.6s ease-out;outline:3px solid #E8368F;outline-offset:-3px}
 @keyframes flashAll{0%,60%{box-shadow:0 0 0 5px #E8368F,0 0 30px 6px rgba(232,54,143,.45)}100%{box-shadow:0 0 0 0 rgba(232,54,143,0)}}
 @media(prefers-reduced-motion:reduce){.dr.flash,#site.flashall{animation:none}.dr.flash::after{animation:none}}
 .dr [contenteditable=true],.dr[contenteditable=true]{outline:2px solid var(--brass);outline-offset:2px;cursor:text;border-radius:4px;background:rgba(184,138,68,.08)}
@@ -414,6 +418,8 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
           <button type="button" class="ib" data-align="t" title="Align top" aria-label="Align top"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4h18"/><rect x="6" y="7" width="4" height="12" rx="1"/><rect x="14" y="7" width="4" height="7" rx="1"/></svg></button>
           <button type="button" class="ib" data-align="m" title="Center vertically" aria-label="Center vertically"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"/><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="8" width="4" height="8" rx="1"/></svg></button>
         </div>
+        <button type="button" class="tb" id="bRotL" title="Turn the selected sticker or element left">↺ Turn</button>
+        <button type="button" class="tb" id="bRotR" title="Turn the selected sticker or element right">Turn ↻</button>
         <button type="button" class="tb" id="bEdit" title="Edit the words in the selected block (or double-click it)">Edit text</button>
         <button type="button" class="tb" id="bResetOne" title="Put the selected block back where it started">Reset block</button>
         <button type="button" class="tb" id="bResetAll" title="Put every block back where it started">Reset positions</button>
@@ -708,7 +714,7 @@ const DEFAULT_T = {
 const DEFAULT_STATE = () => ({
   v: 1, t: Object.assign({}, DEFAULT_T), scene: 'studio', industry: '', industryGroup: '', icons: ['sparkle', 'bag', 'star'],
   headF: 'Playfair Display', bodyF: 'DM Sans', sizes: {}, accent: '#B88A44', surface: '#FFFDF9', ink: '#1F1B18', soft: '#F3E5E2', dark: false,
-  radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden', stickers: [], els: [],
+  radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden', stickers: [], els: [], panels: {}, rot: {},
 });
 
 /* ---------- node list (draggable blocks) ---------- */
@@ -875,6 +881,38 @@ function patCSS(st) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${P.w}" height="${P.w}" viewBox="0 0 ${P.w} ${P.w}">${P.svg(c, c2)}</svg>`;
   return `.site{background-image:url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}");background-size:${P.w}px ${P.w}px}`;
 }
+/* ---------- Panels (Wix-style): top bar, banner, body and footer each get their own color and pattern (Nov 30, 2026) ---------- */
+const PANELS = [['hd', 'Top bar'], ['hero', 'Banner'], ['body', 'Body'], ['foot', 'Footer']];
+const PANEL_SEL = { hd: ['.site .hd'], hero: ['.site .hero'], body: ['.site .info', '.site .offers'], foot: ['.site .ft'] };
+function panelColors(st) { const d = derive(st); return { a: ['Main color', d.accent], s: ['2nd color', d.soft], i: ['Dark color', d.ink] }; }
+function patImg(k, bg, tint, fg) {
+  const P = PATTERNS[k]; if (!P) return '';
+  let a = 0.18; while (a > 0.05 && contrast(fg, mix(bg, tint, a)) < 4.5) a -= 0.02;
+  const c = mix(bg, tint, a), c2 = mix(bg, fg, a * 0.6);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${P.w}" height="${P.w}" viewBox="0 0 ${P.w} ${P.w}">${P.svg(c, c2)}</svg>`;
+  return `background-image:url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}");background-size:${P.w}px ${P.w}px;`;
+}
+function panelCSS(st) {
+  const d = derive(st), C = panelColors(st), pn = st.panels || {}; let out = '', body = false;
+  PANELS.forEach(([id]) => {
+    const v = pn[id]; if (!v || (!v.c && !v.p)) return;
+    const bg = v.c && C[v.c] ? C[v.c][1] : d.surface;
+    const fg = contrast(d.ink, bg) >= 4.5 ? d.ink : readableOn(bg);
+    const sel = PANEL_SEL[id], all = (x) => sel.map((s) => s + x).join(',');
+    const img = v.p && v.p !== 'none' ? patImg(v.p, bg, bg === d.accent ? fg : d.accent, fg) : 'background-image:none;';
+    out += `${all('')}{background-color:${bg};${img}color:${fg};--muted:${mix(bg, fg, 0.8)};--line:${mix(bg, fg, 0.2)}}`;
+    if (fg !== d.ink) out += `${all(' .btn.ghost')}{color:${fg};border-color:${fg}}`;
+    if (bg === d.accent) out += `${all(' .btn:not(.ghost):not(.dark)')}{background:${d.surface};color:${d.accent}}`;
+    if (bg === d.ink) out += `${all(' .btn.dark')}{background:${d.accent};color:${d.accentInk}}`;
+    if (id === 'body') body = true;
+  });
+  if (body) out += `.site .card{color:${d.ink};--muted:${d.muted};--line:${d.line}}`;
+  return out;
+}
+/* stickers and elements can turn (rotate works with the drag position, and on phones too) */
+function rotCSS(st) {
+  return Object.keys(st.rot || {}).filter((id) => /^[se]\d$/.test(id) && +st.rot[id]).map((id) => `.site [data-id="${id}"]{rotate:${+st.rot[id]}deg}`).join('');
+}
 const ICON_WORDS = [
   [/tea|coffee|cup|drink|lemonade|boba|smoothie|juice|cocoa/, 'cup'], [/plant|leaf|herb|garden|flower|candle|soap/, 'leaf'],
   [/cookie/, 'cookie'], [/croissant/, 'croissant'], [/slice|cheesecake/, 'slice'], [/strudel|pop-?tart|toaster|turnover|danish/, 'pastry'], [/donut|doughnut/, 'donut'], [/lollipop|lolly|sucker/, 'lollipop'], [/ice cream|icecream|gelato|popsicle|sundae|froyo/, 'icecream'], [/gummy|gummies|bear/, 'gummy'], [/candy|candies|sweets|taffy|chocolate/, 'candy'],
@@ -1003,10 +1041,10 @@ function posCSS(st, artW, one) {
 const SITE_CSS = `
 .site{container-type:inline-size;position:relative;background:var(--surface);color:var(--ink);font-family:var(--bf);line-height:1.55;overflow:hidden;font-size:16px;-webkit-text-size-adjust:100%}
 .site *{box-sizing:border-box}
-.site .stk{position:absolute;top:118px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:3;pointer-events:none}
+.site .stk{position:absolute;top:118px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:8;pointer-events:none}
 .site .sticker{pointer-events:auto;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);color:var(--accent);box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
 .site .sticker svg{width:36px;height:36px}
-.site .els{position:absolute;top:150px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;z-index:4;pointer-events:none}
+.site .els{position:absolute;top:150px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;z-index:7;pointer-events:none}
 .site .elem{pointer-events:auto;line-height:0}.site .elem svg{display:block;max-width:240px;height:auto}
 .site h1,.site h2,.site h3,.site p{margin:0}
 .site a{color:inherit;text-decoration:none}
@@ -1071,14 +1109,15 @@ const PAGE_CSS = `*{box-sizing:border-box}body{margin:0;background:var(--page-bg
 function siteMarkup(st, edit) {
   const t = st.t, dr = (id, extra) => `data-id="${id}"${edit ? ` class="dr ${extra || ''}" tabindex="0"` : extra ? ` class="${extra}"` : ''}`;
   const k = (key) => `data-k="${key}"`;
+  const rotK = edit ? '<span class="rotk"><button type="button" data-rot="-15" aria-label="Turn left" title="Turn left">↺</button><button type="button" data-rot="15" aria-label="Turn right" title="Turn right">↻</button></span>' : '';
   const mark = esc((t.brand.trim()[0] || 'A').toUpperCase());
   const offer = (n) => `<div ${dr('o' + n, 'card offer')}><div class="oi" data-ico="${n - 1}">${iconSVG(st.icons[n - 1])}</div><h3 ${k('o' + n + 't')}>${esc(t['o' + n + 't'])}</h3><p ${k('o' + n + 'p')}>${esc(t['o' + n + 'p'])}</p><span class="price" ${k('o' + n + '$')}>${esc(t['o' + n + '$'])}</span></div>`;
   const info = (id, key) => `<div ${dr(id, 'card')}><div class="eyebrow" ${k(key + 'T')}>${esc(t[key + 'T'])}</div><p ${k(key + 'P')}>${esc(t[key + 'P'])}</p></div>`;
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
-<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-addstk style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">★ Stickers (' + (st.stickers || []).length + ' of 6)</button>' + '<button type="button" data-addel style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">◆ Elements (' + (st.els || []).length + ' of 8)</button>' + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
-${(st.els || []).length ? '<div class="els">' + st.els.map((x, i) => `<div ${dr('e' + (i + 1), 'elem')}>${elemSVG(x, st)}</div>`).join('') + '</div>' : ''}${(st.stickers || []).length ? '<div class="stk">' + st.stickers.map((x, i) => `<div ${dr('s' + (i + 1), 'sticker')} data-stk="${i}">${iconSVG(x)}</div>`).join('') + '</div>' : ''}<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
+<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-addstk style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">★ Stickers (' + (st.stickers || []).length + ' of 6)</button>' + '<button type="button" data-addel style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">◆ Elements (' + (st.els || []).length + ' of 8)</button>' + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Backgrounds & panels</button></div>' : ''}</section>
+${(st.els || []).length ? '<div class="els">' + st.els.map((x, i) => `<div ${dr('e' + (i + 1), 'elem')}>${elemSVG(x, st)}${rotK}</div>`).join('') + '</div>' : ''}${(st.stickers || []).length ? '<div class="stk">' + st.stickers.map((x, i) => `<div ${dr('s' + (i + 1), 'sticker')} data-stk="${i}">${iconSVG(x)}${rotK}</div>`).join('') + '</div>' : ''}<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
 
@@ -1094,7 +1133,7 @@ function buildExport(st, opt) {
   opt = opt || {};
   const fonts = [st.headF, st.bodyF], d = derive(st);
   const desc = String(st.t.sub || '').slice(0, 160);
-  const css = siteVars(st) + SITE_CSS + patCSS(st) + sizesCSS(st) + (opt.one ? ONEPAGER_CSS : PAGE_CSS) + posCSS(st, opt.artW, opt.one) + `:root{--page-bg:${mix(d.surface, d.ink, 0.07)}}`;
+  const css = siteVars(st) + SITE_CSS + patCSS(st) + panelCSS(st) + rotCSS(st) + sizesCSS(st) + (opt.one ? ONEPAGER_CSS : PAGE_CSS) + posCSS(st, opt.artW, opt.one) + `:root{--page-bg:${mix(d.surface, d.ink, 0.07)}}`;
   const credit = opt.one ? `<p class="credit">Built by a student in The AI Lab · The Brown Girls Creative Studio</p>` : '';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1688,6 +1727,8 @@ function sanitizeState(o) {
   d.bigPics = !!o.bigPics;
   d.stickers = Array.isArray(o.stickers) ? o.stickers.filter((k) => typeof k === 'string' && ICONS[k]).slice(0, 6) : [];
   d.els = Array.isArray(o.els) ? o.els.filter((k) => typeof k === 'string' && ELEMS[k]).slice(0, 8) : [];
+  d.panels = {}; if (o.panels && typeof o.panels === 'object') PANELS.forEach(([id]) => { const v = o.panels[id]; if (v && typeof v === 'object') { const c = ['a', 's', 'i'].includes(v.c) ? v.c : '', p = v.p === 'none' || PATTERNS[v.p] ? v.p : ''; if (c || p) d.panels[id] = { c, p }; } });
+  d.rot = {}; if (o.rot && typeof o.rot === 'object') Object.keys(o.rot).forEach((id) => { const n = Math.round(+o.rot[id]); if (/^[se]\d$/.test(id) && isFinite(n) && n % 360) d.rot[id] = ((n % 360) + 360) % 360; });
   if (o.pat === 'none' || PATTERNS[o.pat]) d.pat = o.pat;
   d.pal = typeof o.pal === 'string' && PAL[o.pal] ? o.pal : null;
   if (o.sizes && typeof o.sizes === 'object') Object.keys(o.sizes).forEach((id) => { if (NODES[id] && id !== 'art') { const n = parseInt(o.sizes[id], 10); if (n >= 10 && n <= 120) d.sizes[id] = n; } });
@@ -1708,7 +1749,7 @@ function studioStyle() {
     const p = state.pos[id], x = Math.round(p.x), y = Math.round(p.y);
     if (x || y) { any = true; pos += `.site [data-id="${id}"]{transform:translate(${x}px,${y}px)}`; }
   });
-  return siteVars(state) + SITE_CSS + patCSS(state) + sizesCSS(state) + (pos ? `@container (min-width:701px){${pos}${growCSS(state)}}` : '');
+  return siteVars(state) + SITE_CSS + patCSS(state) + panelCSS(state) + rotCSS(state) + sizesCSS(state) + (pos ? `@container (min-width:701px){${pos}${growCSS(state)}}` : '');
 }
 function syncStyle() {
   if (!styleEl) { styleEl = document.createElement('style'); styleEl.id = 'siteStyle'; document.head.appendChild(styleEl); }
@@ -1785,6 +1826,7 @@ function syncToolbar() {
   const drag = canDrag();
   document.querySelectorAll('[data-align]').forEach((b) => { b.disabled = !drag; });
   $('bEdit').disabled = !TEXT_NODES.has(id);
+  $('bRotL').disabled = $('bRotR').disabled = !/^[se]\d$/.test(id || '');
   $('bResetOne').disabled = !(state.pos[id] && (state.pos[id].x || state.pos[id].y));
   $('bResetAll').disabled = !Object.keys(state.pos).some((k) => state.pos[k].x || state.pos[k].y);
 }
@@ -2810,6 +2852,7 @@ function flashNote(msg) {
 /* ---------- pointer: select + drag ---------- */
 siteEl.addEventListener('pointerdown', (e) => {
   if (editing) return;
+  if (e.target.closest && e.target.closest('[data-rot]')) { e.preventDefault(); return; }
   const el = e.target.closest && e.target.closest('.dr');
   if (!el) return;
   const id = el.dataset.id, wasSel = meta.sel === id;
@@ -2860,6 +2903,8 @@ function endDrag(e, cancel) {
 siteEl.addEventListener('pointerup', (e) => endDrag(e, false));
 siteEl.addEventListener('pointercancel', (e) => endDrag(e, true));
 siteEl.addEventListener('click', (e) => {
+  const rb = e.target.closest && e.target.closest('[data-rot]');
+  if (rb) { e.preventDefault(); const d = rb.closest('.dr'); if (d) { meta.sel = d.dataset.id; rotSel(+rb.dataset.rot); } return; }
   const art = e.target.closest && e.target.closest('[data-id="art"]');
   if (art) { e.preventDefault(); openArtPicker(); return; }
   const add = e.target.closest && e.target.closest('[data-addprod]');
@@ -3070,14 +3115,50 @@ function openArtPicker() {
   const cards = choices.map((scene) => `<button type="button" class="pcard" data-act="artScene" data-scene="${scene}" aria-label="Choose ${esc(SCENE_LABELS[scene] || scene)} illustration" style="display:flex;flex-direction:column;gap:7px;cursor:pointer"><span style="display:block;width:100%">${artSVG(scene, derive(state))}</span><b>${esc(SCENE_LABELS[scene] || scene)}</b>${scene === state.scene ? '<small>Current illustration</small>' : ''}</button>`).join('');
   openModal('Choose an illustration', `<p>${best.length ? 'Pictures made for your ' + esc(state.industry.toLowerCase()) + '.' : 'These are original Studio illustrations.'} Tap one to use it. You can also describe a picture change in Vibe Chat.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">${cards}</div>`, { wide: true });
 }
-function openPatPicker() {
-  const best = SHOP_PATTERNS[state.industry] || [], cur = patKey(state) || 'none';
+function openPatPicker(tab) {
+  tab = tab || meta.patTab || 'page'; meta.patTab = tab;
+  const best = SHOP_PATTERNS[state.industry] || [];
   const order = best.concat(Object.keys(PATTERNS)).filter((x, i, a) => a.indexOf(x) === i);
-  const card = (k) => {
-    const tmp = Object.assign(clone(state), { pat: k }), css = k === 'none' ? '' : patCSS(tmp).replace(/^\.site\{|\}$/g, '').replace(/"/g, "'");
-    return `<button type="button" class="pcard" data-act="pickPat" data-pat="${k}" aria-label="${k === 'none' ? 'No pattern' : esc(PATTERNS[k].n)}" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;${cur === k ? 'outline:3px solid #E8368F' : ''}"><span style="display:block;width:100%;height:64px;border-radius:10px;border:1px solid #DFD5C7;background-color:${state.surface};${css}"></span><b>${k === 'none' ? 'Plain (off)' : esc(PATTERNS[k].n)}</b></button>`;
-  };
-  openModal('Background pattern', `<p>Pick a pattern for the back of your page. Your cards stay solid so words are easy to read.${best.length ? ' The first ones match your ' + esc(state.industry.toLowerCase()) + '.' : ''}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">${order.map(card).join('')}${card('none')}</div>`, { wide: true });
+  const tile = (bg, css, label, act, on, data) => `<button type="button" class="pcard" data-act="${act}" ${data} aria-label="${esc(label)}" style="display:flex;flex-direction:column;gap:6px;cursor:pointer;${on ? 'outline:3px solid #E8368F' : ''}"><span style="display:block;width:100%;height:58px;border-radius:10px;border:1px solid #DFD5C7;background-color:${bg};${css}"></span><b>${esc(label)}</b></button>`;
+  const tabs = '<div class="addrow" style="margin-bottom:10px">' + [['page', '🌐 Whole page']].concat(PANELS.map(([id, n]) => [id, n])).map(([id, n]) => `<button type="button" class="chip${id === tab ? ' dk' : ''}" data-act="patTab" data-tab="${id}">${esc(n)}</button>`).join('') + '</div>';
+  let body;
+  if (tab === 'page') {
+    const cur = patKey(state) || 'none';
+    const card = (k) => { const tmp = Object.assign(clone(state), { pat: k }), css = k === 'none' ? '' : patCSS(tmp).replace(/^\.site\{|\}$/g, '').replace(/"/g, "'"); return tile(state.surface, css, k === 'none' ? 'Plain (off)' : PATTERNS[k].n, 'pickPat', cur === k, `data-pat="${k}"`); };
+    body = `<p>Pick a pattern for the back of your whole page. Want each part different? Tap <b>Top bar</b>, <b>Banner</b>, <b>Body</b> or <b>Footer</b> above.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">${order.map(card).join('')}${card('none')}</div>`;
+  } else {
+    const v = (state.panels || {})[tab] || { c: '', p: '' }, C = panelColors(state), d = derive(state);
+    const bg = v.c && C[v.c] ? C[v.c][1] : d.surface, fg = contrast(d.ink, bg) >= 4.5 ? d.ink : readableOn(bg);
+    const colors = [['', 'Same as page', d.surface]].concat(Object.keys(C).map((k) => [k, C[k][0], C[k][1]]))
+      .map(([k, n, hex]) => tile(hex, '', n, 'pickPanelC', (v.c || '') === k, `data-v="${k}"`)).join('');
+    const pats = [['', 'No pattern']].concat(order.map((k) => [k, PATTERNS[k].n]))
+      .map(([k, n]) => tile(bg, k ? patImg(k, bg, bg === d.accent ? fg : d.accent, fg).replace(/"/g, "'") : '', n, 'pickPanelP', (v.p && v.p !== 'none' ? v.p : '') === k, `data-v="${k}"`)).join('');
+    const name = (PANELS.find((x) => x[0] === tab) || [])[1];
+    body = `<p>Make your <b>${esc(name)}</b> stand out. Pick a color, then a pattern. You only get your <b>3 colors</b>, so get creative!</p>
+<h3>1. Color</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">${colors}</div>
+<h3>2. Pattern</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px">${pats}</div>
+<div class="row"><button type="button" class="mb" data-act="panelReset">↺ Reset ${esc(name)}</button><button type="button" class="mb go" data-act="closeM">Done</button></div>`;
+  }
+  openModal('Backgrounds & panels', tabs + body, { wide: true });
+}
+ACT.patTab = (el) => openPatPicker(el.dataset.tab);
+ACT.closeM = () => closeModal();
+function setPanel(id, ch) {
+  commit('change ' + id + ' panel', (st) => {
+    st.panels = st.panels || {}; const v = Object.assign({ c: '', p: '' }, st.panels[id], ch);
+    if (v.c || v.p) st.panels[id] = v; else delete st.panels[id];
+  }, { flash: [] });
+  const sel = PANEL_SEL[id] || []; sel.forEach((q) => { const e = siteEl.querySelector(q.replace('.site ', '')); if (e) { e.classList.remove('pflash'); void e.offsetWidth; e.classList.add('pflash'); setTimeout(() => e.classList.remove('pflash'), 2700); } });
+  openPatPicker(id);
+}
+ACT.pickPanelC = (el) => setPanel(meta.patTab, { c: el.dataset.v || '' });
+ACT.pickPanelP = (el) => setPanel(meta.patTab, { p: el.dataset.v || '' });
+ACT.panelReset = () => { const id = meta.patTab; commit('reset ' + id + ' panel', (st) => { if (st.panels) delete st.panels[id]; }, { flash: [] }); openPatPicker(id); };
+/* rotate the selected sticker or element */
+function rotSel(deg) {
+  const id = meta.sel; if (!/^[se]\d$/.test(id || '')) return;
+  commit('rotate', (st) => { st.rot = st.rot || {}; const n = (((+st.rot[id] || 0) + deg) % 360 + 360) % 360; if (n) st.rot[id] = n; else delete st.rot[id]; }, { flash: [] });
+  selectNode(id);
 }
 /* Stickers: icons from the picked shop that kids add and drag anywhere (max 6). */
 function openStickers() {
@@ -3924,6 +4005,7 @@ $('bRefresh').addEventListener('click', () => {
   Promise.race([cls() ? cloudSave(false) : Promise.resolve(), new Promise((r) => setTimeout(r, 4000))]).then(go, go);
 });
 $('bHelp').addEventListener('click', () => ACT.help());
+$('bRotL').addEventListener('click', () => rotSel(-15)); $('bRotR').addEventListener('click', () => rotSel(15));
 
 /* ---------- front door ----------
    Opening the Studio asks for the class code first (the short link lands here).
