@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="pipeline.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2A1408">
+<meta name="theme-color" content="#402E2A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pipeline">
 <title>The Brown Girls Creative Studio | Pipeline & Lead Profiles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script>
@@ -18,19 +20,22 @@ tailwind.config = {
 darkMode: 'class',
 theme: {
 extend: {
+fontFamily: { sans: ['"Public Sans"', 'system-ui', 'sans-serif'], serif: ['Fraunces', 'Georgia', 'serif'] },
 colors: (function () {
-/* Brand palette: espresso, hot pink #E8368F and cream #EFDFD0 (gold retired Nov 2026); warm browns, copper, used everywhere so the whole app matches the home screen. */
-var GOLD = { 50: '#fdeef5', 100: '#fbd8e9', 200: '#f7b4d4', 300: '#F27DB8', 400: '#ee5aa3', 500: '#E8368F', 600: '#c92274', 700: '#a0195c', 800: '#771346', 900: '#4f0d2f', 950: '#2e0719' }; /* hot pink (was gold) */
-var COPPER = { 50: '#fbf1ea', 100: '#f5dfd0', 200: '#ebc3a8', 300: '#e3a57c', 400: '#d28b5e', 500: '#b86f3f', 600: '#9a5a30', 700: '#774526', 800: '#58331d', 900: '#3c2316', 950: '#27160d' };
-var CREAM = { 50: '#fdfaf3', 100: '#f8f1e2', 200: '#f0e4cb', 300: '#e6d6b4', 400: '#d9c49a', 500: '#c3aa7b', 600: '#a08859', 700: '#7d6945', 800: '#5a4c33', 900: '#3b3223', 950: '#251f16' };
-var ROSE = { 50: '#fdf1ee', 100: '#fbdcd5', 200: '#f6c0b4', 300: '#f2a898', 400: '#ee917e', 500: '#d96f5a', 600: '#b9523f', 700: '#93402f', 800: '#6e3024', 900: '#4a211a', 950: '#2c120e' };
-var WARM = { 50: '#fbf6ec', 100: '#EFDFD0', 200: '#e4d6bd', 300: '#cdbea2', 400: '#a99a80', 500: '#857763', 600: '#62564a', 700: '#463c32', 800: '#2f2822', 900: '#1d1814', 950: '#120f0c' };
+/* Brand palette (Nov 29, 2026): ONLY cream #F5EADC, blush #FFD7DB, rose #E18498, brown #402E2A.
+   Every Tailwind scale maps onto these four (lighter shades = cream/blush, accents = rose, darks = brown).
+   Alpha versions of the four are used for muted text and lines. */
+var C = '#F5EADC', B = '#FFD7DB', R = '#E18498', D = '#402E2A';
+var ACC = { 50: B, 100: B, 200: B, 300: B, 400: B, 500: R, 600: R, 700: R, 800: R, 900: R, 950: D };
+var TXT = { 50: C, 100: C, 200: C, 300: C, 400: '#F5EADCB3', 500: '#F5EADC8C', 600: '#F5EADC40', 700: '#F5EADC1F', 800: D, 900: D, 950: D };
+var CRM = { 50: C, 100: C, 200: C, 300: C, 400: C, 500: '#F5EADCB3', 600: '#F5EADCB3', 700: R, 800: D, 900: D, 950: D };
 return {
-dark: { 900: '#170b04', 800: '#2A1408', 700: '#351c0e', 600: '#472816', 500: '#634028' },
-slate: WARM, gray: WARM, zinc: WARM, neutral: WARM, stone: WARM,
-amber: GOLD, yellow: GOLD, orange: COPPER, rose: ROSE, red: ROSE,
-purple: GOLD, violet: GOLD, indigo: GOLD, fuchsia: COPPER, pink: COPPER,
-blue: COPPER, sky: COPPER, cyan: CREAM, teal: CREAM
+dark: { 900: D, 800: D, 700: '#F5EADC14', 600: '#E1849840', 500: '#E1849866' },
+white: C, black: D,
+slate: TXT, gray: TXT, zinc: TXT, neutral: TXT, stone: TXT,
+amber: ACC, yellow: ACC, orange: ACC, rose: ACC, red: ACC, purple: ACC, violet: ACC, indigo: ACC,
+fuchsia: ACC, pink: ACC, blue: ACC, sky: ACC, emerald: ACC, green: ACC, lime: ACC,
+cyan: CRM, teal: CRM
 };
 })()
 }
@@ -61,6 +66,7 @@ document.documentElement.classList.add('is-authenticated');
 </script>
 <style>
 .is-authenticated #passwordModal { display: none !important; }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; }
 .is-authenticated #mainDashboard { display: flex !important; }
 @media (min-width: 1024px) { #sidebarNav.sidebar-collapsed { display: none; } }
 .privacy-mask { filter: blur(6px); transition: filter 0.3s ease; user-select: none; }
@@ -88,8 +94,8 @@ main { min-width: 0; }
 @media print {
   body * { visibility: hidden !important; }
   #funnelPage, #funnelPage * { visibility: visible !important; }
-  #funnelPage { position: absolute; left: 0; top: 0; width: 100%; background: #fff !important; color: #111 !important; padding: 16px; }
-  #funnelPage *:not(.fp-keep) { color: #111 !important; border-color: #ccc !important; background-color: transparent !important; box-shadow: none !important; }
+  #funnelPage { position: absolute; left: 0; top: 0; width: 100%; background: #F5EADC !important; color: #402E2A !important; padding: 16px; }
+  #funnelPage *:not(.fp-keep) { color: #402E2A !important; border-color: #F5EADC !important; background-color: transparent !important; box-shadow: none !important; }
   #funnelPage .fp-keep { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .no-print { display: none !important; }
 }
@@ -103,26 +109,27 @@ justify-center p-4">
 <div class="bg-dark-800 border border-dark-600 rounded-2xl shadow-2xl max-w-md w-full
 p-8 text-center space-y-6">
 <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-purple-600 flex
-items-center justify-center font-bold text-white text-lg mx-auto shadow-lg">
+items-center justify-center font-bold text-dark-900 text-lg mx-auto shadow-lg">
 BG
 </div>
 <div>
 <h2 class="text-lg font-bold text-slate-100">Restricted Access</h2>
-<p id="loginHint" class="text-xs text-slate-400 mt-1">Enter your password to access The Brown
+<p id="loginHint" class="text-xs text-slate-400 mt-1">Sign in with your Supabase email and password to open The Brown
 Girls Creative Studio pipeline.</p>
 </div>
 <form onsubmit="checkPassword(event)" class="space-y-4">
-<input type="email" id="emailInput" autocomplete="username" placeholder="Email" class="hidden w-full rounded-xl bg-dark-700 border border-dark-600 px-4 py-3 text-sm text-slate-200 text-center focus:outline-none focus:ring-2 focus:ring-rose-500">
+<input type="email" id="emailInput" autocomplete="username" required placeholder="Email" class="w-full rounded-xl bg-dark-700 border border-dark-600 px-4 py-3 text-sm text-slate-200 text-center focus:outline-none focus:ring-2 focus:ring-rose-500">
 <input type="password" autocomplete="current-password" id="passwordInput" required placeholder="Enter password..."
 class="w-full rounded-xl bg-dark-700 border border-dark-600 px-4 py-3 text-sm text-slate-200
 text-center tracking-widest focus:outline-none focus:ring-2 focus:ring-rose-500">
 <p id="errorMsg" class="text-xs text-rose-500 hidden">Incorrect password. Please try
 again.</p>
 <button type="submit" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600
-text-white font-semibold text-xs shadow-lg shadow-amber-600/20 transition">
+text-dark-900 font-semibold text-xs shadow-lg shadow-amber-600/20 transition">
 Unlock Dashboard
 </button>
 </form>
+<script>try{var _e=localStorage.getItem('bgcs_sb_email');if(_e)document.getElementById('emailInput').value=_e;}catch(e){}</script>
 </div>
 </div>
 <!-- Financial Goal Tracker Password Prompt Modal -->
@@ -131,14 +138,14 @@ flex items-center justify-center p-4">
 <div class="bg-dark-800 border border-dark-600 rounded-2xl shadow-2xl max-w-md w-full
 p-8 text-center space-y-6">
 <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex
-items-center justify-center font-bold text-white text-lg mx-auto shadow-lg">
+items-center justify-center font-bold text-dark-900 text-lg mx-auto shadow-lg">
 <i data-lucide="lock" class="w-6 h-6"></i>
 </div>
 <div>
 <h2 class="text-lg font-bold text-slate-100">Financial Goal Tracker Security</h2>
 <p class="text-xs text-slate-400 mt-1">Enter your password to unlock the financial dashboard on this device.</p>
 </div>
-<button type="button" id="finBioBtn" onclick="finBiometric()" class="hidden w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs shadow-lg shadow-purple-600/20 transition">Unlock with Face ID / Passcode</button>
+<button type="button" id="finBioBtn" onclick="finBiometric()" class="hidden w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-dark-900 font-semibold text-xs shadow-lg shadow-purple-600/20 transition">Unlock with Face ID / Passcode</button>
 <form onsubmit="checkFinancialPassword(event)" class="space-y-4">
 <input type="password" id="finPasswordInput" required placeholder="Enter password..." class="w-full rounded-xl bg-dark-700 border border-dark-600 px-4 py-3 text-sm
 text-slate-200 text-center tracking-widest focus:outline-none focus:ring-2
@@ -150,7 +157,7 @@ denied.</p>
 <button type="button" onclick="switchMainView('pipeline')" class="flex-1 py-3
 rounded-xl border border-dark-600 text-slate-300 text-xs font-semibold">Cancel</button>
 <button type="submit" class="flex-1 py-3 rounded-xl bg-purple-600
-hover:bg-purple-500 text-white font-semibold text-xs shadow-lg shadow-purple-600/20
+hover:bg-purple-500 text-dark-900 font-semibold text-xs shadow-lg shadow-purple-600/20
 transition">Unlock</button>
 </div>
 </form>
@@ -169,7 +176,7 @@ transition-transform duration-300">
 <div class="p-6 border-b border-dark-600 flex items-center justify-between">
 <div class="flex items-center space-x-3">
 <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-600 to-purple-600 flex
-items-center justify-center font-bold text-white shadow-lg">
+items-center justify-center font-bold text-dark-900 shadow-lg">
 BG
 </div>
 <div>
@@ -252,7 +259,7 @@ RB
 <button onclick="toggleMutePopup()" class="text-slate-400 hover:text-slate-200 p-1
 rounded-lg hover:bg-dark-700"><i data-lucide="more-vertical" class="w-4 h-4"></i></button>
 <!-- Popup Menu with Main Portal & Audio Mute Settings -->
-<div id="mutePopup" class="absolute bottom-16 left-4 bg-dark-700 border
+<div id="mutePopup" class="absolute bottom-16 left-4 bg-dark-800 border
 border-dark-600 rounded-xl shadow-2xl p-2.5 space-y-1.5 hidden z-50 w-48 text-xs">
 <a href="index.html" class="w-full text-left px-2.5 py-2 rounded-lg
 hover:bg-dark-600 text-slate-200 font-medium flex items-center"><i
@@ -298,7 +305,7 @@ items-center shadow-sm">
 </button>
 
 <button onclick="openFinancialProspectModal()" class="px-3.5 py-2 rounded-xl
-bg-amber-700 hover:bg-amber-600 text-xs font-semibold text-white shadow-lg shadow-amber-600/20
+bg-amber-700 hover:bg-amber-600 text-xs font-semibold text-dark-900 shadow-lg shadow-amber-600/20
 transition flex items-center">
 <i data-lucide="plus" class="w-3.5 h-3.5 mr-1.5"></i> Add Prospect
 </button>
@@ -387,7 +394,7 @@ class="text-slate-400 hover:text-slate-200"><i data-lucide="x" class="w-4 h-4"><
 <div id="mainView-activity" class="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto w-full hidden">
 <details class="bg-dark-800 border border-dark-600 rounded-2xl p-4 sm:p-5" ontoggle="renderBackupCard()"><summary class="cursor-pointer text-sm font-bold text-slate-100">Backup &amp; restore your pipeline data</summary>
 <div class="mt-3 space-y-3"><p class="text-xs text-slate-400">Your prospects, stages and notes are stored in this browser. Download a backup now and then, and keep the file somewhere safe. The pipeline also keeps automatic snapshots below.</p>
-<div class="flex flex-wrap items-center gap-2"><button onclick="bkDownload()" class="px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold">Download backup</button>
+<div class="flex flex-wrap items-center gap-2"><button onclick="bkDownload()" class="px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 text-xs font-bold">Download backup</button>
 <label class="px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-xs font-bold text-slate-200 cursor-pointer">Restore from backup file<input type="file" accept=".json,application/json" class="hidden" onchange="bkRestoreFile(this)"></label></div>
 <p id="bkNote" class="text-xs text-emerald-400 min-h-[1rem]"></p><div><p class="text-[11px] uppercase tracking-wider font-bold text-slate-500 mb-1">Automatic snapshots (newest first)</p><div id="bkList"></div></div></div></details>
 <div class="bg-dark-800 border border-dark-600 p-6 sm:p-8 rounded-2xl shadow-sm space-y-4">
@@ -489,11 +496,11 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 </div>
 </div>
 <!-- Main Section: AI Lab Sites (group submissions -> front site) -->
-<div id="rptModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;background:rgba(0,0,0,.7);align-items:center;justify-content:center;padding:12px">
-<div class="bg-dark-800 border border-dark-600 rounded-2xl w-full flex flex-col" style="max-width:900px;height:92vh;background:#1b120d">
+<div id="rptModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9998;background:rgba(64,46,42,0.7);align-items:center;justify-content:center;padding:12px">
+<div class="bg-dark-800 border border-dark-600 rounded-2xl w-full flex flex-col" style="max-width:900px;height:92vh;background:#402E2A">
 <div class="flex items-start justify-between gap-3 p-4 border-b border-dark-600"><div><h3 id="rptTitle" class="text-base font-bold text-slate-100">Report</h3><p id="rptSub" class="text-xs text-slate-400 mt-1"></p></div><button onclick="closeReportModal()" class="text-slate-400 hover:text-white text-xl px-2" aria-label="Close">&times;</button></div>
 <div class="flex flex-wrap items-center gap-2 p-3 border-b border-dark-600">
-<button id="rptCopyBtn" onclick="rptCopy()" class="px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold">Copy as text</button>
+<button id="rptCopyBtn" onclick="rptCopy()" class="px-3 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 text-xs font-bold">Copy as text</button>
 <button id="rptPrintBtn" onclick="rptPrint()" class="px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-xs font-bold text-slate-200">Print / Save as PDF</button>
 <button onclick="rptDownload('html')" class="px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-xs font-bold text-slate-200">Download report</button>
 <button onclick="rptDownload('txt')" class="px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-xs font-bold text-slate-200">Download text</button>
@@ -505,7 +512,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="mainView-feedback" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden">
 <div class="bg-dark-800 border border-dark-600 p-5 sm:p-6 rounded-2xl space-y-4">
 <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Feedback</h2><p class="text-xs text-slate-400 mt-1">Pick the school or event, then start kiosk mode. In the last 10 minutes, Courtney can walk the room with the iPad so teachers and students can leave a review.</p></div>
-<button onclick="openFeedbackKiosk()" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-sm font-bold">Start iPad kiosk mode</button></div>
+<button onclick="openFeedbackKiosk()" class="px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 text-sm font-bold">Start iPad kiosk mode</button></div>
 <div class="grid sm:grid-cols-3 gap-3">
 <div><label class="block text-[11px] font-bold text-slate-400 mb-1">School or event</label><select id="fbSchool" onchange="saveFbSession()" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-xs text-slate-100"></select></div>
 <div id="fbSchoolOtherWrap" class="hidden"><label class="block text-[11px] font-bold text-slate-400 mb-1">Type the name</label><input id="fbSchoolOther" oninput="saveFbSession()" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-xs text-slate-100"></div>
@@ -515,7 +522,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div class="bg-dark-800 border border-dark-600 p-5 sm:p-6 rounded-2xl"><h3 class="text-sm font-bold text-slate-100 mb-4">Leave feedback</h3><div id="fbFormHost"></div></div>
 <div class="bg-dark-800 border border-dark-600 p-5 sm:p-6 rounded-2xl"><div class="flex items-center justify-between mb-3"><h3 class="text-sm font-bold text-slate-100">Responses</h3><div class="flex gap-2"><button onclick="renderFeedbackList(true)" class="px-3 py-1.5 rounded-xl bg-dark-700 border border-dark-600 text-xs font-semibold text-slate-300">Refresh</button><button onclick="exportFeedbackCsv()" class="px-3 py-1.5 rounded-xl bg-dark-700 border border-dark-600 text-xs font-semibold text-slate-300">Export CSV</button></div></div><div id="fbList"></div></div></div>
 </div>
-<div id="fbKiosk" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;overflow-y:auto;background:#150e0a">
+<div id="fbKiosk" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;overflow-y:auto;background:#402E2A">
 <div class="max-w-2xl mx-auto p-6 sm:p-10"><div class="flex items-start justify-between mb-6"><div><p class="text-[11px] uppercase tracking-widest font-bold text-rose-400">The AI Lab feedback</p><h2 id="fbKioskTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-100">The AI Lab</h2><p class="text-sm text-slate-400 mt-1">Takes about one minute. Thank you! <span id="fbKioskCount" class="text-slate-600"></span></p></div>
 <button id="fbKioskExit" onclick="closeFeedbackKiosk()" class="text-[11px] text-slate-500 px-2 py-1">Staff exit</button></div>
 <p id="fbKioskWarn" class="hidden text-xs text-amber-400 mb-4">Staff: no school or event was chosen, so these responses will not be tagged. Exit and pick one first.</p><div id="fbKioskBody"></div></div></div>
@@ -552,7 +559,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <input id="exAmt" type="number" step="0.01" min="0" required placeholder="Amount $" class="col-span-1 sm:col-span-1 rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-xs text-slate-200">
 <input id="exNote" type="text" placeholder="Note (optional)" class="col-span-2 sm:col-span-5 rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-xs text-slate-200">
 <label class="col-span-1 sm:col-span-1 flex items-center gap-2 text-xs text-slate-300"><input id="exRecur" type="checkbox"> Repeats monthly</label>
-<button type="submit" class="col-span-2 sm:col-span-6 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold">Save expense</button>
+<button type="submit" class="col-span-2 sm:col-span-6 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 text-xs font-bold">Save expense</button>
 </form>
 <div id="exRecurBox"></div>
 </div>
@@ -582,7 +589,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <select id="galGrade" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All grades</option><option>5th Grade</option><option>6–8</option><option>9–12</option></select>
 <select id="galShow" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="all">All groups</option><option value="help">Needs help</option><option value="approved">Approved</option></select>
 <button type="button" onclick="galLoad(true)" title="Reload the student sites (the page stays open)" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#8635; Reload sites</button>
-<button type="button" onclick="lwOpen()" title="Spin a wheel of the Lab numbers in this class right now" class="px-3 py-2 rounded-xl font-bold text-white" style="background:#E8368F">&#127905; Spin the wheel</button>
+<button type="button" onclick="lwOpen()" title="Spin a wheel of the Lab numbers in this class right now" class="px-3 py-2 rounded-xl font-bold text-white" style="background:#E18498">&#127905; Spin the wheel</button>
 <button type="button" onclick="qrByGrade()" title="Every quiz answer, summed up by grade" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#128202; Quiz report by grade</button>
 </div>
 </div>
@@ -661,7 +668,7 @@ hidden">
 <label class="col-span-2 lg:col-span-3 space-y-1"><span class="text-slate-400 font-semibold">Notes doc link (Google Doc)</span><input id="meetDoc" placeholder="https://docs.google.com/document/..." class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"></label>
 </div>
 <div class="flex flex-wrap gap-2">
-<button onclick="openRecurringEvent()" class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs">Create recurring event in Google Calendar</button>
+<button onclick="openRecurringEvent()" class="px-3.5 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs">Create recurring event in Google Calendar</button>
 <button onclick="saveMeetSetup()" class="px-3.5 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 font-semibold text-xs hover:bg-dark-600">Save links</button>
 <a href="https://docs.new" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 font-semibold text-xs hover:bg-dark-600">New notes doc</a>
 </div>
@@ -686,7 +693,7 @@ Agenda</h2>
 and update strategic takeaways.</p>
 </div>
 <button onclick="openMeetingNoteModal()" class="px-3.5 py-2 rounded-xl
-bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs transition flex items-center">
+bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs transition flex items-center">
 <i data-lucide="plus" class="w-3.5 h-3.5 mr-1.5"></i> Add Meeting Notes
 </button>
 </div>
@@ -798,7 +805,7 @@ text-[10px]">Primary Contact</p>
 pb-3">
 <button onclick="switchTab('trail')" id="tabBtn-trail" class="px-3 sm:px-4 py-2.5 rounded-xl text-xs font-semibold bg-dark-700 text-slate-300 hover:bg-dark-600 transition text-center">Email Trail</button>
 <button onclick="switchTab('tasks')" id="tabBtn-tasks" class="px-3 sm:px-4 py-2.5
-rounded-xl text-xs font-semibold bg-amber-700 text-white shadow-md transition
+rounded-xl text-xs font-semibold bg-amber-700 text-dark-900 shadow-md transition
 text-center">Tasks & Stage Progress</button>
 <button onclick="switchTab('info')" id="tabBtn-info" class="px-3 sm:px-4 py-2.5
 rounded-xl text-xs font-semibold bg-dark-700 text-slate-300 hover:bg-dark-600 transition
@@ -830,7 +837,7 @@ Tracker</h3>
 status, check off tasks, and assign team members.</p>
 </div>
 <button onclick="openClientTaskModal()" class="px-3 py-1.5 rounded-xl
-bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs">
+bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs">
 + Add Task
 </button>
 </div>
@@ -902,7 +909,7 @@ Receipts Folder</h3>
 tax receipts (Amazon, printing, etc.) from your computer.</p>
 </div>
 <button onclick="openUploadModal('Tax Receipts')" class="px-3.5 py-1.5
-rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs transition flex
+rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs transition flex
 items-center">
 <i data-lucide="upload" class="w-3.5 h-3.5 mr-1.5"></i> Upload Tax Receipt
 </button>
@@ -971,7 +978,7 @@ Timeline</h3>
 meetings, and track follow-ups.</p>
 </div>
 <button onclick="openCommsModal()" class="px-3.5 py-1.5 rounded-xl
-bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs transition flex items-center">
+bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs transition flex items-center">
 <i data-lucide="plus" class="w-3.5 h-3.5 mr-1.5"></i> Log Activity / Note
 </button>
 </div>
@@ -994,7 +1001,7 @@ upload files from your device, rename, or reorder items.</p>
 </div>
 <div class="flex flex-wrap gap-2 w-full sm:w-auto justify-end">
 <button onclick="openFolderModal()" class="px-3.5 py-1.5 rounded-xl
-bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs transition">
+bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs transition">
 + New Folder
 </button>
 <button onclick="openUploadModal('current')" class="px-3.5 py-1.5
@@ -1021,7 +1028,7 @@ Schedule</h3>
 and end date tracking for multi-day workshops and meetings.</p>
 </div>
 <button onclick="openCalendarModal()" class="px-3.5 py-1.5 rounded-xl
-bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs transition">
+bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs transition">
 + Schedule Meeting / Event
 </button>
 </div>
@@ -1085,13 +1092,13 @@ tracking-wider">Scheduled Events & Milestones</h4>
 <!-- Face ID / device passcode lock screen -->
 <div id="lockModal" class="fixed inset-0 z-[65] bg-dark-900 hidden flex items-center justify-center p-4">
 <div class="bg-dark-800 border border-dark-600 rounded-2xl shadow-2xl max-w-md w-full p-8 text-center space-y-5">
-<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-purple-600 flex items-center justify-center font-bold text-white text-lg mx-auto shadow-lg">BG</div>
+<div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-purple-600 flex items-center justify-center font-bold text-dark-900 text-lg mx-auto shadow-lg">BG</div>
 <div>
 <h2 class="text-lg font-bold text-slate-100">Welcome back</h2>
 <p class="text-xs text-slate-400 mt-1">Use Face ID or your device passcode to open the pipeline.</p>
 </div>
 <p id="lockMsg" class="text-xs text-rose-400 hidden"></p>
-<button type="button" onclick="lockUnlockWithBio()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs shadow-lg shadow-amber-600/20 transition">Unlock with Face ID / Passcode</button>
+<button type="button" onclick="lockUnlockWithBio()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs shadow-lg shadow-amber-600/20 transition">Unlock with Face ID / Passcode</button>
 <button type="button" onclick="lockUsePassword()" class="text-xs text-slate-400 underline">Use my password instead</button>
 </div>
 </div>
@@ -1101,7 +1108,7 @@ tracking-wider">Scheduled Events & Milestones</h4>
 <div class="bg-dark-800 border border-dark-600 rounded-2xl shadow-2xl max-w-sm w-full p-6 space-y-4 text-center">
 <h3 class="font-bold text-slate-100 text-sm">Make signing in easier?</h3>
 <p class="text-xs text-slate-400">Use Face ID or your device passcode on this device instead of typing your password.</p>
-<button type="button" onclick="quOfferAccept()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs">Set Up Face ID / Passcode</button>
+<button type="button" onclick="quOfferAccept()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs">Set Up Face ID / Passcode</button>
 <button type="button" onclick="quOfferDecline()" class="w-full py-2.5 rounded-xl border border-dark-600 text-slate-300 text-xs font-semibold">Not Now</button>
 </div>
 </div>
@@ -1124,7 +1131,7 @@ tracking-wider">Scheduled Events & Milestones</h4>
 <p class="text-[10px] text-slate-500 mt-1">Stored only on this device. Use a token limited to that one repository with Contents set to Read and write.</p>
 </div>
 <p id="ghMsg" class="text-xs text-rose-400 hidden"></p>
-<button type="button" onclick="ghConnect()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs shadow-lg shadow-amber-600/20 transition">Connect This Device</button>
+<button type="button" onclick="ghConnect()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs shadow-lg shadow-amber-600/20 transition">Connect This Device</button>
 <button type="button" id="ghCopyBtn" onclick="ghCopyCode()" class="hidden w-full py-2.5 rounded-xl border border-dark-600 text-slate-200 text-xs font-semibold">Copy Connection Code for Another Device</button>
 <button type="button" id="ghDisconnectBtn" onclick="ghDisconnect()" class="hidden w-full py-2.5 rounded-xl border border-rose-500/50 text-rose-400 text-xs font-semibold">Disconnect This Device</button>
 <button type="button" onclick="closeGhModal()" class="w-full py-2.5 rounded-xl border border-dark-600 text-slate-300 text-xs font-semibold">Close</button>
@@ -1141,7 +1148,7 @@ tracking-wider">Scheduled Events & Milestones</h4>
 <select id="lostReasonSelect" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200 font-semibold"></select>
 <textarea id="lostNoteInput" rows="3" placeholder="Anything else worth remembering (optional)..." class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"></textarea>
 <p id="lostErr" class="text-xs text-rose-400 hidden">Pick a reason first.</p>
-<button type="button" onclick="lostConfirm()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs">Close as Lost</button>
+<button type="button" onclick="lostConfirm()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs">Close as Lost</button>
 <button type="button" onclick="lostCancel()" class="w-full py-2.5 rounded-xl border border-dark-600 text-slate-300 text-xs font-semibold">Cancel</button>
 </div>
 </div>
@@ -1176,7 +1183,7 @@ border-dark-600 p-2.5 text-slate-200"></textarea>
 <div class="flex justify-end space-x-2 pt-2">
 <button type="button" onclick="closeMeetingNoteModal()" class="px-3 py-1.5
 rounded-xl border border-dark-600 text-slate-300">Cancel</button>
-<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white
+<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-dark-900
 font-semibold">Save Notes</button>
 </div>
 </form>
@@ -1276,7 +1283,7 @@ bg-dark-700 border-dark-600 text-rose-600 focus:ring-rose-500">
 
 <button type="button" onclick="closeCommsModal()" class="px-3 py-1.5 rounded-xl
 border border-dark-600 text-slate-300">Cancel</button>
-<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white
+<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-dark-900
 font-semibold">Save Activity & Update Stage</button>
 </div>
 </form>
@@ -1304,7 +1311,7 @@ text-slate-200">
 <div class="flex justify-end space-x-2 pt-2">
 <button type="button" onclick="closeUploadModal()" class="px-3 py-1.5 rounded-xl
 border border-dark-600 text-slate-300">Cancel</button>
-<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white
+<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-dark-900
 font-semibold">Upload Receipt</button>
 </div>
 </form>
@@ -1360,7 +1367,7 @@ border-dark-600 p-2.5 text-slate-200 font-semibold">
 <button type="button" onclick="closeClientTaskModal()" class="px-3 py-1.5
 rounded-xl border border-dark-600 text-slate-300">Cancel</button>
 
-<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white
+<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-dark-900
 font-semibold">Add Task</button>
 </div>
 </form>
@@ -1641,7 +1648,7 @@ font-semibold underline text-xs">Open Full Company Profile & Tasks</button>
 <button type="button" onclick="requestCloseTicket()" class="px-3 py-2
 rounded-xl border border-dark-600 text-slate-300">Close</button>
 <button type="submit" class="px-4 py-2 rounded-xl bg-amber-700
-hover:bg-amber-600 text-white font-semibold">Save Changes</button>
+hover:bg-amber-600 text-dark-900 font-semibold">Save Changes</button>
 </div>
 </div>
 </form>
@@ -1731,7 +1738,7 @@ rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200">
 <div class="flex justify-end space-x-2 pt-2">
 <button type="button" onclick="closeFinancialProspectModal()" class="px-3 py-1.5
 rounded-xl border border-dark-600 text-slate-300">Cancel</button>
-<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white
+<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-dark-900
 font-semibold">Save Prospect</button>
 </div>
 </form>
@@ -1787,7 +1794,7 @@ border-dark-600 p-2.5 text-slate-200 font-semibold">
 
 <button type="button" onclick="closeProspectTaskModal()" class="px-3 py-1.5
 rounded-xl border border-dark-600 text-slate-300">Cancel</button>
-<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-white
+<button type="submit" class="px-3 py-1.5 rounded-xl bg-amber-700 text-dark-900
 font-semibold">Add Task</button>
 </div>
 </form>
@@ -1828,13 +1835,13 @@ font-semibold">Add Task</button>
 <input id="sxLink" type="url" placeholder="Link to your site (https://)" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200">
 </div>
 <p id="sxErr" class="text-rose-500 hidden"></p>
-<button type="button" onclick="submitSiteForm()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold shadow-lg shadow-amber-600/20 transition">Send to the Studio</button>
+<button type="button" onclick="submitSiteForm()" class="w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold shadow-lg shadow-amber-600/20 transition">Send to the Studio</button>
 </div>
 <div id="siteDone" class="hidden text-center py-8 space-y-3">
 <div class="text-4xl">&#127881;</div>
 <p class="text-base font-bold text-slate-100">Submitted!</p>
 <p class="text-slate-400">The site is in the ticket portal waiting for review.</p>
-<button type="button" onclick="closeSiteForm()" class="px-6 py-2.5 rounded-xl bg-amber-700 text-white font-semibold">Done</button>
+<button type="button" onclick="closeSiteForm()" class="px-6 py-2.5 rounded-xl bg-amber-700 text-dark-900 font-semibold">Done</button>
 </div>
 </div>
 </div>
@@ -2061,7 +2068,7 @@ return '<div class="bg-dark-700/50 border border-dark-600 rounded-2xl p-4 space-
 (picks ? '<p class="text-slate-300 leading-relaxed">' + picks + '</p>' : '') +
 (s.ownIdea ? '<p class="text-slate-300"><span class="text-slate-500">Own idea:</span> ' + e(s.ownIdea) + '</p>' : '') +
 '<p>' + link + '</p>' +
-'<div class="flex gap-2 pt-1"><button onclick="siteToggleFront(\'' + s.id + '\')" class="flex-1 py-2 rounded-xl font-semibold ' + (s.onFront ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-white') + '">' + (s.onFront ? 'Take Off Front Site' : 'Add to Front Site') + '</button>' +
+'<div class="flex gap-2 pt-1"><button onclick="siteToggleFront(\'' + s.id + '\')" class="flex-1 py-2 rounded-xl font-semibold ' + (s.onFront ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-dark-900') + '">' + (s.onFront ? 'Take Off Front Site' : 'Add to Front Site') + '</button>' +
 '<button onclick="siteRemove(\'' + s.id + '\')" class="px-4 py-2 rounded-xl border border-rose-500/50 text-rose-400 font-semibold">Remove</button></div></div>';
 }).join('');
 }
@@ -2208,12 +2215,12 @@ return out;
 var DASH_VISITS = null;
 /* ===================== FUNNEL & DASHBOARD (Financial Goal Tracker merged in) ===================== */
 var FUNNEL_STAGES = [
-  { name: 'Prospect',         hint: 'Not contacted yet',                 color: '#8a7a5e' },
-  { name: 'Email Drafted',    hint: 'Email written, not sent',           color: '#d28b5e' },
-  { name: 'First Touch Sent', hint: 'Waiting on a reply',                color: '#d9c49a' },
-  { name: 'Lead',             hint: 'Speaking with us, not confirmed', color: '#ee5aa3' },
-  { name: 'Invoice Pending',  hint: 'Confirmed, invoice sent, waiting on payment', color: '#efdcae' },
-  { name: 'Closed Won',       hint: 'Paid or contract signed',           color: '#10b981' }
+  { name: 'Prospect',         hint: 'Not contacted yet',                 color: '#F5EADCCC' },
+  { name: 'Email Drafted',    hint: 'Email written, not sent',           color: '#F5EADCCC' },
+  { name: 'First Touch Sent', hint: 'Waiting on a reply',                color: '#F5EADC' },
+  { name: 'Lead',             hint: 'Speaking with us, not confirmed', color: '#FFD7DB' },
+  { name: 'Invoice Pending',  hint: 'Confirmed, invoice sent, waiting on payment', color: '#F5EADC' },
+  { name: 'Closed Won',       hint: 'Paid or contract signed',           color: '#FFD7DB' }
 ];
 var GOAL_PHASES = [
   { label: 'Phase 1', amount: 7000,  note: '1 event ($750) + 3 schools (1 class each, $2,500). Mon/Wed | Tue/Thu | 2-hr Fri.' },
@@ -2246,7 +2253,7 @@ function renderFunnelPage() {
   };
   var markers = GOAL_PHASES.map(function (ph) {
     var left = ph.amount / goal * 100;
-    return '<div class="absolute top-0 h-full" style="left:' + left + '%;border-left:2px solid rgba(255,255,255,.45)"></div>' +
+    return '<div class="absolute top-0 h-full" style="left:' + left + '%;border-left:2px solid rgba(245,234,220,0.45)"></div>' +
       '<div class="absolute text-[10px] font-bold text-slate-300" style="top:26px;left:' + left + '%;transform:translateX(' + (left > 95 ? '-100%' : '-50%') + ')">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '</div>';
   }).join('');
   var funnel = FUNNEL_STAGES.map(function (st, i) {
@@ -2264,7 +2271,7 @@ function renderFunnelPage() {
   var phases = GOAL_PHASES.map(function (ph) {
     var got = n.closed >= ph.amount, withPending = n.closed + n.pending >= ph.amount;
     var status = got ? 'Reached' : (withPending ? 'Reached once pending is paid' : fpMoney(Math.max(0, ph.amount - n.closed - n.pending)) + ' to go');
-    var color = got ? '#10b981' : (withPending ? '#F27DB8' : '#a99a80');
+    var color = got ? '#FFD7DB' : (withPending ? '#FFD7DB' : '#F5EADCCC');
     return '<div class="rounded-xl border border-dark-600 bg-dark-700/40 p-3 text-xs"><div class="flex justify-between items-center"><p class="font-bold text-slate-100">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '/mo</p><span class="font-semibold" style="color:' + color + '">' + status + '</span></div><p class="text-[11px] text-slate-400 mt-1 leading-snug">' + ph.note + '</p></div>';
   }).join('');
   el.innerHTML =
@@ -2272,14 +2279,14 @@ function renderFunnelPage() {
     '<div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest font-bold text-rose-400">The Brown Girls Creative Studio &middot; Monthly goal</p>' +
     '<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">' + money(n.closed) + ' secured <span class="text-slate-400 font-semibold text-lg">of ' + fpMoney(goal) + ' a month</span></h2></div><p class="text-xs text-slate-400">As of ' + today + '</p></div>' +
     '<div class="pb-8"><div class="relative h-5 rounded-full bg-dark-600 overflow-visible">' +
-    '<div class="absolute left-0 top-0 h-full rounded-l-full fp-keep" style="width:' + pc + '%;background:#10b981"></div>' +
-    '<div class="absolute top-0 h-full fp-keep" style="left:' + pc + '%;width:' + pp + '%;background:#F27DB8"></div>' + markers + '</div>' +
-    '<div class="flex flex-wrap gap-4 mt-10 text-[11px] text-slate-400"><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#10b981"></span> Closed / paid</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#a855f7"></span> Pending revenue</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-dark-600"></span> Still to win</span></div></div>' +
+    '<div class="absolute left-0 top-0 h-full rounded-l-full fp-keep" style="width:' + pc + '%;background:#FFD7DB"></div>' +
+    '<div class="absolute top-0 h-full fp-keep" style="left:' + pc + '%;width:' + pp + '%;background:#FFD7DB"></div>' + markers + '</div>' +
+    '<div class="flex flex-wrap gap-4 mt-10 text-[11px] text-slate-400"><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#FFD7DB"></span> Closed / paid</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#E18498"></span> Pending revenue</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-dark-600"></span> Still to win</span></div></div>' +
     '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
-    card('Closed / paid', n.closed, n.by['Closed Won'] + ' deals won', '#10b981') +
-    card('Pending revenue', n.pending, (n.by['Lead'] + n.by['Invoice Pending']) + ' deal' + ((n.by['Lead'] + n.by['Invoice Pending']) === 1 ? '' : 's') + ' waiting on payment or signature', '#F27DB8') +
-    card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#ee5aa3') +
-    card('Gap to ' + fpMoney(goal), gap, 'after closed and pending', '#ee917e') + '</div>' +
+    card('Closed / paid', n.closed, n.by['Closed Won'] + ' deals won', '#FFD7DB') +
+    card('Pending revenue', n.pending, (n.by['Lead'] + n.by['Invoice Pending']) + ' deal' + ((n.by['Lead'] + n.by['Invoice Pending']) === 1 ? '' : 's') + ' waiting on payment or signature', '#FFD7DB') +
+    card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#E18498') +
+    card('Gap to ' + fpMoney(goal), gap, 'after closed and pending', '#FFD7DB') + '</div>' +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Sales funnel</p><div class="space-y-0">' + funnel + '</div>' +
     '<p class="text-[11px] text-slate-500 mt-3 text-center">Closed lost: ' + n.by['Closed Lost'] + ' &middot; Potential = classes x 20 students x price per student, or the flat event fee.</p></div>' +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Goal phases</p><div class="grid md:grid-cols-3 gap-3">' + phases + '</div></div>' +
@@ -2305,19 +2312,19 @@ function copyFunnelSummary() {
 
 /* ===================== TARGET AUDIENCE MAP (with prices) ===================== */
 var AUDIENCE_SEGMENTS = [
-  { key: 'careerDaysDetail', title: 'Career Days & School Workshops', color: '#d9c49a', role: 'Entry point',
+  { key: 'careerDaysDetail', title: 'Career Days & School Workshops', color: '#F5EADC', role: 'Entry point',
     prices: [['Career Day', 'Free', 'Lead generator that leads into the after school program'], ['Speaking engagement', '$750', 'Two-day event, flat fee']],
     facts: ['Goal: book 3-4 more career days', 'Each one feeds the after school waitlist'], monthly: '$750 per paid event' },
-  { key: 'afterSchoolDetail', title: 'After-School Programs & Districts', color: '#F27DB8', role: 'Core revenue',
+  { key: 'afterSchoolDetail', title: 'After-School Programs & Districts', color: '#FFD7DB', role: 'Core revenue',
     prices: [['AI Lab after school', '$125', 'per student, per month'], ['One class of 20', '$2,500', 'per month, per school']],
     facts: ['6 to 12 month contract = $15,000 to $30,000 per school', 'Capped at 3 partner schools this cycle'], monthly: '$7,500 per month at 3 schools' },
-  { key: 'privateSchoolsDetail', title: 'Private Schools & Community Centers', color: '#d28b5e', role: 'Core revenue',
+  { key: 'privateSchoolsDetail', title: 'Private Schools & Community Centers', color: '#F5EADCCC', role: 'Core revenue',
     prices: [['AI Lab after school', '$125', 'per student, per month (school or parent funded)'], ['One class of 20', '$2,500', 'per month, per site']],
     facts: ['6-month contract lock-in', 'Shares the 3-school cap with districts'], monthly: 'Counts toward the same 3 schools' }
 ];
 var AUDIENCE_ALSO = [
-  { title: 'Business owners (Studio services)', color: '#b8925a', prices: [['Tier 1', '$950/mo', 'Foundations & Systems Training'], ['Tier 2', '$1,250/mo', 'Managed Growth Engine'], ['Tier 3', '$2,500/mo', 'Full-Scale Operations + Marketing']] },
-  { title: 'Families (Saturday AI Lab cohort)', color: '#efdcae', prices: [['December 2026 cohort', 'Price to be set', 'Paid program, shared with the waitlist before registration']] }
+  { title: 'Business owners (Studio services)', color: '#F5EADCCC', prices: [['Tier 1', '$950/mo', 'Foundations & Systems Training'], ['Tier 2', '$1,250/mo', 'Managed Growth Engine'], ['Tier 3', '$2,500/mo', 'Full-Scale Operations + Marketing']] },
+  { title: 'Families (Saturday AI Lab cohort)', color: '#F5EADC', prices: [['December 2026 cohort', 'Price to be set', 'Paid program, shared with the waitlist before registration']] }
 ];
 function audienceOf(p) {
   if (p.audience) return p.audience;
@@ -2378,7 +2385,7 @@ function renderMeetSetup() {
   var links = document.getElementById('meetLinks'); if (!links) return;
   var a = function (href, label) { return '<a href="' + href + '" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-dark-700 border border-dark-600 text-xs font-semibold text-slate-200 hover:bg-dark-600">' + label + '</a>'; };
   links.innerHTML = (m.link ? a(m.link, 'Join Google Meet') : '') + (m.doc ? a(m.doc, 'Open notes doc') : '') +
-    (m.link || m.doc ? '<button onclick="addWeeklyNoteFromSetup()" class="px-3 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-semibold">Log this week in Meeting Notes</button>' : '<p class="text-[11px] text-slate-500">Save your Meet link and notes doc below and the buttons appear here.</p>');
+    (m.link || m.doc ? '<button onclick="addWeeklyNoteFromSetup()" class="px-3 py-1.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 text-xs font-semibold">Log this week in Meeting Notes</button>' : '<p class="text-[11px] text-slate-500">Save your Meet link and notes doc below and the buttons appear here.</p>');
 }
 function saveMeetSetup() {
   var g = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; };
@@ -2462,7 +2469,7 @@ function fbStart(p, role) {
     '<div class="grid sm:grid-cols-2 gap-3 items-end"><div><label class="' + lbl + '">First name (optional)</label><input id="fbName-' + p + '" class="' + ta + '" placeholder="First name"></div>' +
     '<label class="flex items-center gap-2 text-slate-300 ' + (big ? 'text-sm' : 'text-xs') + ' pb-3"><input id="fbQuote-' + p + '" type="checkbox" class="w-5 h-5"> OK to quote me on the website (first name only)</label></div>' +
     '<p id="fbErr-' + p + '" class="text-rose-400 text-sm hidden"></p>' +
-    '<button type="submit" class="w-full rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-bold ' + (big ? 'text-xl py-5' : 'text-sm py-3') + '">Submit feedback</button></form>';
+    '<button type="submit" class="w-full rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-bold ' + (big ? 'text-xl py-5' : 'text-sm py-3') + '">Submit feedback</button></form>';
   if (big) window.scrollTo(0, 0);
 }
 var host;
@@ -2667,7 +2674,7 @@ function rptBuild(withMoney) {
   T.push('Gap to goal after closed and pending: ' + money(gap), '', 'SALES FUNNEL');
   var kpi = function (l, v, c) { return '<div class="k"><small>' + l + '</small><b style="color:' + c + '">' + v + '</b></div>'; };
   H.push('<h1>The Brown Girls Creative Studio</h1><p class="sub">Funnel &amp; Dashboard report &middot; ' + esc(today) + '</p>');
-  H.push('<div class="ks">' + kpi('Monthly goal', money(n.goal), '#2A1408') + kpi('Closed / paid', money(n.closed), '#0f7a4d') + kpi('Pending revenue', money(n.pending), '#b36b00') + kpi('Open pipeline', money(n.open), '#2a5db0') + kpi('Gap to goal', money(gap), '#a31c3c') + '</div>');
+  H.push('<div class="ks">' + kpi('Monthly goal', money(n.goal), '#402E2A') + kpi('Closed / paid', money(n.closed), '#E18498') + kpi('Pending revenue', money(n.pending), '#E18498') + kpi('Open pipeline', money(n.open), '#E18498') + kpi('Gap to goal', money(gap), '#E18498') + '</div>');
   var rows = FUNNEL_STAGES.map(function (st, i) { T.push('  ' + st.name + ': ' + n.by[st.name] + ' (' + money(n.val[st.name]) + ' potential)'); return '<tr><td>' + esc(st.name) + '</td><td>' + n.by[st.name] + '</td><td>' + n.reached[i] + '</td><td>' + money(n.val[st.name]) + '</td></tr>'; }).join('');
   T.push('  Closed lost: ' + n.by['Closed Lost'], '');
   H.push('<h2>Sales funnel</h2><table><tr><th>Stage</th><th>Now in stage</th><th>Reached this stage</th><th>Potential</th></tr>' + rows + '<tr><td>Closed Lost</td><td>' + n.by['Closed Lost'] + '</td><td></td><td></td></tr></table>');
@@ -2697,7 +2704,7 @@ function rptBuild(withMoney) {
   } catch (e) {}
   return { text: T.join('\n'), body: H.join('') };
 }
-var RPT_CSS = 'body{font-family:Helvetica,Arial,sans-serif;color:#222;margin:0;padding:28px;max-width:860px}h1{font-size:22px;margin:0;color:#2A1408}.sub{color:#777;font-size:12px;margin:4px 0 18px}h2{font-size:14px;margin:22px 0 8px;color:#2A1408;border-bottom:2px solid #E8368F;padding-bottom:4px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e3ddd2}th{background:#f5eee1;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.ks{display:flex;flex-wrap:wrap;gap:10px}.k{flex:1;min-width:120px;border:1px solid #e3ddd2;padding:10px 12px;border-radius:4px}.k small{display:block;color:#777;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.k b{font-size:20px}';
+var RPT_CSS = 'body{font-family:Helvetica,Arial,sans-serif;color:#402E2A;margin:0;padding:28px;max-width:860px}h1{font-size:22px;margin:0;color:#402E2A}.sub{color:#FFD7DB;font-size:12px;margin:4px 0 18px}h2{font-size:14px;margin:22px 0 8px;color:#402E2A;border-bottom:2px solid #E18498;padding-bottom:4px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #F5EADC}th{background:#F5EADC;font-size:11px;text-transform:uppercase;letter-spacing:.04em}.ks{display:flex;flex-wrap:wrap;gap:10px}.k{flex:1;min-width:120px;border:1px solid #F5EADC;padding:10px 12px;border-radius:4px}.k small{display:block;color:#FFD7DB;font-size:10px;text-transform:uppercase;letter-spacing:.06em}.k b{font-size:20px}';
 function rptDoc(r) { return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>BGCS Funnel Report</title><style>' + RPT_CSS + '</style></head><body>' + r.body + '</body></html>'; }
 function rptRefresh() {
   var cb = document.getElementById('rptMoney'); RPT.money = cb ? cb.checked : true;
@@ -2804,8 +2811,8 @@ function bkBanner() {
   try {
     if (!bkIsSeeded() || document.getElementById('bkBanner')) return;
     var d = document.createElement('div'); d.id = 'bkBanner';
-    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9990;background:#7c2d12;color:#fff;padding:10px 14px;font:13px/1.4 -apple-system,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between';
-    d.innerHTML = '<span><b>No saved pipeline data was found in this browser, so the starting list is showing.</b> If you have used the pipeline before, open it in the same browser or device you used before. Do not edit here until you restore, or you may overwrite your real data.</span><span><label style="background:#fff;color:#7c2d12;padding:6px 10px;border-radius:8px;font-weight:700;cursor:pointer">Restore a backup file<input type="file" accept=".json,application/json" style="display:none" onchange="bkRestoreFile(this)"></label> <button onclick="localStorage.removeItem(\'bgcs_seeded\');this.closest(\'#bkBanner\').remove()" style="background:transparent;color:#fff;border:1px solid #fff;padding:6px 10px;border-radius:8px">Start fresh</button></span>';
+    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9990;background:#402E2A;color:#F5EADC;padding:10px 14px;font:13px/1.4 -apple-system,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between';
+    d.innerHTML = '<span><b>No saved pipeline data was found in this browser, so the starting list is showing.</b> If you have used the pipeline before, open it in the same browser or device you used before. Do not edit here until you restore, or you may overwrite your real data.</span><span><label style="background:#F5EADC;color:#402E2A;padding:6px 10px;border-radius:8px;font-weight:700;cursor:pointer">Restore a backup file<input type="file" accept=".json,application/json" style="display:none" onchange="bkRestoreFile(this)"></label> <button onclick="localStorage.removeItem(\'bgcs_seeded\');this.closest(\'#bkBanner\').remove()" style="background:transparent;color:#F5EADC;border:1px solid #F5EADC;padding:6px 10px;border-radius:8px">Start fresh</button></span>';
     document.body.appendChild(d);
   } catch (e) {}
 }
@@ -2865,7 +2872,7 @@ sbSave(await r.json()); renderDashboard(true);
 } catch (e) { er.textContent = 'Could not reach Supabase. Check your connection.'; }
 }
 function sbLoginForm(msg) {
-return '<div class="text-xs text-slate-300 space-y-2"><p class="font-semibold text-amber-300">' + escHtml(msg) + '</p><div class="grid sm:grid-cols-2 gap-2"><input id="sbEmail" type="email" placeholder="Your Supabase owner email" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"><input id="sbPass" type="password" placeholder="Password" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"></div><p id="sbErr" class="text-rose-500"></p><button onclick="sbLogin()" class="px-4 py-2.5 rounded-xl bg-amber-700 text-white font-semibold">Sign in to see visitors</button><p class="text-slate-500">One-time setup: run <b>supabase-visits.sql</b> in Supabase, then add yourself under Authentication &gt; Users.</p></div>';
+return '<div class="text-xs text-slate-300 space-y-2"><p class="font-semibold text-amber-300">' + escHtml(msg) + '</p><div class="grid sm:grid-cols-2 gap-2"><input id="sbEmail" type="email" placeholder="Your Supabase owner email" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"><input id="sbPass" type="password" placeholder="Password" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"></div><p id="sbErr" class="text-rose-500"></p><button onclick="sbLogin()" class="px-4 py-2.5 rounded-xl bg-amber-700 text-dark-900 font-semibold">Sign in to see visitors</button><p class="text-slate-500">One-time setup: run <b>supabase-visits.sql</b> in Supabase, then add yourself under Authentication &gt; Users.</p></div>';
 }
 async function renderDashboard(reload) {
 try { localStorage.setItem('bgcs_notrack', '1'); } catch (e) {}
@@ -3588,7 +3595,7 @@ refreshActivityViews();
 
 /* ---- who is making this change (drop-down) ---- */
 var WHO_BTN = {
-primary: 'w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs shadow-lg shadow-amber-600/20 transition',
+primary: 'w-full py-3 rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs shadow-lg shadow-amber-600/20 transition',
 danger: 'w-full py-3 rounded-xl border border-rose-500/50 text-rose-400 font-semibold text-xs hover:bg-amber-600/10 transition',
 neutral: 'w-full py-2.5 rounded-xl border border-dark-600 text-slate-300 font-semibold text-xs hover:bg-dark-700 transition'
 };
@@ -4015,11 +4022,25 @@ showLockScreen();
 });
 /* ================================================================= */
 
-function checkPassword(event) {
+/* Sign-in uses Supabase Auth (the same account as the visitor dashboard). No password lives in this file. */
+async function sbPasswordSignIn(email, pass) {
+var r = await fetch(SB_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: pass }) });
+if (!r.ok) return false;
+sbSave(await r.json());
+try { localStorage.setItem('bgcs_sb_email', email); } catch (e) {}
+return true;
+}
+async function checkPassword(event) {
 event.preventDefault();
 if (BGCS_CLOUD.enabled) { cloudSignIn(); return; }
+const email = document.getElementById('emailInput').value.trim();
 const pass = document.getElementById('passwordInput').value;
-if(pass === 'REDROSE014') {
+const err = document.getElementById('errorMsg');
+let ok = false;
+try { ok = await sbPasswordSignIn(email, pass); } catch (e) { err.innerText = 'Could not reach the sign-in service. Check your internet and try again.'; err.classList.remove('hidden'); return; }
+if (ok) {
+err.classList.add('hidden');
+document.getElementById('passwordInput').value = '';
 localStorage.setItem('bgcs_auth', 'true');
 markUnlocked();
 offerQuickUnlock();
@@ -4027,7 +4048,8 @@ document.documentElement.classList.add('is-authenticated');
 lucide.createIcons();
 initApp();
 } else {
-document.getElementById('errorMsg').classList.remove('hidden');
+err.innerText = 'Incorrect email or password. Please try again.';
+err.classList.remove('hidden');
 }
 }
 async function checkFinancialPassword(event) {
@@ -4046,7 +4068,9 @@ err.classList.remove('hidden');
 }
 return;
 }
-if (pass === 'THEBOSS') {
+let finOk = false;
+try { finOk = await sbPasswordSignIn(localStorage.getItem('bgcs_sb_email') || '', pass); } catch (e) { finOk = false; }
+if (finOk) {
 err.classList.add('hidden');
 document.getElementById('finPasswordInput').value = '';
 finUnlockNow();
@@ -5115,7 +5139,7 @@ function advTabs() {
   if (team) team.classList.toggle('hidden', advSubCur !== 'team');
   if (!box) return;
   var on = 'bg-amber-500/20 border-amber-500/60 text-amber-300', off = 'bg-dark-700 border-dark-600 text-slate-300';
-  box.innerHTML = [['plan', 'Plan'], ['team', 'Advisors'], ['ask', 'Ask Claude']].map(function (t) { var a = t[0] === advSubCur; return '<button type="button" onclick="advSub(\'' + t[0] + '\')" class="px-3 py-3 rounded-xl text-xs font-bold border ' + (t[0] === 'ask' ? 'bg-amber-700 border-amber-600 text-white' : (a ? on : off)) + '">' + t[1] + '</button>'; }).join('');
+  box.innerHTML = [['plan', 'Plan'], ['team', 'Advisors'], ['ask', 'Ask Claude']].map(function (t) { var a = t[0] === advSubCur; return '<button type="button" onclick="advSub(\'' + t[0] + '\')" class="px-3 py-3 rounded-xl text-xs font-bold border ' + (t[0] === 'ask' ? 'bg-amber-700 border-amber-600 text-dark-900' : (a ? on : off)) + '">' + t[1] + '</button>'; }).join('');
 }
 function advSub(k) { if (k === 'ask') { if (window.hxToggle) window.hxToggle(); return; } advSubCur = k; try { localStorage.setItem('bgcs_adv_sub', k); } catch (e) {} advTabs(); window.scrollTo(0, 0); }
 function adCopy() { var t = document.getElementById('adBrief').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { alert('Copied. Paste it into a Claude chat.'); }, function () { var b = document.getElementById('adBrief'); b.select(); }); }
@@ -5357,7 +5381,7 @@ if (btn) btn.className = "px-3 sm:px-4 py-2.5 rounded-xl text-xs font-semibold b
 const activeEl = document.getElementById('tabContent-' + tabName);
 const activeBtn = document.getElementById('tabBtn-' + tabName);
 if (activeEl) activeEl.classList.remove('hidden');
-if (activeBtn) activeBtn.className = "px-3 sm:px-4 py-2.5 rounded-xl text-xs font-semibold bg-amber-700 text-white shadow-md transition text-center";
+if (activeBtn) activeBtn.className = "px-3 sm:px-4 py-2.5 rounded-xl text-xs font-semibold bg-amber-700 text-dark-900 shadow-md transition text-center";
 if (tabName === 'trail') {
 try { renderTrail(); } catch (e) {}
 }
@@ -5968,7 +5992,7 @@ border-dark-500 text-rose-600 focus:ring-rose-500">
 <div class="space-y-1">
 <div class="flex items-center space-x-2">
 <span class="text-slate-100 font-bold text-sm ${ct.done ? 'line-through text-slate-500' : ''}">${ct.title || ct.task}</span>
-${ct.active ? '<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white text-[9px] font-bold uppercase animate-pulse">Current Focus</span>' : ''}
+${ct.active ? '<span class="px-1.5 py-0.5 rounded bg-rose-500 text-dark-900 text-[9px] font-bold uppercase animate-pulse">Current Focus</span>' : ''}
 <span class="px-2 py-0.5 rounded text-[10px] font-semibold border
 ${urgencyColor}">${ct.urgency || 'Medium'}</span>
 </div>
@@ -6591,7 +6615,7 @@ Communication & Next Steps</p>
 </div>
 <div class="pt-2 flex justify-end">
 <button onclick="openQuickProspectModal(${lead.id})" class="px-3.5 py-1.5
-rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs transition">Edit This
+rounded-xl bg-amber-700 hover:bg-amber-600 text-dark-900 font-semibold text-xs transition">Edit This
 Ticket</button>
 </div>
 </div>`;
@@ -6698,34 +6722,34 @@ function lwOpen() {
   if (!GAL.rows || !GAL.rows.length) { alert('No Lab numbers yet. Sign in and wait for girls to Save to Class.'); return; }
   LW.picked = []; LW.rot = 0; LW.dirty = false;
   var sel = (sxEl('galClass') || {}).value || '';
-  var h = '<div id="lwBox" style="position:fixed;inset:0;z-index:9999;background:#2A1408;color:#F6E9DC;font-family:\'Public Sans\',Arial,sans-serif;overflow:auto">' +
+  var h = '<div id="lwBox" style="position:fixed;inset:0;z-index:9999;background:#402E2A;color:#F5EADC;font-family:\'Public Sans\',Arial,sans-serif;overflow:auto">' +
     '<div style="max-width:1400px;margin:0 auto;padding:28px 4vw;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;min-height:100vh">' +
-    '<div style="position:relative;aspect-ratio:1;max-width:760px;width:100%;justify-self:center"><div style="position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-left:28px solid transparent;border-right:28px solid transparent;border-top:58px solid #EFDFD0;z-index:2"></div><svg id="lwSvg" viewBox="0 0 1000 1000" style="width:100%;height:100%"></svg></div>' +
-    '<div><p style="color:#E8368F;font-weight:800;letter-spacing:.1em;margin:0">' + (sel ? 'CLASS ' + escHtml(sel) : 'ALL OPEN CLASSES') + '</p>' +
-    '<h2 style="font:600 52px/1.05 Fraunces,Georgia,serif;margin:6px 0 22px">Spin. Show. <i style="color:#E8368F">Guess!</i></h2>' +
-    '<div style="background:#1A0C05;border-radius:24px;padding:24px 28px;min-height:170px"><p id="lwOut" style="font:700 110px/1 Fraunces,Georgia,serif;margin:0;color:#EFDFD0">Lab ?</p><p id="lwWho" style="margin:10px 0 0;color:#C9B09C;font-size:20px">Ask first: “OK to show yours?”</p></div>' +
-    '<button type="button" id="lwSpin" onclick="lwSpin()" style="margin-top:22px;width:100%;min-height:70px;border:0;border-radius:999px;background:#E8368F;color:#fff;font-weight:800;font-size:26px;cursor:pointer">Spin the wheel</button>' +
+    '<div style="position:relative;aspect-ratio:1;max-width:760px;width:100%;justify-self:center"><div style="position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-left:28px solid transparent;border-right:28px solid transparent;border-top:58px solid #F5EADC;z-index:2"></div><svg id="lwSvg" viewBox="0 0 1000 1000" style="width:100%;height:100%"></svg></div>' +
+    '<div><p style="color:#FFD7DB;font-weight:800;letter-spacing:.1em;margin:0">' + (sel ? 'CLASS ' + escHtml(sel) : 'ALL OPEN CLASSES') + '</p>' +
+    '<h2 style="font:600 52px/1.05 Fraunces,Georgia,serif;margin:6px 0 22px">Spin. Show. <i style="color:#FFD7DB">Guess!</i></h2>' +
+    '<div style="background:#402E2A;border-radius:24px;padding:24px 28px;min-height:170px"><p id="lwOut" style="font:700 110px/1 Fraunces,Georgia,serif;margin:0;color:#F5EADC">Lab ?</p><p id="lwWho" style="margin:10px 0 0;color:#F5EADCCC;font-size:20px">Ask first: “OK to show yours?”</p></div>' +
+    '<button type="button" id="lwSpin" onclick="lwSpin()" style="margin-top:22px;width:100%;min-height:70px;border:0;border-radius:999px;background:#E18498;color:#F5EADC;font-weight:800;font-size:26px;cursor:pointer">Spin the wheel</button>' +
     '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center">' +
-    '<button type="button" id="lwShow" onclick="lwShowSite()" disabled style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #EFDFD0;background:transparent;color:#F6E9DC;font-weight:700;cursor:pointer">Show her site</button>' +
-    '<label style="display:flex;gap:8px;align-items:center;color:#C9B09C"><input id="lwDrop" type="checkbox" checked onchange="lwDraw()" style="width:20px;height:20px;accent-color:#E8368F"> Take out picked Labs</label>' +
-    '<button type="button" onclick="document.getElementById(\'lwBox\').remove()" style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #5A3420;background:transparent;color:#F6E9DC;cursor:pointer">Close</button></div>' +
-    '<p id="lwLeft" style="color:#C9B09C;margin-top:14px"></p></div></div></div>';
+    '<button type="button" id="lwShow" onclick="lwShowSite()" disabled style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #F5EADC;background:transparent;color:#F5EADC;font-weight:700;cursor:pointer">Show her site</button>' +
+    '<label style="display:flex;gap:8px;align-items:center;color:#F5EADCCC"><input id="lwDrop" type="checkbox" checked onchange="lwDraw()" style="width:20px;height:20px;accent-color:#E18498"> Take out picked Labs</label>' +
+    '<button type="button" onclick="document.getElementById(\'lwBox\').remove()" style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #402E2A;background:transparent;color:#F5EADC;cursor:pointer">Close</button></div>' +
+    '<p id="lwLeft" style="color:#F5EADCCC;margin-top:14px"></p></div></div></div>';
   document.body.insertAdjacentHTML('beforeend', h);
   lwDraw();
 }
 function lwDraw() {
   var p = lwPool(), k = p.length, cx = 500, cy = 500, r = 480;
-  var C = ['#E8368F', '#EFDFD0', '#3B1E0E'], T = ['#FFF6FB', '#2A1408', '#F6E9DC'];
-  var s = '<circle cx="500" cy="500" r="496" fill="#1A0C05"/><g id="lwRot" style="transform-origin:500px 500px;transition:transform 5s cubic-bezier(.12,.72,.1,1);transform:rotate(' + LW.rot + 'deg)">';
-  if (!k) s += '<circle cx="500" cy="500" r="480" fill="#3B1E0E"/>';
+  var C = ['#E18498', '#F5EADC', '#402E2A'], T = ['#FFD7DB', '#402E2A', '#F5EADC'];
+  var s = '<circle cx="500" cy="500" r="496" fill="#402E2A"/><g id="lwRot" style="transform-origin:500px 500px;transition:transform 5s cubic-bezier(.12,.72,.1,1);transform:rotate(' + LW.rot + 'deg)">';
+  if (!k) s += '<circle cx="500" cy="500" r="480" fill="#402E2A"/>';
   p.forEach(function (row, i) {
     var a0 = i / k * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / k * 2 * Math.PI - Math.PI / 2, c = (k % 3 === 1 && i === k - 1 && k > 1) ? 1 : i % 3;
     if (k === 1) s += '<circle cx="500" cy="500" r="480" fill="' + C[0] + '"/>';
-    else s += '<path d="M500 500L' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + 'A480 480 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1) + 'Z" fill="' + C[c] + '" stroke="#2A1408" stroke-width="3"/>';
+    else s += '<path d="M500 500L' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + 'A480 480 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1) + 'Z" fill="' + C[c] + '" stroke="#402E2A" stroke-width="3"/>';
     var am = (a0 + a1) / 2, tx = cx + r * .78 * Math.cos(am), ty = cy + r * .78 * Math.sin(am), fs = k <= 12 ? 64 : k <= 24 ? 44 : 30;
     s += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" fill="' + T[c] + '" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + (am * 180 / Math.PI + 90).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')">' + Number(row.lab_no) + '</text>';
   });
-  s += '</g><circle cx="500" cy="500" r="70" fill="#2A1408" stroke="#EFDFD0" stroke-width="6"/><text x="500" y="500" fill="#EFDFD0" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="40" text-anchor="middle" dominant-baseline="central">AI</text>';
+  s += '</g><circle cx="500" cy="500" r="70" fill="#402E2A" stroke="#F5EADC" stroke-width="6"/><text x="500" y="500" fill="#F5EADC" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="40" text-anchor="middle" dominant-baseline="central">AI</text>';
   sxEl('lwSvg').innerHTML = s; LW.items = p;
   sxEl('lwLeft').textContent = k + ' Lab' + (k === 1 ? '' : 's') + ' on the wheel' + (k ? '' : '. Pick a class in the gallery, or wait for girls to Save to Class.');
   sxEl('lwSpin').disabled = !k || LW.busy;
@@ -6740,7 +6764,7 @@ function lwSpin() {
   var g = sxEl('lwRot'); requestAnimationFrame(function () { requestAnimationFrame(function () { g.style.transform = 'rotate(' + LW.rot + 'deg)'; }); });
   setTimeout(function () {
     var w = p[i]; LW.win = w; LW.picked.push(w.id); LW.busy = false; LW.dirty = true; LW.rot = LW.rot % 360;
-    sxEl('lwOut').textContent = 'Lab ' + Number(w.lab_no); sxEl('lwOut').style.color = '#E8368F';
+    sxEl('lwOut').textContent = 'Lab ' + Number(w.lab_no); sxEl('lwOut').style.color = '#FFD7DB';
     sxEl('lwWho').textContent = (w.group_name || '') + (w.title ? ' · ' + w.title : '') + '. Ask first: “OK to show yours?”';
     sxEl('lwShow').disabled = false; sxEl('lwSpin').disabled = false;
   }, 5200);
@@ -6761,11 +6785,11 @@ async function qrByGrade() {
   }
   var all = sum(rows);
   var card = function (title, x) { return '<div class="bg-dark-700/60 border border-dark-600 rounded-xl p-4"><p class="font-bold text-slate-100">' + escHtml(title) + '</p><p class="mt-1"><b>' + x.n + '</b> answered &middot; liked it <b>' + x.avg + '</b>/5</p><p>Come back: <b>' + x.yes + '</b> yes (' + x.pYes + '), ' + x.maybe + ' maybe, ' + x.no + ' no</p><p>Picked the better prompt (B): <b>' + x.b + '</b> (' + x.pB + ')</p></div>'; };
-  var h = '<div style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.remove()">' +
+  var h = '<div style="position:fixed;inset:0;z-index:9999;background:rgba(64,46,42,0.7);display:flex;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.remove()">' +
     '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-5 text-slate-100 text-sm" style="max-width:900px;width:100%;max-height:88vh;overflow:auto">' +
     '<div class="flex items-center justify-between mb-3"><b class="text-lg">Quiz report by grade</b><button type="button" class="px-3 py-1 rounded-lg bg-dark-600" onclick="this.closest(\'[style*=fixed]\').remove()">Close</button></div>' +
     '<div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' + card('Everyone', all) + G.map(function (g) { return card(g, sum(rows.filter(function (r) { return r.grade === g; }))); }).join('') + '</div>' +
-    G.map(function (g) { var L = rows.filter(function (r) { return r.grade === g; }); if (!L.length) return ''; return '<h3 class="font-bold text-base mt-5 mb-1" style="color:#E8368F">' + escHtml(g) + ': best prompts and favorites</h3>' + L.map(function (r) { return '<div class="border-t border-dark-600 py-2"><span class="text-slate-400">' + escHtml(r.class_code || '') + ' &middot; ' + (r.liked || '-') + '/5 &middot; ' + escHtml(r.come_back || '') + '</span><br><b>Best prompt:</b> ' + escHtml(r.best_prompt || '') + '<br><b>Favorite:</b> ' + escHtml(r.fav || '') + '</div>'; }).join(''); }).join('') +
+    G.map(function (g) { var L = rows.filter(function (r) { return r.grade === g; }); if (!L.length) return ''; return '<h3 class="font-bold text-base mt-5 mb-1" style="color:#FFD7DB">' + escHtml(g) + ': best prompts and favorites</h3>' + L.map(function (r) { return '<div class="border-t border-dark-600 py-2"><span class="text-slate-400">' + escHtml(r.class_code || '') + ' &middot; ' + (r.liked || '-') + '/5 &middot; ' + escHtml(r.come_back || '') + '</span><br><b>Best prompt:</b> ' + escHtml(r.best_prompt || '') + '<br><b>Favorite:</b> ' + escHtml(r.fav || '') + '</div>'; }).join(''); }).join('') +
     (rows.length ? '' : '<p class="text-slate-400 italic mt-4">No quiz answers yet.</p>') + '</div></div>';
   document.body.insertAdjacentHTML('beforeend', h);
 }
@@ -6792,8 +6816,8 @@ function galRenderCodes() {
     return '<div class="flex items-center gap-2 rounded-xl border ' + (c.active ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-dark-600 opacity-60') + ' px-3 py-2">' +
       '<span class="font-mono font-bold text-slate-100">' + escHtml(c.code) + '</span><span class="text-slate-400">' + escHtml((c.grades || []).join(' + ')) + ' &middot; ' + n + ' group' + (n === 1 ? '' : 's') + '</span>' +
       '<button type="button" onclick="galShowClass(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold bg-amber-500 text-slate-950" title="Big screen with the code, QR and link to screen-share">Show to class</button>' +
-      '<button type="button" onclick="galToggleCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.active ? 'bg-dark-600 text-slate-200' : 'bg-emerald-600 text-white') + '">' + (c.active ? 'Close' : 'Reopen') + '</button>' +
-      (c.active ? '<button type="button" onclick="galQuizToggle(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.quiz_open ? 'bg-rose-600 text-white animate-pulse' : 'bg-violet-600 text-white') + '" title="Pops the class quiz up on every live Studio in this class within 10 seconds">' + (c.quiz_open ? 'End quiz' : 'Start quiz') + '</button>' : '') +
+      '<button type="button" onclick="galToggleCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.active ? 'bg-dark-600 text-slate-200' : 'bg-emerald-600 text-dark-900') + '">' + (c.active ? 'Close' : 'Reopen') + '</button>' +
+      (c.active ? '<button type="button" onclick="galQuizToggle(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.quiz_open ? 'bg-rose-600 text-dark-900 animate-pulse' : 'bg-violet-600 text-dark-900') + '" title="Pops the class quiz up on every live Studio in this class within 10 seconds">' + (c.quiz_open ? 'End quiz' : 'Start quiz') + '</button>' : '') +
       '<button type="button" onclick="galQuizResults(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold bg-dark-600 text-slate-200">Quiz results</button>' +
       (n ? '' : '<button type="button" onclick="galDelCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg text-rose-400" title="Delete code">&#10005;</button>') + '</div>';
   }).join('');
@@ -6852,7 +6876,7 @@ async function galQuizResults(code) {
   try { rows = await galFetch('class_quiz?class_code=eq.' + encodeURIComponent(code) + '&select=grade,liked,fav,come_back,best_prompt,better,created_at&order=created_at.asc') || []; } catch (e) { sxEl('galCodeMsg').textContent = 'Could not load quiz: ' + e.message; return; }
   var cnt = function (k, v) { return rows.filter(function (r) { return r[k] === v; }).length; };
   var avg = rows.length ? (rows.reduce(function (a, r) { return a + (r.liked || 0); }, 0) / rows.filter(function (r) { return r.liked; }).length || 0).toFixed(1) : '-';
-  var h = '<div style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.remove()">' +
+  var h = '<div style="position:fixed;inset:0;z-index:9999;background:rgba(64,46,42,0.7);display:flex;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.remove()">' +
     '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-5 text-slate-100 text-sm" style="max-width:720px;width:100%;max-height:88vh;overflow:auto">' +
     '<div class="flex items-center justify-between mb-3"><b class="text-lg">Quiz results &middot; ' + escHtml(code) + '</b><button type="button" class="px-3 py-1 rounded-lg bg-dark-600" onclick="this.closest(\'[style*=fixed]\').remove()">Close</button></div>' +
     '<p class="mb-3"><b>' + rows.length + '</b> answered &middot; liked it <b>' + avg + '</b>/5 &middot; come back: <b>' + cnt('come_back', 'Yes') + '</b> yes, ' + cnt('come_back', 'Maybe') + ' maybe, ' + cnt('come_back', 'No') + ' no &middot; better prompt: A ' + cnt('better', 'A') + ', <b>B ' + cnt('better', 'B') + '</b></p>' +
@@ -6881,7 +6905,7 @@ async function galSignIn() {
   } catch (e) { er.textContent = 'Could not reach Supabase. Check your connection.'; }
 }
 function galLoginForm(msg) {
-  return '<div class="space-y-2 max-w-md"><p class="font-semibold text-amber-300">' + escHtml(msg) + '</p><input id="galEmail" type="email" placeholder="Your Supabase owner email" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"><input id="galPass" type="password" placeholder="Password" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200" onkeydown="if(event.key===\'Enter\')galSignIn()"><p id="galErr" class="text-rose-500"></p><button type="button" onclick="galSignIn()" class="px-4 py-2.5 rounded-xl bg-amber-700 text-white font-semibold">Sign in to see the gallery</button></div>';
+  return '<div class="space-y-2 max-w-md"><p class="font-semibold text-amber-300">' + escHtml(msg) + '</p><input id="galEmail" type="email" placeholder="Your Supabase owner email" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"><input id="galPass" type="password" placeholder="Password" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200" onkeydown="if(event.key===\'Enter\')galSignIn()"><p id="galErr" class="text-rose-500"></p><button type="button" onclick="galSignIn()" class="px-4 py-2.5 rounded-xl bg-amber-700 text-dark-900 font-semibold">Sign in to see the gallery</button></div>';
 }
 function galAgo(t) { var s = Math.max(0, Math.round((Date.now() - new Date(t).getTime()) / 1000)); return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' hr ago' : new Date(t).toLocaleDateString(); }
 async function galLoad(force) {
@@ -6919,13 +6943,13 @@ function galRender() {
     return '<div class="bg-dark-700/50 border ' + (r.needs_help ? 'border-amber-400 ring-2 ring-amber-400/40' : 'border-dark-600') + ' rounded-2xl overflow-hidden">' +
       '<button type="button" onclick="galOpen(' + r.id + ')" class="block w-full text-left" title="Open this site">' +
       '<div class="relative h-44 bg-white overflow-hidden"><iframe tabindex="-1" sandbox="" data-gal="' + r.id + '" class="pointer-events-none origin-top-left border-0" style="width:1280px;height:880px;transform:scale(.27)"></iframe>' +
-      (r.needs_help ? '<span class="absolute top-2 right-2 px-2 py-1 rounded-full bg-rose-600 text-white font-bold text-[11px]">&#128587; Lab ' + e(r.lab_no || '?') + ' needs help</span>' : '') +
-      (r.approved ? '<span class="absolute top-2 left-2 px-2 py-1 rounded-full bg-emerald-500 text-white font-bold text-[10px] uppercase">Approved</span>' : '') + '</div></button>' +
-      '<div class="p-3 space-y-1"><p class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-lg font-extrabold text-sm ' + (r.needs_help ? 'bg-rose-600 text-white animate-pulse' : 'bg-amber-500 text-dark-900') + '">Lab ' + e(r.lab_no || '?') + '</span><span class="font-bold text-slate-100 text-sm truncate">' + e(r.title || 'Untitled site') + '</span></p>' +
+      (r.needs_help ? '<span class="absolute top-2 right-2 px-2 py-1 rounded-full bg-rose-600 text-dark-900 font-bold text-[11px]">&#128587; Lab ' + e(r.lab_no || '?') + ' needs help</span>' : '') +
+      (r.approved ? '<span class="absolute top-2 left-2 px-2 py-1 rounded-full bg-emerald-500 text-dark-900 font-bold text-[10px] uppercase">Approved</span>' : '') + '</div></button>' +
+      '<div class="p-3 space-y-1"><p class="flex items-center gap-2"><span class="px-2.5 py-1 rounded-lg font-extrabold text-sm ' + (r.needs_help ? 'bg-rose-600 text-dark-900 animate-pulse' : 'bg-amber-500 text-dark-900') + '">Lab ' + e(r.lab_no || '?') + '</span><span class="font-bold text-slate-100 text-sm truncate">' + e(r.title || 'Untitled site') + '</span></p>' +
       '<p class="truncate"><span class="font-mono font-bold text-amber-300">' + e(r.class_code) + '</span> <span class="px-1.5 py-0.5 rounded-md bg-dark-600 text-slate-200 font-semibold">' + e(r.grade || '?') + '</span> <span class="text-slate-400">' + e(r.group_name) + '</span></p>' +
       '<p class="text-slate-500">Code ' + e(r.site_code) + ' &middot; ' + galAgo(r.updated_at) + '</p>' +
       '<div class="flex gap-2 pt-2"><button type="button" onclick="galOpen(' + r.id + ')" class="flex-1 py-2 rounded-xl ' + (r.needs_help ? 'bg-amber-500 text-dark-900' : 'bg-dark-600 text-slate-100') + ' font-semibold">' + (r.needs_help ? 'Open + help' : 'Open site') + '</button>' +
-      '<button type="button" onclick="galApprove(' + r.id + ')" class="px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-white') + '">' + (r.approved ? 'Unapprove' : 'Approve') + '</button>' +
+      '<button type="button" onclick="galApprove(' + r.id + ')" class="px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-dark-900') + '">' + (r.approved ? 'Unapprove' : 'Approve') + '</button>' +
       '<button type="button" onclick="galRemove(' + r.id + ')" class="px-3 py-2 rounded-xl border border-rose-500/50 text-rose-400 font-semibold" title="Delete this site">&#10005;</button></div></div></div>';
   }).join('') + '</div>';
   box.querySelectorAll('iframe[data-gal]').forEach(function (f) { f.srcdoc = GAL.html[f.dataset.gal] || '<p style="font:14px sans-serif;padding:20px">Loading...</p>'; });
@@ -6950,7 +6974,7 @@ async function galRefreshOpen(reloadFrame) {
   var r = galRow(GAL.open); if (!r) return galClose();
   sxEl('galMTitle').textContent = 'Lab ' + (r.lab_no || '?') + ' · ' + (r.title || 'Untitled site') + (r.needs_help ? '  🙋' : '');
   sxEl('galMSub').textContent = r.group_name + ' · ' + (r.grade || '') + ' · class ' + r.class_code + ' · code ' + r.site_code + ' · ' + galAgo(r.updated_at);
-  var b = sxEl('galMApprove'); b.textContent = r.approved ? 'Unapprove' : 'Approve'; b.className = 'px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 text-white'); b.onclick = function () { galApprove(r.id); };
+  var b = sxEl('galMApprove'); b.textContent = r.approved ? 'Unapprove' : 'Approve'; b.className = 'px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 text-dark-900'); b.onclick = function () { galApprove(r.id); };
   if (reloadFrame) sxEl('galFrame').srcdoc = GAL.html[r.id] || '';
   try {
     var msgs = await galFetch('class_help?select=created_at,sender,message&site_id=eq.' + r.id + '&order=created_at.asc&limit=100') || [];

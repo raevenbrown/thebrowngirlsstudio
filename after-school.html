@@ -5,43 +5,98 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>After School Program | The AI Lab</title>
 <meta name="description" content="The AI Lab after school program: girls in grades 5 to 12 learn to boss AI and build their own business, safely. Start with a free one-hour class. No long-term contract.">
-<meta name="theme-color" content="#2A1408">
+<meta name="theme-color" content="#402E2A">
 <meta property="og:title" content="After School Program | The AI Lab">
 <meta property="og:description" content="Start with a free one-hour class. Then weekly one-hour classes at your site. No long-term contract.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#2A1408;--card:rgba(59,34,22,.86);--gold:#E8368F;--gold-light:#F27DB8;--text:#EFDFD0;--muted:#CDBA99;--border:rgba(232,54,143,.25)}
+  /* 4 colors only: cream #F5EADC · blush #FFD7DB · rose #E18498 · brown #402E2A */
+  :root{--cream:#F5EADC;--blush:#FFD7DB;--rose:#E18498;--brown:#402E2A;--muted:rgba(245,234,220,.82);--line:rgba(225,132,152,.3)}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:'Public Sans',sans-serif;background:radial-gradient(circle at 10% 8%,rgba(232,54,143,.09),transparent 32%),var(--bg);color:var(--text);line-height:1.6}
-  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
-  header{padding:18px 0;border-bottom:1px solid var(--border)}
+  body{font-family:'Public Sans',sans-serif;background:var(--brown);color:var(--cream);line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:18px 0;border-bottom:1px solid var(--line)}
   header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  .brand{font-family:'Fraunces',serif;font-weight:700;color:var(--gold-light);text-decoration:none;font-size:1.05rem}
+  .brand{font-family:'Fraunces',serif;font-weight:700;color:var(--blush);text-decoration:none;font-size:1.05rem}
   nav a{color:var(--muted);text-decoration:none;font-size:.9rem;margin-left:16px}
-  nav a:hover,nav a:focus{color:var(--gold-light)}
-  .hero{padding:56px 0 30px}
-  .kicker{color:var(--gold);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
-  h1{font-family:'Fraunces',serif;font-size:clamp(2rem,6vw,3.1rem);line-height:1.12;margin:10px 0 16px}
-  h2{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--gold-light);margin-bottom:12px}
-  h3{color:var(--gold-light);font-size:1.02rem;margin-bottom:6px}
-  .lead{color:var(--muted);font-size:1.08rem;max-width:660px}
-  .btn{display:inline-block;background:linear-gradient(135deg,var(--gold),#A9792F);color:#1d120e;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:10px;margin:22px 12px 0 0}
-  .btn.alt{background:transparent;color:var(--gold-light);border:1px solid var(--gold)}
-  .btn:focus-visible,a:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
-  section{padding:28px 0}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px}
+  nav a:hover,nav a:focus{color:var(--blush)}
+  .hero{padding:60px 0 40px}
+  .kicker{color:var(--blush);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+  .kicker::before{content:"";display:inline-block;width:26px;height:3px;background:var(--rose);vertical-align:middle;margin-right:10px;border-radius:2px}
+  h1{font-family:'Fraunces',serif;font-size:clamp(2rem,6vw,3.2rem);line-height:1.12;margin:12px 0 16px;max-width:820px}
+  h2{font-family:'Fraunces',serif;font-size:clamp(1.6rem,3.4vw,2.1rem);line-height:1.2;margin-bottom:8px;color:var(--blush)}
+  h3{font-family:'Fraunces',serif;color:var(--blush);font-size:1.12rem;line-height:1.3;margin-bottom:6px}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:680px}
+  .sub{color:var(--muted);margin-bottom:26px;max-width:640px}
+  .btn{margin:22px 12px 0 0}
+  section{padding:56px 0}
+  .card{background:rgba(245,234,220,.05);border:1px solid var(--line);border-radius:16px;padding:22px}
   .card p,.card li{color:var(--muted);font-size:.95rem}
-  ul{padding-left:20px}li{margin:6px 0}
-  b{color:var(--text)}
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-  .step .n{display:block;color:var(--gold-light);font-family:Fraunces,serif;font-size:1.6rem}
-  .proof{border-left:3px solid var(--gold);padding-left:16px;color:var(--muted)}
-  .proof a,footer a{color:var(--gold-light)}
-  footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.88rem;margin-top:20px}
+  b{color:var(--cream)}
+
+  /* Why programs choose: 4 in one row on desktop */
+  .why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  @media (max-width:900px){.why{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.why{grid-template-columns:1fr}}
+  .ico{width:46px;height:46px;border-radius:12px;background:var(--rose);display:grid;place-items:center;margin-bottom:14px}
+  .ico svg{width:24px;height:24px;stroke:var(--brown);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* light bands (cream / blush) */
+  .band{color:var(--brown)}
+  .band.cream{background:var(--cream)}
+  .band.blush{background:var(--blush)}
+  .band h2,.band h3,.band b{color:var(--brown)}
+  .band .sub,.band p,.band li{color:var(--brown)}
+
+  /* How it works: numbered path */
+  .path{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative;counter-reset:s}
+  .path::before{content:"";position:absolute;left:8%;right:8%;top:34px;height:3px;background:repeating-linear-gradient(90deg,var(--rose) 0 12px,transparent 12px 22px)}
+  .path li{position:relative;background:#FFD7DB;border-radius:18px;padding:22px 20px 22px;text-align:left}
+  .path .num{width:68px;height:68px;border-radius:50%;background:var(--brown);color:var(--cream);font-family:'Fraunces',serif;font-weight:700;font-size:1.9rem;display:grid;place-items:center;margin:-56px 0 14px;border:5px solid var(--cream);position:relative}
+  .path li{margin-top:34px}
+  .path .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--rose);color:var(--brown);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  .path p{font-size:.96rem}
+  @media (max-width:900px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.path::before{display:none}}
+  @media (max-width:560px){.path{grid-template-columns:1fr}}
+
+  /* What students learn: grade cards */
+  .learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  @media (max-width:820px){.learn{grid-template-columns:1fr}}
+  .grade{background:var(--brown);color:var(--cream);border-radius:20px;padding:24px;position:relative;overflow:hidden}
+  .grade::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:rgba(225,132,152,.25)}
+  .grade .lvl{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--rose)}
+  .band .grade h3{color:var(--blush);font-size:1.5rem;margin:4px 0 14px}
+  .grade ul{list-style:none}
+  .band .grade li{color:var(--cream);display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:.97rem}
+  .grade li svg{flex:none;width:20px;height:20px;margin-top:2px;stroke:var(--rose);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+  /* FAQ accordion */
+  .faq{max-width:820px}
+  .faq details{border:1px solid var(--line);border-radius:14px;margin:10px 0;background:rgba(245,234,220,.04)}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;color:var(--cream);position:relative;font-size:1.02rem}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";position:absolute;right:20px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23402E2A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .2s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details[open]{border-color:var(--rose)}
+  .faq .a{padding:0 20px 18px;color:var(--muted)}
+  .faq .a a{color:var(--blush)}
+
+  .proof{border-left:4px solid var(--rose);padding-left:16px}
+  .proof a{color:var(--brown);font-weight:700}
+  footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.88rem}
+  footer a{color:var(--blush)}
+
+  /* motion on scroll */
+  .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .rv.in{opacity:1;transform:none}
+  .path li.rv:nth-child(2),.learn .rv:nth-child(2),.why .rv:nth-child(2){transition-delay:.1s}
+  .path li.rv:nth-child(3),.learn .rv:nth-child(3),.why .rv:nth-child(3){transition-delay:.2s}
+  .path li.rv:nth-child(4),.why .rv:nth-child(4){transition-delay:.3s}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
+<link rel="stylesheet" href="brand.css?v=1">
 </head>
 <body>
 <header><div class="wrap">
@@ -49,63 +104,89 @@
   <nav><a href="labs.html">The AI Lab</a><a href="class-projects.html">Student work</a></nav>
 </div></header>
 
-<main class="wrap">
-  <section class="hero">
+<main>
+  <section class="hero"><div class="wrap">
     <div class="kicker">The AI Lab &middot; After School Program</div>
     <h1>Where girls learn to boss AI and build their own business, safely.</h1>
     <p class="lead">One-hour, hands-on AI classes at your school or youth program for grades 5 to 12. Every girl leaves each class with something she built. Start with one free class. No long-term contract.</p>
     <a class="btn" href="index.html?inquiry=after-school#edu-intake">Book a free class</a>
     <a class="btn alt" href="class-projects.html">See student work</a>
-  </section>
+  </div></section>
 
-  <section>
+  <section style="padding-top:10px"><div class="wrap">
     <h2>Why programs choose The AI Lab</h2>
-    <div class="grid">
-      <div class="card"><h3>Taught by someone who works in AI</h3><p>Classes are led by Raeven Brown, who builds data and AI systems for businesses and teaches students what that work looks like.</p></div>
-      <div class="card"><h3>Built for girls</h3><p>Our focus is Black and Brown girls seeing themselves in tech, with room for boys who need the guidance.</p></div>
-      <div class="card"><h3>AI plus business</h3><p>Girls invent a business and build its website by giving AI clear instructions. They learn prompting, checking AI's work, and pitching their idea.</p></div>
-      <div class="card"><h3>School-safe by design</h3><p>No student accounts, no emails, no last names. Private details like phone numbers are blocked. Live AI is only used where the school agrees in writing.</p></div>
+    <div class="why" style="margin-top:22px">
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Taught by someone who works in AI</h3><p>Classes are led by Mrs. Brown, who builds data and AI systems for businesses and teaches students what that work looks like.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></div><h3>Built for girls</h3><p>Our focus is Black and Brown girls seeing themselves in tech, with room for boys who need the guidance.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9h16v11H4zM9 20v-6h6v6"/></svg></div><h3>AI plus business</h3><p>Girls invent a business and build its website by giving AI clear instructions. They learn prompting, checking AI's work, and pitching their idea.</p></div>
+      <div class="card rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>School-safe by design</h3><p>No student accounts, no emails, no last names. Private details like phone numbers are blocked. Live AI is only used where the school agrees in writing.</p></div>
     </div>
-  </section>
+  </div></section>
 
-  <section>
+  <section class="band cream on-light"><div class="wrap">
     <h2>How it works</h2>
-    <div class="steps">
-      <div class="card step"><span class="n">1</span><p><b>Free class.</b> One hour with your students, at no cost, so you can see it first.</p></div>
-      <div class="card step"><span class="n">2</span><p><b>Pick a schedule.</b> Weekly or more, after school or on Saturdays, around your program.</p></div>
-      <div class="card step"><span class="n">3</span><p><b>Classes of about 20</b>, grouped by grade, taught on site.</p></div>
-      <div class="card step"><span class="n">4</span><p><b>Showcase.</b> Students present what they built, and families see it.</p></div>
-    </div>
-  </section>
+    <p class="sub">Four steps from a free trial to a family showcase.</p>
+    <ol class="path">
+      <li class="rv"><div class="num">1</div><span class="tag">Try it</span><p><b>Free class.</b> One hour with your students, at no cost, so you can see it first.</p></li>
+      <li class="rv"><div class="num">2</div><span class="tag">Plan it</span><p><b>Pick a schedule.</b> Weekly or more, after school or on Saturdays, around your program.</p></li>
+      <li class="rv"><div class="num">3</div><span class="tag">Build it</span><p><b>Classes of about 20</b>, grouped by grade, taught on site.</p></li>
+      <li class="rv"><div class="num">4</div><span class="tag">Show it</span><p><b>Showcase.</b> Students present what they built, and families see it.</p></li>
+    </ol>
+  </div></section>
 
-  <section>
+  <section class="band blush on-light"><div class="wrap">
     <h2>What students learn</h2>
-    <div class="grid">
-      <div class="card"><h3>Grade 5</h3><ul><li>What AI is (and isn't)</li><li>The prompt recipe: who, what, style</li><li>Build and share a business website</li></ul></div>
-      <div class="card"><h3>Grades 6&ndash;8</h3><ul><li>AI can be wrong, so check it</li><li>Better prompts with details</li><li>Fix what the AI got wrong</li></ul></div>
-      <div class="card"><h3>Grades 9&ndash;12</h3><ul><li>AI careers, bias and responsibility</li><li>Writing a client brief</li><li>Build and pitch for a "client"</li></ul></div>
+    <p class="sub">Every level ends with something she built and can show.</p>
+    <div class="learn">
+      <div class="grade rv"><div class="lvl">Level 1</div><h3>Grade 5</h3><ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>What AI is (and isn't)</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>The prompt recipe: who, what, style</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Build and share a business website</li></ul></div>
+      <div class="grade rv"><div class="lvl">Level 2</div><h3>Grades 6&ndash;8</h3><ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>AI can be wrong, so check it</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Better prompts with details</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Fix what the AI got wrong</li></ul></div>
+      <div class="grade rv"><div class="lvl">Level 3</div><h3>Grades 9&ndash;12</h3><ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>AI careers, bias and responsibility</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Writing a client brief</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Build and pitch for a "client"</li></ul></div>
     </div>
-  </section>
+  </div></section>
 
-  <section>
+  <section><div class="wrap">
     <h2>Questions programs ask</h2>
-    <div class="card"><ul>
-      <li><b>Is there a contract?</b> No long-term contract. Start with the free class and continue if it fits.</li>
-      <li><b>What does it cost?</b> We share pricing on a short call after your free class, based on your schedule and group size.</li>
-      <li><b>What do you need from us?</b> A room, Wi-Fi, a projector or screen, and student devices (Chromebooks or iPads).</li>
-      <li><b>Do students need accounts?</b> No. They open one web page and use a class code.</li>
-    </ul></div>
-  </section>
+    <div class="faq" style="margin-top:18px">
+      <details><summary>Is the first class free?</summary><div class="a">Yes. Your first one-hour class is free, so you and your students can try it before you decide.</div></details>
+      <details><summary>What does it cost?</summary><div class="a">$125 per student per month for the after-school program.</div></details>
+      <details><summary>Is it online or in person?</summary><div class="a">Both are available. We go with what your parents and program ask for: in person at your site, or live online.</div></details>
+      <details><summary>Do students need a laptop?</summary><div class="a">Yes, each student brings a laptop or Chromebook. If a student doesn't have one, we help her family get one from a local library.</div></details>
+      <details><summary>What grades do you teach?</summary><div class="a">Grades K&ndash;12. Classes are grouped by grade so every student works at her level.</div></details>
+      <details><summary>How long is each class?</summary><div class="a">One hour, hands-on the whole time.</div></details>
+      <details><summary>How many students are in a class?</summary><div class="a">Up to 20 students per class.</div></details>
+      <details><summary>When does the next program start?</summary><div class="a">We don't have a start date yet. <a href="https://forms.gle/EsHCzdzKTUwTjp7g8" target="_blank" rel="noopener">Join the waitlist</a> and we'll reach out as soon as the next group opens.</div></details>
+      <details><summary>Is there a contract?</summary><div class="a">No long-term contract. Start with the free class and continue if it fits.</div></details>
+      <details><summary>What do you need from us?</summary><div class="a">A room, Wi-Fi, and a projector or screen.</div></details>
+      <details><summary>Do students need accounts?</summary><div class="a">No. They open one web page and use a class code.</div></details>
+    </div>
+  </div></section>
 
-  <section>
+  <section class="band cream on-light"><div class="wrap">
     <h2>See what students make</h2>
     <p class="proof">Students in Newton County Schools have built projects with The AI Lab. Take a look on the <a href="class-projects.html">student showcase</a>.</p>
     <a class="btn" href="index.html?inquiry=after-school#edu-intake">Book a free class</a>
-  </section>
+  </div></section>
 </main>
 
 <footer><div class="wrap">
-  Raeven Brown, Founder &middot; <a href="index.html">The Brown Girls Creative Studio</a> | <a href="labs.html">The AI Lab</a> &middot; <a href="free-event.html">Free family event</a> &middot; <a href="class-projects.html">Student showcase</a>
+  Mrs. Brown, Founder &middot; <a href="index.html">The Brown Girls Creative Studio</a> | <a href="labs.html">The AI Lab</a> &middot; <a href="free-event.html">Free family event</a> &middot; <a href="class-projects.html">Student showcase</a>
 </div></footer>
+<script>
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .15 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
 </body>
 </html>
