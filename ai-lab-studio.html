@@ -3295,9 +3295,9 @@ ACT.quizFinish = (btn) => {
   rpc('save_class_site', { p_site_code: null, p_class_code: code, p_grade: grade, p_group_name: team, p_title: String(state.t.brand || '').slice(0, 80), p_html: exportHTML(false), p_state: state })
     .then((site) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
-      const qs = (q.qs || []).slice(0, 8); joinQuiz = null; openClass();
+      const qs = (q.qs || []).slice(0, 8); joinQuiz = null; closeModal();
       meta.log = []; feed.innerHTML = ''; meta.pgStep = 0; meta.pgFinished = false;
-      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true }); meta.pgAt = meta.log.length;
+      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p><p class="tipl">Your site code is <b>' + esc(String(site)) + '</b> (top bar). Write it on your card at the end.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true }); meta.pgAt = meta.log.length;
       pgMount(); renderGuide(true); feed.scrollTop = 0;
       toast('Your first draft is ready');
     })
