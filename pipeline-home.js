@@ -503,9 +503,20 @@
     if (S.trail && S.trail.accounts) Object.keys(S.trail.accounts).forEach(function (id) {
       (S.trail.accounts[id].schedule || []).forEach(function (s) { if (s.d && s.d >= today) { var q = m.P.find(function (x) { return String(x.id) === id; }); ev.push({ d: s.d, approx: s.approx, t: s.t, title: s.title, org: q ? q.org : '', id: id }); } });
     });
+    /* Classes & Events (InspiHER, etc.) also show here, Nov 30, 2026 */
+    try {
+      if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
+      ((typeof bgcsEvents !== 'undefined' && bgcsEvents) || []).forEach(function (v) {
+        if (v.removed || !v.dates || !v.dates.length) return;
+        var last = v.dates[v.dates.length - 1], next = v.dates.filter(function (d) { return d >= today; })[0];
+        if (!next || last < today) return;
+        if (ev.some(function (x) { return x.d === next && /inspiher/i.test((x.title || '') + (x.org || '')) && /inspiher/i.test(v.name || ''); })) return;
+        ev.push({ d: next, t: '', title: v.name + (v.dates.length > 1 ? ' (' + v.dates.length + ' days)' : ''), org: v.sessions || v.org || '', ev: 1 });
+      });
+    } catch (e) {}
     ev.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
     function inDays(d) { var n = Math.round((new Date(d + 'T00:00:00') - new Date(today + 'T00:00:00')) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
-    var list = ev.slice(0, 6).map(function (e) { return '<div class="hx-row" onclick="homeOpen(' + e.id + ',\'trail\')" style="cursor:pointer"><div class="ev-d"><b>' + E(e.approx ? e.t : fmtD(e.d)) + '</b>' + (e.approx ? '' : '<small>' + inDays(e.d) + '</small>') + '</div><div style="min-width:0"><b style="color:#F5EADC">' + E(e.title) + '</b><div class="hx-mu" style="font-size:12px">' + E(e.org) + (e.t && !e.approx ? ' &middot; ' + E(e.t) : '') + '</div></div></div>'; }).join('') || '<p class="hx-mu">Nothing dated yet.</p>';
+    var list = ev.slice(0, 6).map(function (e) { return '<div class="hx-row" onclick="' + (e.ev ? 'switchMainView(\'events\')' : 'homeOpen(' + e.id + ',\'trail\')') + '" style="cursor:pointer"><div class="ev-d"><b>' + E(e.approx ? e.t : fmtD(e.d)) + '</b>' + (e.approx ? '' : '<small>' + inDays(e.d) + '</small>') + '</div><div style="min-width:0"><b style="color:#F5EADC">' + E(e.title) + '</b><div class="hx-mu" style="font-size:12px">' + E(e.org) + (e.t && !e.approx ? ' &middot; ' + E(e.t) : '') + '</div></div></div>'; }).join('') || '<p class="hx-mu">Nothing dated yet.</p>';
     var pr = prepGet(), done = 0; PREP.forEach(function (_, i) { if (pr[i]) done++; });
     var prep = PREP.map(function (t, i) { return '<label class="tr-todo' + (pr[i] ? ' on' : '') + '"><input type="checkbox" ' + (pr[i] ? 'checked ' : '') + 'onchange="hxPrep(' + i + ')"><span>' + E(t) + '</span></label>'; }).join('');
     return '<div class="hx-card fx-tilt hx-in"><div class="hx-k">Coming up &middot; plan for it</div>' + list +

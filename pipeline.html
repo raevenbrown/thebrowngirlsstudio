@@ -1861,6 +1861,12 @@ function evSeedNewton() {
       d('Contact file: Newton County STEAM Academy', 'pipeline.html#view=pipeline', 'Contact', 'Open from Where everyone is.')
     ] };
 }
+function evEnsureSeeds() {
+  var added = false;
+  if (!bgcsEvents.some(function (v) { return v.id === 'ev-ncsa-careerday-2026'; })) { bgcsEvents.push(evSeedNewton()); added = true; }
+  if (!bgcsEvents.some(function (v) { return v.id === 'ev-inspiher-2026'; })) { bgcsEvents.push(evSeedInspiher()); added = true; }
+  if (added) { try { localStorage.setItem('bgcs_class_events', JSON.stringify(bgcsEvents)); } catch (e) {} }
+}
 var bgcsEvents = [];
 try { bgcsEvents = JSON.parse(localStorage.getItem('bgcs_class_events') || '[]'); } catch (e) { bgcsEvents = []; }
 if (!bgcsEvents.some(function (v) { return v.id === 'ev-ncsa-careerday-2026'; }) && !localStorage.getItem('bgcs_events_seeded_ncsa')) {
@@ -1984,6 +1990,7 @@ function evCard(v, past) {
 }
 function renderEventsPage() {
   var box = document.getElementById('evList'); if (!box) return;
+  try { evEnsureSeeds(); } catch (e) {}
   var today = evToday();
   var live = bgcsEvents.filter(function (v) { return !v.removed; });
   var up = live.filter(function (v) { return !evLast(v) || evLast(v) >= today; }).sort(function (a, b) { return evLast(a) < evLast(b) ? -1 : 1; });
@@ -2666,26 +2673,47 @@ function fbRefreshSchools() {
   var orgs = financialProspects.map(function (p) { return p.org; }).filter(Boolean).sort(function (a, b) { return a.localeCompare(b); });
   sel.innerHTML = '<option value="">Choose the school or event</option>' + orgs.map(function (o) { return '<option value="' + fbEsc(o) + '"' + (want === o ? ' selected' : '') + '>' + fbEsc(o) + '</option>'; }).join('') + '<option value="__other"' + (want && orgs.indexOf(want) < 0 && cur === '__other' ? ' selected' : '') + '>Other (type it in)</option>';
 }
-/* Dashboard card: feedback scores by school (only shows once responses exist) */
+/* Dashboard card: feedback scores by school or event (rebuilt Nov 30, 2026).
+   Sources: (1) Newton County STEAM Academy Career Day summary results Raeven provided (Sept 25, 2026),
+   (2) InspiHER class quiz (Supabase class_quiz, rows from Dec 2, 2026 on), (3) Feedback surveys (Supabase feedback) that name a school.
+   Survey rows with no school (tests) are left out and counted. No placeholder numbers. */
+var FB_FIXED = [
+  { school: 'Newton County STEAM Academy', when: 'Career Day · Sept 25, 2026', status: 'Done',
+    stats: [['Satisfaction', '96%'], ['Teacher approval', '5/5'], ['Teams finished', '100%'], ['Asked about the cohort', '54'], ['Students', '100 (8th grade, 5 sessions)']],
+    src: 'Summary results from the Career Day survey you gave us. Same numbers as the showcase page.' }
+];
 async function renderDashFeedback() {
   var el = document.getElementById('dashFeedback'); if (!el) return;
-  if (!FB_ROWS) await fbLoadRows();
-  var rows = fbAllRows(); if (!rows.length) { el.innerHTML = ''; return; }
-  var mean = function (a) { return a.length ? a.reduce(function (s, x) { return s + (+x.rating || 0); }, 0) / a.length : null; };
-  var fmt = function (v) { return v == null ? '<span class="text-slate-600">n/a</span>' : v.toFixed(1); };
-  var pctYes = function (a) { var r = a.filter(function (x) { return x.recommend; }); return r.length ? Math.round(r.filter(function (x) { return x.recommend === 'Yes'; }).length / r.length * 100) + '%' : 'n/a'; };
-  var groups = {}; rows.forEach(function (x) { var k = x.school || 'No school chosen'; (groups[k] = groups[k] || []).push(x); });
-  var keys = Object.keys(groups).sort(function (a, b) { return mean(groups[b]) - mean(groups[a]); });
-  var tbl = keys.map(function (k) {
-    var g = groups[k], st = g.filter(function (x) { return x.role === 'Student'; }), te = g.filter(function (x) { return x.role === 'Teacher'; }), m = mean(g);
-    return '<tr class="border-t border-dark-600"><td class="py-2 pr-3 font-semibold text-slate-100">' + fbEsc(k) + '</td><td class="py-2 pr-3 text-slate-300">' + g.length + '</td>' +
-      '<td class="py-2 pr-3 w-40"><div class="flex items-center gap-2"><div class="h-2 flex-1 rounded-full bg-dark-700"><div class="h-2 rounded-full bg-emerald-500" style="width:' + (m / 5 * 100) + '%"></div></div><span class="font-bold text-slate-100">' + fmt(m) + '</span></div></td>' +
-      '<td class="py-2 pr-3 text-slate-300">' + fmt(mean(st)) + ' <span class="text-slate-500">(' + st.length + ')</span></td><td class="py-2 pr-3 text-slate-300">' + fmt(mean(te)) + ' <span class="text-slate-500">(' + te.length + ')</span></td><td class="py-2 text-slate-300">' + pctYes(g) + '</td></tr>';
-  }).join('');
-  var all = mean(rows);
-  el.innerHTML = '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-4 sm:p-6 space-y-4"><div class="flex flex-wrap items-end justify-between gap-3"><div><h3 class="text-sm font-bold text-slate-100">Feedback scores by school</h3><p class="text-[11px] text-slate-400 mt-1">From the Feedback tab surveys. Rating is out of 5.</p></div>' +
-    '<div class="text-right"><p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Overall score</p><p class="text-3xl font-extrabold text-emerald-400">' + fmt(all) + '<span class="text-sm text-slate-400"> / 5</span></p><p class="text-[11px] text-slate-400">' + rows.length + ' responses</p></div></div>' +
-    '<div class="overflow-x-auto"><table class="w-full text-xs text-left"><thead><tr class="text-[10px] uppercase tracking-wider text-slate-500"><th class="pb-2 pr-3">School or event</th><th class="pb-2 pr-3">Responses</th><th class="pb-2 pr-3">Overall</th><th class="pb-2 pr-3">Students</th><th class="pb-2 pr-3">Teachers</th><th class="pb-2">Would recommend / return</th></tr></thead><tbody>' + tbl + '</tbody></table></div></div>';
+  if (!FB_ROWS) { try { await fbLoadRows(); } catch (e) {} }
+  var rows = fbAllRows() || [];
+  var named = rows.filter(function (x) { return String(x.school || '').trim(); }), blank = rows.length - named.length;
+  var quiz = null, quizErr = '';
+  try { quiz = await galFetch('class_quiz?created_at=gte.2026-12-02&select=grade,liked,come_back,created_at&order=created_at.asc') || []; }
+  catch (e) { quizErr = e && e.signin ? 'Sign in to load the class quiz.' : 'Could not load the class quiz.'; }
+  var mean = function (a, k) { var v = a.filter(function (x) { return +x[k]; }); return v.length ? (v.reduce(function (s, x) { return s + (+x[k]); }, 0) / v.length).toFixed(1) : null; };
+  var stat = function (l, v) { return '<div class="rounded-xl px-3 py-2" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35)"><p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">' + l + '</p><p class="text-lg font-extrabold" style="color:#FFD7DB">' + v + '</p></div>'; };
+  var block = function (title, when, badge, inner, src) {
+    return '<div class="rounded-2xl p-4 space-y-3" style="border:1px solid rgba(225,132,152,0.45)"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><p class="text-sm font-bold text-slate-100">' + title + '</p><p class="text-[11px] text-slate-400">' + when + '</p></div><span class="fp-keep text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:' + (badge === 'Upcoming' ? '#E18498' : '#FFD7DB') + ';color:#402E2A">' + badge + '</span></div>' + inner + '<p class="text-[10px] text-slate-500">Source: ' + src + '</p></div>';
+  };
+  var h = FB_FIXED.map(function (f) { return block(fbEsc(f.school), f.when, f.status, '<div class="grid grid-cols-2 md:grid-cols-5 gap-2">' + f.stats.map(function (x) { return stat(x[0], x[1]); }).join('') + '</div>', f.src); }).join('');
+  var today = (typeof evToday === 'function') ? evToday() : new Date().toISOString().slice(0, 10);
+  var inspBadge = today < '2026-12-02' ? 'Upcoming' : (today <= '2026-12-03' ? 'Live' : 'Done');
+  var inspInner;
+  if (quizErr) inspInner = '<p class="text-xs text-slate-300">' + quizErr + '</p>';
+  else if (!quiz.length) inspInner = '<p class="text-xs text-slate-300">No quiz answers yet. When the girls finish the exit quiz in class, their scores show here on their own.</p>';
+  else {
+    var yes = quiz.filter(function (r) { return r.come_back === 'Yes'; }).length;
+    inspInner = '<div class="grid grid-cols-2 md:grid-cols-4 gap-2">' + stat('Quiz answers', quiz.length) + stat('Liked it (out of 5)', mean(quiz, 'liked') || 'n/a') + stat('Want to come back', Math.round(yes / quiz.length * 100) + '%') +
+      stat('Grades', Array.from(new Set(quiz.map(function (r) { return r.grade; }).filter(Boolean))).join(', ') || 'n/a') + '</div>';
+  }
+  h += block('InspiHER (Newton County)', 'Dec 2–3, 2026 · 4 sessions, grades 5–12', inspBadge, inspInner, 'class exit quiz (AI Lab Sites > Quiz report by grade), answers from Dec 2 on.');
+  var groups = {}; named.forEach(function (x) { (groups[x.school] = groups[x.school] || []).push(x); });
+  Object.keys(groups).forEach(function (k) {
+    var g = groups[k]; if (FB_FIXED.some(function (f) { return f.school === k; })) return;
+    h += block(fbEsc(k), g.length + ' survey responses', 'Survey', '<div class="grid grid-cols-2 md:grid-cols-3 gap-2">' + stat('Rating (out of 5)', mean(g, 'rating') || 'n/a') + stat('Students', g.filter(function (x) { return x.role === 'Student'; }).length) + stat('Teachers', g.filter(function (x) { return x.role === 'Teacher'; }).length) + '</div>', 'feedback surveys.');
+  });
+  el.innerHTML = '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-4 sm:p-6 space-y-4"><div><h3 class="text-sm font-bold text-slate-100">Feedback scores by school</h3><p class="text-[11px] text-slate-400 mt-1">Real results only. Student feedback here; website visitors are in their own section.</p></div>' + h +
+    (blank ? '<p class="text-[11px] text-slate-500">' + blank + ' test survey response' + (blank === 1 ? '' : 's') + ' with no school ' + (blank === 1 ? 'is' : 'are') + ' left out.</p>' : '') + '</div>';
 }
 function exportFeedbackCsv() {
   var rows = fbAllRows();
@@ -6835,7 +6863,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.11.29-3"></script>
+<script src="pipeline-home.js?b=2026.11.30-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
