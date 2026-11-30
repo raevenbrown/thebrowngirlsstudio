@@ -103,7 +103,8 @@ a.hbtn{text-decoration:none}
 .pguide [data-c]:hover{border-color:#E8368F}
 .pguide .cp{background:#FCE4EF;border-color:#F3B6CF;font-weight:700}
 .pguide .pg-wb{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.pguide .pg-wbh{width:100%;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9A5B3F}.pguide .pg-bh{font-size:12px;font-weight:700;margin-left:2px;min-width:92px}.pguide .pg-row{width:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.pguide .pg-type{margin-top:6px;font-size:12.5px;font-weight:700;color:#2B1E1A}
+.pguide .pg-type{margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFF0F6;font-size:13.5px;font-weight:600;color:#2B1E1A}.pguide .pg-keep{display:flex;gap:6px;margin-top:6px}.pguide .pg-sub{margin-top:4px;font-size:12px;font-weight:800}.pguide .pg-ex{margin:4px 0 0;font-size:12.5px;opacity:.8;font-style:italic}
+.pguide .fr{font-size:15px}
 .msg .pg-snap{display:flex;gap:9px;align-items:flex-start}.msg .pg-snap .n{flex:none;width:24px;height:24px;border-radius:50%;background:#E8368F;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 .pguide .pg-nav{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:8px}.pguide .pg-prog{margin-right:auto;font-weight:800;font-size:12.5px}
 .pguide .pg-done{padding:10px;border-radius:10px;background:#fff;border:2px solid #E8368F}.pguide .pg-done p{margin:4px 0}
@@ -1780,7 +1781,7 @@ function pgSnapHTML(li) {
   const n = li.querySelector('.n'), lab = li.querySelector('.lab'), fr = li.querySelector('.fr');
   return '<div class="pg-snap"><span class="n">' + esc(n ? n.textContent : '') + '</span><div><b>' + esc(lab ? lab.textContent : '') + '</b>' + (fr ? '<div>' + esc(fr.textContent) + '</div>' : '') + '</div></div>';
 }
-const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> Follow the <b>Prompt Guide</b> below, one step at a time. Tap the pink example or type your own in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>';
+const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> Follow the <b>Prompt Guide</b> below, one step at a time. Each step’s sentence is already in the box at the bottom. Fill in the blanks and press <b>Send</b>.</p>';
 function guideKey() { return (gr() && gr().key) || '5'; }
 function renderGuide(force) {
   pgMount(); const box = pgEl;
@@ -1800,7 +1801,7 @@ function renderGuide(force) {
   if (!tabs.some((t) => t[0] === pgTab)) pgTab = tabs.length ? tabs[0][0] : 'steps';
   let panes = [...g.querySelectorAll('.pane')].map((pn) => {
     const c = pn.cloneNode(true);
-    c.querySelectorAll('.cp').forEach((b) => { b.textContent = 'Use: ' + b.dataset.c; });
+    c.querySelectorAll('.cps').forEach((b) => { const x = b.querySelector('[data-c]'); const p2 = document.createElement('p'); p2.className = 'pg-ex'; p2.textContent = 'Example: ' + (x ? x.dataset.c : b.textContent); b.replaceWith(p2); });
     c.querySelectorAll('script,style').forEach((x) => x.remove());
     return `<div class="pg-pane${pn.dataset.t === pgTab ? ' on' : ''}" data-pane="${esc(pn.dataset.t)}">${c.innerHTML}</div>`;
   }).join('');
@@ -1832,7 +1833,6 @@ function renderGuide(force) {
       box2.innerHTML = hh + (open ? '</div>' : '');
       (li.querySelector(':scope > div') || li).appendChild(box2);
     });
-    lis.forEach((li) => { const d = li.querySelector(':scope > div') || li; const t = document.createElement('div'); t.className = 'pg-type'; t.textContent = '✍️ Tap a choice below to fill in the sentence, or type the sentence with your own choices. Then press Send.'; const wb = d.querySelector('.pg-wb'); d.insertBefore(t, wb || null); });
     panes = tmp.innerHTML;
   } catch (e) { /* keep the plain guide */ }
   const P = gr();
@@ -1854,8 +1854,55 @@ function pgStepShow() {
     nav.innerHTML = '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back to step ' + n + '</button>';
   } else {
     done.hidden = true;
+    pgHow(lis[i]); pgPrefill(false);
     nav.innerHTML = '<span class="pg-prog">Step ' + (i + 1) + ' of ' + n + '</span>' + (i > 0 ? '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back</button>' : '') + '<button type="button" class="pg-tab on" data-pgnav="1">' + (i + 1 === n ? 'I’m done ✓' : 'Next step &rarr;') + '</button>';
   }
+}
+/* ---- each step: one simple line, and its sentence already typed in the box ---- */
+function pgFrs(li) {
+  if (!li) return [];
+  const out = []; li.querySelectorAll('.fr').forEach((f) => f.innerHTML.split(/<br\s*\/?>/i).forEach((h) => { const x = document.createElement('div'); x.innerHTML = h; const t = x.textContent.trim(); if (t) out.push(t); }));
+  return out;
+}
+function pgIsName(t) { return /^call it\b|^name it\b/i.test(t || ''); }
+function pgSendable(t) { return t && !/^(double-click|read|choose|tap|check|list|this is|write)/i.test(t); }
+function pgHow(li) {
+  if (!li) return;
+  const d = li.querySelector(':scope > div') || li;
+  let how = d.querySelector('.pg-type'); if (!how) { how = document.createElement('div'); how.className = 'pg-type'; d.insertBefore(how, d.querySelector('.pg-wb')); }
+  const frs = pgFrs(li), k = Math.min(+meta.pgSub || 0, Math.max(frs.length - 1, 0)), t = frs[k] || '';
+  const lab = ((li.querySelector('.lab') || {}).textContent || '').toLowerCase();
+  const blanks = (t.match(/_{2,}/g) || []).length;
+  const brand = state.t && state.t.brand;
+  if (pgIsName(t) && brand) {
+    how.innerHTML = 'Your business name is <b>' + esc(brand) + '</b>. Keep it or change it?<div class="pg-keep"><button type="button" class="pg-tab on" data-pgkeep="1">Keep my name ✓</button><button type="button" class="pg-tab" data-pgkeep="0">Change it</button></div>';
+  } else if (/sell/.test(lab) && blanks >= 3) {
+    how.innerHTML = '👀 Look at the word bank below. Pick <b>3 products</b> and <b>who they are for</b>. Type them in the blanks in the box, then press <b>Send</b>.';
+  } else if (blanks) {
+    how.innerHTML = '👀 Look at the choices below. Type yours in the blank' + (blanks > 1 ? 's' : '') + ' in the box, then press <b>Send</b>.';
+  } else if (pgSendable(t)) {
+    how.innerHTML = '✅ It is already typed in the box. Just press <b>Send</b>.';
+  } else {
+    how.innerHTML = '🖱️ Do this on your website, then tap <b>Next step</b>.';
+  }
+  if (frs.length > 1) how.innerHTML += '<div class="pg-sub">Part ' + (k + 1) + ' of ' + frs.length + '</div>';
+}
+function pgPrefill(force) {
+  const li = pgSteps()[+meta.pgStep || 0]; if (!li) return;
+  const frs = pgFrs(li), k = Math.min(+meta.pgSub || 0, Math.max(frs.length - 1, 0)); let t = frs[k] || '';
+  if (!pgSendable(t)) t = '';
+  if (pgIsName(t) && state.t && state.t.brand) t = t.replace(/_{2,}/, state.t.brand);
+  const cur = ta.value.trim();
+  if (!force && cur && cur !== (meta.pgLast || '')) return;     /* never wipe what she typed */
+  ta.value = t; meta.pgLast = t; updateCount();
+  const b = t.search(/_{2,}/);
+  if (b >= 0) { try { ta.focus({ preventScroll: true }); ta.setSelectionRange(b, b + t.slice(b).match(/_+/)[0].length); } catch (e) {} }
+}
+/* after a prompt works: next part of the same step, or the next step */
+function pgAfterSend() {
+  const li = pgSteps()[+meta.pgStep || 0], frs = pgFrs(li).filter(pgSendable);
+  if (frs.length > 1 && (+meta.pgSub || 0) < frs.length - 1) { meta.pgSub = (+meta.pgSub || 0) + 1; meta.pgLast = ''; ta.value = ''; pgHow(li); pgPrefill(true); save(); return; }
+  pgAdvance(1);
 }
 function pgInsert(text, full, tpl, aud) {
   let v = ta.value;
@@ -1878,11 +1925,17 @@ document.addEventListener('click', (e) => {
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
   const nv = e.target.closest('[data-pgnav]');
   if (nv) { pgAdvance(+nv.dataset.pgnav); return; }
+  const kp = e.target.closest('[data-pgkeep]');
+  if (kp) {
+    if (kp.dataset.pgkeep === '1') { ta.value = ''; meta.pgLast = ''; updateCount(); pgAdvance(1); }
+    else { ta.value = 'Call it ____.'; meta.pgLast = ta.value; updateCount(); ta.focus(); try { ta.setSelectionRange(8, 12); } catch (x) {} toast('Type your new name in the box, then Send'); }
+    return;
+  }
   const c = e.target.closest('[data-c]'); if (!c) return;
   e.preventDefault();
   const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
   const sec = c.closest('.pg-wb'), secH = sec && sec.querySelector('.pg-wbh') ? sec.querySelector('.pg-wbh').textContent : '';
-  pgInsert(c.dataset.c, c.classList.contains('cp'), fr ? fr.textContent : '', /who|audience/i.test(secH));
+  pgInsert(c.dataset.c, c.classList.contains('cp'), pgCurTemplate() || (fr ? fr.textContent : ''), /who|audience/i.test(secH));
   if (fr && c.classList.contains('cp')) toast('Now change it to your idea, then Send');
 });
 function pgSteps() { return [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')]; }
@@ -1897,6 +1950,7 @@ function pgAdvance(dir) {
       feed.appendChild(pgEl); meta.pgAt = meta.log.length;
     }
     const n = pgSteps().length || 10;
+    meta.pgSub = 0; if (ta.value.trim() === (meta.pgLast || '').trim()) { ta.value = ''; meta.pgLast = ''; }
     meta.pgStep = Math.max(0, Math.min(n, (+meta.pgStep || 0) + dir));
     if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow();
     if (dir > 0 && meta.pgStep >= n && !meta.pgFinished) {
@@ -2169,7 +2223,7 @@ function finishPrompt(text, o, prev, base, d, res, aiReply, th) {
     }
     addMsg('sd', aiReply != null ? aiReplyHTML(aiReply, diff) : replyHTML(res, diff, o), { top: true });
     advanceGuided(res, o);
-    if (diff.length && o.sample == null && !o.ex && !o.wheel && !o.fresh && pgEl.parentNode === feed && (+meta.pgStep || 0) < (pgSteps().length || 10)) setTimeout(() => { if (!busy) pgAdvance(1); }, 1000);
+    if (diff.length && o.sample == null && !o.ex && !o.wheel && !o.fresh && pgEl.parentNode === feed && (+meta.pgStep || 0) < (pgSteps().length || 10)) setTimeout(() => { if (!busy) pgAfterSend(); }, 1000);
     checkGoals(); renderStrip(); updateBookCount();
     busy = false; $('send').disabled = false; save();
     if (o.sample != null && window.innerWidth < 900) toast('Scroll down to see your site change');
@@ -2274,13 +2328,18 @@ function updateCount() { $('cnt').textContent = ta.value.length + ' / 700'; }
 function updateBookCount() { $('bookN').textContent = String(meta.prompts.filter((p) => p.src === 'own').length); }
 ta.addEventListener('input', () => { updateCount(); if (!$('privErr').hidden) hidePriv(); });
 ta.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab' && /_{2,}/.test(ta.value)) { e.preventDefault(); const from = ta.selectionEnd || 0; let b = ta.value.slice(from).search(/_{2,}/); b = b >= 0 ? b + from : ta.value.search(/_{2,}/); ta.setSelectionRange(b, b + ta.value.slice(b).match(/_+/)[0].length); return; }
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit ? $('form').requestSubmit() : $('send').click(); }
+});
+ta.addEventListener('click', () => {
+  const v = ta.value, at = ta.selectionStart || 0; if (ta.selectionEnd !== at) return;
+  const re = /_{2,}/g; let m; while ((m = re.exec(v))) { if (at >= m.index && at <= m.index + m[0].length) { ta.setSelectionRange(m.index, m.index + m[0].length); break; } }
 });
 /* The guide step a student is on, as a sentence with blanks ("Call it ____."). */
 function pgCurTemplate() {
   if (pgEl.parentNode !== feed || pgTab !== 'steps') return '';
-  const li = pgSteps()[+meta.pgStep || 0]; const fr = li && li.querySelector('.fr');
-  return fr ? fr.textContent.trim() : '';
+  const li = pgSteps()[+meta.pgStep || 0], frs = pgFrs(li);
+  return frs[Math.min(+meta.pgSub || 0, Math.max(frs.length - 1, 0))] || '';
 }
 /* Turn a short answer ("pink cakes") into the step's full sentence ("Call it pink cakes."). */
 function pgWrap(v) {
@@ -3327,7 +3386,7 @@ ACT.quizFinish = (btn) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const qs = (q.qs || []).slice(0, 8); joinQuiz = null; closeModal();
       meta.log = []; feed.innerHTML = ''; meta.pgStep = 0; meta.pgFinished = false;
-      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p><p class="tipl">Your site code is <b>' + esc(String(site)) + '</b> (top bar). Write it on your card at the end.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true }); meta.pgAt = meta.log.length;
+      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Each step’s sentence is already in the box at the bottom. Fill in the blanks and press <b>Send</b>.</p><p class="tipl">Your site code is <b>' + esc(String(site)) + '</b> (top bar). Write it on your card at the end.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true }); meta.pgAt = meta.log.length;
       pgMount(); renderGuide(true); feed.scrollTop = 0;
       toast('Your first draft is ready');
     })
