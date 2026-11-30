@@ -826,7 +826,13 @@ const ELEMS = {
   frame: { n: 'Frame', w: 200, h: 120, svg: '<rect x="5" y="5" width="190" height="110" rx="16" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="14 10"/>' },
   sparkle: { n: 'Sparkle', w: 90, h: 90, svg: '<path d="M45 4Q50 40 86 45 50 50 45 86 40 50 4 45 40 40 45 4z" fill="var(--accent)"/>' },
 };
-const elemSVG = (k) => { const E = ELEMS[k]; return E ? `<svg viewBox="0 0 ${E.w} ${E.h}" width="${E.w}" height="${E.h}" aria-hidden="true">${E.svg}</svg>` : ''; };
+/* real colors, not var(): Safari ignores CSS variables inside SVG fill/stroke attributes */
+const elemSVG = (k, st, size) => {
+  const E = ELEMS[k]; if (!E) return '';
+  const d = derive(st || state), sc = size ? Math.min(size / E.w, size * 0.62 / E.h) : 1;
+  const svg = E.svg.replace(/var\(--accent\)/g, d.accent).replace(/var\(--soft\)/g, mix(d.accent, d.surface, 0.62)).replace(/var\(--ink\)/g, d.ink);
+  return `<svg viewBox="0 0 ${E.w} ${E.h}" width="${Math.round(E.w * sc)}" height="${Math.round(E.h * sc)}" aria-hidden="true">${svg}</svg>`;
+};
 /* icons that fit each shop first, in the icon picker */
 const SHOP_ICONS = {
   'Candy shop': ['donut', 'lollipop', 'gummy', 'candy', 'icecream', 'cake', 'cookie', 'heart', 'star', 'gem'],
@@ -1072,7 +1078,7 @@ function siteMarkup(st, edit) {
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
 <section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-addstk style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">★ Stickers (' + (st.stickers || []).length + ' of 6)</button>' + '<button type="button" data-addel style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">◆ Elements (' + (st.els || []).length + ' of 8)</button>' + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
-${(st.els || []).length ? '<div class="els">' + st.els.map((x, i) => `<div ${dr('e' + (i + 1), 'elem')}>${elemSVG(x)}</div>`).join('') + '</div>' : ''}${(st.stickers || []).length ? '<div class="stk">' + st.stickers.map((x, i) => `<div ${dr('s' + (i + 1), 'sticker')} data-stk="${i}">${iconSVG(x)}</div>`).join('') + '</div>' : ''}<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
+${(st.els || []).length ? '<div class="els">' + st.els.map((x, i) => `<div ${dr('e' + (i + 1), 'elem')}>${elemSVG(x, st)}</div>`).join('') + '</div>' : ''}${(st.stickers || []).length ? '<div class="stk">' + st.stickers.map((x, i) => `<div ${dr('s' + (i + 1), 'sticker')} data-stk="${i}">${iconSVG(x)}</div>`).join('') + '</div>' : ''}<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
 
@@ -3083,7 +3089,7 @@ ${have.length ? '<h3>Your stickers</h3><div style="display:flex;flex-wrap:wrap;g
 }
 function openElems() {
   const have = state.els || [];
-  const tile = (k) => `<span style="display:grid;place-items:center;height:56px;--accent:${state.accent};--soft:${mix(state.accent, '#FFFFFF', 0.7)};--ink:${state.ink}">${elemSVG(k).replace(/width="\d+" height="\d+"/, 'style="max-width:86px;max-height:52px;width:auto;height:auto"')}</span>`;
+  const tile = (k) => `<span style="display:grid;place-items:center;height:56px">${elemSVG(k, state, 84)}</span>`;
   openModal('Elements', `<p>${have.length >= 8 ? '8 of 8 elements: that is the max. Remove one to add another.' : 'Tap a line, divider or shape to add it. Then drag it anywhere on your page. It uses your colors. You can have up to 8.'}</p>
 ${have.length < 8 ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px">' + Object.keys(ELEMS).map((k) => `<button type="button" class="pcard" data-act="addEl" data-k="${k}" aria-label="Add ${esc(ELEMS[k].n)}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;cursor:pointer">${tile(k)}<small>${esc(ELEMS[k].n)}</small></button>`).join('') + '</div>' : ''}
 ${have.length ? '<h3>Your elements</h3><div style="display:flex;flex-wrap:wrap;gap:10px">' + have.map((k, i) => `<button type="button" class="pcard" data-act="rmEl" data-i="${i}" aria-label="Remove element ${i + 1}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;cursor:pointer">${tile(k)}<small>✕ Remove</small></button>`).join('') + '</div>' : ''}`, { wide: true });
