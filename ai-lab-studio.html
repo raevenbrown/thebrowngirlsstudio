@@ -102,6 +102,8 @@ a.hbtn{text-decoration:none}
 .pguide [data-c]{border:1px solid #E6CFC4;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
 .pguide [data-c]:hover{border-color:#E8368F}
 .pguide .cp{background:#FCE4EF;border-color:#F3B6CF;font-weight:700}
+.pguide .pg-wb{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.pguide .pg-wbh{width:100%;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9A5B3F}.pguide .pg-bh{font-size:12px;font-weight:700;margin-left:2px;min-width:92px}.pguide .pg-row{width:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pguide .pg-type{margin-top:6px;font-size:12.5px;font-weight:700;color:#2B1E1A}
 .msg .pg-snap{display:flex;gap:9px;align-items:flex-start}.msg .pg-snap .n{flex:none;width:24px;height:24px;border-radius:50%;background:#E8368F;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 .pguide .pg-nav{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:8px}.pguide .pg-prog{margin-right:auto;font-weight:800;font-size:12.5px}
 .pguide .pg-done{padding:10px;border-radius:10px;background:#fff;border:2px solid #E8368F}.pguide .pg-done p{margin:4px 0}
@@ -1168,7 +1170,9 @@ function nameFromText(text) {
 
 /* interpret: read the words, change the draft d, report what was understood */
 function interpret(raw, d) {
-  const text = raw.replace(/\s+/g, ' ').trim(), low = text.toLowerCase();
+  let text = raw.replace(/\s+/g, ' ').trim();
+  if (text.length > 6 && /[A-Z]/.test(text) && text === text.toUpperCase()) text = text.toLowerCase();
+  const low = text.toLowerCase();
   const seen = {}, ops = [];
   const question = /\?\s*$/.test(text) || /^(what|why|how|where|when|who|can|could|should|would|is|are|do|does)\b/i.test(text);
   if (question && !/\b(?:make|change|set|use|add|remove|move|center|align|replace|rename|bigger|smaller|increase|decrease|choose|pick)\b/i.test(text)) {
@@ -1239,7 +1243,7 @@ function interpret(raw, d) {
   /* more treats: "Add cookies, toaster strudels and croissants" fills a second row (up to 3 more) */
   const addM = (bigPicOn || bigPicOff) ? null : rest.match(/\badd\s+(?:more\s+)?(?:(?:treats|products|items|things|offerings)\s*(?::|like|such as)?\s*)?([^.!?\n]+)/i);
   if (addM && !/\b(?:picture|photo|image|icon|font|color|colour|button|headline|slogan|title|word|space|border|shadow)s?\b/i.test(addM[1])) {
-    const more = addM[1].replace(/\s+(?:to|on|at|for|under|below)\s.*$/i, '').split(/\s*,\s*|\s+and\s+/).map((x) => x.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((x) => x.length > 1).slice(0, 3);
+    const more = addM[1].replace(/\s+(?:to|on|at|for|under|below)\s.*$/i, '').split(/\s*,\s*|\s+and\s+/i).map((x) => x.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((x) => x.length > 1).slice(0, 3);
     if (more.length) {
       const blurbs = ['Fresh and made with care.', 'A sweet new favorite.', 'Made small batch, just for you.'];
       let start = [4, 5, 6].find((n) => !T['o' + n + 't']) || 4; /* fill the next open spots in the second row */
@@ -1253,7 +1257,7 @@ function interpret(raw, d) {
   const om = (bigPicOn || bigPicOff) ? null : text.match(/\b(?:sell(?:s|ing)?|offer(?:s|ing)?|we have|we do|we make|we bake|menu|services?|products?)\s*(?:is|are|include|includes|:)?\s+([^.!?\n]+)/i);
   if (om) {
     let list = om[1].replace(/\s+(?:and )?(?:use|using|with|make|center|align|in|on|for(?!\s*\$\d)|so|that)\s.*$/i, '').replace(/^(?:a |an |some |the |lots of |many )/i, '');
-    const items = list.split(/\s*,\s*|\s*;\s*|\s+and\s+|\s+&\s+(?=[A-Za-z]+\s+[A-Za-z])/).map((s) => s.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((s) => s.length > 1).slice(0, 3);
+    const items = list.split(/\s*,\s*|\s*;\s*|\s+and\s+|\s+&\s+(?=[A-Za-z]+\s+[A-Za-z])/i).map((s) => s.replace(/^(?:(?:and|a|an|some|the)\s+)+/i, '').trim()).filter((s) => s.length > 1).slice(0, 3);
     if (items.length) {
       items.forEach((it, i) => {
         let price = null;
@@ -1789,13 +1793,43 @@ function renderGuide(force) {
   if (!g) { box.innerHTML = '<p class="pg-load">Prompt Guide not found.</p>'; return; }
   const tabs = [...g.querySelectorAll('.tab')].map((t) => [t.dataset.t, t.textContent.trim()]);
   if (!tabs.some((t) => t[0] === pgTab)) pgTab = tabs.length ? tabs[0][0] : 'steps';
-  const panes = [...g.querySelectorAll('.pane')].map((pn) => {
+  let panes = [...g.querySelectorAll('.pane')].map((pn) => {
     const c = pn.cloneNode(true);
     c.querySelectorAll('.cp').forEach((b) => { b.textContent = 'Use: ' + b.dataset.c; });
     c.querySelectorAll('script,style').forEach((x) => x.remove());
     return `<div class="pg-pane${pn.dataset.t === pgTab ? ' on' : ''}" data-pane="${esc(pn.dataset.t)}">${c.innerHTML}</div>`;
   }).join('');
   const pill = g.querySelector('.pill');
+  /* put each word-bank section inside the step it belongs to */
+  try {
+    const tmp = document.createElement('div'); tmp.innerHTML = panes;
+    const lis = [...tmp.querySelectorAll('.pg-pane[data-pane="steps"] li.st')];
+    const labOf = (li) => ((li.querySelector('.lab') || {}).textContent || '').toLowerCase();
+    const findStep = (h) => {
+      const m = h.match(/step\s*(\d+)/i); if (m) return lis[+m[1] - 1];
+      const x = h.toLowerCase();
+      const want = /·/.test(h) ? /client/ : /who|audience/.test(x) ? /sell|business idea|what you|brief/ : /font/.test(x) ? /font|refine|constraint/ : /call|button/.test(x) ? /button|call/ : /tone/.test(x) ? /promise|slogan|tone/ : /hex|colou?r/.test(x) ? /colou?r|refine|constraint/ : /vibe/.test(x) ? /vibe|refine/ : /story/.test(x) ? /story/ : null;
+      return want ? lis.find((li) => want.test(labOf(li))) : null;
+    };
+    tmp.querySelectorAll('.pg-pane[data-pane="briefs"] section.brief, .pg-pane[data-pane="bank"] section.bk, .pg-pane[data-pane="hex"] section.bk').forEach((sec) => {
+      const h = (sec.querySelector('h3') || {}).textContent || '', li = findStep(h); if (!li) return;
+      if (sec.classList.contains('brief')) {
+        const cp = sec.querySelector('[data-c]'); if (!cp) return;
+        let wb = li.querySelector('.pg-wb.briefs'); if (!wb) { wb = document.createElement('div'); wb.className = 'pg-wb briefs'; wb.innerHTML = '<div class="pg-wbh">Clients</div>'; (li.querySelector(':scope > div') || li).appendChild(wb); }
+        wb.insertAdjacentHTML('beforeend', '<button type="button" data-c="' + esc(cp.dataset.c) + '">' + esc(h) + '</button>'); return;
+      }
+      const box2 = document.createElement('div'); box2.className = 'pg-wb';
+      let hh = '<div class="pg-wbh">' + esc(h.replace(/\s*\(step\s*\d+\)/i, '')) + '</div>', open = false;
+      [...sec.querySelectorAll('.bh, [data-c]')].forEach((el) => {
+        if (el.classList.contains('bh')) { hh += (open ? '</div>' : '') + '<div class="pg-row"><span class="pg-bh">' + esc(el.textContent) + ':</span>'; open = true; }
+        else hh += '<button type="button" data-c="' + esc(el.dataset.c) + '">' + esc(el.textContent) + '</button>';
+      });
+      box2.innerHTML = hh + (open ? '</div>' : '');
+      (li.querySelector(':scope > div') || li).appendChild(box2);
+    });
+    lis.forEach((li) => { const d = li.querySelector(':scope > div') || li; const t = document.createElement('div'); t.className = 'pg-type'; t.textContent = '✍️ Type the whole sentence with your words, then press Send.'; const cps = d.querySelector('.cps'); d.insertBefore(t, cps || null); });
+    panes = tmp.innerHTML;
+  } catch (e) { /* keep the plain guide */ }
   const P = gr();
   meta.pgStep = +meta.pgStep || 0;
   box.innerHTML = `<div class="pg-top"><b>📖 Prompt Guide${pill ? ' · ' + esc(pill.textContent.trim()) : ''}</b>${tabs.map(([t, l]) => `<button type="button" class="pg-tab${t === pgTab ? ' on' : ''}" data-pgtab="${esc(t)}">${esc(l)}</button>`).join('')}</div>${panes}<details class="fx" style="margin-top:8px"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
