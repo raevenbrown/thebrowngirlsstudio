@@ -102,6 +102,7 @@ a.hbtn{text-decoration:none}
 .pguide [data-c]{border:1px solid #E6CFC4;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
 .pguide [data-c]:hover{border-color:#E8368F}
 .pguide .cp{background:#FCE4EF;border-color:#F3B6CF;font-weight:700}
+.msg .pg-snap{display:flex;gap:9px;align-items:flex-start}.msg .pg-snap .n{flex:none;width:24px;height:24px;border-radius:50%;background:#E8368F;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
 .pguide .pg-nav{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:8px}.pguide .pg-prog{margin-right:auto;font-weight:800;font-size:12.5px}
 .pguide .pg-done{padding:10px;border-radius:10px;background:#fff;border:2px solid #E8368F}.pguide .pg-done p{margin:4px 0}
 .feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
@@ -1732,8 +1733,7 @@ function addMsg(kind, html, o) {
   o = o || {};
   const el = mkMsg(kind, html);
   feed.appendChild(el);
-  if (pgEl.parentNode === feed) feed.appendChild(pgEl);
-  if (!o.noLog) { meta.log.push({ k: kind, h: el.innerHTML }); if (meta.log.length > 60) meta.log.splice(0, meta.log.length - 60); save(); }
+  if (!o.noLog) { meta.log.push({ k: kind, h: el.innerHTML }); if (meta.log.length > 60) { const cut = meta.log.length - 60; meta.log.splice(0, cut); meta.pgAt = Math.max(0, (+meta.pgAt || 0) - cut); } save(); }
   scrollFeed(o.top ? el : null);
   return el;
 }
@@ -1756,7 +1756,15 @@ function welcomeHTML() {
 /* Prompt Guide inside the chat: loads the same Prompt Guide page (steps + word bank + colors) for the student's grade. */
 let pgDoc = null, pgKey = '', pgTab = 'steps', pgLoading = false;
 const pgEl = (() => { const d = document.createElement('div'); d.className = 'pguide'; d.id = 'pguide'; d.setAttribute('aria-label', 'Your Prompt Guide and Word Bank'); d.innerHTML = '<p class="pg-load">Loading your Prompt Guide…</p>'; return d; })();
-function pgMount() { if (feed.lastChild !== pgEl) feed.appendChild(pgEl); }
+function pgMount() {
+  if (pgEl.parentNode === feed) return;
+  const msgs = [...feed.children].filter((c) => c !== pgEl), at = meta.pgAt == null ? msgs.length : +meta.pgAt;
+  feed.insertBefore(pgEl, msgs[at] || null);
+}
+function pgSnapHTML(li) {
+  const n = li.querySelector('.n'), lab = li.querySelector('.lab'), fr = li.querySelector('.fr');
+  return '<div class="pg-snap"><span class="n">' + esc(n ? n.textContent : '') + '</span><div><b>' + esc(lab ? lab.textContent : '') + '</b>' + (fr ? '<div>' + esc(fr.textContent) + '</div>' : '') + '</div></div>';
+}
 const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> Follow the <b>Prompt Guide</b> below, one step at a time. Tap the pink example or type your own in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>';
 function guideKey() { return (gr() && gr().key) || '5'; }
 function renderGuide(force) {
@@ -1818,7 +1826,20 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-pgtab]');
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
   const nv = e.target.closest('[data-pgnav]');
-  if (nv) { meta.pgStep = Math.max(0, (+meta.pgStep || 0) + (+nv.dataset.pgnav)); if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow(); save(); scrollFeed(); return; }
+  if (nv) {
+    const dir = +nv.dataset.pgnav;
+    if (dir > 0) {
+      const cur = [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')][+meta.pgStep || 0];
+      if (cur) {
+        const h = pgSnapHTML(cur), el = mkMsg('sd', h); feed.insertBefore(el, pgEl);
+        const at = Math.min(meta.log.length, Math.max(0, +meta.pgAt || 0)); meta.log.splice(at, 0, { k: 'sd', h: el.innerHTML });
+      }
+      feed.appendChild(pgEl); meta.pgAt = meta.log.length;
+    }
+    meta.pgStep = Math.max(0, (+meta.pgStep || 0) + dir);
+    if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow();
+    save(); scrollFeed(); return;
+  }
   const c = e.target.closest('[data-c]'); if (!c) return;
   e.preventDefault();
   const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
@@ -1828,7 +1849,7 @@ document.addEventListener('click', (e) => {
 function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
   meta.log = []; feed.innerHTML = ''; meta.pgStep = 0;
-  addMsg('sd', SD_INTRO, { top: true });
+  addMsg('sd', SD_INTRO, { top: true }); meta.pgAt = meta.log.length;
   pgMount(); renderGuide(true); feed.scrollTop = 0;
 }
 function stepHTML(i) {
@@ -3225,7 +3246,7 @@ ACT.quizFinish = (btn) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const qs = (q.qs || []).slice(0, 8); joinQuiz = null; openClass();
       meta.log = []; feed.innerHTML = ''; meta.pgStep = 0;
-      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true });
+      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true }); meta.pgAt = meta.log.length;
       pgMount(); renderGuide(true); feed.scrollTop = 0;
       toast('Your first draft is ready');
     })
