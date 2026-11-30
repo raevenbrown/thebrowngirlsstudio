@@ -1915,6 +1915,8 @@ function pgInsert(text, full, tpl, aud) {
   const parts = text.split(/\s*,\s*/);
   if (full || /\.$/.test(text.trim()) || !v.trim()) ta.value = text;
   else if (parts.length === 3 && /_{2,},\s*_{2,}\s+and\s+_{2,}/.test(v)) ta.value = v.replace(/_{2,},\s*_{2,}\s+and\s+_{2,}/, parts[0] + ', ' + parts[1] + ' and ' + parts[2]);
+  /* a second shop choice swaps the products; it never lands in the "for ____" blank */
+  else if (parts.length === 3 && /^\s*(i|we)\s+sell\s+.+?\s+for\b/i.test(v)) ta.value = v.replace(/^(\s*(?:i|we)\s+sell\s+).+?(\s+for\b)/i, '$1' + parts[0] + ', ' + parts[1] + ' and ' + parts[2] + '$2');
   else if (/_{2,}/.test(v)) ta.value = v.replace(/_{2,}/, text);
   else ta.value = v.replace(/\s*$/, '') + (/[,(]$/.test(v.trim()) ? ' ' : ' ') + text;
   updateCount(); ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
