@@ -1429,6 +1429,7 @@ function diffStates(a, b) {
   ids.forEach((id) => push('type', (NODES[id] || id) + ' size', a.sizes[id] ? a.sizes[id] + 'px' : 'auto', b.sizes[id] ? b.sizes[id] + 'px' : 'auto', 0, id));
   push('color', 'Accent', a.accent, b.accent, 1, 'cta1');
   push('color', 'Page color', a.surface, b.surface, 1, 'badge');
+  push('color', 'Soft color', a.soft, b.soft, 1, 'badge');
   push('color', 'Text color', a.ink, b.ink, 1, 'headline');
   return out;
 }
@@ -2271,9 +2272,27 @@ ta.addEventListener('input', () => { updateCount(); if (!$('privErr').hidden) hi
 ta.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit ? $('form').requestSubmit() : $('send').click(); }
 });
+/* The guide step a student is on, as a sentence with blanks ("Call it ____."). */
+function pgCurTemplate() {
+  if (pgEl.parentNode !== feed || pgTab !== 'steps') return '';
+  const li = pgSteps()[+meta.pgStep || 0]; const fr = li && li.querySelector('.fr');
+  return fr ? fr.textContent.trim() : '';
+}
+/* Turn a short answer ("pink cakes") into the step's full sentence ("Call it pink cakes."). */
+function pgWrap(v) {
+  const tpl = pgCurTemplate(); if (!tpl || !/_{2,}/.test(tpl)) return v;
+  const a = tpl.search(/_{2,}/), z = tpl.lastIndexOf('_') + 1, lead = tpl.slice(0, a).trim().toLowerCase();
+  const lv = v.toLowerCase();
+  if (lead && lv.startsWith(lead)) return v;                                   /* already the full sentence */
+  if (v.split(/\s+/).length > 6) return v;                                     /* a real sentence of their own */
+  if (/^(i|we|my|our|make|use|call|add|center|set|change|put|turn|give|show|move|headline|body|the)\b/i.test(v)) return v;
+  return (tpl.slice(0, a) + v.replace(/[.!]+$/, '') + tpl.slice(z)).replace(/\s+/g, ' ').trim();
+}
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
-  const v = ta.value;
+  let v = ta.value;
+  if (/_{2,}/.test(v)) { toast('Fill in the ____ blank first, then Send.'); ta.focus(); const i = v.search(/_{2,}/); try { ta.setSelectionRange(i, v.indexOf(' ', i) > -1 ? v.indexOf(' ', i) : v.length); } catch (x) {} return; }
+  const w = pgWrap(v.trim()); if (w && w !== v.trim()) { v = w; toast('I put your answer into the full sentence.'); }
   if (runPrompt(v, {})) { ta.value = ''; updateCount(); }
 });
 document.querySelectorAll('#grades button').forEach((b) => b.addEventListener('click', () => setGrade(b.dataset.grade)));
