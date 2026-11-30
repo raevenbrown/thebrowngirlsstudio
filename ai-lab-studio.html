@@ -1868,6 +1868,17 @@ function guideKey() { return (gr() && gr().key) || '5'; }
 const PG_SHOPS = [['Candy shop', 'donuts, lollipops, gummy bears'], ['Bakery', 'cupcakes, cookies, cake slices'], ['Coffee shop', 'lattes, hot cocoa, croissants'], ['Clothing shop', 'T-shirts, hoodies, hair bows'], ['Tech shop', 'laptops, tablets, phone cases'], ['After-school club', 'homework help, art club, coding club'], ['Craft shop', 'slime, bracelets, stickers'], ['Pet shop', 'dog treats, collars, pet toys']];
 const PG_BTN = ['Shop now', 'Order today', 'See our menu', 'Join the club', 'Our story', 'Say hi'];
 const PG_HEX = [['Hot pink', 'E8368F'], ['Turquoise', '2BB5B0'], ['Purple', '7A55B0'], ['Gold', 'E8B923'], ['Navy', '1F3558'], ['Mint', '3FB79A'], ['Coral', 'D47A6A']];
+/* Each shop has its own word bank. The guide swaps these in by step type, so changing the shop just updates the words. */
+const SHOP_BANK = {
+  'Candy shop': { em: '🍭', btn: ['Shop sweets', 'Build a candy bag', 'Order party treats', 'See all candy', 'Get a treat'], vibe: ['bubbly', 'cute', 'playful', 'sweet', 'bright', 'dreamy'], promise: ['every kid deserves a sweet treat', 'candy makes any day better', 'every party should be sweet', 'treats should make you smile'], colors: ['hot pink', 'turquoise', 'purple', 'yellow', 'mint', 'lavender', 'baby blue', 'red'], hex: [['Bubblegum', 'E8368F'], ['Cotton candy', '7FB2DC'], ['Grape', '7A55B0'], ['Lemon', 'E8B923'], ['Mint', '3FB79A'], ['Cherry', 'C8372D']] },
+  'Bakery': { em: '🧁', btn: ['Order a cake', 'See the menu', 'Pre-order now', 'Fresh today', 'Book a party cake'], vibe: ['cozy', 'sweet', 'happy', 'elegant', 'cute', 'vintage'], promise: ['everything is baked fresh', 'every birthday deserves a cake', 'fresh bread brings people together', 'sweet things make people smile'], colors: ['pink', 'gold', 'brown', 'peach', 'coral', 'lavender', 'mint', 'maroon'], hex: [['Frosting pink', 'E0689A'], ['Honey gold', 'C99A1E'], ['Cocoa', '8A5A3C'], ['Peach', 'EE9A78'], ['Berry', 'B2184F'], ['Butter', 'E8B923']] },
+  'Coffee shop': { em: '☕', btn: ['Order ahead', 'See the menu', 'Grab a latte', 'Find a seat', 'Join rewards'], vibe: ['cozy', 'calm', 'natural', 'modern', 'earthy', 'vintage'], promise: ['great coffee builds community', 'every morning deserves a warm cup', 'everyone has a seat here', 'slow mornings are the best mornings'], colors: ['brown', 'gold', 'sage', 'teal', 'peach', 'navy', 'tan', 'mustard'], hex: [['Espresso', '4A3226'], ['Mocha', '8A5A3C'], ['Caramel', 'C99A1E'], ['Sage', '6F8F72'], ['Latte', 'B98E62'], ['Teal', '2A8F8A']] },
+  'Clothing shop': { em: '👕', btn: ['Shop the drop', 'New arrivals', 'Find your fit', 'Shop now', 'Get the look'], vibe: ['sporty', 'dramatic', 'modern', 'fancy', 'cute', 'sleek'], promise: ['style should be fun', 'everyone deserves to feel confident', 'good style should be affordable', 'your style tells your story'], colors: ['hot pink', 'gold', 'navy', 'lavender', 'red', 'turquoise', 'magenta', 'ruby'], hex: [['Hot pink', 'E8368F'], ['Navy', '1F3558'], ['Gold', 'B88A44'], ['Lilac', 'A98BD0'], ['Ruby', 'B2184F'], ['Charcoal', '3A3A3F']] },
+  'Tech shop': { em: '💻', btn: ['Shop tech', 'Start coding', 'Build your setup', 'Get a quote', 'Book a lesson'], vibe: ['modern', 'futuristic', 'neon', 'sleek', 'clean', 'gaming'], promise: ['tech should be easy', 'everyone can learn to code', 'gamers deserve great gear', 'the future is for everyone'], colors: ['blue', 'purple', 'teal', 'cobalt', 'violet', 'lime', 'turquoise', 'navy'], hex: [['Cobalt', '2D55C8'], ['Violet', '7F4FD0'], ['Aqua', '2BA9B0'], ['Lime', '6FA82A'], ['Indigo', '4B4FB0'], ['Charcoal', '3A3A3F']] },
+  'After-school club': { em: '📚', btn: ['Join the club', 'Sign up today', 'See our schedule', 'Meet the team', 'Book a free class'], vibe: ['bright', 'playful', 'happy', 'sunny', 'modern', 'calm'], promise: ['learning can be fun', 'every student can succeed', 'everyone needs a place to belong', 'kids deserve a safe place to grow'], colors: ['yellow', 'blue', 'green', 'orange', 'purple', 'red', 'turquoise', 'navy'], hex: [['Sunny', 'E8B923'], ['Sky blue', '4F9BD0'], ['Green', '4F8F5B'], ['Orange', 'E07B2D'], ['Purple', '7A55B0'], ['Navy', '1F3558']] },
+  'Craft shop': { em: '🎨', btn: ['Shop crafts', 'Make your own', 'Book a workshop', 'Get a kit', 'See what is new'], vibe: ['cute', 'dreamy', 'playful', 'boho', 'bright', 'magical'], promise: ['everyone can create', 'handmade means made with love', 'your ideas deserve color', 'making things makes friends'], colors: ['lavender', 'mint', 'peach', 'hot pink', 'turquoise', 'yellow', 'coral', 'lilac'], hex: [['Lilac', 'A98BD0'], ['Mint', '3FB79A'], ['Peach', 'EE9A78'], ['Hot pink', 'E8368F'], ['Turquoise', '2BB5B0'], ['Coral', 'D47A6A']] },
+  'Pet shop': { em: '🐾', btn: ['Shop for pets', 'Book a walk', 'Treat your pet', 'Meet our pets', 'Book grooming'], vibe: ['cute', 'happy', 'cozy', 'playful', 'calm', 'natural'], promise: ['pets are family', 'every pet deserves love', 'happy pets make happy homes', 'busy owners deserve help'], colors: ['teal', 'orange', 'sky blue', 'green', 'brown', 'yellow', 'coral', 'navy'], hex: [['Teal', '2A8F8A'], ['Orange', 'E07B2D'], ['Sky blue', '4F9BD0'], ['Forest green', '2F6B3F'], ['Tan', 'B98E62'], ['Coral', 'D47A6A']] },
+};
 const PG_STEPS = {
   '5': [
     { q: 'What will you sell?', fr: ['I sell ____, ____ and ____ for ____.'], ex: 'I sell donuts, lollipops and gummy bears for kids.', bank: [{ h: 'Pick a shop', rows: PG_SHOPS }, { h: 'Who it is for', items: ['kids', 'teens', 'families', 'gamers', 'pet owners'] }] },
@@ -1916,10 +1927,28 @@ function pgForShop(steps, key) {
     const t = st.fr[0] || '';
     if (/^I sell/.test(t)) return Object.assign({}, st, { ex: 'I sell ' + list3(items) + ' for ' + who[0] + '.', bank: [{ h: 'Your ' + sh.k.toLowerCase() + ' products', items: items }, { h: 'Who it is for', items: who }] });
     if (/^Add /.test(t)) return Object.assign({}, st, { ex: 'Add ' + list3(items.slice(3)) + '.', bank: [{ h: 'More ' + sh.k.toLowerCase() + ' ideas', items: items.slice(3) }] });
+    const B = SHOP_BANK[sh.k], tag = sh.k.toLowerCase();
+    if (B && /^Make the button say/.test(t)) return Object.assign({}, st, { ex: 'Make the button say ' + B.btn[0] + '.', bank: [{ h: 'Button words for your ' + tag, items: B.btn }] });
+    if (B && /^Our promise/.test(t)) return Object.assign({}, st, { ex: 'Our promise: We believe ' + B.promise[0] + '.', bank: [{ h: 'Promise ideas for your ' + tag, items: B.promise }] });
+    if (B && /^Make it look/.test(t)) return Object.assign({}, st, { ex: 'Make it look ' + B.vibe[0] + (/and ____/.test(t) ? ' and ' + B.vibe[1] : '') + '.', bank: [{ h: (key === '912' ? 'Tone' : 'Vibes') + ' for your ' + tag, items: B.vibe }] });
+    if (B && /^Use ____ and ____/.test(t)) return Object.assign({}, st, { ex: 'Use ' + B.colors[0] + ' and ' + B.colors[1] + '.', bank: [{ h: 'Colors for your ' + tag, items: B.colors }] });
+    if (B && /^Use hex/.test(t)) return Object.assign({}, st, { ex: 'Use hex #' + B.hex[0][1] + ' as my accent.', bank: [{ h: 'Hex colors for your ' + tag, items: B.hex }] });
     if (/^Design a/.test(t)) return Object.assign({}, st, { ex: 'Design a bold ' + kind + ' brand called ' + ((state.t && state.t.brand) || sh.name) + ' for ' + who[0] + '.', bank: [{ h: 'What it is', items: ['playful', 'bold', 'cozy', 'modern', 'fancy', 'bright'].map((v) => v + ' ' + kind) }, { h: 'Who it is for', items: who }] });
     return st;
   });
 }
+ACT.pgShop = () => {
+  const cur = state.industry;
+  openModal('Change your shop', '<p>Pick a kind of shop. Your <b>word bank</b> changes to match. Your name, products and colors stay the same.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">' +
+    Object.keys(SHOP_BANK).map((k) => '<button type="button" class="pcard" data-act="pgShopPick" data-shop="' + esc(k) + '" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;cursor:pointer;' + (k === cur ? 'outline:3px solid #E8368F' : '') + '"><span style="font-size:28px">' + SHOP_BANK[k].em + '</span><b>' + esc(k) + '</b>' + (k === cur ? '<small>Your shop now</small>' : '') + '</button>').join('') + '</div>');
+};
+ACT.pgShopPick = (el) => {
+  const k = el.dataset.shop; if (!SHOP_BANK[k]) return;
+  closeModal(); if (k === state.industry) return;
+  commit('change shop', (st) => { st.industry = k; if (!st.t.badge || /^Student-founded/.test(st.t.badge)) st.t.badge = ('Student-founded · ' + k).slice(0, 40); }, { flash: ['badge'] });
+  renderGuide(true);
+  toast(SHOP_BANK[k].em + ' Word bank updated for your ' + k.toLowerCase());
+};
 function renderGuide(force) {
   pgMount(); const box = pgEl, key = guideKey(), fullKey = key + '|' + (state.industry || '');
   if (!force && fullKey === pgKey && box.childElementCount > 1) { pgStepShow(); return; }
@@ -1936,7 +1965,7 @@ function renderGuide(force) {
   }).join('');
   const P = gr();
   meta.pgStep = +meta.pgStep || 0;
-  box.innerHTML = '<div class="pg-top"><b>📖 Prompt Guide</b></div><div class="pg-pane on" data-pane="steps"><ol class="steps">' + lis + '</ol></div>' +
+  box.innerHTML = '<div class="pg-top"><b>📖 Prompt Guide</b>' + (SHOP_BANK[state.industry] ? '<button type="button" class="pg-tab" data-act="pgShop" title="Pick a different kind of shop. Your word bank changes to match.">' + SHOP_BANK[state.industry].em + ' ' + esc(state.industry) + ' · Change</button>' : '<button type="button" class="pg-tab" data-act="pgShop">🏪 Pick your shop</button>') + '</div><div class="pg-pane on" data-pane="steps"><ol class="steps">' + lis + '</ol></div>' +
     `<details class="fx" style="margin-top:8px"><summary>What is AI? What is a prompt?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
   pgStepShow();
 }
