@@ -1827,7 +1827,7 @@ function renderGuide(force) {
       box2.innerHTML = hh + (open ? '</div>' : '');
       (li.querySelector(':scope > div') || li).appendChild(box2);
     });
-    lis.forEach((li) => { const d = li.querySelector(':scope > div') || li; const t = document.createElement('div'); t.className = 'pg-type'; t.textContent = '✍️ Type the whole sentence with your words, then press Send.'; const cps = d.querySelector('.cps'); d.insertBefore(t, cps || null); });
+    lis.forEach((li) => { const d = li.querySelector(':scope > div') || li; const t = document.createElement('div'); t.className = 'pg-type'; t.textContent = '✍️ Tap a choice below to fill in the sentence, or type the sentence with your own choices. Then press Send.'; const wb = d.querySelector('.pg-wb'); d.insertBefore(t, wb || null); });
     panes = tmp.innerHTML;
   } catch (e) { /* keep the plain guide */ }
   const P = gr();
@@ -1852,8 +1852,14 @@ function pgStepShow() {
     nav.innerHTML = '<span class="pg-prog">Step ' + (i + 1) + ' of ' + n + '</span>' + (i > 0 ? '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back</button>' : '') + '<button type="button" class="pg-tab on" data-pgnav="1">' + (i + 1 === n ? 'I’m done ✓' : 'Next step &rarr;') + '</button>';
   }
 }
-function pgInsert(text, full) {
-  const v = ta.value;
+function pgInsert(text, full, tpl, aud) {
+  let v = ta.value;
+  /* a word-bank choice starts from the step's sentence, so the box always holds a full prompt */
+  if (!full && tpl && /_{2,}/.test(tpl) && !/_{2,}/.test(v)) {
+    const first = (tpl.split('\n')[0] || tpl).trim();
+    if (!v.trim() || !v.toLowerCase().startsWith(first.toLowerCase().split('_')[0].trim())) { ta.value = first; v = first; }
+  }
+  if (aud && /\bfor\s+_{2,}/.test(v)) { ta.value = v.replace(/\bfor\s+_{2,}/, 'for ' + text); updateCount(); ta.focus(); return; }
   const parts = text.split(/\s*,\s*/);
   if (full || /\.$/.test(text.trim()) || !v.trim()) ta.value = text;
   else if (parts.length === 3 && /_{2,},\s*_{2,}\s+and\s+_{2,}/.test(v)) ta.value = v.replace(/_{2,},\s*_{2,}\s+and\s+_{2,}/, parts[0] + ', ' + parts[1] + ' and ' + parts[2]);
@@ -1870,7 +1876,8 @@ document.addEventListener('click', (e) => {
   const c = e.target.closest('[data-c]'); if (!c) return;
   e.preventDefault();
   const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
-  pgInsert(c.dataset.c, c.classList.contains('cp'));
+  const sec = c.closest('.pg-wb'), secH = sec && sec.querySelector('.pg-wbh') ? sec.querySelector('.pg-wbh').textContent : '';
+  pgInsert(c.dataset.c, c.classList.contains('cp'), fr ? fr.textContent : '', /who|audience/i.test(secH));
   if (fr && c.classList.contains('cp')) toast('Now change it to your idea, then Send');
 });
 function pgSteps() { return [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')]; }
