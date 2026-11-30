@@ -2157,7 +2157,7 @@ function pgPrefill(force) {
   if (!force && cur && cur !== (meta.pgLast || '')) return;     /* never wipe what she typed */
   ta.value = t; meta.pgLast = t; updateCount();
   const b = t.search(/_{2,}/);
-  if (b >= 0) { try { ta.focus({ preventScroll: true }); ta.setSelectionRange(b, b + t.slice(b).match(/_+/)[0].length); } catch (e) {} }
+  if (b >= 0) pgSelBlank();
 }
 /* after a prompt works: next part of the same step, or the next step */
 function pgAfterSend() {
@@ -2172,7 +2172,7 @@ function pgInsert(text, full, tpl, aud) {
     const first = (tpl.split('\n')[0] || tpl).trim();
     if (!v.trim() || !v.toLowerCase().startsWith(first.toLowerCase().split('_')[0].trim())) { ta.value = first; v = first; }
   }
-  if (aud && /\bfor\s+_{2,}/.test(v)) { ta.value = v.replace(/\bfor\s+_{2,}/, 'for ' + text); updateCount(); ta.focus(); return; }
+  if (aud && /\bfor\s+_{2,}/.test(v)) { ta.value = v.replace(/\bfor\s+_{2,}/, 'for ' + text); updateCount(); pgSelBlank(); return; }
   const parts = text.split(/\s*,\s*/);
   if (full || /\.$/.test(text.trim()) || !v.trim()) ta.value = text;
   else if (parts.length === 3 && /_{2,},\s*_{2,}\s+and\s+_{2,}/.test(v)) ta.value = v.replace(/_{2,},\s*_{2,}\s+and\s+_{2,}/, parts[0] + ', ' + parts[1] + ' and ' + parts[2]);
@@ -2182,7 +2182,7 @@ function pgInsert(text, full, tpl, aud) {
   else if (parts.length === 3 && /^\s*(i|we)\s+sell\s+.+?\s+for\b/i.test(v)) ta.value = v.replace(/^(\s*(?:i|we)\s+sell\s+).+?(\s+for\b)/i, '$1' + parts[0] + ', ' + parts[1] + ' and ' + parts[2] + '$2');
   else if (/_{2,}/.test(v)) ta.value = v.replace(/_{2,}/, text);
   else ta.value = v.replace(/\s*$/, '') + (/[,(]$/.test(v.trim()) ? ' ' : ' ') + text;
-  updateCount(); ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
+  updateCount(); pgSelBlank();
 }
 document.addEventListener('click', (e) => {
   const box = pgEl; if (!box.contains(e.target)) return;
@@ -2213,6 +2213,16 @@ document.addEventListener('click', (e) => {
   if (fr && c.classList.contains('cp')) toast('Now change it to your idea, then Send');
 });
 function pgSteps() { return [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')]; }
+/* highlight the next ____ blank in the box, so kids always see what to fill in next */
+function pgSelBlank() {
+  const go = () => {
+    const v = ta.value, b = v.search(/_{2,}/);
+    try { ta.focus({ preventScroll: true }); if (b >= 0) ta.setSelectionRange(b, b + v.slice(b).match(/_+/)[0].length); else ta.setSelectionRange(v.length, v.length); } catch (x) {}
+  };
+  go(); requestAnimationFrame(go); setTimeout(go, 60);
+}
+/* tapping a word bank chip must not pull focus out of the box (that hides the highlight in Safari) */
+pgEl.addEventListener('mousedown', (e) => { if (e.target.closest('[data-c],[data-pgkeep],[data-pgok]')) e.preventDefault(); });
 /* ---- fill-in-the-blank: each word bank fills its own blank; tap again to take a word out (Nov 30, 2026) ---- */
 const pgJoin = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 function pgRanges(nb, nSecs) {
@@ -2258,8 +2268,7 @@ function pgChip(c) {
   if (pitch) { pgPitchShow(li); pgMarkChips(li); save(); return true; }
   const out = pgBuild(tpl, secN, meta.pgSel.s, false);
   ta.value = out; meta.pgLast = out; updateCount(); pgMarkChips(li);
-  const b = out.search(/_{2,}/);
-  try { ta.focus({ preventScroll: true }); if (b >= 0) ta.setSelectionRange(b, b + out.slice(b).match(/_+/)[0].length); else ta.setSelectionRange(out.length, out.length); } catch (x) {}
+  const b = out.search(/_{2,}/); pgSelBlank();
   if (b < 0 && !single && cur.length === 1 && cap > 1) toast('Tap more words to add them, or press Send');
   save(); return true;
 }
