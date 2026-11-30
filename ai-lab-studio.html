@@ -3296,6 +3296,9 @@ function frontDoor() {
     if (code && code !== c.code) openModal('New class?', `<p>This iPad is still saved to class <b>${esc(c.code)}</b> as <b>${esc(c.group)}</b>.</p><p>Are you joining class <b>${esc(code)}</b>?</p>
 <div class="row"><button type="button" class="mb go" data-act="fdNew" data-code="${esc(code)}">Yes, start a new site for ${esc(code)}</button><button type="button" class="mb sec" data-act="modalNo">No, keep ${esc(c.group)}’s site</button></div>
 <p class="tipl">${esc(c.group)}’s site is safe in the class gallery. Their My site code still opens it.</p>`);
+    else openModal('Welcome back', `<p>This device is still saved to class <b>${esc(c.code)}</b> as <b>${esc(c.group)}</b>.</p>
+<div class="row"><button type="button" class="mb go" data-act="fdNew" data-code="">Join a new class</button><button type="button" class="mb sec" data-act="modalNo">Keep working on ${esc(c.group)}’s site</button></div>
+<p class="tipl">${esc(c.group)}’s site is safe in the class gallery.</p>`);
     return;
   }
   if (!code) { try { if (sessionStorage.getItem('ailab_practice')) return; } catch (e) { /* fine */ } }
