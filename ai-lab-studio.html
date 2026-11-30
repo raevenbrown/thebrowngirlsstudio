@@ -101,6 +101,12 @@ a.hbtn{text-decoration:none}
 .pguide .chips,.pguide .cps{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
 .pguide [data-c]{border:1px solid #E6CFC4;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
 .pguide [data-c]:hover{border-color:#E8368F}
+.pguide [data-c].on{background:#E8368F;border-color:#E8368F;color:#fff;font-weight:700}
+.pguide .pg-sw{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;vertical-align:-3px;border:1px solid rgba(0,0,0,.18)}
+.pguide .pg-pitch{margin-top:8px;padding:12px 14px;border-radius:12px;background:#fff;border:2px dashed #E8368F;font-size:16px;line-height:1.5;font-weight:600}
+.pguide .pg-pitch b{color:#E8368F}.pguide .pg-pitch .bl{color:#B98E7A;letter-spacing:1px}
+.pguide .pg-chk{margin-top:8px;padding:10px;border-radius:10px;background:#fff;border:1px solid #F0D9CF}.pguide .pg-chk ul{margin:4px 0;padding-left:0;list-style:none}.pguide .pg-chk li{padding:3px 0;font-size:13px}.pguide .pg-chk .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 3px;vertical-align:-1px}
+.pguide .pg-big{font-size:46px;line-height:1;margin:4px 0}.pguide .pg-done .row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pguide .pg-done .bigbtn{flex:1 1 200px;padding:13px 16px;border-radius:14px;border:0;font:inherit;font-weight:800;font-size:15px;cursor:pointer;background:#E8368F;color:#fff}.pguide .pg-done .bigbtn.alt{background:#2B1E1A}.pguide .pg-done .bigbtn:disabled{opacity:.6}
 .pguide .cp{background:#FCE4EF;border-color:#F3B6CF;font-weight:700}
 .pguide .pg-wb{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}.pguide .pg-wbh{width:100%;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#9A5B3F}.pguide .pg-bh{font-size:12px;font-weight:700;margin-left:2px;min-width:92px}.pguide .pg-row{width:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .pguide .pg-type{margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFF0F6;font-size:13.5px;font-weight:600;color:#2B1E1A}.pguide .pg-keep{display:flex;gap:6px;margin-top:6px}.pguide .pg-sub{margin-top:4px;font-size:12px;font-weight:800}.pguide .pg-ex{margin:4px 0 0;font-size:12.5px;opacity:.8;font-style:italic}.pguide .pg-why{margin:4px 0 0;font-size:12.5px}
@@ -217,9 +223,13 @@ body.ai-on .sdt{background:#E9F6EC;color:#2F6B3A}
 .dr.sel{outline:2px solid var(--brass);outline-offset:3px;z-index:5}
 .dr.sel{touch-action:none}
 .dr.drag{cursor:grabbing;z-index:30;box-shadow:0 18px 34px -12px rgba(31,27,24,.35)}
-.dr.flash{animation:flash 1.3s ease-out}
-@keyframes flash{0%{box-shadow:0 0 0 0 rgba(184,138,68,.9)}60%{box-shadow:0 0 0 10px rgba(184,138,68,0)}}
-@media(prefers-reduced-motion:reduce){.dr.flash{animation:none;outline:2px solid var(--brass)}}
+.dr.flash{animation:flash 2.6s ease-out;outline:3px solid #E8368F;outline-offset:4px;z-index:6}
+.dr.flash::after{content:'✨ Changed';position:absolute;top:-14px;right:-6px;background:#E8368F;color:#fff;font:800 12px/1 system-ui,sans-serif;padding:5px 9px;border-radius:999px;white-space:nowrap;text-transform:none;letter-spacing:0;pointer-events:none;animation:flashTag 2.6s ease-out forwards;z-index:7}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(232,54,143,.85);outline-color:#E8368F}35%{box-shadow:0 0 0 14px rgba(232,54,143,.25)}80%{outline-color:#E8368F}100%{box-shadow:0 0 0 18px rgba(232,54,143,0);outline-color:transparent}}
+@keyframes flashTag{0%,70%{opacity:1}100%{opacity:0}}
+#site.flashall{animation:flashAll 2.6s ease-out}
+@keyframes flashAll{0%,60%{box-shadow:0 0 0 5px #E8368F,0 0 30px 6px rgba(232,54,143,.45)}100%{box-shadow:0 0 0 0 rgba(232,54,143,0)}}
+@media(prefers-reduced-motion:reduce){.dr.flash,#site.flashall{animation:none}.dr.flash::after{animation:none}}
 .dr [contenteditable=true],.dr[contenteditable=true]{outline:2px solid var(--brass);outline-offset:2px;cursor:text;border-radius:4px;background:rgba(184,138,68,.08)}
 [data-art]{pointer-events:none}
 
@@ -578,7 +588,17 @@ const MOODS = [
   { re: /earthy|boho|clay|desert|rustic|vintage/, pal: 'clay', head: 'Lora', body: 'DM Sans', radius: 'soft', label: 'earthy' },
   { re: /minty|crisp/, pal: 'mint', head: 'Poppins', body: 'DM Sans', radius: 'soft', label: 'fresh' },
   { re: /sunny|bright|energetic|energy|sporty|athletic/, pal: 'sunny', head: 'Bebas Neue', body: 'Poppins', radius: 'soft', label: 'bright and sunny' },
+  { re: /\bbold\b|confident|fierce|streetwear/, pal: 'cherry', head: 'Bebas Neue', body: 'Montserrat', radius: 'sharp', label: 'bold' },
 ];
+/* every vibe word also changes the layout, so the WHOLE site changes, not just the color (Nov 30, 2026) */
+const MOOD_LOOK = {
+  'calm botanical': { pat: 'waves', align: 'left', hs: 52 }, 'fancy': { pat: 'stars', align: 'center', hs: 56 }, 'bold editorial': { pat: 'zebra', align: 'left', hs: 66 },
+  'elegant luxe': { pat: 'none', align: 'center', hs: 54 }, 'playful': { pat: 'dots', align: 'center', hs: 58, big: 1 }, 'clean modern': { pat: 'none', align: 'left', hs: 52 },
+  'futuristic': { pat: 'circuit', align: 'left', hs: 58 }, 'cute and sweet': { pat: 'hearts', align: 'center', hs: 56, big: 1 }, 'sunset warm': { pat: 'waves', align: 'center', hs: 52 },
+  'ocean cool': { pat: 'waves', align: 'left', hs: 54 }, 'berry bright': { pat: 'dots', align: 'center', hs: 56 }, 'dreamy': { pat: 'stars', align: 'center', hs: 54 },
+  'earthy': { pat: 'waves', align: 'left', hs: 52 }, 'fresh': { pat: 'dots', align: 'left', hs: 54 }, 'bright and sunny': { pat: 'stripes', align: 'center', hs: 62, big: 1 },
+  'bold': { pat: 'zebra', align: 'left', hs: 68 },
+};
 
 /* ---------- business types: art scene, headline, offers ---------- */
 const TYPES = [
@@ -688,13 +708,13 @@ const DEFAULT_T = {
 const DEFAULT_STATE = () => ({
   v: 1, t: Object.assign({}, DEFAULT_T), scene: 'studio', industry: '', industryGroup: '', icons: ['sparkle', 'bag', 'star'],
   headF: 'Playfair Display', bodyF: 'DM Sans', sizes: {}, accent: '#B88A44', surface: '#FFFDF9', ink: '#1F1B18', soft: '#F3E5E2', dark: false,
-  radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden', stickers: [],
+  radius: 'soft', align: 'left', pos: {}, touched: {}, pal: 'golden', stickers: [], els: [],
 });
 
 /* ---------- node list (draggable blocks) ---------- */
 const NODES = {
   brand: 'Brand name', nav: 'Top button', badge: 'Badge', headline: 'Hero headline', sub: 'Hero paragraph', cta1: 'Main button', cta2: 'Second button', art: 'Illustration',
-  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o4: 'Offering 4', o5: 'Offering 5', o6: 'Offering 6', o7: 'Offering 7', o3: 'Offering 3', foot: 'Footer', s1: 'Sticker 1', s2: 'Sticker 2', s3: 'Sticker 3', s4: 'Sticker 4', s5: 'Sticker 5', s6: 'Sticker 6',
+  charter: 'Brand Charter card', who: 'Who We Serve card', reach: 'Reach card', offersH: 'Offerings title', o1: 'Offering 1', o2: 'Offering 2', o4: 'Offering 4', o5: 'Offering 5', o6: 'Offering 6', o7: 'Offering 7', o3: 'Offering 3', foot: 'Footer', s1: 'Sticker 1', s2: 'Sticker 2', s3: 'Sticker 3', s4: 'Sticker 4', s5: 'Sticker 5', s6: 'Sticker 6', e1: 'Element 1', e2: 'Element 2', e3: 'Element 3', e4: 'Element 4', e5: 'Element 5', e6: 'Element 6', e7: 'Element 7', e8: 'Element 8',
 };
 const TEXT_NODES = new Set(['brand', 'nav', 'badge', 'headline', 'sub', 'cta1', 'cta2', 'charter', 'who', 'reach', 'offersH', 'o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'foot']);
 const KEY_NODE = {};
@@ -787,6 +807,26 @@ const ICONS = {
   backpack: '<rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 14h6"/>',
   fish: '<path d="M3 12c3-4 9-5 13 0-4 5-10 4-13 0z"/><path d="M16 12l5-3v6z"/><circle cx="8" cy="11" r=".8"/>',
 };
+/* Elements: Canva-style lines, dots, dividers and shapes kids drag anywhere (max 8). Colors come from the site. */
+const ELEMS = {
+  line: { n: 'Line', w: 220, h: 20, svg: '<path d="M6 10H214" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>' },
+  dotline: { n: 'Dotted line', w: 220, h: 20, svg: '<path d="M8 10H212" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 18"/>' },
+  divider: { n: 'Divider', w: 240, h: 30, svg: '<path d="M6 15H96M144 15H234" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M120 4l9 11-9 11-9-11z" fill="var(--accent)"/>' },
+  wave: { n: 'Wavy line', w: 220, h: 30, svg: '<path d="M6 15c17-14 34-14 52 0s35 14 52 0 35-14 52 0 35 14 52 0" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>' },
+  dots: { n: 'Dots', w: 120, h: 30, svg: '<g fill="var(--accent)"><circle cx="15" cy="15" r="9"/><circle cx="60" cy="15" r="9" opacity=".7"/><circle cx="105" cy="15" r="9" opacity=".45"/></g>' },
+  circle: { n: 'Circle', w: 110, h: 110, svg: '<circle cx="55" cy="55" r="52" fill="var(--soft)" opacity=".8"/>' },
+  ring: { n: 'Ring', w: 110, h: 110, svg: '<circle cx="55" cy="55" r="48" fill="none" stroke="var(--accent)" stroke-width="7"/>' },
+  square: { n: 'Square', w: 100, h: 100, svg: '<rect x="4" y="4" width="92" height="92" rx="14" fill="var(--accent)" opacity=".85"/>' },
+  triangle: { n: 'Triangle', w: 110, h: 100, svg: '<path d="M55 6l50 88H5z" fill="var(--accent)" opacity=".85" stroke-linejoin="round"/>' },
+  star: { n: 'Star', w: 100, h: 100, svg: '<path d="M50 5l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 38l32-3z" fill="var(--accent)"/>' },
+  heart: { n: 'Heart', w: 100, h: 92, svg: '<path d="M50 88C18 64 4 46 4 28 4 14 15 4 28 4c10 0 17 6 22 14C55 10 62 4 72 4c13 0 24 10 24 24 0 18-14 36-46 60z" fill="var(--accent)"/>' },
+  blob: { n: 'Blob', w: 130, h: 110, svg: '<path d="M64 6c26 0 58 14 60 44s-22 54-58 54S4 86 6 54 38 6 64 6z" fill="var(--soft)" opacity=".8"/>' },
+  arrow: { n: 'Arrow', w: 150, h: 40, svg: '<path d="M6 20H136M114 6l22 14-22 14" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' },
+  burst: { n: 'Burst', w: 100, h: 100, svg: '<g stroke="var(--accent)" stroke-width="6" stroke-linecap="round"><path d="M50 6v18M50 76v18M6 50h18M76 50h18M19 19l13 13M68 68l13 13M81 19L68 32M32 68L19 81"/></g>' },
+  frame: { n: 'Frame', w: 200, h: 120, svg: '<rect x="5" y="5" width="190" height="110" rx="16" fill="none" stroke="var(--accent)" stroke-width="5" stroke-dasharray="14 10"/>' },
+  sparkle: { n: 'Sparkle', w: 90, h: 90, svg: '<path d="M45 4Q50 40 86 45 50 50 45 86 40 50 4 45 40 40 45 4z" fill="var(--accent)"/>' },
+};
+const elemSVG = (k) => { const E = ELEMS[k]; return E ? `<svg viewBox="0 0 ${E.w} ${E.h}" width="${E.w}" height="${E.h}" aria-hidden="true">${E.svg}</svg>` : ''; };
 /* icons that fit each shop first, in the icon picker */
 const SHOP_ICONS = {
   'Candy shop': ['donut', 'lollipop', 'gummy', 'candy', 'icecream', 'cake', 'cookie', 'heart', 'star', 'gem'],
@@ -941,7 +981,7 @@ function sizesCSS(st) {
    under the products, so the buttons and footer slide down instead of being covered. */
 function growCSS(st) {
   const ys = (ids) => ids.map((id) => Math.round(+(st.pos[id] || {}).y) || 0);
-  const drop = Math.max(0, ...ys(Object.keys(st.pos).filter((id) => id !== 'foot' && !/^s\d$/.test(id))));
+  const drop = Math.max(0, ...ys(Object.keys(st.pos).filter((id) => id !== 'foot' && !/^[se]\d$/.test(id))));
   const footDrop = Math.max(0, ...ys(['foot']));
   return (drop ? `.site .ogrid{margin-bottom:${drop}px}` : '') + (footDrop ? `.site{padding-bottom:${footDrop}px}` : '');
 }
@@ -960,6 +1000,8 @@ const SITE_CSS = `
 .site .stk{position:absolute;top:118px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:3;pointer-events:none}
 .site .sticker{pointer-events:auto;display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);color:var(--accent);box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
 .site .sticker svg{width:36px;height:36px}
+.site .els{position:absolute;top:150px;left:50%;transform:translateX(-50%);display:flex;gap:14px;align-items:center;z-index:4;pointer-events:none}
+.site .elem{pointer-events:auto;line-height:0}.site .elem svg{display:block;max-width:240px;height:auto}
 .site h1,.site h2,.site h3,.site p{margin:0}
 .site a{color:inherit;text-decoration:none}
 .site .hd{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 36px;border-bottom:1px solid var(--line)}
@@ -1029,8 +1071,8 @@ function siteMarkup(st, edit) {
   return `<header class="hd"><div ${dr('brand', 'brandw')}><span class="mark" data-mark>${mark}</span><span ${k('brand')}>${esc(t.brand)}</span></div><div class="navw"><nav class="navl" aria-label="Page sections"><a href="#offers">${esc(navLink(t.offersH, 'offersH', 'Offerings'))}</a><a href="#about">${esc(navLink(t.charterT, 'charterT', 'About'))}</a><a href="#reach">${esc(navLink(t.reachT, 'reachT', 'Reach'))}</a></nav><a ${dr('nav', 'btn dark')} href="#offers"><span ${k('nav')}>${esc(t.nav)}</span></a></div></header>
 <section class="hero"><div class="hcopy"><div ${dr('badge', 'badge')}><span ${k('badge')}>${esc(t.badge)}</span></div><h1 ${dr('headline')} ${k('headline')}>${esc(t.headline)}</h1><p ${dr('sub', 'lead')} ${k('sub')}>${esc(t.sub)}</p><div class="btns"><a ${dr('cta1', 'btn')} href="#offers"><span ${k('cta1')}>${esc(t.cta1)}</span></a><a ${dr('cta2', 'btn ghost')} href="#about"><span ${k('cta2')}>${esc(t.cta2)}</span></a></div></div><div ${dr('art', 'hart')}><div data-art>${st.artSvg || artSVG(st.scene, derive(st))}</div></div></section>
 <section class="info" id="about">${info('charter', 'charter')}${info('who', 'who')}<div id="reach" style="display:contents">${info('reach', 'reach')}</div></section>
-<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-addstk style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">★ Stickers (' + (st.stickers || []).length + ' of 6)</button>' + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
-${(st.stickers || []).length ? '<div class="stk">' + st.stickers.map((x, i) => `<div ${dr('s' + (i + 1), 'sticker')} data-stk="${i}">${iconSVG(x)}</div>`).join('') + '</div>' : ''}<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
+<section class="offers" id="offers"><h2 ${dr('offersH')} ${k('offersH')}>${esc(t.offersH)}</h2><div class="ogrid">${offer(1)}${offer(2)}${offer(3)}${[4, 5, 6, 7].filter((n) => t['o' + n + 't']).map((n) => offer(n)).join('')}</div>${edit ? '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">' + ([4, 5, 6, 7].some((n) => !t['o' + n + 't']) ? '<button type="button" data-addprod style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">+ Add a product (' + [1, 2, 3, 4, 5, 6, 7].filter((n) => t['o' + n + 't']).length + ' of 7)</button>' : '<span style="padding:10px 4px;font-weight:700;opacity:.7">7 of 7 products: that is the max</span>') + '<button type="button" data-addstk style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">★ Stickers (' + (st.stickers || []).length + ' of 6)</button>' + '<button type="button" data-addel style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">◆ Elements (' + (st.els || []).length + ' of 8)</button>' + '<button type="button" data-pat style="padding:10px 18px;border-radius:999px;border:2px dashed currentColor;background:var(--surface);color:inherit;font:inherit;font-weight:700;cursor:pointer;opacity:.8">▦ Background: ' + esc((PATTERNS[patKey(st)] || { n: 'Plain' }).n) + '</button></div>' : ''}</section>
+${(st.els || []).length ? '<div class="els">' + st.els.map((x, i) => `<div ${dr('e' + (i + 1), 'elem')}>${elemSVG(x)}</div>`).join('') + '</div>' : ''}${(st.stickers || []).length ? '<div class="stk">' + st.stickers.map((x, i) => `<div ${dr('s' + (i + 1), 'sticker')} data-stk="${i}">${iconSVG(x)}</div>`).join('') + '</div>' : ''}<footer ${dr('foot', 'ft')}><span ${k('foot')}>${esc(t.foot)}</span><span>© ${new Date().getFullYear()}</span></footer>`;
 }
 /* art uses derive() colors object with accent/ink/soft/surface keys: derive() has them all */
 
@@ -1442,7 +1484,8 @@ function interpret(raw, d) {
   let mood = null;
   const moodLow = lowR.replace(/\b(?:[a-z\-]+\s+){0,3}(?:fonts?|typeface|handwriting|lettering|script)\b/g, ' ').replace(aud ? aud.toLowerCase() : '\u0000', ' ');
   /* the vibe word the student typed FIRST wins ("bubbly, dreamy, fancy" = bubbly) */
-  if (!visualOnly || visualScene) { let best = Infinity; for (const mo of MOODS) { const i = moodLow.search(mo.re); if (i >= 0 && i < best) { best = i; mood = mo; } } }
+  let moods = [];
+  if (!visualOnly || visualScene) { moods = MOODS.map((mo) => ({ mo, i: moodLow.search(mo.re) })).filter((x) => x.i >= 0).sort((a, b) => a.i - b.i).map((x) => x.mo).slice(0, 3); mood = moods[0] || null; }
   if (type) { d.scene = type.scene; seen.type = type.k; ops.push('scene'); }
   if (visualOnly && visualScene) { d.scene = visualScene; seen.image = visualScene; ops.push('scene'); }
   if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly && d.scene === 'studio') { d.scene = mood.scene; ops.push('scene'); } }
@@ -1488,6 +1531,14 @@ function interpret(raw, d) {
     if (!ops.includes('bodyF')) { d.bodyF = mood.body; }
     if (!ops.includes('radius')) { d.radius = mood.radius; }
     if (!ops.includes('font')) { seen.font = seen.font || 0; }
+    /* 2nd vibe: body font + soft color. Last vibe: background pattern. First vibe: headline size, layout, pictures. */
+    const m2 = moods[1], mL = moods[moods.length - 1], look = MOOD_LOOK[mood.label] || {}, lookL = MOOD_LOOK[mL.label] || {};
+    if (m2) { if (!ops.includes('bodyF')) d.bodyF = m2.body; if (!named.length && !hexes.length) d.soft = d.dark ? mix(d.surface, PAL[m2.pal].a, 0.25) : mix(PAL[m2.pal].a, d.surface, 0.72); }
+    if (!ops.includes('pat') && lookL.pat) { d.pat = lookL.pat; ops.push('pat'); }
+    if (!ops.includes('align') && look.align) d.align = look.align;
+    if (!ops.includes('size') && look.hs) d.sizes.headline = look.hs;
+    if (!ops.includes('bigPics') && look.big) d.bigPics = true;
+    seen.mood = moods.map((x) => x.label).join(' + ');
     touch('mood'); ops.push('mood');
   }
   /* a business type fills in starter words only where the student has not written their own */
@@ -1630,6 +1681,7 @@ function sanitizeState(o) {
   d.align = o.align === 'center' ? 'center' : 'left';
   d.bigPics = !!o.bigPics;
   d.stickers = Array.isArray(o.stickers) ? o.stickers.filter((k) => typeof k === 'string' && ICONS[k]).slice(0, 6) : [];
+  d.els = Array.isArray(o.els) ? o.els.filter((k) => typeof k === 'string' && ELEMS[k]).slice(0, 8) : [];
   if (o.pat === 'none' || PATTERNS[o.pat]) d.pat = o.pat;
   d.pal = typeof o.pal === 'string' && PAL[o.pal] ? o.pal : null;
   if (o.sizes && typeof o.sizes === 'object') Object.keys(o.sizes).forEach((id) => { if (NODES[id] && id !== 'art') { const n = parseInt(o.sizes[id], 10); if (n >= 10 && n <= 120) d.sizes[id] = n; } });
@@ -1666,6 +1718,8 @@ function renderSite(o) {
   siteEl.innerHTML = siteMarkup(state, true);
   applySel();
   ((o && o.flash) || []).forEach((id) => { const e = nodeEl(id); if (e) { e.classList.remove('flash'); void e.offsetWidth; e.classList.add('flash'); } });
+  if (o && o.flashAll) { siteEl.classList.remove('flashall'); void siteEl.offsetWidth; siteEl.classList.add('flashall'); clearTimeout(renderSite.fa); renderSite.fa = setTimeout(() => siteEl.classList.remove('flashall'), 2700); }
+  clearTimeout(renderSite.ft); if (o && o.flash && o.flash.length) renderSite.ft = setTimeout(() => siteEl.querySelectorAll('.dr.flash').forEach((e) => e.classList.remove('flash')), 2700);
 }
 function selectNode(id) {
   if (!NODES[id]) return;
@@ -1942,11 +1996,11 @@ const PG_STEPS = {
     { q: 'Pick your fonts by name.', fr: ['Headline font ____.', 'Body font ____.'], ex: 'Headline font Lobster.', bank: [{ h: 'Headline fonts', items: ['Fredoka', 'Lobster', 'Abril Fatface', 'Bebas Neue', 'Pacifico', 'Space Grotesk'] }, { h: 'Body fonts', items: ['Nunito', 'DM Sans', 'Quicksand', 'Montserrat'] }] },
     { q: 'What should your buttons say?', fr: ['Make the button say ____.', 'Make the top button say ____.', 'Make the second button say ____.'], ex: 'Make the button say Order today.', bank: [{ h: 'Button words', items: PG_BTN.concat(['Get yours', 'Book a class']) }] },
     { q: 'Add 3 more products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', how: 'Tip: tap the big picture or any product icon on your site to pick a new one.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
-    { q: 'Check it: AI can be wrong.', fr: ['Read your site like a customer. Double-click anything that is wrong and fix it.'] }
+    { q: 'Check it: AI can be wrong.', fr: ['Read your site like a customer. Did the AI get anything wrong?'], check: true }
   ],
   '912': [
     { q: 'Describe your brand in one prompt.', fr: ['Design a ____ brand called {brand} for ____.'], ex: 'Design a bold streetwear brand called Glow Threads for high school athletes.', how: 'A good prompt says WHAT it is and WHO it is for. Pick one from each list.', bank: [{ h: 'What it is', items: ['playful candy', 'bold streetwear', 'cozy coffee', 'modern tech', 'sweet bakery', 'bright after-school', 'creative craft', 'friendly pet'] }, { h: 'Who it is for', items: ['middle schoolers', 'high school athletes', 'busy parents', 'college students', 'gamers', 'small business owners'] }] },
-    { q: 'Check the AI’s work.', fr: ['Open “See what changed” under the last reply. Did the AI get anything wrong?'] },
+    { q: 'Check the AI’s work.', fr: ['Look at what changed on your site. Did the AI get anything wrong?'], check: true },
     { q: 'Set the tone. Pick 2 words.', fr: ['Make it look ____ and ____.'], ex: 'Make it look calm and elegant.', bank: [{ h: 'Tone', items: ['bold', 'modern', 'elegant', 'calm', 'playful', 'futuristic', 'earthy', 'dreamy'] }] },
     { q: 'Pick your exact brand color.', fr: ['Use hex #______ as my accent.'], ex: 'Use hex #1F3558 as my accent.', how: 'Designers name colors with hex codes. Tap one or type your own 6 characters.', bank: [{ h: 'Hex colors', items: PG_HEX }] },
     { q: 'Pick your fonts.', fr: ['Headline font ____.', 'Body font ____.'], ex: 'Headline font Abril Fatface.', bank: [{ h: 'Headline fonts', items: ['Abril Fatface', 'Bebas Neue', 'Space Grotesk', 'Lobster', 'Fredoka', 'Pacifico'] }, { h: 'Body fonts', items: ['DM Sans', 'Montserrat', 'Nunito', 'Quicksand'] }] },
@@ -1954,11 +2008,12 @@ const PG_STEPS = {
     { q: 'What does your brand promise?', fr: ['Our promise: We believe ____.'], ex: 'Our promise: We believe good style should be affordable.', bank: [{ h: 'Promise ideas', items: ['good style should be affordable', 'every student can succeed', 'great coffee builds community', 'tech should be easy', 'small businesses deserve big ideas'] }] },
     { q: 'Write buttons that make people click.', fr: ['Make the button say ____.', 'Make the top button say ____.'], ex: 'Make the button say Shop the drop.', bank: [{ h: 'Calls to action', items: ['Shop the drop', 'Book a session', 'Order now', 'Join the waitlist', 'Get started'] }] },
     { q: 'Add 3 products.', fr: ['Add ____, ____ and ____.'], ex: 'Add jerseys, hats and tote bags.', how: 'Tip: tap the big picture or any product icon on your site to pick a new one.', bank: [{ h: 'Ideas', rows: PG_SHOPS }] },
-    { q: 'Pitch it in 30 seconds.', fr: ['Say it out loud: This is ____ for ____. They need ____. I chose ____ because ____.'] }
+    { q: 'Pitch it in 30 seconds.', fr: ['This is {brand}. It is for ____. They need ____. I chose ____ because ____.'], pitch: true, how: 'Tap words to build your pitch. Then stand up and say it out loud. That is a 30-second pitch!', bank: [{ h: 'Who it is for', items: ['middle schoolers', 'high school athletes', 'busy parents', 'college students', 'gamers', 'families'] }, { h: 'What they need', items: ['a sweet treat', 'great style', 'easy tech', 'a cozy place to hang out', 'a place to belong', 'help with homework', 'something fun to do', 'a gift for a friend'] }, { h: 'I chose', items: ['these colors', 'this name', 'this font', 'these products', 'this vibe', 'this background'] }, { h: 'Because', items: ['it feels fun', 'it stands out', 'my customers will love it', 'it matches my brand', 'it is easy to read', 'it feels like me'] }] }
   ]
 };
 function guideKey() { const k = (gr() && gr().key) || '5'; return PG_STEPS[k] ? k : (/9/.test(k) ? '912' : /6/.test(k) ? '68' : '5'); }
 /* Match the word bank to the shop she picked in the quiz (Candy shop -> candy products, candy customers). */
+const PITCH_NEED = { 'Candy shop': ['a sweet treat', 'party snacks', 'a fun surprise'], 'Bakery': ['a fresh treat', 'a birthday cake', 'something sweet'], 'Coffee shop': ['a cozy place to hang out', 'a warm drink', 'a quiet study spot'], 'Clothing shop': ['great style', 'game-day gear', 'a fresh new look'], 'Tech shop': ['easy tech', 'gear that works', 'help learning to code'], 'After-school club': ['a place to belong', 'help with homework', 'a safe place after school'], 'Craft shop': ['a fun project', 'a handmade gift', 'a way to be creative'], 'Pet shop': ['help with their pets', 'happy, healthy pets', 'fun pet toys'] };
 function pgForShop(steps, key) {
   const sh = QUIZ_SHOPS.find((x) => x.k === (state.industry || '')); if (!sh) return steps;
   const items = sh.items, who = key === '5' ? sh.aud5 : sh.aud, kind = sh.k.replace(/\s*shop$/i, '').toLowerCase();
@@ -1973,34 +2028,53 @@ function pgForShop(steps, key) {
     if (B && /^Make it look/.test(t)) return Object.assign({}, st, { ex: 'Make it look ' + B.vibe[0] + (/and ____/.test(t) ? ' and ' + B.vibe[1] : '') + '.', bank: [{ h: (key === '912' ? 'Tone' : 'Vibes') + ' for your ' + tag, items: B.vibe }] });
     if (B && /^Use ____ and ____/.test(t)) return Object.assign({}, st, { ex: 'Use ' + B.colors[0] + ' and ' + B.colors[1] + '.', bank: [{ h: 'Colors for your ' + tag, items: B.colors }] });
     if (B && /^Use hex/.test(t)) return Object.assign({}, st, { ex: 'Use hex #' + B.hex[0][1] + ' as my accent.', bank: [{ h: 'Hex colors for your ' + tag, items: B.hex }] });
-    if (/^Design a/.test(t)) return Object.assign({}, st, { ex: 'Design a bold ' + kind + ' brand called ' + ((state.t && state.t.brand) || sh.name) + ' for ' + who[0] + '.', bank: [{ h: 'What it is', items: ['playful', 'bold', 'cozy', 'modern', 'fancy', 'bright'].map((v) => v + ' ' + kind) }, { h: 'Who it is for', items: who }] });
+    if (/^Design a/.test(t)) return Object.assign({}, st, { fr: ['Design a ____ ' + kind + ' brand called {brand} for ____.'], ex: 'Design a bold, modern ' + kind + ' brand called ' + ((state.t && state.t.brand) || sh.name) + ' for ' + who[0] + '.', how: 'Pick 1, 2 or 3 vibes and who it is for. Each vibe changes something new on your site.', bank: [{ h: 'Vibes (pick up to 3)', items: ['playful', 'bold', 'cozy', 'modern', 'fancy', 'bright', 'dreamy', 'futuristic'] }, { h: 'Who it is for', items: who }] });
+    if (st.pitch) return Object.assign({}, st, { bank: [{ h: 'Who it is for', items: who }, { h: 'What they need', items: (PITCH_NEED[sh.k] || []).concat(['something fun to do', 'a gift for a friend']) }].concat(st.bank.slice(2)) });
     return st;
   });
 }
 ACT.pgShop = () => {
   const cur = state.industry;
-  openModal('Change your shop', '<p>Pick a kind of shop. Your <b>word bank</b> changes to match. Your name, products and colors stay the same.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">' +
+  openModal('Change your shop', '<p>Pick a new kind of shop. <b>Heads up:</b> changing your shop <b>starts your site over</b> with that shop. You will go back to step 1.</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px">' +
     Object.keys(SHOP_BANK).map((k) => '<button type="button" class="pcard" data-act="pgShopPick" data-shop="' + esc(k) + '" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px;cursor:pointer;' + (k === cur ? 'outline:3px solid #E8368F' : '') + '"><span style="font-size:28px">' + SHOP_BANK[k].em + '</span><b>' + esc(k) + '</b>' + (k === cur ? '<small>Your shop now</small>' : '') + '</button>').join('') + '</div>');
 };
 ACT.pgShopPick = (el) => {
   const k = el.dataset.shop; if (!SHOP_BANK[k]) return;
-  closeModal(); if (k === state.industry) return;
-  commit('change shop', (st) => { st.industry = k; if (!st.t.badge || /^Student-founded/.test(st.t.badge)) st.t.badge = ('Student-founded · ' + k).slice(0, 40); }, { flash: ['badge'] });
-  renderGuide(true);
-  toast(SHOP_BANK[k].em + ' Word bank updated for your ' + k.toLowerCase());
+  if (k === state.industry) { closeModal(); return; }
+  openModal('Start over as a ' + k.toLowerCase() + '?', '<p style="font-size:17px"><span style="font-size:34px">' + SHOP_BANK[k].em + '</span><br><b>If you change your shop, everything on your site will be deleted</b> and you start over as a <b>' + esc(k.toLowerCase()) + '</b>.</p><p>Your name, products, colors, stickers and moves will all reset. You can tap <b>Undo</b> right after if you change your mind.</p><div class="row"><button type="button" class="mb" data-act="pgShop">No, keep my site</button><button type="button" class="mb go" data-act="pgShopReset" data-shop="' + esc(k) + '">Yes, start over</button></div>');
 };
+ACT.pgShopReset = (el) => {
+  const k = el.dataset.shop, sh = QUIZ_SHOPS.find((x) => x.k === k); if (!SHOP_BANK[k] || !sh) return;
+  closeModal();
+  const keepLearn = (state.learn || []).slice(), five = guideKey() === '5';
+  commit('start over: ' + k, (st) => {
+    const old = state; state = DEFAULT_STATE(); state.learn = keepLearn;
+    const d = applyBusinessQuiz({ role: k, offer: sh.items.slice(0, 3).join(', '), brand: sh.name, audience: (five ? sh.aud5 : sh.aud)[0], style: 'playful', ownStyle: '', colors: [], qs: keepLearn });
+    state = old;
+    Object.keys(st).forEach((x) => delete st[x]); Object.assign(st, d);
+  }, { flashAll: true });
+  meta.pgStep = 0; meta.pgSub = 0; meta.pgFinished = false; meta.pgDone = false; meta.lastDiff = null; meta.pgSel = null; ta.value = ''; meta.pgLast = '';
+  addMsg('sd', '<p><b>' + SHOP_BANK[k].em + ' Fresh start!</b> You are now a <b>' + esc(k.toLowerCase()) + '</b>. Your Prompt Guide is back on step 1.</p>');
+  feed.appendChild(pgEl); meta.pgAt = meta.log.length;
+  renderGuide(true); save(); scrollFeed();
+  toast(SHOP_BANK[k].em + ' New ' + k.toLowerCase() + '! Back to step 1.');
+};
+
 function renderGuide(force) {
   pgMount(); const box = pgEl, key = guideKey(), fullKey = key + '|' + (state.industry || '');
   if (!force && fullKey === pgKey && box.childElementCount > 1) { pgStepShow(); return; }
   pgKey = fullKey; pgTab = 'steps';
   const steps = pgForShop(PG_STEPS[key], key);
-  const chip = (label, val) => '<button type="button" data-c="' + esc(val == null ? label : val) + '">' + esc(label) + '</button>';
+  const chip = (label, val, style, pre) => '<button type="button" data-c="' + esc(val == null ? label : val) + '"' + (style ? ' style="' + style + '"' : '') + '>' + (pre || '') + esc(label) + '</button>';
+  const fontChip = (it) => FONT[String(it).toLowerCase()] ? chip(it, it, 'font-family:' + fontStack(it).replace(/"/g, "'") + ';font-size:15px') : chip(it);
+  const sizeChip = (it) => chip(it + 'px' + (+it <= 44 ? ' · small' : +it >= 64 ? ' · huge' : +it >= 56 ? ' · big' : ' · medium'), it);
   const lis = steps.map((st, i) => {
     const fr = st.fr.map((f) => esc(f).replace('{brand}', '<span class="pg-brand">your name</span>')).join('<br>');
-    const banks = (st.bank || []).map((bk) => '<div class="pg-wb"><div class="pg-wbh">' + esc(bk.h) + '</div>' +
+    const banks = (st.bank || []).map((bk, j) => '<div class="pg-wb" data-sec="' + j + '"><div class="pg-wbh">' + esc(bk.h) + '</div>' +
       (bk.rows ? bk.rows.map((r) => '<div class="pg-row"><span class="pg-bh">' + esc(r[0]) + ':</span>' + chip(r[1]) + '</div>').join('')
-        : bk.items.map((it) => Array.isArray(it) ? chip(it[0] + ' #' + it[1], it[1]) : chip(it)).join('')) + '</div>').join('');
-    return '<li class="st"><span class="n">' + (i + 1) + '</span><div><div class="lab">' + esc(st.q) + '</div><div class="fr">' + fr + '</div>' +
+        : bk.items.map((it) => Array.isArray(it) ? chip(it[0] + ' #' + it[1], it[1], '', '<i class="pg-sw" style="background:#' + esc(it[1]) + '"></i>') : /font/i.test(bk.h) ? fontChip(it) : /^Colors/.test(bk.h) && COLORS[it] ? chip(it, it, '', '<i class="pg-sw" style="background:' + COLORS[it] + '"></i>') : /^Sizes/.test(bk.h) ? sizeChip(it) : chip(it)).join('')) + '</div>').join('');
+    const kind = st.pitch ? ' data-pitch="1"' : st.check ? ' data-check="1"' : '';
+    return '<li class="st"' + kind + '><span class="n">' + (i + 1) + '</span><div><div class="lab">' + esc(st.q) + '</div><div class="fr">' + fr + '</div>' +
       (st.ex ? '<p class="pg-ex">Example: ' + esc(st.ex) + '</p>' : '') + (st.how ? '<p class="pg-why">' + esc(st.how) + '</p>' : '') + banks + '</div></li>';
   }).join('');
   const P = gr();
@@ -2019,12 +2093,15 @@ function pgStepShow() {
   if (i >= n) {
     const lab = (typeof labNo !== 'undefined' && labNo) ? ' <b>Lab #' + labNo + '</b>' : ' your Lab number';
     done.hidden = false;
-    done.innerHTML = '<p style="font-size:16px"><b>🎉 You finished all ' + n + ' steps!</b></p><p>Keep making your site better while you wait. When Mrs. Brown starts the <b>quiz</b>, it pops up right here.</p><p>Your site is in the spin! Watch the wheel to see if' + lab + ' gets picked to present.</p>';
+    done.innerHTML = '<div class="pg-big">✅</div><p style="font-size:18px"><b>You finished all ' + n + ' steps!</b></p>' +
+      '<div class="row2"><button type="button" class="bigbtn" data-pgdone="tell"' + (meta.pgDone ? ' disabled' : '') + '>' + (meta.pgDone ? '✅ Mrs. Brown knows you are done!' : '🙋 Tell Mrs. Brown I’m done') + '</button><button type="button" class="bigbtn alt" data-pgdone="quiz">📝 Take the quick quiz</button></div>' +
+      '<p class="pg-dmsg" style="font-weight:700;margin-top:8px"></p>' +
+      '<p>Now play! Drag things around, change your <b>Background</b>, add <b>Stickers</b>, <b>Elements</b> and more products.</p><p>Your site is in the spin! Watch the wheel to see if' + lab + ' gets picked to present.</p>';
     nav.innerHTML = '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back to step ' + n + '</button>';
   } else {
     done.hidden = true;
     pgEl.querySelectorAll('.pg-brand').forEach((x) => { x.textContent = (state.t && state.t.brand) || 'your name'; });
-    pgHow(lis[i]); pgPrefill(false);
+    pgHow(lis[i]); pgPrefill(false); pgMarkChips(lis[i]);
     nav.innerHTML = '<span class="pg-prog">Step ' + (i + 1) + ' of ' + n + '</span>' + (i > 0 ? '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back</button>' : '') + '<button type="button" class="pg-tab on" data-pgnav="1">' + (i + 1 === n ? 'I’m done ✓' : 'Next step &rarr;') + '</button>';
   }
 }
@@ -2035,7 +2112,7 @@ function pgFrs(li) {
   return out;
 }
 function pgIsName(t) { return /^call it\b|^name it\b/i.test(t || ''); }
-function pgSendable(t) { return t && !/^(double-click|read|choose|tap|check|list|this is|write|open|say it)/i.test(t); }
+function pgSendable(t) { return t && (/^Change the _/.test(t) || !/^(double-click|read|look|choose|tap|check|list|this is|write|open|say it)/i.test(t)); }
 function pgHow(li) {
   if (!li) return;
   const d = li.querySelector(':scope > div') || li;
@@ -2044,7 +2121,18 @@ function pgHow(li) {
   const lab = ((li.querySelector('.lab') || {}).textContent || '').toLowerCase();
   const blanks = (t.match(/_{2,}/g) || []).length;
   const brand = state.t && state.t.brand;
-  if (pgIsName(t) && brand) {
+  d.querySelectorAll(':scope > .pg-pitch, :scope > .pg-chk').forEach((x) => x.remove());
+  if (li.dataset.pitch) {
+    how.innerHTML = '👇 Tap words to fill in the blanks. Then <b>stand up and say it out loud!</b>';
+    const pc = document.createElement('div'); pc.className = 'pg-pitch'; d.insertBefore(pc, how.nextSibling); pgPitchShow(li);
+  } else if (li.dataset.check) {
+    const df = meta.lastDiff || [];
+    how.innerHTML = df.length ? '👀 Here is what the AI changed with your last prompt. Look at your site. <b>Did the AI get anything wrong?</b>' : '👀 Send a prompt first, then come back here to check what the AI changed.';
+    const ck = document.createElement('div'); ck.className = 'pg-chk';
+    ck.innerHTML = (df.length ? '<ul>' + df.slice(0, 8).map((x) => '<li>✅ <b>' + esc(x.label) + ':</b> ' + (x.cat === 'layout' && !/Illustration|Alignment|Corners|pattern|pictures/i.test(x.label) ? '' : swatch(tidyVal(x.from)) + esc(fmtVal(tidyVal(x.from))) + ' &rarr; ') + swatch(tidyVal(x.to)) + esc(fmtVal(tidyVal(x.to))) + '</li>').join('') + (df.length > 8 ? '<li>+' + (df.length - 8) + ' more</li>' : '') + '</ul>' : '') +
+      '<div class="pg-keep"><button type="button" class="pg-tab on" data-pgok="1">👍 It all looks right</button><button type="button" class="pg-tab" data-pgok="0">✏️ Something is wrong</button></div>';
+    d.insertBefore(ck, how.nextSibling);
+  } else if (pgIsName(t) && brand) {
     how.innerHTML = 'Your business name is <b>' + esc(brand) + '</b>. Keep it or change it?<div class="pg-keep"><button type="button" class="pg-tab on" data-pgkeep="1">Keep my name ✓</button><button type="button" class="pg-tab" data-pgkeep="0">Change it</button></div>';
   } else if (/sell/.test(lab) && blanks >= 3) {
     how.innerHTML = '👇 Pick <b>3 things</b> and <b>who they are for</b> from the word bank. Type them in the blanks in the box. Press <b>Send</b>.';
@@ -2057,10 +2145,13 @@ function pgHow(li) {
   }
   if (frs.length > 1) how.innerHTML += '<div class="pg-sub">Part ' + (k + 1) + ' of ' + frs.length + '</div>';
 }
+let pgWait = false; /* a prompt just worked: the next step's sentence is coming, do not put the old one back */
 function pgPrefill(force) {
+  if (pgWait && !force) return;
   const li = pgSteps()[+meta.pgStep || 0]; if (!li) return;
   const frs = pgFrs(li), k = Math.min(+meta.pgSub || 0, Math.max(frs.length - 1, 0)); let t = frs[k] || '';
-  if (!pgSendable(t)) t = '';
+  if (li.dataset.check) t = 'Change the ____ to ____.';
+  else if (!pgSendable(t)) t = '';
   if (pgIsName(t) && state.t && state.t.brand) t = t.replace(/_{2,}/, state.t.brand);
   const cur = ta.value.trim();
   if (!force && cur && cur !== (meta.pgLast || '')) return;     /* never wipe what she typed */
@@ -2071,7 +2162,7 @@ function pgPrefill(force) {
 /* after a prompt works: next part of the same step, or the next step */
 function pgAfterSend() {
   const li = pgSteps()[+meta.pgStep || 0], frs = pgFrs(li).filter(pgSendable);
-  if (frs.length > 1 && (+meta.pgSub || 0) < frs.length - 1) { meta.pgSub = (+meta.pgSub || 0) + 1; meta.pgLast = ''; ta.value = ''; pgHow(li); pgPrefill(true); save(); return; }
+  if (frs.length > 1 && (+meta.pgSub || 0) < frs.length - 1) { meta.pgSub = (+meta.pgSub || 0) + 1; meta.pgSel = null; meta.pgLast = ''; ta.value = ''; pgHow(li); pgPrefill(true); pgMarkChips(li); save(); return; }
   pgAdvance(1);
 }
 function pgInsert(text, full, tpl, aud) {
@@ -2099,6 +2190,14 @@ document.addEventListener('click', (e) => {
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
   const nv = e.target.closest('[data-pgnav]');
   if (nv) { pgAdvance(+nv.dataset.pgnav); return; }
+  const ok = e.target.closest('[data-pgok]');
+  if (ok) {
+    if (ok.dataset.pgok === '1') { toast('👍 Nice checking! Real designers always check the AI.'); pgAdvance(1); }
+    else { ta.value = 'Change the ____ to ____.'; meta.pgLast = ta.value; updateCount(); ta.focus(); try { ta.setSelectionRange(11, 15); } catch (x) {} toast('Type what to fix and press Send. Or double-click it on your site and type.'); }
+    return;
+  }
+  const dn = e.target.closest('[data-pgdone]');
+  if (dn) { if (dn.dataset.pgdone === 'tell') pgTellTeacher(dn); else pgOpenQuiz(); return; }
   const kp = e.target.closest('[data-pgkeep]');
   if (kp) {
     if (kp.dataset.pgkeep === '1') { ta.value = ''; meta.pgLast = ''; updateCount(); pgAdvance(1); }
@@ -2107,12 +2206,82 @@ document.addEventListener('click', (e) => {
   }
   const c = e.target.closest('[data-c]'); if (!c) return;
   e.preventDefault();
+  if (!c.classList.contains('cp') && pgChip(c)) return;
   const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
   const sec = c.closest('.pg-wb'), secH = sec && sec.querySelector('.pg-wbh') ? sec.querySelector('.pg-wbh').textContent : '';
   pgInsert(c.dataset.c, c.classList.contains('cp'), pgCurTemplate() || (fr ? fr.textContent : ''), /who|audience/i.test(secH));
   if (fr && c.classList.contains('cp')) toast('Now change it to your idea, then Send');
 });
 function pgSteps() { return [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')]; }
+/* ---- fill-in-the-blank: each word bank fills its own blank; tap again to take a word out (Nov 30, 2026) ---- */
+const pgJoin = (a) => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+function pgRanges(nb, nSecs) {
+  if (nSecs <= 1) return [[0, nb]];
+  if (nSecs === nb) return [...Array(nb)].map((_, i) => [i, 1]);
+  return [[0, Math.max(nb - 1, 1)], [Math.max(nb - 1, 0), 1]];
+}
+function pgBuild(tpl, nSecs, sel, mark) {
+  const R = pgRanges((tpl.match(/_{2,}/g) || []).length, nSecs); let b = 0;
+  return tpl.replace(/_{2,}/g, (m) => {
+    const bi = b++, ri = Math.max(0, R.findIndex((r) => bi >= r[0] && bi < r[0] + r[1])), r = R[ri], pick = sel[ri] || [];
+    const v = r[1] === 1 ? pgJoin(pick) : pick[bi - r[0]];
+    return v ? (mark ? '<b>' + esc(v) + '</b>' : v) : (mark ? '<span class="bl">____</span>' : m);
+  });
+}
+function pgMarkChips(li) {
+  if (!li) return; const S = (meta.pgSel && meta.pgSel.s) || {};
+  li.querySelectorAll('.pg-wb').forEach((w) => { const on = S[w.dataset.sec] || []; w.querySelectorAll('[data-c]').forEach((b) => b.classList.toggle('on', on.indexOf(b.dataset.c) >= 0 || (on.length > 1 && b.dataset.c.split(/\s*,\s*/).join('|') === on.join('|')))); });
+}
+function pgPitchShow(li) {
+  const pc = li && li.querySelector('.pg-pitch'); if (!pc) return;
+  const tpl = pgFrs(li)[0] || '', n = li.querySelectorAll('.pg-wb').length, sel = (meta.pgSel && meta.pgSel.tpl === tpl && meta.pgSel.s) || {};
+  pc.innerHTML = '🎤 ' + pgBuild(esc(tpl), n, sel, true);
+}
+function pgChip(c) {
+  const li = c.closest('li.st'), w = c.closest('.pg-wb'); if (!li || !w || pgSteps()[+meta.pgStep || 0] !== li) return false;
+  const nSecs = li.querySelectorAll('.pg-wb').length; let sec = +w.dataset.sec || 0;
+  const frs = pgFrs(li), pitch = !!li.dataset.pitch, partBanks = !pitch && frs.length > 1 && nSecs === frs.length;
+  /* two-part steps (headline font, then body font): each word bank goes with its own part */
+  if (partBanks && sec !== (+meta.pgSub || 0)) { meta.pgSub = sec; meta.pgSel = null; meta.pgLast = ''; ta.value = ''; pgHow(li); pgPrefill(true); }
+  const tpl = pitch ? frs[0] : pgCurTemplate(); if (!tpl || !/_{2,}/.test(tpl)) return false;
+  const secN = partBanks ? 1 : nSecs; if (secN === 1) sec = 0;
+  /* she typed her own words: keep them and fill in the old way */
+  if (!pitch && ta.value.trim() && ta.value.trim() !== (meta.pgLast || '').trim()) return false;
+  if (!meta.pgSel || meta.pgSel.tpl !== tpl) meta.pgSel = { tpl, s: {} };
+  const R = pgRanges((tpl.match(/_{2,}/g) || []).length, secN), r = R[Math.min(sec, R.length - 1)];
+  const h = (w.querySelector('.pg-wbh') || {}).textContent || '';
+  const single = /hex|size|font|button|call|promise/i.test(h) || /px|font|button|promise|#_/i.test(tpl);
+  const cap = single ? 1 : r[1] === 1 ? 3 : r[1];
+  const cur = meta.pgSel.s[sec] = meta.pgSel.s[sec] || [], v = c.dataset.c, parts = v.split(/\s*,\s*/).filter(Boolean);
+  if (parts.length > 1 && r[1] > 1) cur.splice(0, cur.length, ...parts.slice(0, r[1]));
+  else { const i = cur.indexOf(v); if (i >= 0) cur.splice(i, 1); else { cur.push(v); while (cur.length > cap) cur.shift(); } }
+  if (pitch) { pgPitchShow(li); pgMarkChips(li); save(); return true; }
+  const out = pgBuild(tpl, secN, meta.pgSel.s, false);
+  ta.value = out; meta.pgLast = out; updateCount(); pgMarkChips(li);
+  const b = out.search(/_{2,}/);
+  try { ta.focus({ preventScroll: true }); if (b >= 0) ta.setSelectionRange(b, b + out.slice(b).match(/_+/)[0].length); else ta.setSelectionRange(out.length, out.length); } catch (x) {}
+  if (b < 0 && !single && cur.length === 1 && cap > 1) toast('Tap more words to add them, or press Send');
+  save(); return true;
+}
+/* finished all steps: tell the teacher (it shows in her pipeline gallery), then the quiz */
+function pgTellTeacher(btn) {
+  const msg = pgEl.querySelector('.pg-dmsg');
+  if (!cls()) { if (msg) msg.innerHTML = 'First tap <b>Save to Class</b> at the top so Mrs. Brown can see your site.'; return; }
+  btn.disabled = true; if (msg) msg.textContent = 'Sending…';
+  cloudSave(false).then(() => rpc('send_class_help', { p_site_code: cls().site, p_message: '✅ I finished all the Prompt Guide steps! My site is ready for you to review.' }))
+    .then(() => { meta.pgDone = true; save(); labHot = true; labBadge(); btn.textContent = '✅ Mrs. Brown knows you are done!'; if (msg) msg.innerHTML = 'Sent! Your Lab number is glowing. Next: tap <b>Take the quick quiz</b>.'; })
+    .catch((e) => { btn.disabled = false; if (msg) msg.textContent = 'Did not send (' + e.message + '). Check the wifi and tap again.'; });
+}
+function pgOpenQuiz() {
+  const msg = pgEl.querySelector('.pg-dmsg');
+  if (!cls()) { if (msg) msg.innerHTML = 'The quiz works when your site is saved to your class. Tap <b>Save to Class</b> at the top.'; return; }
+  if (cqDone()) { if (msg) msg.textContent = '🎉 You already did the quiz. Great job!'; return; }
+  rpc('get_class_quiz', { p_site_code: cls().site }).then((open) => {
+    if (open === true) showQuiz();
+    else if (msg) msg.innerHTML = '⏳ Mrs. Brown will open the quiz soon. It pops up here by itself. Keep making your site better!';
+  }).catch(() => { if (msg) msg.textContent = 'Could not check the quiz. Check the wifi and tap again.'; });
+}
+
 function pgAdvance(dir) {
   {
     if (dir > 0) {
@@ -2124,7 +2293,7 @@ function pgAdvance(dir) {
       feed.appendChild(pgEl); meta.pgAt = meta.log.length;
     }
     const n = pgSteps().length || 10;
-    meta.pgSub = 0; if (ta.value.trim() === (meta.pgLast || '').trim() || /_{2,}/.test(ta.value)) { ta.value = ''; meta.pgLast = ''; }
+    meta.pgSub = 0; meta.pgSel = null; ta.value = ''; meta.pgLast = ''; updateCount();
     meta.pgStep = Math.max(0, Math.min(n, (+meta.pgStep || 0) + dir));
     if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow();
     if (dir > 0 && meta.pgStep >= n && !meta.pgFinished) {
@@ -2298,7 +2467,7 @@ function replyHTML(res, diff, o) {
   }
   if (!diff.length) return `<p><b>Your site already has that.</b> Nothing changed. Try a different detail.</p>`;
   if (o.sample == null && !o.ex && diff.length) {
-    return `<p><b>⭐ ${esc(lead())}</b></p><details class="fx"><summary>See what changed</summary>${changesHTML(diff)}${powerHTML(pw)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
+    return `<p><b>⭐ ${esc(lead())}</b></p><details class="fx" open><summary>See what changed</summary>${changesHTML(diff)}${powerHTML(pw)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
   }
   h += `<p><b>${esc(lead())}</b>${o.sample != null ? ' Compared with the starter shop (Atelier Soleil):' : ''}</p>`;
   if (o.sample != null) h += `<div class="fx"><b>${esc(P.samples[o.sample].star)}.</b> ${esc(P.samples[o.sample].note)}</div>`;
@@ -2393,11 +2562,12 @@ function finishPrompt(text, o, prev, base, d, res, aiReply, th) {
       noteOwn(res, o);
       const flash = [];
       diff.forEach((x) => { if (x.node && flash.indexOf(x.node) < 0) flash.push(x.node); });
-      refresh({ flash });
+      meta.lastDiff = diff.slice(0, 14).map((x) => ({ cat: x.cat, label: x.label, from: x.from, to: x.to }));
+      refresh({ flash, flashAll: diff.some((x) => x.cat !== 'layout' || /pattern|Illustration|Alignment/.test(x.label)) });
     }
     addMsg('sd', aiReply != null ? aiReplyHTML(aiReply, diff) : replyHTML(res, diff, o), { top: true });
     advanceGuided(res, o);
-    if (diff.length && o.sample == null && !o.ex && !o.wheel && !o.fresh && pgEl.parentNode === feed && (+meta.pgStep || 0) < (pgSteps().length || 10)) setTimeout(() => { if (!busy) pgAfterSend(); }, 1000);
+    if (diff.length && o.sample == null && !o.ex && !o.wheel && !o.fresh && pgEl.parentNode === feed && (+meta.pgStep || 0) < (pgSteps().length || 10)) { pgWait = true; setTimeout(() => { pgWait = false; if (!busy) pgAfterSend(); }, 1000); } else pgWait = false;
     checkGoals(); renderStrip(); updateBookCount();
     busy = false; $('send').disabled = false; save();
     if (o.sample != null && window.innerWidth < 900) toast('Scroll down to see your site change');
@@ -2432,7 +2602,7 @@ function askAI(text) {
 }
 function aiReplyHTML(reply, diff) {
   if (!diff.length) return `<p><b>${esc(reply)}</b></p>`;
-  return `<p><b>${esc(reply)}</b></p><details class="fx"><summary>See what changed</summary>${changesHTML(diff)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
+  return `<p><b>${esc(reply)}</b></p><details class="fx" open><summary>See what changed</summary>${changesHTML(diff)}</details><div class="addrow"><button type="button" class="chip dk" data-act="undo">↩ Undo</button></div>`;
 }
 
 /* ---------- clock ---------- */
@@ -2530,7 +2700,7 @@ $('form').addEventListener('submit', (e) => {
   let v = ta.value;
   if (/_{2,}/.test(v)) { toast('Fill in the ____ blank first, then Send.'); ta.focus(); const i = v.search(/_{2,}/); try { ta.setSelectionRange(i, v.indexOf(' ', i) > -1 ? v.indexOf(' ', i) : v.length); } catch (x) {} return; }
   const w = pgWrap(v.trim()); if (w && w !== v.trim()) { v = w; toast('I put your answer into the full sentence.'); }
-  if (runPrompt(v, {})) { ta.value = ''; updateCount(); }
+  if (runPrompt(v, {})) { pgWait = true; ta.value = ''; updateCount(); }
 });
 document.querySelectorAll('#grades button').forEach((b) => b.addEventListener('click', () => setGrade(b.dataset.grade)));
 $('tStart').addEventListener('click', () => { meta.running = !meta.running; drawClock(); save(); });
@@ -2647,7 +2817,7 @@ siteEl.addEventListener('pointermove', (e) => {
   let dx = ddx, dy = ddy;
   const R0 = drag.r0, W = drag.W, H = drag.H;
   let R = { l: R0.l + dx, t: R0.t + dy, r: R0.r + dx, b: R0.b + dy };
-  if (R.l < 0) dx -= R.l; if (R.r > W) dx -= R.r - W; const room = /^s\d$/.test(drag.id) ? 0 : 240; if (R.t < 0) dy -= R.t; if (R.b > H + room) dy -= R.b - (H + room);
+  if (R.l < 0) dx -= R.l; if (R.r > W) dx -= R.r - W; const room = /^[se]\d$/.test(drag.id) ? 0 : 240; if (R.t < 0) dy -= R.t; if (R.b > H + room) dy -= R.b - (H + room);
   R = { l: R0.l + dx, t: R0.t + dy, r: R0.r + dx, b: R0.b + dy };
   let info = null;
   if (!e.altKey) {
@@ -2687,6 +2857,7 @@ siteEl.addEventListener('click', (e) => {
     return;
   }
   if (e.target.closest && e.target.closest('[data-addstk]')) { e.preventDefault(); openStickers(); return; }
+  if (e.target.closest && e.target.closest('[data-addel]')) { e.preventDefault(); openElems(); return; }
   const patb = e.target.closest && e.target.closest('[data-pat]');
   if (patb) { e.preventDefault(); openPatPicker(); return; }
   const ico = e.target.closest && e.target.closest('[data-ico]');
@@ -2901,6 +3072,27 @@ function openStickers() {
 ${have.length < 6 ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px">' + best.filter((k) => ICONS[k]).map((k) => `<button type="button" class="pcard" data-act="addStk" data-k="${k}" aria-label="Add ${k} sticker" style="display:grid;place-items:center;padding:10px;cursor:pointer">${ico(k)}</button>`).join('') + '</div>' : ''}
 ${have.length ? '<h3>Your stickers</h3><div style="display:flex;flex-wrap:wrap;gap:10px">' + have.map((k, i) => `<button type="button" class="pcard" data-act="rmStk" data-i="${i}" aria-label="Remove sticker ${i + 1}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;cursor:pointer">${ico(k)}<small>✕ Remove</small></button>`).join('') + '</div>' : ''}`);
 }
+function openElems() {
+  const have = state.els || [];
+  const tile = (k) => `<span style="display:grid;place-items:center;height:56px;--accent:${state.accent};--soft:${mix(state.accent, '#FFFFFF', 0.7)};--ink:${state.ink}">${elemSVG(k).replace(/width="\d+" height="\d+"/, 'style="max-width:86px;max-height:52px;width:auto;height:auto"')}</span>`;
+  openModal('Elements', `<p>${have.length >= 8 ? '8 of 8 elements: that is the max. Remove one to add another.' : 'Tap a line, divider or shape to add it. Then drag it anywhere on your page. It uses your colors. You can have up to 8.'}</p>
+${have.length < 8 ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px">' + Object.keys(ELEMS).map((k) => `<button type="button" class="pcard" data-act="addEl" data-k="${k}" aria-label="Add ${esc(ELEMS[k].n)}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px;cursor:pointer">${tile(k)}<small>${esc(ELEMS[k].n)}</small></button>`).join('') + '</div>' : ''}
+${have.length ? '<h3>Your elements</h3><div style="display:flex;flex-wrap:wrap;gap:10px">' + have.map((k, i) => `<button type="button" class="pcard" data-act="rmEl" data-i="${i}" aria-label="Remove element ${i + 1}" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;cursor:pointer">${tile(k)}<small>✕ Remove</small></button>`).join('') + '</div>' : ''}`, { wide: true });
+}
+ACT.addEl = (el) => {
+  const k = el.dataset.k; if (!ELEMS[k] || (state.els || []).length >= 8) return;
+  closeModal(); const n = (state.els || []).length + 1;
+  commit('add element', (st) => { st.els = (st.els || []).concat(k); delete st.pos['e' + n]; }, { flash: ['e' + n] });
+  toast(ELEMS[k].n + ' added (' + n + ' of 8). Drag it anywhere on your page.');
+};
+ACT.rmEl = (el) => {
+  const i = +el.dataset.i; if (!(i >= 0 && i < (state.els || []).length)) return;
+  commit('remove element', (st) => {
+    st.els.splice(i, 1);
+    for (let j = i + 1; j <= 8; j++) { if (st.pos['e' + (j + 1)]) st.pos['e' + j] = st.pos['e' + (j + 1)]; else delete st.pos['e' + j]; }
+  }, { flash: [] });
+  openElems(); toast('Element removed');
+};
 ACT.addStk = (el) => {
   const k = el.dataset.k; if (!ICONS[k] || (state.stickers || []).length >= 6) return;
   closeModal(); const n = (state.stickers || []).length + 1;
@@ -2917,7 +3109,7 @@ ACT.rmStk = (el) => {
 };
 ACT.pickPat = (el) => {
   const k = el.dataset.pat; if (k !== 'none' && !PATTERNS[k]) return;
-  closeModal(); commit('change pattern', (st) => { st.pat = k; st.touched.pat = true; }, { flash: [] });
+  closeModal(); commit('change pattern', (st) => { st.pat = k; st.touched.pat = true; }, { flash: [], flashAll: true });
   toast(k === 'none' ? 'Pattern off' : PATTERNS[k].n + ' pattern');
 };
 function openIconPicker(n) {
