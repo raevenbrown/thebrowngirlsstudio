@@ -85,7 +85,7 @@ a.hbtn{text-decoration:none}
 
 /* ---------- chat feed (fixed height, scrolls inside) ---------- */
 /* Prompt Guide + Word Bank live inside the chat (Nov 30, 2026) */
-.pguide{flex:0 1 auto;max-height:48%;overflow-y:auto;overscroll-behavior:contain;margin:8px 12px 0;padding:10px 12px;border-radius:14px;background:#FFF8F3;border:1px solid #F0D9CF;font-size:13.5px;line-height:1.4}
+.pguide{flex:none;padding:10px 12px;border-radius:14px;background:#FFF8F3;border:1px solid #F0D9CF;font-size:13.5px;line-height:1.4}
 .pguide[hidden]{display:none}
 .pguide .pg-top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .pguide .pg-top b{font-size:14px;margin-right:auto}
@@ -95,7 +95,7 @@ a.hbtn{text-decoration:none}
 .pguide ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .pguide .st{display:flex;gap:9px;align-items:flex-start;padding:8px;border-radius:10px;background:#fff;border:1px solid #F0E2DA}
 .pguide .n{flex:none;width:24px;height:24px;border-radius:50%;background:#E8368F;color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
-.pguide .lab{font-weight:800}.pguide .fr{font-weight:600;margin-top:2px}.pguide .ex,.pguide .how,.pguide .tip,.pguide .bh{font-size:12.5px;opacity:.8;margin-top:2px}
+.pguide .lab{font-weight:800}.pguide .fr{font-weight:600;margin-top:2px}.pguide .ex,.pguide .how,.pguide .tip,.pguide .pg-pane>p{display:none}.pguide .bh{font-size:12.5px;margin-top:2px}
 .pguide .bh{font-weight:700;opacity:1;margin-top:8px}
 .pguide h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:10px 0 4px}
 .pguide .chips,.pguide .cps{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
@@ -350,7 +350,6 @@ textarea.inp{width:100%;min-height:86px;resize:vertical}
   <section class="chatpane" aria-label="Studio Director and Vibe Chat">
     <div class="phead"><div class="ph-l"><i></i><span>Studio Director &bull; Vibe Chat</span></div><button type="button" class="linkb" id="bAbout">How this works</button><button type="button" class="helpb" id="bHelp" title="Send a message to your teacher">&#128587; Help</button><span id="modeBadge" class="mode">Guided Lesson &bull; 5th Grade</span></div>
     <div class="gstrip" id="gstrip"></div>
-    <div class="pguide" id="pguide" aria-label="Your Prompt Guide and Word Bank"><p class="pg-load">Loading your Prompt Guide…</p></div>
     <div class="feed" id="feed" role="log" aria-live="polite" aria-label="Conversation with the Studio Director" tabindex="0"></div>
     <form class="composer" id="form" autocomplete="off">
       <div id="privErr" class="perr" role="alert" hidden></div>
@@ -620,14 +619,14 @@ const QUIZ_COLORS = [
 ];
 /* ---------- welcome quiz shops: the same shops as the Prompt Guide Word Bank (Nov 30, 2026) ---------- */
 const QUIZ_SHOPS = [
-  { k: 'Candy shop', scene: 'bakery', head: 'Sweet treats for every mood.', name: 'Sugar Rush Sweets', items: ['donuts', 'lollipops', 'gummy bears', 'cotton candy', 'chocolate bars', 'candy bags', 'sour candy', 'rock candy'] },
-  { k: 'Bakery', scene: 'bakery', head: 'Sweet things, baked fresh.', name: 'Golden Crust Bakery', items: ['cupcakes', 'cookies', 'cake slices', 'croissants', 'brownies', 'birthday cakes', 'cinnamon rolls', 'pies'] },
-  { k: 'Coffee shop', scene: 'bakery', head: 'Your cozy spot for a warm cup.', name: 'Bean & Bloom Cafe', items: ['lattes', 'hot cocoa', 'croissants', 'smoothies', 'iced tea', 'muffins', 'frappes', 'bagels'] },
-  { k: 'Clothing shop', scene: 'fashion', head: 'Wear the story you want to tell.', name: 'Glow Threads', items: ['T-shirts', 'hoodies', 'hair bows', 'sneakers', 'bracelets', 'hats', 'jerseys', 'tote bags'] },
-  { k: 'Tech shop', scene: 'tech', head: 'Build the future, one tap at a time.', name: 'Bright Byte Tech', items: ['laptops', 'tablets', 'phone cases', 'headphones', 'game controllers', 'coding lessons', 'chargers', 'smart watches'] },
-  { k: 'After-school club', scene: 'books', head: 'Learn, play and grow after school.', name: 'Bright Minds Club', items: ['homework help', 'art club', 'coding club', 'dance club', 'chess club', 'study snacks', 'science club', 'reading club'] },
-  { k: 'Craft shop', scene: 'art', head: 'Make something only you could make.', name: 'Sparkle Craft Co', items: ['slime', 'bracelets', 'stickers', 'keychains', 'bead kits', 'posters', 'phone charms', 'paint kits'] },
-  { k: 'Pet shop', scene: 'pets', head: 'Happy pets, happy hearts.', name: 'Paws & Play', items: ['dog treats', 'collars', 'pet toys', 'pet beds', 'cat toys', 'grooming', 'pet sweaters', 'dog walks'] }
+  { k: 'Candy shop', na: ["Sugar", "Sweet", "Candy", "Sprinkle", "Rainbow", "Gummy", "Lolli", "Fizz", "Twist", "Pop"], nb: ["Rush", "Spot", "Cloud", "Corner", "Shop", "Jar", "Land", "Box", "Bar", "Co"], aud5: ["kids", "families", "birthday parties", "friends", "teens"], aud: ["kids who love sour candy", "families planning birthday parties", "teens who want movie-night snacks", "classmates who love sweet treats", "parents shopping for party favors"], scene: 'bakery', head: 'Sweet treats for every mood.', name: 'Sugar Rush Sweets', items: ['donuts', 'lollipops', 'gummy bears', 'cotton candy', 'chocolate bars', 'candy bags', 'sour candy', 'rock candy'] },
+  { k: 'Bakery', na: ["Golden", "Cocoa", "Honey", "Crumb", "Sugar", "Butter", "Rise", "Cinnamon", "Maple", "Velvet"], nb: ["Crust", "Bakes", "Oven", "Bakery", "Kitchen", "Treats", "Bites", "Loaf", "Rolls", "Co"], aud5: ["kids", "families", "birthday parties", "teachers", "neighbors"], aud: ["kids who love cupcakes", "families celebrating birthdays", "teachers who want class treats", "neighbors who love fresh bread", "teens who love cookies after school"], scene: 'bakery', head: 'Sweet things, baked fresh.', name: 'Golden Crust Bakery', items: ['cupcakes', 'cookies', 'cake slices', 'croissants', 'brownies', 'birthday cakes', 'cinnamon rolls', 'pies'] },
+  { k: 'Coffee shop', na: ["Bean", "Brew", "Mocha", "Latte", "Cocoa", "Morning", "Cozy", "Velvet", "Foam", "Steam"], nb: ["& Bloom", "Cafe", "House", "Corner", "Spot", "Cup", "Lounge", "Bar", "Club", "Co"], aud5: ["students", "parents", "teens", "families", "teachers"], aud: ["students who need a study spot", "parents on the way to work", "teens who love iced drinks", "families on Saturday mornings", "teachers who need a morning boost"], scene: 'bakery', head: 'Your cozy spot for a warm cup.', name: 'Bean & Bloom Cafe', items: ['lattes', 'hot cocoa', 'croissants', 'smoothies', 'iced tea', 'muffins', 'frappes', 'bagels'] },
+  { k: 'Clothing shop', na: ["Glow", "Drip", "Vibe", "Bold", "Crown", "Luxe", "Street", "Bloom", "Fresh", "Icon"], nb: ["Threads", "Wear", "Closet", "Fits", "Studio", "Style", "Collective", "Drop", "Label", "Co"], aud5: ["teens", "kids", "athletes", "families", "sports fans"], aud: ["teens who love streetwear", "athletes who need game-day gear", "girls who love cute hair bows", "families matching for photos", "fans who love their team"], scene: 'fashion', head: 'Wear the story you want to tell.', name: 'Glow Threads', items: ['T-shirts', 'hoodies', 'hair bows', 'sneakers', 'bracelets', 'hats', 'jerseys', 'tote bags'] },
+  { k: 'Tech shop', na: ["Bright", "Pixel", "Byte", "Nova", "Spark", "Circuit", "Cyber", "Quantum", "Volt", "Code"], nb: ["Tech", "Labs", "Hub", "Gear", "Works", "Zone", "Shop", "Bytes", "Systems", "Co"], aud5: ["gamers", "students", "teens", "parents", "kids"], aud: ["gamers who love esports", "students who need laptops for school", "teens who want cool phone cases", "parents buying a first tablet", "kids learning to code"], scene: 'tech', head: 'Build the future, one tap at a time.', name: 'Bright Byte Tech', items: ['laptops', 'tablets', 'phone cases', 'headphones', 'game controllers', 'coding lessons', 'chargers', 'smart watches'] },
+  { k: 'After-school club', na: ["Bright", "Rising", "Future", "Star", "Spark", "Smart", "Bold", "Dream", "Next", "Brave"], nb: ["Minds Club", "Scholars", "Learners", "Club", "Academy", "Crew", "Squad", "Lab", "Hub", "Circle"], aud5: ["kids", "parents", "students", "friends", "teens"], aud: ["kids who need homework help", "parents who work late", "students who love art and coding", "middle schoolers who want new friends", "teens getting ready for high school"], scene: 'books', head: 'Learn, play and grow after school.', name: 'Bright Minds Club', items: ['homework help', 'art club', 'coding club', 'dance club', 'chess club', 'study snacks', 'science club', 'reading club'] },
+  { k: 'Craft shop', na: ["Sparkle", "Glitter", "Bead", "Slime", "Charm", "Color", "Doodle", "Twinkle", "Maker", "Pastel"], nb: ["Craft Co", "Studio", "Shop", "Works", "Corner", "Box", "Lab", "Nook", "Club", "Co"], aud5: ["kids", "teens", "friends", "parents", "artists"], aud: ["kids who love slime", "teens who make bracelets", "friends who trade stickers", "parents planning craft parties", "artists who love handmade gifts"], scene: 'art', head: 'Make something only you could make.', name: 'Sparkle Craft Co', items: ['slime', 'bracelets', 'stickers', 'keychains', 'bead kits', 'posters', 'phone charms', 'paint kits'] },
+  { k: 'Pet shop', na: ["Paws", "Wag", "Furry", "Happy", "Tail", "Whisker", "Bark", "Puppy", "Kitty", "Cuddle"], nb: ["& Play", "Spot", "Shop", "Club", "Co", "Corner", "Pals", "Place", "Pantry", "Palace"], aud5: ["dog owners", "cat lovers", "families", "kids", "pet owners"], aud: ["dog owners who love walks", "cat lovers", "families with a new puppy", "pet owners who are busy at work", "kids who love animals"], scene: 'pets', head: 'Happy pets, happy hearts.', name: 'Paws & Play', items: ['dog treats', 'collars', 'pet toys', 'pet beds', 'cat toys', 'grooming', 'pet sweaters', 'dog walks'] }
 ];
 const QUIZ_AUDIENCE = ['kids', 'teens', 'families', 'gamers', 'pet owners', 'middle schoolers', 'high schoolers', 'busy parents', 'teachers', 'athletes'];
 const MRS_BROWN_QS = ['How do I make my website look better?', 'How do I write a better prompt?', 'How do I choose the right colors?', 'How can I make my business idea different?', 'How do I add another feature?', 'What should I do if my project does not look the way I expected?', 'How do I turn my idea into a real business?'];
@@ -1737,8 +1736,9 @@ function addMsg(kind, html, o) {
 }
 function restoreFeed() {
   feed.innerHTML = '';
-  meta.log = (meta.log || []).filter((m) => !(m && typeof m.h === 'string' && /Try these 3 sample prompts|Welcome to the Studio\. I am your Studio Director/.test(m.h)));
+  meta.log = (meta.log || []).filter((m) => !(m && typeof m.h === 'string' && /Try these 3 sample prompts|Welcome to the Studio\. I am your Studio Director|Hi! Type what you want and I|Your Prompt Guide is right above/.test(m.h)));
   if (!meta.log.length) { renderWelcome(); return; }
+  pgMount();
   (meta.log || []).forEach((m) => { if (m && (m.k === 'me' || m.k === 'sd') && typeof m.h === 'string') { const el = document.createElement('div'); el.className = 'msg ' + m.k; el.innerHTML = m.h; feed.appendChild(el); } });
   scrollFeed();
 }
@@ -1751,9 +1751,11 @@ function welcomeHTML() {
 }
 /* Prompt Guide inside the chat: loads the same Prompt Guide page (steps + word bank + colors) for the student's grade. */
 let pgDoc = null, pgKey = '', pgTab = 'steps', pgLoading = false;
+const pgEl = (() => { const d = document.createElement('div'); d.className = 'pguide'; d.id = 'pguide'; d.setAttribute('aria-label', 'Your Prompt Guide and Word Bank'); d.innerHTML = '<p class="pg-load">Loading your Prompt Guide…</p>'; return d; })();
+function pgMount() { if (feed.firstChild !== pgEl) feed.prepend(pgEl); }
 function guideKey() { return (gr() && gr().key) || '5'; }
 function renderGuide(force) {
-  const box = $('pguide'); if (!box) return;
+  pgMount(); const box = pgEl;
   const key = guideKey();
   if (!pgDoc) {
     if (pgLoading) return; pgLoading = true;
@@ -1774,7 +1776,8 @@ function renderGuide(force) {
     return `<div class="pg-pane${pn.dataset.t === pgTab ? ' on' : ''}" data-pane="${esc(pn.dataset.t)}">${c.innerHTML}</div>`;
   }).join('');
   const pill = g.querySelector('.pill');
-  box.innerHTML = `<div class="pg-top"><b>📖 Prompt Guide${pill ? ' · ' + esc(pill.textContent.trim()) : ''}</b>${tabs.map(([t, l]) => `<button type="button" class="pg-tab${t === pgTab ? ' on' : ''}" data-pgtab="${esc(t)}">${esc(l)}</button>`).join('')}</div>${panes}`;
+  const P = gr();
+  box.innerHTML = `<div class="pg-top"><b>📖 Prompt Guide${pill ? ' · ' + esc(pill.textContent.trim()) : ''}</b>${tabs.map(([t, l]) => `<button type="button" class="pg-tab${t === pgTab ? ' on' : ''}" data-pgtab="${esc(t)}">${esc(l)}</button>`).join('')}</div><p class="tipl" style="margin:0 0 8px">Tap a pink example or a word. Change it to your idea. Press Send.</p>${panes}<details class="fx" style="margin-top:8px"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
 }
 function pgInsert(text, full) {
   const v = ta.value;
@@ -1786,7 +1789,7 @@ function pgInsert(text, full) {
   updateCount(); ta.focus(); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {}
 }
 document.addEventListener('click', (e) => {
-  const box = $('pguide'); if (!box || !box.contains(e.target)) return;
+  const box = pgEl; if (!box.contains(e.target)) return;
   const t = e.target.closest('[data-pgtab]');
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
   const c = e.target.closest('[data-c]'); if (!c) return;
@@ -1798,7 +1801,7 @@ document.addEventListener('click', (e) => {
 function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
   meta.log = []; feed.innerHTML = '';
-  addMsg('sd', welcomeHTML(), { top: true });
+  pgMount(); renderGuide(true); feed.scrollTop = 0;
 }
 function stepHTML(i) {
   const s = GUIDED_STEPS[i], g = meta.grade, P = gr();
@@ -3049,7 +3052,12 @@ ACT.clsPick = (btn) => { if (!clsPend) return; clsPend.grade = btn.dataset.g; re
 function quizRoleOptions() {
   return QUIZ_SHOPS.map((x) => `<option value="${esc(x.k)}"${joinQuiz.role === x.k ? ' selected' : ''}>${esc(x.k)}: ${esc(x.items.slice(0, 3).join(', '))}</option>`).join('');
 }
-function quizNameIdea(role) { return quizShop(role).name; }
+function quizNameIdea(role, not) {
+  const sh = quizShop(role), pick = (a) => a[Math.floor(Math.random() * a.length)];
+  for (let i = 0; i < 12; i++) { const n = pick(sh.na) + ' ' + pick(sh.nb); if (n !== not && n !== sh.name) return n; }
+  return sh.name;
+}
+function quizIsIdea(role, n) { const sh = quizShop(role), w = String(n || '').split(' '); return n === sh.name || (sh.na.includes(w[0]) && sh.nb.includes(w.slice(1).join(' '))); }
 function quizExamples(role) { return quizShop(role).items.slice(0, quizBand() === 5 ? 6 : 8); }
 function quizReadForm() {
   if (!joinQuiz) return;
@@ -3068,7 +3076,7 @@ function renderBusinessQuiz() {
   const chip = (act, v, on) => `<button type="button" class="chip${on ? ' on' : ''}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${!!on}" style="${on ? 'background:#E8368F;color:#fff;border-color:#E8368F' : ''}">${esc(v)}</button>`;
   const picked = q.offer.split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
   const itemChips = quizExamples(q.role).map((x) => chip('quizItem', x, picked.includes(x.toLowerCase()))).join('');
-  const audChips = (band === 5 ? QUIZ_AUDIENCE.slice(0, 5) : QUIZ_AUDIENCE).map((x) => chip('quizAud', x, q.audience.toLowerCase() === x)).join('');
+  const audChips = (band === 5 ? shop.aud5 : shop.aud).map((x) => chip('quizAud', x, q.audience.toLowerCase() === x.toLowerCase())).join('');
   const swatch = ([name, hex]) => `<label class="pcard" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-quiz-color="${hex}"${q.colors.includes(hex) ? ' checked' : ''}><i style="width:19px;height:19px;border-radius:50%;background:${hex};border:1px solid rgba(0,0,0,.2);flex:none"></i><span>${name}${band > 5 ? `<br><small style="opacity:.7">${hex}</small>` : ''}</span></label>`;
   const extraHex = q.colors.filter((h) => !QUIZ_COLORS.some((c) => c[1] === h)).map((h) => swatch(['My color', h])).join('');
   const palette = QUIZ_COLORS.map(swatch).join('') + extraHex;
@@ -3088,10 +3096,10 @@ function renderBusinessQuiz() {
 <h3>2. What will your shop sell?</h3><div class="addrow">${itemChips}</div>
 <textarea class="inp" id="bizOffer" maxlength="180" aria-label="What your shop will sell" placeholder="Tap above or type, like: ${esc(shop.items.slice(0, 3).join(', '))}" style="margin-top:7px">${esc(q.offer)}</textarea>
 <p class="tipl">${offerTip}</p>
-<h3>3. What is your business name?</h3><div class="row"><input class="inp" id="bizName" maxlength="28" aria-label="Business name" value="${esc(q.brand)}" style="width:min(100%,360px)"></div>
-<p class="tipl">This is just an idea. Make up your own name, and change it any time.${band > 5 ? ' Try a sound you like + what you sell, like <b>Glow Lab</b> or <b>Sugar Rush</b>.' : ''}</p>
+<h3>3. What is your business name?</h3><div class="row"><input class="inp" id="bizName" maxlength="28" aria-label="Business name" value="${esc(q.brand)}" style="width:min(100%,360px)"><button type="button" class="chip" data-act="quizNewName">🎲 New idea</button></div>
+<p class="tipl">Make it your own so no one else has it. Tap 🎲 for a new idea.</p>
 <h3>4. Who is it for?</h3><div class="addrow">${audChips}</div><input class="inp" id="bizAudience" maxlength="60" placeholder="${band === 5 ? 'kids, teens, families…' : 'For ____ who love ____'}" value="${esc(q.audience)}" style="width:100%;margin-top:7px">
-<p class="tipl">${band === 5 ? 'Tap one or type your own.' : 'Start with “' + (band === 9 ? 'middle schoolers who love K-pop' : 'teens who love games') + '”. The more exact, the better your site.'}</p>
+<p class="tipl">${band === 5 ? 'Tap one or type your own.' : 'Tap one or write: ____ who love ____.'}</p>
 <p class="tipl" style="font-weight:700">Your prompt so far: ${esc(sentence)}</p>
 <h3>5. What vibe should your website have?</h3><select class="inp" id="bizStyle" style="width:100%">${styles}</select>${q.style === 'own' ? `<input class="inp" id="bizOwnStyle" maxlength="80" placeholder="Describe the vibe, like: cozy, neon, like the ocean" value="${esc(q.ownStyle)}" style="width:100%;margin-top:7px">` : ''}
 <p class="tipl">Same vibe words as your Word Bank.</p>
@@ -3104,7 +3112,7 @@ function renderBusinessQuiz() {
     quizReadForm();
     q.role = $('bizIndustry').value;
     if (!oldOffer || quizExamples(oldRole).some((x) => oldOffer.toLowerCase().includes(x.toLowerCase()))) q.offer = quizExamples(q.role).slice(0, 3).join(', ');
-    if (!oldName || oldName === quizNameIdea(oldRole)) q.brand = quizNameIdea(q.role);
+    if (!oldName || quizIsIdea(oldRole, oldName)) q.brand = quizNameIdea(q.role);
     renderBusinessQuiz(); $('bizIndustry').focus();
   });
   $('bizStyle').addEventListener('change', () => {
@@ -3158,6 +3166,7 @@ ACT.quizItem = (el) => {
   if (i >= 0) list.splice(i, 1); else if (list.length >= 3) { toast('Pick up to 3. Tap one to remove it.'); return; } else list.push(v);
   joinQuiz.offer = list.join(', '); renderBusinessQuiz();
 };
+ACT.quizNewName = () => { if (!joinQuiz) return; quizReadForm(); joinQuiz.brand = quizNameIdea(joinQuiz.role, joinQuiz.brand); renderBusinessQuiz(); };
 ACT.quizAud = (el) => { if (!joinQuiz) return; quizReadForm(); joinQuiz.audience = el.dataset.v || ''; renderBusinessQuiz(); };
 ACT.quizAddHex = () => {
   if (!joinQuiz) return; quizReadForm();
@@ -3187,7 +3196,7 @@ ACT.quizFinish = (btn) => {
     .then((site) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const qs = (q.qs || []).slice(0, 8); joinQuiz = null; openClass();
-      addMsg('sd', '<p><b>Your first draft is ready.</b> Now use your Prompt Guide: type one change at a time and watch your site update.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true });
+      addMsg('sd', '<p><b>Your first draft is ready!</b> Use your Prompt Guide at the top, one step at a time.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true });
       toast('Your first draft is ready');
     })
     .catch((e) => { btn.disabled = false; clsQuizErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
@@ -3308,7 +3317,7 @@ function init() {
   if (!had) state = DEFAULT_STATE();
   wireToolbar();
   setTools(!!meta.tools);
-  $('bGuide').addEventListener('click', () => { const g = $('pguide'), b = $('bGuide'); g.hidden = !g.hidden; b.setAttribute('aria-pressed', String(!g.hidden)); if (!g.hidden) { renderGuide(true); g.scrollTop = 0; } });
+  $('bGuide').addEventListener('click', () => { pgMount(); renderGuide(false); feed.scrollTop = 0; });
   renderGuide(true);
   $('bTools').addEventListener('click', () => { setTools(!meta.tools); save(); toast(meta.tools ? 'Designer tools on: fonts, sizes, code, timer.' : 'Designer tools hidden.'); });
   setView('site');
