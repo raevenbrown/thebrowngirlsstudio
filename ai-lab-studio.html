@@ -102,6 +102,8 @@ a.hbtn{text-decoration:none}
 .pguide [data-c]{border:1px solid #E6CFC4;background:#fff;border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer;text-align:left}
 .pguide [data-c]:hover{border-color:#E8368F}
 .pguide .cp{background:#FCE4EF;border-color:#F3B6CF;font-weight:700}
+.pguide .pg-nav{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:8px}.pguide .pg-prog{margin-right:auto;font-weight:800;font-size:12.5px}
+.pguide .pg-done{padding:10px;border-radius:10px;background:#fff;border:2px solid #E8368F}.pguide .pg-done p{margin:4px 0}
 .feed{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px 18px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
 .feed:focus-visible{outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.feed{scroll-behavior:auto}}
@@ -1730,6 +1732,7 @@ function addMsg(kind, html, o) {
   o = o || {};
   const el = mkMsg(kind, html);
   feed.appendChild(el);
+  if (pgEl.parentNode === feed) feed.appendChild(pgEl);
   if (!o.noLog) { meta.log.push({ k: kind, h: el.innerHTML }); if (meta.log.length > 60) meta.log.splice(0, meta.log.length - 60); save(); }
   scrollFeed(o.top ? el : null);
   return el;
@@ -1738,8 +1741,9 @@ function restoreFeed() {
   feed.innerHTML = '';
   meta.log = (meta.log || []).filter((m) => !(m && typeof m.h === 'string' && /Try these 3 sample prompts|Welcome to the Studio\. I am your Studio Director|Hi! Type what you want and I|Your Prompt Guide is right above/.test(m.h)));
   if (!meta.log.length) { renderWelcome(); return; }
-  pgMount();
+
   (meta.log || []).forEach((m) => { if (m && (m.k === 'me' || m.k === 'sd') && typeof m.h === 'string') { const el = document.createElement('div'); el.className = 'msg ' + m.k; el.innerHTML = m.h; feed.appendChild(el); } });
+  pgMount();
   scrollFeed();
 }
 
@@ -1752,15 +1756,12 @@ function welcomeHTML() {
 /* Prompt Guide inside the chat: loads the same Prompt Guide page (steps + word bank + colors) for the student's grade. */
 let pgDoc = null, pgKey = '', pgTab = 'steps', pgLoading = false;
 const pgEl = (() => { const d = document.createElement('div'); d.className = 'pguide'; d.id = 'pguide'; d.setAttribute('aria-label', 'Your Prompt Guide and Word Bank'); d.innerHTML = '<p class="pg-load">Loading your Prompt Guide…</p>'; return d; })();
-function pgMount() {
-  const intro = feed.querySelector('[data-intro]'), m = intro && intro.closest('.msg');
-  if (m) { if (m.nextSibling !== pgEl) m.after(pgEl); }
-  else if (feed.firstChild !== pgEl) feed.prepend(pgEl);
-}
-const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> Follow the <b>Prompt Guide</b> below, one step at a time. Type your answers in the box at the bottom and press <b>Send</b> to build your site.</p>';
+function pgMount() { if (feed.lastChild !== pgEl) feed.appendChild(pgEl); }
+const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> Follow the <b>Prompt Guide</b> below, one step at a time. Tap the pink example or type your own in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>';
 function guideKey() { return (gr() && gr().key) || '5'; }
 function renderGuide(force) {
   pgMount(); const box = pgEl;
+  if (pgDoc && !force && guideKey() === pgKey && box.childElementCount > 1) { pgStepShow(); return; }
   const key = guideKey();
   if (!pgDoc) {
     if (pgLoading) return; pgLoading = true;
@@ -1782,7 +1783,26 @@ function renderGuide(force) {
   }).join('');
   const pill = g.querySelector('.pill');
   const P = gr();
-  box.innerHTML = `<div class="pg-top"><b>📖 Prompt Guide${pill ? ' · ' + esc(pill.textContent.trim()) : ''}</b>${tabs.map(([t, l]) => `<button type="button" class="pg-tab${t === pgTab ? ' on' : ''}" data-pgtab="${esc(t)}">${esc(l)}</button>`).join('')}</div><p class="tipl" style="margin:0 0 8px">Tap a pink example or a word. Change it to your idea. Press Send.</p>${panes}<details class="fx" style="margin-top:8px"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
+  meta.pgStep = +meta.pgStep || 0;
+  box.innerHTML = `<div class="pg-top"><b>📖 Prompt Guide${pill ? ' · ' + esc(pill.textContent.trim()) : ''}</b>${tabs.map(([t, l]) => `<button type="button" class="pg-tab${t === pgTab ? ' on' : ''}" data-pgtab="${esc(t)}">${esc(l)}</button>`).join('')}</div>${panes}<details class="fx" style="margin-top:8px"><summary>What is AI? What is vibe coding?</summary><p><b>What is AI?</b> ${esc(P.ai)}</p><p><b>What is vibe coding?</b> ${esc(P.vibe)}</p><p><b>Your formula:</b> ${esc(P.formula)}</p></details>`;
+  pgStepShow();
+}
+function pgStepShow() {
+  const pane = pgEl.querySelector('.pg-pane[data-pane="steps"]'); if (!pane) return;
+  const lis = [...pane.querySelectorAll('li.st')], n = lis.length;
+  const i = Math.max(0, Math.min(+meta.pgStep || 0, n));
+  lis.forEach((li, k) => { li.style.display = k === i ? '' : 'none'; });
+  let nav = pane.querySelector('.pg-nav'); if (!nav) { nav = document.createElement('div'); nav.className = 'pg-nav'; pane.appendChild(nav); }
+  let done = pane.querySelector('.pg-done'); if (!done) { done = document.createElement('div'); done.className = 'pg-done'; pane.insertBefore(done, nav); }
+  if (i >= n) {
+    const lab = (typeof labNo !== 'undefined' && labNo) ? ' <b>Lab #' + labNo + '</b>' : ' your Lab number';
+    done.hidden = false;
+    done.innerHTML = '<p style="font-size:16px"><b>🎉 You finished all ' + n + ' steps!</b></p><p>Keep making your site better while you wait. When Mrs. Brown starts the <b>quiz</b>, it pops up right here.</p><p>Your site is in the spin! Watch the wheel to see if' + lab + ' gets picked to present.</p>';
+    nav.innerHTML = '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back to step ' + n + '</button>';
+  } else {
+    done.hidden = true;
+    nav.innerHTML = '<span class="pg-prog">Step ' + (i + 1) + ' of ' + n + '</span>' + (i > 0 ? '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back</button>' : '') + '<button type="button" class="pg-tab on" data-pgnav="1">' + (i + 1 === n ? 'I’m done ✓' : 'Next step &rarr;') + '</button>';
+  }
 }
 function pgInsert(text, full) {
   const v = ta.value;
@@ -1797,6 +1817,8 @@ document.addEventListener('click', (e) => {
   const box = pgEl; if (!box.contains(e.target)) return;
   const t = e.target.closest('[data-pgtab]');
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
+  const nv = e.target.closest('[data-pgnav]');
+  if (nv) { meta.pgStep = Math.max(0, (+meta.pgStep || 0) + (+nv.dataset.pgnav)); if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow(); save(); scrollFeed(); return; }
   const c = e.target.closest('[data-c]'); if (!c) return;
   e.preventDefault();
   const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
@@ -1805,7 +1827,7 @@ document.addEventListener('click', (e) => {
 });
 function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
-  meta.log = []; feed.innerHTML = '';
+  meta.log = []; feed.innerHTML = ''; meta.pgStep = 0;
   addMsg('sd', SD_INTRO, { top: true });
   pgMount(); renderGuide(true); feed.scrollTop = 0;
 }
@@ -3202,8 +3224,8 @@ ACT.quizFinish = (btn) => {
     .then((site) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const qs = (q.qs || []).slice(0, 8); joinQuiz = null; openClass();
-      meta.log = []; feed.innerHTML = '';
-      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type your answers in the box at the bottom and press <b>Send</b>.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true });
+      meta.log = []; feed.innerHTML = ''; meta.pgStep = 0;
+      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true });
       pgMount(); renderGuide(true); feed.scrollTop = 0;
       toast('Your first draft is ready');
     })
