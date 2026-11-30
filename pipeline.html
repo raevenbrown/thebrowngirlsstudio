@@ -573,6 +573,8 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <select id="galGrade" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All grades</option><option>5th Grade</option><option>6–8</option><option>9–12</option></select>
 <select id="galShow" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="all">All groups</option><option value="help">Needs help</option><option value="approved">Approved</option></select>
 <button type="button" onclick="galLoad(true)" title="Reload the student sites (the page stays open)" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#8635; Reload sites</button>
+<button type="button" onclick="lwOpen()" title="Spin a wheel of the Lab numbers in this class right now" class="px-3 py-2 rounded-xl font-bold text-white" style="background:#E8368F">&#127905; Spin the wheel</button>
+<button type="button" onclick="qrByGrade()" title="Every quiz answer, summed up by grade" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#128202; Quiz report by grade</button>
 </div>
 </div>
 <div id="galAuth" class="hidden"></div>
@@ -6525,6 +6527,92 @@ if (!bgcsCloudConfigured() && quCredId() && localStorage.getItem('bgcs_auth') ==
 
 initApp();
 
+</script>
+<script>
+/* ===== Live share wheel (Lab numbers in this class) + quiz report by grade ===== */
+var LW = { items: [], picked: [], rot: 0, busy: false, dirty: false };
+function lwPool() {
+  var sel = (sxEl('galClass') || {}).value || '';
+  var act = (GAL.codes || []).filter(function (c) { return c.active; }).map(function (c) { return c.code; });
+  var rows = (GAL.rows || []).filter(function (r) { return r.lab_no && (sel ? r.class_code === sel : act.indexOf(r.class_code) >= 0); });
+  rows.sort(function (a, b) { return a.lab_no - b.lab_no; });
+  return rows.filter(function (r) { return !(sxEl('lwDrop') && sxEl('lwDrop').checked) || LW.picked.indexOf(r.id) < 0; });
+}
+function lwOpen() {
+  if (!GAL.rows || !GAL.rows.length) { alert('No Lab numbers yet. Sign in and wait for girls to Save to Class.'); return; }
+  LW.picked = []; LW.rot = 0; LW.dirty = false;
+  var sel = (sxEl('galClass') || {}).value || '';
+  var h = '<div id="lwBox" style="position:fixed;inset:0;z-index:9999;background:#2A1408;color:#F6E9DC;font-family:\'Public Sans\',Arial,sans-serif;overflow:auto">' +
+    '<div style="max-width:1400px;margin:0 auto;padding:28px 4vw;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;min-height:100vh">' +
+    '<div style="position:relative;aspect-ratio:1;max-width:760px;width:100%;justify-self:center"><div style="position:absolute;left:50%;top:-6px;transform:translateX(-50%);border-left:28px solid transparent;border-right:28px solid transparent;border-top:58px solid #EFDFD0;z-index:2"></div><svg id="lwSvg" viewBox="0 0 1000 1000" style="width:100%;height:100%"></svg></div>' +
+    '<div><p style="color:#E8368F;font-weight:800;letter-spacing:.1em;margin:0">' + (sel ? 'CLASS ' + escHtml(sel) : 'ALL OPEN CLASSES') + '</p>' +
+    '<h2 style="font:600 52px/1.05 Fraunces,Georgia,serif;margin:6px 0 22px">Spin. Show. <i style="color:#E8368F">Guess!</i></h2>' +
+    '<div style="background:#1A0C05;border-radius:24px;padding:24px 28px;min-height:170px"><p id="lwOut" style="font:700 110px/1 Fraunces,Georgia,serif;margin:0;color:#EFDFD0">Lab ?</p><p id="lwWho" style="margin:10px 0 0;color:#C9B09C;font-size:20px">Ask first: “OK to show yours?”</p></div>' +
+    '<button type="button" id="lwSpin" onclick="lwSpin()" style="margin-top:22px;width:100%;min-height:70px;border:0;border-radius:999px;background:#E8368F;color:#fff;font-weight:800;font-size:26px;cursor:pointer">Spin the wheel</button>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center">' +
+    '<button type="button" id="lwShow" onclick="lwShowSite()" disabled style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #EFDFD0;background:transparent;color:#F6E9DC;font-weight:700;cursor:pointer">Show her site</button>' +
+    '<label style="display:flex;gap:8px;align-items:center;color:#C9B09C"><input id="lwDrop" type="checkbox" checked onchange="lwDraw()" style="width:20px;height:20px;accent-color:#E8368F"> Take out picked Labs</label>' +
+    '<button type="button" onclick="document.getElementById(\'lwBox\').remove()" style="min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #5A3420;background:transparent;color:#F6E9DC;cursor:pointer">Close</button></div>' +
+    '<p id="lwLeft" style="color:#C9B09C;margin-top:14px"></p></div></div></div>';
+  document.body.insertAdjacentHTML('beforeend', h);
+  lwDraw();
+}
+function lwDraw() {
+  var p = lwPool(), k = p.length, cx = 500, cy = 500, r = 480;
+  var C = ['#E8368F', '#EFDFD0', '#3B1E0E'], T = ['#FFF6FB', '#2A1408', '#F6E9DC'];
+  var s = '<circle cx="500" cy="500" r="496" fill="#1A0C05"/><g id="lwRot" style="transform-origin:500px 500px;transition:transform 5s cubic-bezier(.12,.72,.1,1);transform:rotate(' + LW.rot + 'deg)">';
+  if (!k) s += '<circle cx="500" cy="500" r="480" fill="#3B1E0E"/>';
+  p.forEach(function (row, i) {
+    var a0 = i / k * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / k * 2 * Math.PI - Math.PI / 2, c = (k % 3 === 1 && i === k - 1 && k > 1) ? 1 : i % 3;
+    if (k === 1) s += '<circle cx="500" cy="500" r="480" fill="' + C[0] + '"/>';
+    else s += '<path d="M500 500L' + (cx + r * Math.cos(a0)).toFixed(1) + ' ' + (cy + r * Math.sin(a0)).toFixed(1) + 'A480 480 0 ' + (a1 - a0 > Math.PI ? 1 : 0) + ' 1 ' + (cx + r * Math.cos(a1)).toFixed(1) + ' ' + (cy + r * Math.sin(a1)).toFixed(1) + 'Z" fill="' + C[c] + '" stroke="#2A1408" stroke-width="3"/>';
+    var am = (a0 + a1) / 2, tx = cx + r * .78 * Math.cos(am), ty = cy + r * .78 * Math.sin(am), fs = k <= 12 ? 64 : k <= 24 ? 44 : 30;
+    s += '<text x="' + tx.toFixed(1) + '" y="' + ty.toFixed(1) + '" fill="' + T[c] + '" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="' + fs + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + (am * 180 / Math.PI + 90).toFixed(1) + ' ' + tx.toFixed(1) + ' ' + ty.toFixed(1) + ')">' + Number(row.lab_no) + '</text>';
+  });
+  s += '</g><circle cx="500" cy="500" r="70" fill="#2A1408" stroke="#EFDFD0" stroke-width="6"/><text x="500" y="500" fill="#EFDFD0" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="40" text-anchor="middle" dominant-baseline="central">AI</text>';
+  sxEl('lwSvg').innerHTML = s; LW.items = p;
+  sxEl('lwLeft').textContent = k + ' Lab' + (k === 1 ? '' : 's') + ' on the wheel' + (k ? '' : '. Pick a class in the gallery, or wait for girls to Save to Class.');
+  sxEl('lwSpin').disabled = !k || LW.busy;
+}
+function lwSpin() {
+  if (LW.dirty) { LW.dirty = false; lwDraw(); sxEl('lwSvg').getBoundingClientRect(); }
+  var p = LW.items; if (!p.length || LW.busy) return;
+  LW.busy = true; sxEl('lwSpin').disabled = true; sxEl('lwShow').disabled = true;
+  var i = Math.floor(Math.random() * p.length), seg = 360 / p.length;
+  LW.rot = LW.rot - (LW.rot % 360) + 360 * 6 + (360 - (i + .5) * seg + (Math.random() - .5) * seg * .6);
+  sxEl('lwOut').textContent = '…'; sxEl('lwWho').textContent = 'Spinning!';
+  var g = sxEl('lwRot'); requestAnimationFrame(function () { requestAnimationFrame(function () { g.style.transform = 'rotate(' + LW.rot + 'deg)'; }); });
+  setTimeout(function () {
+    var w = p[i]; LW.win = w; LW.picked.push(w.id); LW.busy = false; LW.dirty = true; LW.rot = LW.rot % 360;
+    sxEl('lwOut').textContent = 'Lab ' + Number(w.lab_no); sxEl('lwOut').style.color = '#E8368F';
+    sxEl('lwWho').textContent = (w.group_name || '') + (w.title ? ' · ' + w.title : '') + '. Ask first: “OK to show yours?”';
+    sxEl('lwShow').disabled = false; sxEl('lwSpin').disabled = false;
+  }, 5200);
+}
+function lwShowSite() { if (!LW.win) return; var id = LW.win.id; var b = sxEl('lwBox'); if (b) b.remove(); galOpen(id); }
+async function qrByGrade() {
+  var rows;
+  try { rows = await galFetch('class_quiz?select=class_code,grade,liked,fav,come_back,best_prompt,better,created_at&order=created_at.asc') || []; }
+  catch (e) { alert(e.signin ? 'Sign in first (AI Lab page).' : 'Could not load quiz: ' + e.message); return; }
+  var G = ['5th Grade', '6–8', '9–12'];
+  rows.forEach(function (r) { if (G.indexOf(r.grade) < 0 && r.grade) G.push(r.grade); });
+  function sum(list) {
+    var n = list.length, rated = list.filter(function (r) { return r.liked; });
+    var avg = rated.length ? (rated.reduce(function (a, r) { return a + r.liked; }, 0) / rated.length).toFixed(1) : '-';
+    var c = function (k, v) { return list.filter(function (r) { return r[k] === v; }).length; };
+    var pct = function (x) { return n ? Math.round(x / n * 100) + '%' : '-'; };
+    return { n: n, avg: avg, yes: c('come_back', 'Yes'), maybe: c('come_back', 'Maybe'), no: c('come_back', 'No'), b: c('better', 'B'), a: c('better', 'A'), pYes: pct(c('come_back', 'Yes')), pB: pct(c('better', 'B')) };
+  }
+  var all = sum(rows);
+  var card = function (title, x) { return '<div class="bg-dark-700/60 border border-dark-600 rounded-xl p-4"><p class="font-bold text-slate-100">' + escHtml(title) + '</p><p class="mt-1"><b>' + x.n + '</b> answered &middot; liked it <b>' + x.avg + '</b>/5</p><p>Come back: <b>' + x.yes + '</b> yes (' + x.pYes + '), ' + x.maybe + ' maybe, ' + x.no + ' no</p><p>Picked the better prompt (B): <b>' + x.b + '</b> (' + x.pB + ')</p></div>'; };
+  var h = '<div style="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.remove()">' +
+    '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-5 text-slate-100 text-sm" style="max-width:900px;width:100%;max-height:88vh;overflow:auto">' +
+    '<div class="flex items-center justify-between mb-3"><b class="text-lg">Quiz report by grade</b><button type="button" class="px-3 py-1 rounded-lg bg-dark-600" onclick="this.closest(\'[style*=fixed]\').remove()">Close</button></div>' +
+    '<div class="grid gap-3" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">' + card('Everyone', all) + G.map(function (g) { return card(g, sum(rows.filter(function (r) { return r.grade === g; }))); }).join('') + '</div>' +
+    G.map(function (g) { var L = rows.filter(function (r) { return r.grade === g; }); if (!L.length) return ''; return '<h3 class="font-bold text-base mt-5 mb-1" style="color:#E8368F">' + escHtml(g) + ': best prompts and favorites</h3>' + L.map(function (r) { return '<div class="border-t border-dark-600 py-2"><span class="text-slate-400">' + escHtml(r.class_code || '') + ' &middot; ' + (r.liked || '-') + '/5 &middot; ' + escHtml(r.come_back || '') + '</span><br><b>Best prompt:</b> ' + escHtml(r.best_prompt || '') + '<br><b>Favorite:</b> ' + escHtml(r.fav || '') + '</div>'; }).join(''); }).join('') +
+    (rows.length ? '' : '<p class="text-slate-400 italic mt-4">No quiz answers yet.</p>') + '</div></div>';
+  document.body.insertAdjacentHTML('beforeend', h);
+}
 </script>
 <script src="pipeline-home.js?b=2026.11.28-2"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
