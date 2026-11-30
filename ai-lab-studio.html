@@ -1829,11 +1829,24 @@ const PG_STEPS = {
   ]
 };
 function guideKey() { const k = (gr() && gr().key) || '5'; return PG_STEPS[k] ? k : (/9/.test(k) ? '912' : /6/.test(k) ? '68' : '5'); }
+/* Match the word bank to the shop she picked in the quiz (Candy shop -> candy products, candy customers). */
+function pgForShop(steps, key) {
+  const sh = QUIZ_SHOPS.find((x) => x.k === (state.industry || '')); if (!sh) return steps;
+  const items = sh.items, who = key === '5' ? sh.aud5 : sh.aud, kind = sh.k.replace(/\s*shop$/i, '').toLowerCase();
+  const list3 = (a) => a[0] + ', ' + a[1] + ' and ' + a[2];
+  return steps.map((st, i) => {
+    const t = st.fr[0] || '';
+    if (/^I sell/.test(t)) return Object.assign({}, st, { ex: 'I sell ' + list3(items) + ' for ' + who[0] + '.', bank: [{ h: 'Your ' + sh.k.toLowerCase() + ' products', items: items }, { h: 'Who it is for', items: who }] });
+    if (/^Add /.test(t)) return Object.assign({}, st, { ex: 'Add ' + list3(items.slice(3)) + '.', bank: [{ h: 'More ' + sh.k.toLowerCase() + ' ideas', items: items.slice(3) }] });
+    if (/^Design a/.test(t)) return Object.assign({}, st, { ex: 'Design a bold ' + kind + ' brand called ' + ((state.t && state.t.brand) || sh.name) + ' for ' + who[0] + '.', bank: [{ h: 'What it is', items: ['playful', 'bold', 'cozy', 'modern', 'fancy', 'bright'].map((v) => v + ' ' + kind) }, { h: 'Who it is for', items: who }] });
+    return st;
+  });
+}
 function renderGuide(force) {
-  pgMount(); const box = pgEl, key = guideKey();
-  if (!force && key === pgKey && box.childElementCount > 1) { pgStepShow(); return; }
-  pgKey = key; pgTab = 'steps';
-  const steps = PG_STEPS[key];
+  pgMount(); const box = pgEl, key = guideKey(), fullKey = key + '|' + (state.industry || '');
+  if (!force && fullKey === pgKey && box.childElementCount > 1) { pgStepShow(); return; }
+  pgKey = fullKey; pgTab = 'steps';
+  const steps = pgForShop(PG_STEPS[key], key);
   const chip = (label, val) => '<button type="button" data-c="' + esc(val == null ? label : val) + '">' + esc(label) + '</button>';
   const lis = steps.map((st, i) => {
     const fr = st.fr.map((f) => esc(f).replace('{brand}', '<span class="pg-brand">your name</span>')).join('<br>');
