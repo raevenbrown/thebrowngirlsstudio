@@ -1803,6 +1803,19 @@
     "done": false,
     "active": true
    }
+  },
+  {
+   "key": "bowden-draft-20261130",
+   "id": 201,
+   "activity": {
+    "type": "Note",
+    "date": "2026-11-30",
+    "person": "Dr. Bowden",
+    "title": "Follow-up draft updated, copies Dr. Williams",
+    "message": "Draft in Gmail was revised Nov 30 and now copies Dr. Williams. It includes the student link to test and the answer on AI tools, and asks for times and rooms, a check-in contact, payment timing, OK for the survey, take-home card approval, the photo policy, and OK to save first name and last initial. Not sent yet.",
+    "nextSteps": "Send before Wednesday Dec 2. Call if no reply.",
+    "followUpDone": false
+   }
   }
  ]
 }

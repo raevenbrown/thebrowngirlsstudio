@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-28",
+ "generated": "2026-11-30",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
-   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions). Payment email sent Nov 23. A follow-up to Dr. Bowden is drafted but not sent; still open: rooms and times, payment timing, student link and AI tools answer.",
+   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions). Payment email sent Nov 23. A follow-up to Dr. Bowden and Dr. Williams is drafted but not sent; still open: rooms and times, check-in contact, payment timing, survey, take-home card and photo approvals.",
    "lastReply": {
     "d": "2026-11-16",
     "who": "Dr. Molly Bowden",
@@ -400,14 +400,14 @@
        "mid": "1a2087ded297b186"
       },
       {
-       "d": "2026-11-28",
+       "d": "2026-11-30",
        "dir": "note",
        "who": "Draft waiting",
        "sub": "Re: InspiHER Session",
-       "sum": "Draft waiting. Not sent. Updated Sat Nov 28. Follow-up to Dr. Bowden for the InspiHER sessions this Wednesday and Thursday: the student link to test (still a placeholder), the AI tools answer, then asks for rooms and times, a check-in contact, photo policy and parent take-home card approval, payment timing, whether classrooms use Apple Classroom, and OK for saving group sites to the class gallery.",
+       "sum": "Draft waiting. Not sent. Updated Mon Nov 30, now copying Dr. Williams. Follow-up to Dr. Bowden and Dr. Williams for InspiHER this Wednesday and Thursday: the InspiHER plan page, how each one-hour session goes, the student link to test, and that students do not need an AI tool on their devices. It asks for 7 things: times and rooms, a check-in contact, how and when payment is sent (and whether the W-9 and EIN letter are enough), OK for the end-of-class survey, approval of the take-home thank-you card, the district photo policy, and OK to save first name and last initial so students can return to their sites.",
        "tag": "draft",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
-       "mid": "1a222b16e2fc2fec"
+       "mid": "1a22a734a0bc7f81"
       }
      ]
     }
