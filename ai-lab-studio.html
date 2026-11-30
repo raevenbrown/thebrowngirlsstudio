@@ -1266,6 +1266,12 @@ function interpret(raw, d) {
         d.icons[i] = iconFor(it, i);
       });
       offerText = items.join(' ').toLowerCase(); seen.offers = items.length; ops.push('offers'); touch('offers');
+      if (!seen.sub) {
+        const names = items.map((x) => x.replace(/\$\s?\d{1,3}(?:\.\d\d)?/, '').replace(/\s+(for|at)\s*$/i, '').trim().toLowerCase()).filter(Boolean);
+        const lst = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+        const who = aud || d.audience;
+        T.sub = sentence(`${T.brand} sells ${lst}${who ? ' for ' + who.toLowerCase() : ''}.`); touch('sub');
+      }
     }
   }
 
@@ -1826,8 +1832,16 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-pgtab]');
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
   const nv = e.target.closest('[data-pgnav]');
-  if (nv) {
-    const dir = +nv.dataset.pgnav;
+  if (nv) { pgAdvance(+nv.dataset.pgnav); return; }
+  const c = e.target.closest('[data-c]'); if (!c) return;
+  e.preventDefault();
+  const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
+  pgInsert(c.dataset.c, c.classList.contains('cp'));
+  if (fr && c.classList.contains('cp')) toast('Now change it to your idea, then Send');
+});
+function pgSteps() { return [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')]; }
+function pgAdvance(dir) {
+  {
     if (dir > 0) {
       const cur = [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')][+meta.pgStep || 0];
       if (cur) {
@@ -1836,19 +1850,20 @@ document.addEventListener('click', (e) => {
       }
       feed.appendChild(pgEl); meta.pgAt = meta.log.length;
     }
-    meta.pgStep = Math.max(0, (+meta.pgStep || 0) + dir);
+    const n = pgSteps().length || 10;
+    meta.pgStep = Math.max(0, Math.min(n, (+meta.pgStep || 0) + dir));
     if (pgTab !== 'steps') { pgTab = 'steps'; renderGuide(true); } else pgStepShow();
-    save(); scrollFeed(); return;
+    if (dir > 0 && meta.pgStep >= n && !meta.pgFinished) {
+      meta.pgFinished = true;
+      addMsg('sd', '<p><b>You did all ' + n + ' steps! 🎉</b> Now make it yours: click anything on your site, double-click words or prices to change them, and try new colors. Tap <b>Preview</b> to shop your site like a customer.</p>');
+      feed.appendChild(pgEl); meta.pgAt = meta.log.length;
+    }
+    save(); scrollFeed();
   }
-  const c = e.target.closest('[data-c]'); if (!c) return;
-  e.preventDefault();
-  const fr = c.closest('.st') && c.closest('.st').querySelector('.fr');
-  pgInsert(c.dataset.c, c.classList.contains('cp'));
-  if (fr && c.classList.contains('cp')) toast('Now change it to your idea, then Send');
-});
+}
 function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
-  meta.log = []; feed.innerHTML = ''; meta.pgStep = 0;
+  meta.log = []; feed.innerHTML = ''; meta.pgStep = 0; meta.pgFinished = false;
   addMsg('sd', SD_INTRO, { top: true }); meta.pgAt = meta.log.length;
   pgMount(); renderGuide(true); feed.scrollTop = 0;
 }
@@ -1998,13 +2013,14 @@ function replyHTML(res, diff, o) {
     if (/\b(head(ing|line|er)?|title|big words)\b/.test(low)) return pick('🤔 What should change on the heading?', ['Make the headline bigger', 'Use a bubbly font for the headline', 'Use a handwriting font for the headline', 'Center the headline']);
     if (/\bfont|letters|lettering\b/.test(low)) return pick('🔤 Which kind of font?', ['Use a bubbly font for the headline', 'Use a handwriting font for the headline', 'Use a retro font for the headline', 'Use a chunky font for the headline']);
     if (/\bcolou?rs?\b/.test(low)) return pick('🎨 Which colors?', ['Use pink and purple', 'Use blue and green', 'Use teal and gold', 'Use orange and yellow']);
-    return `<p><b>🤔 Hmm, tell me what to change!</b> Try: “Use pink and purple” or “Make the headline bigger”.</p>`;
+    if (/\b(bigger|larger|smaller|size|huge|tiny)\b/.test(low)) return pick('📏 What should get bigger or smaller?', ['Make the headline bigger', 'Make the headline smaller', 'Make my product pictures big']);
+    return `<p><b>🤔 I don’t know that one yet!</b> Try a sentence from the word bank, or double-click on your site to change words yourself.</p><div class="addrow"><button type="button" class="chip" data-act="go" data-t="Use pink and purple">Use pink and purple</button><button type="button" class="chip" data-act="go" data-t="Make the headline bigger">Make the headline bigger</button><button type="button" class="chip" data-act="go" data-t="Center everything">Center everything</button></div>`;
     h += `<p><b>I could not find a business detail in that.</b> I am a practice builder, so I look for things like a name, who it is for, what you sell, colors, fonts, and sizes.</p><p class="tipl">${esc(P.formula)}</p>`;
     h += `<div class="addrow">${P.ideas.slice(0, 3).map((t) => `<button type="button" class="chip" data-act="ins" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
     return h;
   }
   if (o.sample == null && !o.ex && !diff.length) {
-    return `<p><b>👀 Your site already looks like that!</b> Try something new, like “Use teal and gold” or “Make the headline bigger”.</p>`;
+    return `<p><b>👀 Nothing changed.</b> Your site may already look like that, or I didn’t understand. Try a sentence from the word bank, or double-click on your site to change words yourself.</p>`;
   }
   if (!diff.length) return `<p><b>Your site already has that.</b> Nothing changed. Try a different detail.</p>`;
   if (o.sample == null && !o.ex && diff.length) {
@@ -2107,6 +2123,7 @@ function finishPrompt(text, o, prev, base, d, res, aiReply, th) {
     }
     addMsg('sd', aiReply != null ? aiReplyHTML(aiReply, diff) : replyHTML(res, diff, o), { top: true });
     advanceGuided(res, o);
+    if (diff.length && o.sample == null && !o.ex && !o.wheel && !o.fresh && pgEl.parentNode === feed && (+meta.pgStep || 0) < (pgSteps().length || 10)) setTimeout(() => { if (!busy) pgAdvance(1); }, 1000);
     checkGoals(); renderStrip(); updateBookCount();
     busy = false; $('send').disabled = false; save();
     if (o.sample != null && window.innerWidth < 900) toast('Scroll down to see your site change');
@@ -3245,7 +3262,7 @@ ACT.quizFinish = (btn) => {
     .then((site) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const qs = (q.qs || []).slice(0, 8); joinQuiz = null; openClass();
-      meta.log = []; feed.innerHTML = ''; meta.pgStep = 0;
+      meta.log = []; feed.innerHTML = ''; meta.pgStep = 0; meta.pgFinished = false;
       addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type in the box at the bottom, press <b>Send</b>, then tap <b>Next step</b>.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true }); meta.pgAt = meta.log.length;
       pgMount(); renderGuide(true); feed.scrollTop = 0;
       toast('Your first draft is ready');
