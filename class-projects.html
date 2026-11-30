@@ -1003,13 +1003,14 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     clients: { href: 'lab-projects.html',   label: 'Demo Labs',      kicker: 'Demo Labs',       title: 'See the demo platforms we build', text: 'Working demo dashboards and analytics engines built in our labs with sample data.', cta: 'View demo labs →' },
     lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'A hands-on 4-week studio where middle and high school students build working AI web apps. Now enrolling: join the waitlist.', cta: 'Explore The AI Lab →' },
     after:   { href: 'labs.html#schools',   label: 'After School',   kicker: 'For schools',     title: 'Bring The AI Lab to your school', text: 'A 6–12 month after school program for cohorts of 20 students, built on our Career Day model.', cta: 'See the school program →' },
-    work:    { href: 'class-projects.html', label: 'Student Work',   kicker: 'Student showcase', title: 'What 100 students built in one day', text: 'Live concepts from Newton County STEAM Academy’s Career Day with The AI Lab.', cta: 'See the showcase →' }
+    work:    { href: 'showcase.html',       label: 'Student Work',   kicker: 'Student showcase', title: 'Student websites from every school', text: 'Newton County STEAM Academy, InspiHER 2026, and every school The AI Lab visits next.', cta: 'See the showcase →' }
   };
   var NAV = ['studio', 'metrix', 'clients', 'lab', 'work'];
   var STRIP = {
     'index.html':          ['lab', 'after', 'work'],
     'labs.html':           ['work', 'clients', 'studio'],
     'class-projects.html': ['lab', 'after', 'clients'],
+    'showcase.html':       ['lab', 'after', 'clients'],
     'lab-projects.html':   ['lab', 'after', 'work']
   };
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();

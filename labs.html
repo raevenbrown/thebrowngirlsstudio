@@ -1028,13 +1028,14 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     clients: { href: 'lab-projects.html',   label: 'Demo Labs',      kicker: 'Demo Labs',       title: 'See the demo platforms we build', text: 'Working demo dashboards and analytics engines built in our labs with sample data.', cta: 'View demo labs →' },
     lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'A hands-on 4-week studio where middle and high school students build working AI web apps. Now enrolling: join the waitlist.', cta: 'Explore The AI Lab →' },
     after:   { href: 'after-school.html',   label: 'After School',   kicker: 'For schools',     title: 'Bring The AI Lab to your school', text: 'Start with a free class, then weekly one-hour classes for groups of about 20. No long-term contract.', cta: 'See the school program →' },
-    work:    { href: 'class-projects.html', label: 'Student Work',   kicker: 'Student showcase', title: 'What 100 students built in one day', text: 'Live concepts from Newton County STEAM Academy’s Career Day with The AI Lab.', cta: 'See the showcase →' }
+    work:    { href: 'showcase.html',       label: 'Student Work',   kicker: 'Student showcase', title: 'Student websites from every school', text: 'Newton County STEAM Academy, InspiHER 2026, and every school The AI Lab visits next.', cta: 'See the showcase →' }
   };
   var NAV = ['studio', 'metrix', 'clients', 'lab', 'work'];
   var STRIP = {
     'index.html':          ['lab', 'after', 'work'],
     'labs.html':           ['work', 'clients', 'studio'],
     'class-projects.html': ['lab', 'after', 'clients'],
+    'showcase.html':       ['lab', 'after', 'clients'],
     'lab-projects.html':   ['lab', 'after', 'work']
   };
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
@@ -1120,7 +1121,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     <a href="#path">Choose your path</a>
     <a href="#families">Families</a>
     <a href="after-school.html">After School</a>
-    <a href="class-projects.html">Student showcase</a>
+    <a href="showcase.html">Student showcase</a>
     <a href="#student-access">Student access</a>
     <a href="#lab-work">Past lab work</a>
   </div></div>
@@ -1318,7 +1319,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       <h2>You built it. Now go see it.</h2>
       <p>Use the options below to view your class projects or explore more work created through The AI Lab and The Brown Girls Creative Studio.</p>
       <div class="access-buttons">
-        <a href="class-projects.html" class="access-card"><span>Student Access</span><strong>See My Class Project Site →</strong></a>
+        <a href="showcase.html" class="access-card"><span>Student Access</span><strong>See My Class Project Site →</strong></a>
         <a href="#families" class="access-card"><span>Keep Building</span><strong>Join the AI Lab waitlist →</strong></a>
       </div>
     </div>
@@ -1346,7 +1347,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       <div class="final-buttons">
         <a href="https://forms.gle/EsHCzdzKTUwTjp7g8" class="btn btn-primary" target="_blank" rel="noopener">Join the Waitlist</a>
         <a href="index.html?inquiry=after-school#edu-intake" class="btn btn-secondary">Book a Call for Your School</a>
-        <a href="class-projects.html" class="btn btn-secondary">View Class Projects</a>
+        <a href="showcase.html" class="btn btn-secondary">View Class Projects</a>
         <a href="index.html" class="btn btn-secondary">Visit The Brown Girls Creative Studio</a>
       </div>
     </div>
