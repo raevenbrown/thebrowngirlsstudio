@@ -541,7 +541,8 @@ const NEUTRALS = new Set(['cream', 'beige', 'ivory', 'white', 'black', 'charcoal
 /* ---------- moods: words that set a whole vibe ---------- */
 const MOODS = [
   { re: /botanical|wellness|calm|herbal|natural|nature|leafy|plant|spa\b|zen|peaceful/, pal: 'sage', head: 'Fraunces', body: 'DM Sans', scene: 'botanical', radius: 'soft', label: 'calm botanical' },
-  { re: /velvet|editorial|magazine|fancy|bold luxury|blush-?gold|bold and dark|dark and bold|dramatic/, pal: 'velvet', head: 'Abril Fatface', body: 'DM Sans', radius: 'sharp', label: 'bold editorial' },
+  { re: /\bfancy\b|frilly|pretty/, pal: 'berry', head: 'Playfair Display', body: 'Quicksand', radius: 'round', label: 'fancy' },
+  { re: /velvet|editorial|magazine|bold luxury|blush-?gold|bold and dark|dark and bold|dramatic/, pal: 'velvet', head: 'Abril Fatface', body: 'DM Sans', radius: 'sharp', label: 'bold editorial' },
   { re: /luxury|luxe|elegant|classy|premium|upscale/, pal: 'midnight', head: 'Cormorant Garamond', body: 'Montserrat', radius: 'sharp', label: 'elegant luxe' },
   { re: /playful|bubbly|bouncy|fun\b|happy|joyful|cheery|silly/, pal: 'coral', head: 'Fredoka', body: 'Nunito', radius: 'round', label: 'playful' },
   { re: /modern|clean|minimal|simple|sleek/, pal: 'slate', head: 'Space Grotesk', body: 'DM Sans', radius: 'soft', label: 'clean modern' },
@@ -1346,7 +1347,8 @@ function interpret(raw, d) {
   }
   let mood = null;
   const moodLow = lowR.replace(/\b(?:[a-z\-]+\s+){0,3}(?:fonts?|typeface|handwriting|lettering|script)\b/g, ' ').replace(aud ? aud.toLowerCase() : '\u0000', ' ');
-  if (!visualOnly || visualScene) for (const mo of MOODS) if (mo.re.test(moodLow)) { mood = mo; break; }
+  /* the vibe word the student typed FIRST wins ("bubbly, dreamy, fancy" = bubbly) */
+  if (!visualOnly || visualScene) { let best = Infinity; for (const mo of MOODS) { const i = moodLow.search(mo.re); if (i >= 0 && i < best) { best = i; mood = mo; } } }
   if (type) { d.scene = type.scene; seen.type = type.k; ops.push('scene'); }
   if (visualOnly && visualScene) { d.scene = visualScene; seen.image = visualScene; ops.push('scene'); }
   if (mood) { seen.mood = mood.label; if (mood.scene && !type && !visualOnly && d.scene === 'studio') { d.scene = mood.scene; ops.push('scene'); } }
@@ -1360,7 +1362,7 @@ function interpret(raw, d) {
   COLOR_RE.lastIndex = 0;
   while ((cm = COLOR_RE.exec(lowR))) named.push({ n: cm[1], hex: COLORS[cm[1]], i: cm.index });
   const wantsDark = /\bdark (?:mode|theme|background|page|site)|night mode|black background|dark background/.test(low);
-  const wantsLight = /\bwhite background|light (?:mode|theme|background)|bright background/.test(low);
+  const wantsLight = /\bwhite background|light (?:mode|theme|background|page)|bright background|background (?:light|white|bright)|(?:make|turn) (?:it|the (?:background|page|site)) (?:light|lighter|brighter|white)/.test(low);
 
   const baseP = mood ? PAL[mood.pal] : null;
   let colorTouched = false;
@@ -1378,6 +1380,8 @@ function interpret(raw, d) {
     if (bgHex) { const b = normHex(bgHex); lum(b) < 0.18 ? setSurfaceDark(d, b) : setSurfaceLight(d, b); colorTouched = true; }
     else if (wantsDark || (darkN && (acc || chroma.length) && !light)) { setSurfaceDark(d, darkN ? mix(darkN.hex, '#000000', darkN.n === 'espresso' || darkN.n === 'dark brown' ? 0.45 : 0.2) : '#14110F'); colorTouched = true; }
     else if (light || wantsLight) { setSurfaceLight(d, mix(light ? light.hex : '#FFFFFF', '#FFFFFF', light && light.n === 'white' ? 0 : 0.5)); colorTouched = true; }
+    /* picking bright colors on a dark page brings the page back to light, so the colors look like what they asked for */
+    else if (d.dark && chroma.length && !hexes.length) { setSurfaceLight(d, mix((chroma[1] || chroma[0]).hex, '#FFFFFF', 0.92)); colorTouched = true; }
     if (inkHex) { d.ink = normHex(inkHex); colorTouched = true; }
     if (acc || chroma.length || bgHex || light || darkN) seen.color = 1;
   }
