@@ -2313,7 +2313,7 @@ var AUDIENCE_SEGMENTS = [
   { key: 'privateSchoolsDetail', title: 'Private schools & community centers', color: '#E18498', what: 'Weekly AI Lab classes, school-funded or parent-funded.' }
 ];
 var OFFER_PRICES = [
-  { grp: 'Students: The AI Lab', item: 'AI Lab class (Saturday core program or weekday school partner)', price: '$125', unit: 'per student, per month', note: '4 classes a month = $31.25 a class. Prorated when a month has fewer classes.' },
+  { grp: 'Students: The AI Lab', item: 'AI Lab class: Saturday or school weekday', price: '$125', unit: 'per student, per month', note: '4 classes a month = $31.25 a class. Prorated when a month has fewer classes.' },
   { grp: 'Students: The AI Lab', item: 'One full class of 20 students', price: '$2,500', unit: 'per month', note: '20 x $125.' },
   { grp: 'Students: The AI Lab', item: 'Extra class, day or session beyond the standard 4', price: '$31.25', unit: 'per student, per class', note: 'Proposed: same per-class rate. Needs your OK before you quote it.', proposed: 1 },
   { grp: 'Schools: events', item: 'Career Day', price: 'Free', unit: '', note: 'Lead generator that feeds the after-school waitlist.' },
@@ -2392,10 +2392,10 @@ function renderAudienceMap() {
     ['Business owner services', 'Tier 1 to Tier 3 from the price list.']
   ].map(function (x) { return '<div class="p-4" ' + CARD + '><p class="text-sm font-bold text-slate-100">' + x[0] + '</p><p class="text-xs text-slate-300 mt-1">' + x[1] + '</p></div>'; }).join('');
   el.innerHTML =
-    '<section>' + head(1, 'Who we serve', 'Tap a school group to see its prospects.') + '<div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">' + who + '</div></section>' +
+    '<section>' + head(1, 'Who we serve', 'Tap a school group to see its prospects.') + '<div class="grid sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-3">' + who + '</div></section>' +
     '<section>' + head(2, 'Why it matters') + '<div class="grid md:grid-cols-3 gap-3">' + why + '</div></section>' +
     '<section>' + head(3, 'What we offer') + '<ul class="p-4" ' + CARD + '>' + offers + '</ul></section>' +
-    '<section>' + head(4, 'Prices', 'One list. Matches the public website.') + '<div class="grid lg:grid-cols-3 gap-3">' + prices + '</div></section>' +
+    '<section>' + head(4, 'Prices', 'One list. Matches the public website.') + '<div class="grid gap-3">' + prices + '</div></section>' +
     '<section>' + head(5, 'Weekly schedule') + sched + '</section>' +
     '<section>' + head(6, 'Extra opportunities', 'Each of these is extra revenue.') + '<div class="grid sm:grid-cols-2 gap-3">' + extra + '</div></section>';
   if (typeof privacyModeActive !== 'undefined' && privacyModeActive) el.querySelectorAll('.privacy-field').forEach(function (f) { f.classList.add('privacy-mask'); });
