@@ -1,79 +1,79 @@
 {
- "version": 2,
- "generated": "2026-11-29",
- "note": "Checked Nov 29: Georgia district and state AI policy, AI in education, open grants, funding risk and new-client leads. Nothing new I could open and verify this run, so earlier items still inside their windows were kept. No outcome found yet on the Atlanta Public Schools AI policy vote expected in November. The Georgia BOOST page still shows only the closed 2025 cycle. Toshiba deadline is Dec 1.",
- "items": [
-  {
-   "cat": "AI in education",
-   "title": "Op-ed: Georgia educators' access to AI training varies widely, least in high-poverty districts",
-   "why": "Gives you a point to raise with principals in lower-income districts such as Clayton: teachers there are less likely to get any AI training, so offer a class that also shows the teacher how to run it. It is an opinion piece by the head of the Southern Regional Education Board, so say 'one education leader argues' and do not present it as policy.",
-   "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
-   "source": "Atlanta Journal-Constitution (opinion)",
-   "date": "2026-11-24"
-  },
-  {
-   "cat": "AI in education",
-   "title": "Google says schools that turn off AI Overviews will lose Google Search access",
-   "why": "Schools that stay fully AI-free may lose Search for students, which pushes districts toward guided, teacher-led AI use. Tell principals your classes teach students to question and check AI answers with a teacher present, and offer that as the controlled option. The article gives no start date or grade range, so do not quote either.",
-   "url": "https://www.opb.org/article/2026/11/13/to-use-google-search-schools-have-to-keep-ai-overviews/",
-   "source": "OPB (NPR)",
-   "date": "2026-11-13"
-  },
-  {
-   "cat": "GA schools",
-   "title": "Rockdale school board asks about timeline for student AI-ethics training",
-   "why": "At its Nov. 12 work session the Rockdale board asked when students will get AI-ethics training, so the district is looking for it. Email the Rockdale curriculum or technology director offering a short, teacher-guided AI literacy and ethics class, and cite the board's own question.",
-   "url": "https://www.rockdalecitizen.com/news/former-student-urges-rcps-to-prioritize-human-talent-over-ai/article_90a4d24f-e8ec-4aa6-ad70-0c8ee7101812.html",
-   "source": "Rockdale Citizen",
-   "date": "2026-11-19"
-  },
-  {
-   "cat": "Grants",
-   "title": "Society for Science STEM Action Grants: small grants for community STEM nonprofits",
-   "why": "A $5,000 grant could fund a season of your classes if a nonprofit partner applies. Send the link to a youth organization or library you work with and offer to write the program section; applications open in December.",
-   "url": "https://societyforscience.org/outreach-and-equity/stem-action-grants/",
-   "source": "Society for Science",
-   "date": "2026-11",
-   "deadline": "2027-02-12",
-   "amount": "Up to $5,000 per grant, renewable up to 3 years",
-   "who": "Nonprofit organizations working to increase public participation in STEM",
-   "verify": "Page lists no detailed eligibility. Check the About & FAQ page, and whether a for-profit studio can apply directly or must partner with a nonprofit."
-  },
-  {
-   "cat": "GA schools",
-   "title": "Atlanta Public Schools holds community conversation on AI policy for students and parents",
-   "why": "A metro district is publicly debating student AI rules. Districts nearby will likely follow, so frame your classes as teacher-guided, objective-based AI literacy with no sensitive student data entered, and offer that language to Newton, Rockdale and Clayton decision makers.",
-   "url": "https://www.atlantanewsfirst.com/video/2026/11/19/students-parents-react-school-systems-ai-policy/",
-   "source": "Atlanta News First",
-   "date": "2026-11-19"
-  },
-  {
-   "cat": "GA schools",
-   "title": "Georgia students raise privacy concerns over Meta AI smart glasses; state law bans such devices in schools",
-   "why": "Student privacy and recording are live issues with Georgia families and schools. Add a short data-privacy and device-use statement to your program overview so administrators see you are ahead of the concern.",
-   "url": "https://www.wsbtv.com/news/local/georgia-students-raise-privacy-concerns-over-ai-smart-glasses/IK3UPAJXKFDRJLSEQF52LX2C7U/",
-   "source": "WSB-TV",
-   "date": "2026-11-10"
-  },
-  {
-   "cat": "AI in education",
-   "title": "Georgia colleges add mandatory AI coursework while worrying students over-rely on AI",
-   "why": "Colleges now require AI classes and stress critical thinking over tool use. Use this in pitches: your program builds the thinking skills and basic AI literacy students need before college.",
-   "url": "https://www.ajc.com/education/2026/11/georgia-colleges-grapple-with-student-ai-use/",
-   "source": "Atlanta Journal-Constitution",
-   "date": "2026-11-12"
-  },
-  {
-   "cat": "Grants",
-   "title": "Toshiba America Foundation: grades 6-12 STEM project grants",
-   "why": "Teachers apply, you supply the project. Send to your NCSA and NCCA contacts: a teacher can request funds to bring you in.",
-   "url": "https://youthtoday.org/2026/10/grades-6-12-stem-education-project-grants/",
-   "source": "Youth Today",
-   "date": "2026-10-09",
-   "deadline": "2026-12-01",
-   "amount": "Up to $5,000, larger projects possible",
-   "who": "Grade 6-12 educators (not stated for schools or nonprofits)",
-   "verify": "Listing gives Nov 1 and Dec 1, 2026 without saying which tier. Check the funder page."
-  }
- ]
+  "version": 2,
+  "generated": "2026-11-30",
+  "note": "Checked Nov 30: Georgia district and state AI policy, open grants, funding risk and leads. Nothing new I could open and verify, so earlier items still inside their windows were kept. No result yet on the Atlanta Public Schools AI policy vote. The Georgia BOOST page still shows only the closed 2025-26 cycle. Youth Today STEM grant deadline is Dec 1. No Radar items this run.",
+  "items": [
+    {
+      "cat": "AI in education",
+      "title": "Op-ed: Georgia educators' access to AI training varies widely, least in high-poverty districts",
+      "why": "Gives you a point to raise with principals in lower-income districts such as Clayton: teachers there are less likely to get any AI training, so offer a class that also shows the teacher how to run it. It is an opinion piece by the head of the Southern Regional Education Board, so say 'one education leader argues' and do not present it as policy.",
+      "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
+      "source": "Atlanta Journal-Constitution (opinion)",
+      "date": "2026-11-24"
+    },
+    {
+      "cat": "AI in education",
+      "title": "Google says schools that turn off AI Overviews will lose Google Search access",
+      "why": "Schools that stay fully AI-free may lose Search for students, which pushes districts toward guided, teacher-led AI use. Tell principals your classes teach students to question and check AI answers with a teacher present, and offer that as the controlled option. The article gives no start date or grade range, so do not quote either.",
+      "url": "https://www.opb.org/article/2026/11/13/to-use-google-search-schools-have-to-keep-ai-overviews/",
+      "source": "OPB (NPR)",
+      "date": "2026-11-13"
+    },
+    {
+      "cat": "GA schools",
+      "title": "Rockdale school board asks about timeline for student AI-ethics training",
+      "why": "At its Nov. 12 work session the Rockdale board asked when students will get AI-ethics training, so the district is looking for it. Email the Rockdale curriculum or technology director offering a short, teacher-guided AI literacy and ethics class, and cite the board's own question.",
+      "url": "https://www.rockdalecitizen.com/news/former-student-urges-rcps-to-prioritize-human-talent-over-ai/article_90a4d24f-e8ec-4aa6-ad70-0c8ee7101812.html",
+      "source": "Rockdale Citizen",
+      "date": "2026-11-19"
+    },
+    {
+      "cat": "Grants",
+      "title": "Society for Science STEM Action Grants: small grants for community STEM nonprofits",
+      "why": "A $5,000 grant could fund a season of your classes if a nonprofit partner applies. Send the link to a youth organization or library you work with and offer to write the program section; applications open in December.",
+      "url": "https://societyforscience.org/outreach-and-equity/stem-action-grants/",
+      "source": "Society for Science",
+      "date": "2026-11",
+      "deadline": "2027-02-12",
+      "amount": "Up to $5,000 per grant, renewable up to 3 years",
+      "who": "Nonprofit organizations working to increase public participation in STEM",
+      "verify": "Page lists no detailed eligibility. Check the About & FAQ page, and whether a for-profit studio can apply directly or must partner with a nonprofit."
+    },
+    {
+      "cat": "GA schools",
+      "title": "Atlanta Public Schools holds community conversation on AI policy for students and parents",
+      "why": "A metro district is publicly debating student AI rules. Districts nearby will likely follow, so frame your classes as teacher-guided, objective-based AI literacy with no sensitive student data entered, and offer that language to Newton, Rockdale and Clayton decision makers.",
+      "url": "https://www.atlantanewsfirst.com/video/2026/11/19/students-parents-react-school-systems-ai-policy/",
+      "source": "Atlanta News First",
+      "date": "2026-11-19"
+    },
+    {
+      "cat": "GA schools",
+      "title": "Georgia students raise privacy concerns over Meta AI smart glasses; state law bans such devices in schools",
+      "why": "Student privacy and recording are live issues with Georgia families and schools. Add a short data-privacy and device-use statement to your program overview so administrators see you are ahead of the concern.",
+      "url": "https://www.wsbtv.com/news/local/georgia-students-raise-privacy-concerns-over-ai-smart-glasses/IK3UPAJXKFDRJLSEQF52LX2C7U/",
+      "source": "WSB-TV",
+      "date": "2026-11-10"
+    },
+    {
+      "cat": "AI in education",
+      "title": "Georgia colleges add mandatory AI coursework while worrying students over-rely on AI",
+      "why": "Colleges now require AI classes and stress critical thinking over tool use. Use this in pitches: your program builds the thinking skills and basic AI literacy students need before college.",
+      "url": "https://www.ajc.com/education/2026/11/georgia-colleges-grapple-with-student-ai-use/",
+      "source": "Atlanta Journal-Constitution",
+      "date": "2026-11-12"
+    },
+    {
+      "cat": "Grants",
+      "title": "Toshiba America Foundation: grades 6-12 STEM project grants",
+      "why": "Teachers apply, you supply the project. Send to your NCSA and NCCA contacts: a teacher can request funds to bring you in.",
+      "url": "https://youthtoday.org/2026/10/grades-6-12-stem-education-project-grants/",
+      "source": "Youth Today",
+      "date": "2026-10-09",
+      "deadline": "2026-12-01",
+      "amount": "Up to $5,000, larger projects possible",
+      "who": "Grade 6-12 educators (not stated for schools or nonprofits)",
+      "verify": "Listing gives Nov 1 and Dec 1, 2026 without saying which tier. Check the funder page."
+    }
+  ]
 }
