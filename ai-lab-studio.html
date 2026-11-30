@@ -1752,7 +1752,12 @@ function welcomeHTML() {
 /* Prompt Guide inside the chat: loads the same Prompt Guide page (steps + word bank + colors) for the student's grade. */
 let pgDoc = null, pgKey = '', pgTab = 'steps', pgLoading = false;
 const pgEl = (() => { const d = document.createElement('div'); d.className = 'pguide'; d.id = 'pguide'; d.setAttribute('aria-label', 'Your Prompt Guide and Word Bank'); d.innerHTML = '<p class="pg-load">Loading your Prompt Guide…</p>'; return d; })();
-function pgMount() { if (feed.firstChild !== pgEl) feed.prepend(pgEl); }
+function pgMount() {
+  const intro = feed.querySelector('[data-intro]'), m = intro && intro.closest('.msg');
+  if (m) { if (m.nextSibling !== pgEl) m.after(pgEl); }
+  else if (feed.firstChild !== pgEl) feed.prepend(pgEl);
+}
+const SD_INTRO = '<span data-intro hidden></span><p><b>👋 Hi, I’m your Studio Director!</b> Follow the <b>Prompt Guide</b> below, one step at a time. Type your answers in the box at the bottom and press <b>Send</b> to build your site.</p>';
 function guideKey() { return (gr() && gr().key) || '5'; }
 function renderGuide(force) {
   pgMount(); const box = pgEl;
@@ -1801,6 +1806,7 @@ document.addEventListener('click', (e) => {
 function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
   meta.log = []; feed.innerHTML = '';
+  addMsg('sd', SD_INTRO, { top: true });
   pgMount(); renderGuide(true); feed.scrollTop = 0;
 }
 function stepHTML(i) {
@@ -3196,7 +3202,9 @@ ACT.quizFinish = (btn) => {
     .then((site) => {
       clsPend = null; meta.cls = { code, grade, group: team, site: String(site), at: Date.now() }; lastCloudState = JSON.stringify(state); save(); refresh(); clsBtn('saved'); startHelpPoll(); aiCheck();
       const qs = (q.qs || []).slice(0, 8); joinQuiz = null; openClass();
-      addMsg('sd', '<p><b>Your first draft is ready!</b> Use your Prompt Guide at the top, one step at a time.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true });
+      meta.log = []; feed.innerHTML = '';
+      addMsg('sd', '<span data-intro hidden></span><p><b>🎉 Your site is started!</b> Now follow the <b>Prompt Guide</b> below, one step at a time. Type your answers in the box at the bottom and press <b>Send</b>.</p>' + (qs.length ? '<p><b>Your questions for Mrs. Brown:</b></p><ul>' + qs.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><p>Tap <b>Help</b> when you want to ask her.</p>' : ''), { top: true });
+      pgMount(); renderGuide(true); feed.scrollTop = 0;
       toast('Your first draft is ready');
     })
     .catch((e) => { btn.disabled = false; clsQuizErr(/not open/i.test(e.message) ? 'That class code is not open. Check the board or ask your teacher.' : /grade not allowed/i.test(e.message) ? 'That grade is not part of this class. Ask your teacher.' : 'Could not save: ' + e.message); });
