@@ -637,6 +637,7 @@ const QUIZ_SHOPS = [
   { k: 'Pet shop', na: ["Paws", "Wag", "Furry", "Happy", "Tail", "Whisker", "Bark", "Puppy", "Kitty", "Cuddle"], nb: ["& Play", "Spot", "Shop", "Club", "Co", "Corner", "Pals", "Place", "Pantry", "Palace"], aud5: ["dog owners", "cat lovers", "families", "kids", "pet owners"], aud: ["dog owners who love walks", "cat lovers", "families with a new puppy", "pet owners who are busy at work", "kids who love animals"], scene: 'pets', head: 'Happy pets, happy hearts.', name: 'Paws & Play', items: ['dog treats', 'collars', 'pet toys', 'pet beds', 'cat toys', 'grooming', 'pet sweaters', 'dog walks'] }
 ];
 const QUIZ_AUDIENCE = ['kids', 'teens', 'families', 'gamers', 'pet owners', 'middle schoolers', 'high schoolers', 'busy parents', 'teachers', 'athletes'];
+const LEARN_AI = ['What AI is and how it works', 'How to write a good prompt', 'How to build a website with AI', 'How to start a business with AI', 'How to tell when AI is wrong', 'How to use AI for school', 'Jobs and careers that use AI', 'How to make art, music or videos with AI', 'How to stay safe with AI'];
 const MRS_BROWN_QS = ['How do I make my website look better?', 'How do I write a better prompt?', 'How do I choose the right colors?', 'How can I make my business idea different?', 'How do I add another feature?', 'What should I do if my project does not look the way I expected?', 'How do I turn my idea into a real business?'];
 function quizShop(k) { return QUIZ_SHOPS.find((x) => x.k === k) || QUIZ_SHOPS[0]; }
 function quizBand() { const g = String((clsPend && clsPend.grade) || (meta.cls && meta.cls.grade) || ''); return /^5/.test(g) ? 5 : /6/.test(g) ? 6 : /9/.test(g) ? 9 : 6; }
@@ -1528,6 +1529,7 @@ function sanitizeState(o) {
   if (typeof o.industry === 'string') d.industry = o.industry.slice(0, 80);
   if (typeof o.industryGroup === 'string' && TECH_PATHS.some((g) => g.group === o.industryGroup)) d.industryGroup = o.industryGroup;
   if (typeof o.audience === 'string') d.audience = o.audience.replace(/\\s+/g, ' ').trim().slice(0, 60);
+  if (Array.isArray(o.learn)) d.learn = o.learn.filter((x) => typeof x === 'string' && x.trim()).slice(0, 12).map((x) => x.trim().slice(0, 180));
   if (Array.isArray(o.icons)) d.icons = [0, 1, 2, 3, 4, 5].map((i) => (ICONS[o.icons[i]] ? o.icons[i] : (d.icons[i] || 'sparkle')));
   [['headF', 'headF'], ['bodyF', 'bodyF']].forEach(([a]) => { const f = typeof o[a] === 'string' && FONT[o[a].toLowerCase()]; if (f) d[a] = f.n; });
   ['accent', 'surface', 'ink', 'soft'].forEach((k) => { const h = normHex(o[k]); if (h) d[k] = h; });
@@ -3287,7 +3289,7 @@ function renderBusinessQuiz() {
   const wheel = band === 9 ? `<div class="row" style="margin-top:6px;align-items:center"><input type="color" id="bizHex" value="#E8368F" aria-label="Color wheel" style="width:48px;height:36px;border:0;background:none"><button type="button" class="chip" data-act="quizAddHex">Add this color</button></div>` : '';
   const styles = QUIZ_STYLES.map(([value, label]) => `<option value="${value}"${q.style === value ? ' selected' : ''}>${label}</option>`).join('');
   const qsOn = q.qs || [];
-  const mbq = MRS_BROWN_QS.map((t) => `<label class="pcard" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-mb-q value="${esc(t)}"${qsOn.includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('');
+  const mbq = LEARN_AI.map((t) => `<label class="pcard" style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" data-mb-q value="${esc(t)}"${qsOn.includes(t) ? ' checked' : ''}><span>${esc(t)}</span></label>`).join('');
   const offerTip = band === 5 ? 'Tap 3 things your shop will sell.' : band === 6 ? 'Tap 3 things, or mix in your own. Separate them with commas.' : 'Pick or write 3 products. Details win: “mint chip cupcakes” beats “cupcakes.”';
   const sentence = `I sell ${picked.slice(0, 3).join(', ') || '____'} for ${q.audience || '____'}.`;
   const html = `<p><b>You’re the founder.</b> Answer these and your first website builds itself. You can change anything later with prompts.</p>
@@ -3305,7 +3307,7 @@ function renderBusinessQuiz() {
 <h3>5. What vibe should your website have?</h3><select class="inp" id="bizStyle" style="width:100%">${styles}</select>${q.style === 'own' ? `<input class="inp" id="bizOwnStyle" maxlength="80" placeholder="Describe the vibe, like: cozy, neon, like the ocean" value="${esc(q.ownStyle)}" style="width:100%;margin-top:7px">` : ''}
 <p class="tipl">Same vibe words as your Word Bank.</p>
 <h3>6. Pick up to 3 colors</h3><p class="tipl">${colorTip}</p><div id="bizColors" class="palgrid">${palette}</div>${wheel}<p id="bizColorCount" class="tipl">${q.colors.length} of 3 colors picked</p>
-<h3>7. What would you like to ask Mrs. Brown?</h3><p class="tipl">Pick any, or write your own.</p><div class="palgrid">${mbq}</div><input class="inp" id="bizQuestion" maxlength="180" placeholder="My own question…" value="${esc(q.myQ || '')}" style="width:100%;margin-top:7px">
+<h3>7. What do you want to learn about AI today?</h3><p class="tipl">Pick as many as you want, or write your own.</p><div class="palgrid">${mbq}</div><input class="inp" id="bizQuestion" maxlength="180" placeholder="Something else I want to learn…" value="${esc(q.myQ || '')}" style="width:100%;margin-top:7px">
 <p id="bizQuizErr" class="fontnote" hidden></p><div class="row"><button type="button" class="mb go" data-act="quizFinish">Build my first version</button></div>`;
   openModal('Plan your business', html, { wide: true });
   $('bizIndustry').addEventListener('change', () => {
@@ -3329,6 +3331,7 @@ function renderBusinessQuiz() {
 }
 function applyBusinessQuiz(q) {
   const d = clone(state), role = q.role === 'Something else in tech' ? q.otherRole : q.role;
+  d.learn = (q.qs || []).filter(Boolean).slice(0, 12);
   const offer = q.offer.replace(/\s+/g, ' ').trim(), audience = q.audience.replace(/\s+/g, ' ').trim(), name = q.brand.replace(/\s+/g, ' ').trim();
   const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
   const parts = q.offer.split(/\s*(?:[,;\n]|\s-\s)\s*/).map((x) => x.replace(/\s+/g, ' ').replace(/^[-•*\d.)\s]+/, '').replace(/[.!]+$/, '').trim()).filter(Boolean);
