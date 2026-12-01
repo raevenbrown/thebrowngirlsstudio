@@ -424,7 +424,7 @@
   {
    "id": 313,
    "org": "Ivy Preparatory Academy (Atlanta, girls K-8)",
-   "stage": "Email Drafted",
+   "stage": "Lead",
    "classes": 1,
    "price": 125.0,
    "donation": 0,
@@ -1815,6 +1815,243 @@
     "message": "Draft in Gmail was revised Nov 30 and now copies Dr. Williams. It includes the student link to test and the answer on AI tools, and asks for times and rooms, a check-in contact, payment timing, OK for the survey, take-home card approval, the photo policy, and OK to save first name and last initial. Not sent yet.",
     "nextSteps": "Send before Wednesday Dec 2. Call if no reply.",
     "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-201-20261130-0958",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Molly Bowden",
+    "title": "Reply: accounts payable has what it needs",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "Dr. Bowden said she was out last week for Thanksgiving break. Dr. Williams says accounts payable has everything they need. She will check with Dr. Williams about payment once she is out of her meeting.",
+    "nextSteps": "Wait for her payment answer.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-201-20261130-1025",
+   "id": 201,
+   "emailSentDate": "2026-11-30",
+   "completeTasks": [
+    "Send the Bowden follow-up"
+   ],
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Molly Bowden",
+    "title": "Emailed: Re: InspiHER Session",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "Sent the follow-up for Wed Dec 2 and Thu Dec 3: the InspiHER plan page, how each one-hour session goes, the student link to test, and that students do not need an AI tool on their devices. Asked for times and rooms, a check-in contact, how and when payment will be sent, OK for the end-of-class survey, OK for the take-home card with a QR code, the photo and video policy, and OK to save first name and last initial.",
+    "nextSteps": "Wait for her answers.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-201-20261130-1059",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Molly Bowden",
+    "title": "Reply: times, room, check-in, GitHub blocked for students",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "She understands you will receive your check on Thursday after sessions are complete. Sites hosted on GitHub are blocked for students; she emailed the IT director but does not expect a change by Wednesday, and Neocities is the only host she has found that works with students. Each day has two one-hour sessions, 10:00-11:00 and 11:00-12:00, in Classroom 119c. Arrive by 8:30 and check in with Jennifer Williams, who will have a packet ready. The end-of-class survey, the take-home card and saving first name and last initial are fine. Photos and video are fine, especially without faces; she will tell you if any student cannot be on video.",
+    "nextSteps": "Move the student link to a host students can open, then tell her.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "InspiHER Day 1: arrive by 8:30, check in with Jennifer Williams (Classroom 119c)",
+    "desc": "Per Dr. Bowden: sessions 10:00-11:00 and 11:00-12:00, packet ready at check-in. Her classroom is next to yours.",
+    "date": "2026-12-02",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "sent-201-20261130-1336",
+   "id": 201,
+   "emailSentDate": "2026-11-30",
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Molly Bowden",
+    "title": "Emailed: Re: InspiHER Session",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "Confirmed Classroom 119c and check-in with Jennifer Williams by 8:30. Moved everything to Neocities and sent the new student link and teacher plan page. Said you tested all three grade levels on a laptop and a phone, and that students enter only a first name and last initial. Asked her to open the student link on a student Chromebook, tap Just practice and make one change.",
+    "nextSteps": "Wait for her test result.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-201-20261130-1406",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Molly Bowden",
+    "title": "Reply: link works on a student Chromebook",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "She said it works. She will add the link to a folder students can access on their Chromebooks, and noted students who are not in your session may click it. If that is a problem, you can just give out the link.",
+    "nextSteps": "Tell her yes, add the link.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-201-20261130-1416",
+   "id": 201,
+   "emailSentDate": "2026-11-30",
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Molly Bowden",
+    "title": "Emailed: Re: InspiHER Session",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "Said yes, add the link to the student folder. Students outside your sessions can only use Just practice, cannot save or join a class without a class code, and codes are given out only in the room and kept off until the day of each session.",
+    "nextSteps": "Teach Wed Dec 2 and Thu Dec 3.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Check should arrive Thursday after InspiHER sessions",
+    "desc": "Dr. Bowden's understanding (Nov 30): you receive your check on Thursday after sessions are complete.",
+    "date": "2026-12-03",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "sent-313-20261130-0800",
+   "id": 313,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-11-30",
+   "completeTasks": [
+    "Check Ivy Prep reply"
+   ],
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Elisa A. Falcó",
+    "title": "Emailed: Ivy Prep after-school STEM partnership",
+    "phone": "",
+    "email": "efalco@ivyprepacademy.org",
+    "message": "Sent Mon Nov 30, 8:00 AM ET as scheduled. Congratulated her on the Executive Director role, mentioned the STEM Teacher opening and the after-school activities, offered The AI Lab as an after-school STEM club or workshop series starting Spring 2027, and asked for a 15-minute call in December or the second week of January.",
+    "nextSteps": "She replied the same day (see next entry).",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-313-20261130-1235",
+   "id": 313,
+   "stage": "Lead",
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Elisa A. Falcó",
+    "title": "Reply: no new offerings this year, meet in February",
+    "phone": "",
+    "email": "efalco@ivyprepacademy.org",
+    "message": "Ms. Falcó said Ivy Prep cannot add any more offerings for this year. She connected you with her assistant, Tiffany Day, to set up a meeting in February to discuss your program and see if it is a good fit for next school year.",
+    "nextSteps": "Work out the February time with Tiffany Day.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-313-20261130-1339",
+   "id": 313,
+   "emailSentDate": "2026-11-30",
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Elisa A. Falcó",
+    "title": "Emailed: Re: Ivy Prep after-school STEM partnership",
+    "phone": "",
+    "email": "efalco@ivyprepacademy.org, tday@ivyprepacademy.org",
+    "message": "Thanked Ms. Falcó for the introduction, said a February meeting works, and asked Ms. Day for a few days and times in February.",
+    "nextSteps": "Wait for dates from Ms. Day.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-313-20261130-1357",
+   "id": 313,
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Tiffany Day",
+    "title": "Reply: asked for days, length and format",
+    "phone": "",
+    "email": "tday@ivyprepacademy.org",
+    "message": "Ms. Day asked which days and times work best, how long you would like the meeting to be, and whether you prefer in person or virtual.",
+    "nextSteps": "Answer her three questions.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-313-20261130-1413",
+   "id": 313,
+   "emailSentDate": "2026-11-30",
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Tiffany Day",
+    "title": "Emailed: Re: Ivy Prep after-school STEM partnership",
+    "phone": "",
+    "email": "tday@ivyprepacademy.org",
+    "message": "Gave Monday to Friday between 11:00 a.m. and 1:00 p.m., 30 minutes, virtual or on campus if Ms. Falcó prefers.",
+    "nextSteps": "Wait for dates.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-313-20261130-1439",
+   "id": 313,
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Tiffany Day",
+    "title": "Reply: February dates offered, in person on campus",
+    "phone": "",
+    "email": "tday@ivyprepacademy.org",
+    "message": "Ms. Falcó is available for a 30-minute meeting on Feb 2 (11:00-1:00), Feb 3 (12:00-1:00), Feb 4 (11:00-1:00), Feb 5 (11:00-1:00), Feb 10 (11:00-12:00), Feb 11 (11:00-1:00) and Feb 12 (11:00-12:30). She would prefer to meet in person, on campus.",
+    "nextSteps": "Pick a date and time.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-313-20261130-1839",
+   "id": 313,
+   "emailSentDate": "2026-11-30",
+   "activity": {
+    "type": "Email",
+    "date": "2026-11-30",
+    "person": "Tiffany Day",
+    "title": "Emailed: Re: Ivy Prep after-school STEM partnership",
+    "phone": "",
+    "email": "tday@ivyprepacademy.org",
+    "message": "Chose the Tuesday, February 2 time slot.",
+    "nextSteps": "Wait for Ms. Day to confirm the exact time.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Ivy Prep meeting with Ms. Falcó (in person, on campus, 30 min)",
+    "desc": "You chose Tue Feb 2. Ms. Falcó is free 11:00 a.m. to 1:00 p.m. that day. Exact time not confirmed yet; wait for Tiffany Day to confirm.",
+    "date": "2027-02-02",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
    }
   }
  ]

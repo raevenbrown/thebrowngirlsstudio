@@ -3,11 +3,11 @@
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
-   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions). Payment email sent Nov 23. A follow-up to Dr. Bowden and Dr. Williams is drafted but not sent; still open: rooms and times, check-in contact, payment timing, survey, take-home card and photo approvals.",
+   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions, Classroom 119c, 10:00 and 11:00 each day). Nov 30: Dr. Bowden confirmed room, times, check-in, survey, take-home card and photos, and the student link works on a student Chromebook. Still open: payment is her understanding (check Thursday after sessions), not confirmed by Dr. Williams.",
    "lastReply": {
-    "d": "2026-11-16",
+    "d": "2026-11-30",
     "who": "Dr. Molly Bowden",
-    "text": "Most AI tools are blocked for students. Link test welcome. Spaces and times not final."
+    "text": "It works! Yay!! What I'll do is add that link to a folder that students can access on their Chromebooks, if that's okay with you."
    },
    "facts": {
     "address": "10245 Eagle Drive, Covington, GA 30014 (district office, from email signatures; the InspiHER venue has not been given yet)",
@@ -19,13 +19,13 @@
      "d": "2026-12-02",
      "t": "Day 1 (Wed)",
      "title": "InspiHER: two 1-hour sessions, 20 fifth graders each",
-     "detail": "Session title: \"AI & Me! An AI and Tech Discovery Workshop\". Room and times not confirmed yet."
+     "detail": "Session title: \"AI & Me! An AI and Tech Discovery Workshop\". Dr. Bowden confirmed Nov 30: two one-hour sessions, 10:00-11:00 and 11:00-12:00, Classroom 119c. Check in with Jennifer Williams by 8:30."
     },
     {
      "d": "2026-12-03",
      "t": "Day 2 (Thu)",
      "title": "InspiHER: two 1-hour sessions, grades 6-8 then 9-12, 20 girls each",
-     "detail": "Wi-Fi on site, students bring Chromebooks, ceiling projector or Cleartouch panel (not known which), tables or desks, spare power strips."
+     "detail": "Dr. Bowden confirmed Nov 30: two one-hour sessions each day, 10:00-11:00 and 11:00-12:00, Classroom 119c. Wi-Fi on site, students bring Chromebooks, spare power strips. Projector or Cleartouch panel not known which."
     }
    ],
    "contacts": [
@@ -401,30 +401,75 @@
       },
       {
        "d": "2026-11-30",
-       "dir": "note",
-       "who": "Draft waiting",
+       "dir": "in",
+       "who": "Dr. Molly Bowden",
        "sub": "Re: InspiHER Session",
-       "sum": "Draft waiting. Not sent. Updated Mon Nov 30, now copying Dr. Williams. Follow-up to Dr. Bowden and Dr. Williams for InspiHER this Wednesday and Thursday: the InspiHER plan page, how each one-hour session goes, the student link to test, and that students do not need an AI tool on their devices. It asks for 7 things: times and rooms, a check-in contact, how and when payment is sent (and whether the W-9 and EIN letter are enough), OK for the end-of-class survey, approval of the take-home thank-you card, the district photo policy, and OK to save first name and last initial so students can return to their sites.",
-       "tag": "draft",
+       "sum": "Said she was out last week for Thanksgiving break. Dr. Williams says accounts payable has everything they need. She will check with Dr. Williams about payment.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
-       "mid": "1a22a734a0bc7f81"
+       "mid": "1a22cf7089e040e1"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "out",
+       "who": "You to Dr. Bowden",
+       "sub": "Re: InspiHER Session",
+       "sum": "Sent the follow-up (this is the draft, now sent). Gave the InspiHER plan page, how each one-hour session goes, the student link to test, and that students do not need an AI tool. Asked for 7 things: times and rooms, check-in contact, payment method and timing, OK for the survey, OK for the take-home card with QR code, photo and video policy, and saving first name and last initial.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a22d0fafe270983"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "in",
+       "who": "Dr. Molly Bowden",
+       "sub": "Re: InspiHER Session",
+       "sum": "Answered all 7. Check arrives Thursday after sessions, as she understands it. Two one-hour sessions each day, 10:00-11:00 and 11:00-12:00, Classroom 119c. Check in with Jennifer Williams by 8:30, packet ready. Survey, take-home card and saving names are fine. Photos and video fine, especially without faces. GitHub-hosted sites are blocked for students; she emailed the IT director, and Neocities is the only host she found that works.",
+       "tag": "flag",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a22d2ec3b47b1a5"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "out",
+       "who": "You to Dr. Bowden",
+       "sub": "Re: InspiHER Session",
+       "sum": "Confirmed Classroom 119c and check-in by 8:30. Moved everything to Neocities and sent the new student link and teacher plan page. Asked her to open the student link on a student Chromebook and tap Just practice.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a22dbee9409e0f9"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "in",
+       "who": "Dr. Molly Bowden",
+       "sub": "Re: InspiHER Session",
+       "sum": "It works on a student Chromebook. She will add the link to a folder students can open on their Chromebooks, and asked if that is okay.",
+       "tag": "win",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a22dda8f4a4e0a2"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "out",
+       "who": "You to Dr. Bowden",
+       "sub": "Re: InspiHER Session",
+       "sum": "Said yes, add the link to the student folder. Students outside your sessions can only use Just practice; class codes are given out in the room and kept off until the day of each session.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a22de2d2c1de94c"
       }
      ]
     }
    ],
    "todo": [
-    "Payment email went out Mon Nov 23, 8:00 AM ET. Watch for Dr. Bowden's reply on the W-9 and payment date.",
-    "Hold the student link, the AI tools answer and the parent card until payment is confirmed in writing. Check Wed Nov 25. If still nothing by Mon Nov 30, decide whether to send the student link anyway so students can open it before Dec 2.",
-    "Ask Dr. Bowden for rooms and start times for all 4 sessions.",
-    "Ask whether accounts payable has your W-9 and when payment goes out.",
-    "Ask whether the parent take-home card with the QR code is approved. Do not hand it out until she says yes.",
-    "Pack: laptop, USB-C and HDMI adapters for either projector or Cleartouch panel, hotspot backup, printed class codes.",
+    "Arrive by 8:30 on Wed Dec 2 and check in with Jennifer Williams (packet ready). Classroom 119c.",
+    "Pack: laptop, USB-C and HDMI adapters for either projector or Cleartouch panel, hotspot backup, printed class codes. Keep class codes off until the day of each session.",
+    "Dr. Bowden understands the check arrives Thursday Dec 3 after sessions. Confirm it comes.",
+    "Dr. Bowden will say if any student cannot be on video.",
     "After Dec 3: ask Dr. Williams for a short testimonial and an introduction to other Newton schools."
    ],
    "flags": [
     "Your first email went to Chantal Hendrix, not Dr. Williams.",
     "On Aug 31 Dr. Williams said the district is not approving AI literacy programs with students. InspiHER is the exception, so do not count on more district class approvals. Grow through community programs.",
-    "Most AI tools are blocked for students. Plan the sessions as a browser activity with no logins, plus an adult-led demo on your laptop."
+    "Most AI tools are blocked for students. Plan the sessions as a browser activity with no logins, plus an adult-led demo on your laptop.",
+    "GitHub-hosted sites are blocked for students (Dr. Bowden, Nov 30). The student link and plan page moved to Neocities and she tested it on a student Chromebook."
    ],
    "related": [
     {
@@ -2116,15 +2161,50 @@
    "gq": "from:homeschoolhavencollective.com OR to:homeschoolhavencollective.com"
   },
   "313": {
-   "headline": "First email is scheduled to send Mon Nov 30 at 8:00 AM ET. No reply yet.",
-   "lastReply": null,
+   "headline": "Ms. Falcó replied Nov 30: no new offerings this year, but she will meet in February about next school year. You chose Tue Feb 2 (30 min, in person on campus); the exact time is still to be confirmed by Tiffany Day.",
+   "lastReply": {
+    "d": "2026-11-30",
+    "who": "Tiffany Day",
+    "text": "Ms. Falco would prefer to meet in person, so we would plan to host the meeting on campus. Please let me know which date and time work best for you."
+   },
    "facts": {
     "address": "",
     "phone": "",
     "email": "efalco@ivyprepacademy.org"
    },
-   "schedule": [],
-   "contacts": [],
+   "schedule": [
+    {
+     "d": "2027-02-02",
+     "t": "Tue Feb 2",
+     "title": "Meeting with Ms. Falcó (30 min, in person on campus)",
+     "detail": "You chose Tuesday, Feb 2. Ms. Falcó is free 11:00 a.m. to 1:00 p.m. that day. Exact time not confirmed in Gmail yet.",
+     "approx": true
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Elisa A. Falcó, M.Ed.",
+     "role": "Executive Director, Ivy Preparatory Academy",
+     "email": "efalco@ivyprepacademy.org",
+     "phone": "",
+     "addr": "",
+     "note": "Replied Nov 30. Connected you with Ms. Day.",
+     "linked": [
+      "Tiffany Day"
+     ]
+    },
+    {
+     "name": "Tiffany Day",
+     "role": "Administrative Assistant, Ivy Preparatory Academy",
+     "email": "tday@ivyprepacademy.org",
+     "phone": "",
+     "addr": "",
+     "note": "Scheduling the February meeting with Ms. Falcó.",
+     "linked": [
+      "Elisa A. Falcó"
+     ]
+    }
+   ],
    "docs": [],
    "phases": [
     {
@@ -2135,12 +2215,20 @@
       {
        "d": "2026-11-30",
        "dir": "out",
-       "who": "Scheduled",
+       "who": "You to Elisa A. Falcó",
        "sub": "Ivy Prep after-school STEM partnership",
-       "sum": "Scheduled in Gmail to send Mon Nov 30 at 8:00 AM ET.",
-       "tag": "sched",
+       "sum": "Sent Mon Nov 30, 8:00 AM ET as scheduled. Congratulated her on the Executive Director role, mentioned the STEM Teacher opening and after-school activities, offered The AI Lab as an after-school club or workshop series for Spring 2027, and asked for a 15-minute call in December or the second week of January.",
        "mid": "1a22c8a7083c2e1f",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "in",
+       "who": "Elisa A. Falcó",
+       "sub": "Re: Ivy Prep after-school STEM partnership",
+       "sum": "Ivy Prep cannot add any more offerings for this year. She connected you with her assistant, Tiffany Day, to set up a meeting in February to discuss your program for next school year.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
+       "mid": "1a22d87115f3ba8b"
       }
      ]
     },
@@ -2148,7 +2236,54 @@
      "n": 2,
      "title": "Meeting set-up",
      "state": "todo",
-     "items": []
+     "items": [
+      {
+       "d": "2026-11-30",
+       "dir": "out",
+       "who": "You to Ms. Falcó and Ms. Day",
+       "sub": "Re: Ivy Prep after-school STEM partnership",
+       "sum": "Thanked Ms. Falcó, said a February meeting works, and asked Ms. Day for a few days and times in February.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
+       "mid": "1a22dc0f43e34b88"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "in",
+       "who": "Tiffany Day",
+       "sub": "Re: Ivy Prep after-school STEM partnership",
+       "sum": "Asked which days and times work best, how long the meeting should be, and whether you prefer in person or virtual.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
+       "mid": "1a22dd245bb6513a"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "out",
+       "who": "You to Tiffany Day",
+       "sub": "Re: Ivy Prep after-school STEM partnership",
+       "sum": "Gave Monday to Friday, 11:00 a.m. to 1:00 p.m., 30 minutes, virtual or on campus if Ms. Falcó prefers.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
+       "mid": "1a22de04a21774c5"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "in",
+       "who": "Tiffany Day",
+       "sub": "Re: Ivy Prep after-school STEM partnership",
+       "sum": "Ms. Falcó is free for 30 minutes on Feb 2, 3, 4, 5, 10, 11 or 12 (windows between 11:00 and 1:00). She prefers to meet in person on campus. Asked which date and time works.",
+       "tag": "meet",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
+       "mid": "1a22df80f7f6c4b6"
+      },
+      {
+       "d": "2026-11-30",
+       "dir": "out",
+       "who": "You to Tiffany Day",
+       "sub": "Re: Ivy Prep after-school STEM partnership",
+       "sum": "Chose the Tuesday, February 2 time slot.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
+       "mid": "1a22ed3f0a6cb87b"
+      }
+     ]
     },
     {
      "n": 3,
@@ -2157,8 +2292,12 @@
      "items": []
     }
    ],
-   "todo": [],
-   "flags": [],
+   "todo": [
+    "Wait for Tiffany Day to confirm the exact time on Tue Feb 2 (Ms. Falcó is free 11:00 a.m. to 1:00 p.m.)."
+   ],
+   "flags": [
+    "Your first email offered Spring 2027. Ms. Falcó said Ivy Prep cannot add more offerings this year, and the February meeting is about next school year."
+   ],
    "related": [],
    "gq": "from:efalco@ivyprepacademy.org OR to:efalco@ivyprepacademy.org"
   }
