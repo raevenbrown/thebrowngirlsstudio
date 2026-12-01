@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
-   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions, Classroom 119c, 10:00 and 11:00 each day). Nov 30: Dr. Bowden confirmed room, times, check-in, survey, take-home card and photos, and the student link works on a student Chromebook. Still open: payment is her understanding (check Thursday after sessions), not confirmed by Dr. Williams.",
+   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions, Classroom 119c, 10:00 and 11:00 each day). Nov 30: Dr. Bowden confirmed room, times, check-in, survey, take-home card and photos, and the student link works on a student Chromebook. Still open: payment is her understanding (check Thursday after sessions), not confirmed by Dr. Williams. A short email asking Dr. Bowden to confirm each session's location is scheduled for Tue Dec 1, 8:00 AM ET.",
    "lastReply": {
     "d": "2026-11-30",
     "who": "Dr. Molly Bowden",
@@ -454,6 +454,16 @@
        "sum": "Said yes, add the link to the student folder. Students outside your sessions can only use Just practice; class codes are given out in the room and kept off until the day of each session.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
        "mid": "1a22de2d2c1de94c"
+      },
+      {
+       "d": "2026-12-01",
+       "dir": "out",
+       "who": "Scheduled",
+       "sub": "Re: InspiHER Session",
+       "sum": "Scheduled in Gmail for Tue Dec 1, 8:00 AM ET. Asks Dr. Bowden to confirm the location for each session.",
+       "tag": "sched",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a231b0cd110d56d"
       }
      ]
     }

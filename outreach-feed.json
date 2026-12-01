@@ -2053,6 +2053,21 @@
     "done": false,
     "active": true
    }
+  },
+  {
+   "key": "sched-201-20261201",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-01",
+    "person": "Dr. Molly Bowden",
+    "title": "Scheduled: Re: InspiHER Session",
+    "phone": "",
+    "email": "",
+    "message": "Scheduled in Gmail for Tue Dec 1, 8:00 AM ET. Asks Dr. Bowden to confirm the location for each session.",
+    "nextSteps": "Sends automatically. Tonight's Gmail check logs it as sent.",
+    "followUpDone": false
+   }
   }
  ]
 }
