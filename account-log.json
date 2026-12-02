@@ -3,11 +3,11 @@
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
-   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions, Classroom 119c, 10:00 and 11:00 each day). Nov 30: Dr. Bowden confirmed room, times, check-in, survey, take-home card and photos, and the student link works on a student Chromebook. Still open: payment is her understanding (check Thursday after sessions), not confirmed by Dr. Williams. A short email asking Dr. Bowden to confirm each session's location is scheduled for Tue Dec 1, 8:00 AM ET.",
+   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions, 10:00 and 11:00 each day). Dec 1: Dr. Bowden said the sessions are at Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington. Still open: payment is her understanding (check Thursday after sessions), not confirmed by Dr. Williams.",
    "lastReply": {
-    "d": "2026-11-30",
+    "d": "2026-12-01",
     "who": "Dr. Molly Bowden",
-    "text": "It works! Yay!! What I'll do is add that link to a folder that students can access on their Chromebooks, if that's okay with you."
+    "text": "We will be at Georgia Piedmont Technical College at 8100 Bob Williams Pkwy, Covington, GA 30014."
    },
    "facts": {
     "address": "10245 Eagle Drive, Covington, GA 30014 (district office, from email signatures; the InspiHER venue has not been given yet)",
@@ -19,13 +19,13 @@
      "d": "2026-12-02",
      "t": "Day 1 (Wed)",
      "title": "InspiHER: two 1-hour sessions, 20 fifth graders each",
-     "detail": "Session title: \"AI & Me! An AI and Tech Discovery Workshop\". Dr. Bowden confirmed Nov 30: two one-hour sessions, 10:00-11:00 and 11:00-12:00, Classroom 119c. Check in with Jennifer Williams by 8:30."
+     "detail": "Session title: \"AI & Me! An AI and Tech Discovery Workshop\". Dr. Bowden confirmed Nov 30: two one-hour sessions, 10:00-11:00 and 11:00-12:00, Classroom 119c. Dr. Bowden said Dec 1 the location is Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington. Check in with Jennifer Williams by 8:30."
     },
     {
      "d": "2026-12-03",
      "t": "Day 2 (Thu)",
      "title": "InspiHER: two 1-hour sessions, grades 6-8 then 9-12, 20 girls each",
-     "detail": "Dr. Bowden confirmed Nov 30: two one-hour sessions each day, 10:00-11:00 and 11:00-12:00, Classroom 119c. Wi-Fi on site, students bring Chromebooks, spare power strips. Projector or Cleartouch panel not known which."
+     "detail": "Dr. Bowden confirmed Nov 30: two one-hour sessions each day, 10:00-11:00 and 11:00-12:00, Classroom 119c. Dr. Bowden said Dec 1 the location is Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington. Wi-Fi on site, students bring Chromebooks, spare power strips. Projector or Cleartouch panel not known which."
     }
    ],
    "contacts": [
@@ -458,17 +458,36 @@
       {
        "d": "2026-12-01",
        "dir": "out",
-       "who": "Scheduled",
+       "who": "You to Dr. Bowden",
        "sub": "Re: InspiHER Session",
-       "sum": "Scheduled in Gmail for Tue Dec 1, 8:00 AM ET. Asks Dr. Bowden to confirm the location for each session.",
-       "tag": "sched",
+       "sum": "Sent Tue Dec 1, 8:00 AM ET. Asked Dr. Bowden to provide the location for each session as well as the times.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
        "mid": "1a231b0cd110d56d"
+      },
+      {
+       "d": "2026-12-01",
+       "dir": "in",
+       "who": "Dr. Molly Bowden",
+       "sub": "Re: InspiHER Session",
+       "sum": "The sessions are at Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington, GA 30014. Searching GPTC in a map program may take you to the wrong location. If it is not obvious where to go, text her and she will meet you at the doors.",
+       "tag": "win",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a231d9126ce0fb6"
+      },
+      {
+       "d": "2026-12-01",
+       "dir": "out",
+       "who": "You to Dr. Bowden",
+       "sub": "Re: InspiHER Session",
+       "sum": "Thanked her for the location information and said you will see them tomorrow.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a23222791b0be50"
       }
      ]
     }
    ],
    "todo": [
+    "Sessions are at Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington, GA 30014 (not the district office). Dr. Bowden warned a map search for GPTC may go to the wrong place.",
     "Arrive by 8:30 on Wed Dec 2 and check in with Jennifer Williams (packet ready). Classroom 119c.",
     "Pack: laptop, USB-C and HDMI adapters for either projector or Cleartouch panel, hotspot backup, printed class codes. Keep class codes off until the day of each session.",
     "Dr. Bowden understands the check arrives Thursday Dec 3 after sessions. Confirm it comes.",
@@ -1130,7 +1149,7 @@
    "gq": "from:beverly.holyfield@clayton.k12.ga.us OR to:beverly.holyfield@clayton.k12.ga.us"
   },
   "209": {
-   "headline": "No reply in 6+ weeks. A follow-up is scheduled to send Tue Dec 1 at 9:00 AM ET.",
+   "headline": "Follow-up sent Tue Dec 1, 9:00 AM ET. No reply yet; asked for 15 minutes the week of December 7 or in early January.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1166,10 +1185,9 @@
       {
        "d": "2026-12-01",
        "dir": "out",
-       "who": "Scheduled",
+       "who": "You to Audria Bunting",
        "sub": "Re: Locking in Q1 return! ( class portfolio review )",
-       "sum": "Scheduled in Gmail for Tue Dec 1, 9:00 AM ET. Follow-up about what worked in the five sessions and what Q1 could look like.",
-       "tag": "sched",
+       "sum": "Sent Tue Dec 1, 9:00 AM ET. Mentioned the Think Big Corner and the district plan for workforce and career coursework, and asked for 15 minutes the week of December 7 or in early January to talk about what worked, what teachers want more of, and what Q1 should look like.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-a:r5932942850936239764",
        "mid": "1a231e7bbf0aed6d"
       }
@@ -1189,7 +1207,7 @@
     }
    ],
    "todo": [
-    "Follow-up sends Tue Dec 1 at 9:00 AM ET. If there is still no reply by mid-December, let it rest and try again in January."
+    "Follow-up sent Dec 1. If there is still no reply by mid-December, let it rest and try again in January."
    ],
    "flags": [
     "A teacher at NCSA asked about bringing you back for a longer session (your Oct 1 email). Lead with that."
@@ -2171,11 +2189,11 @@
    "gq": "from:homeschoolhavencollective.com OR to:homeschoolhavencollective.com"
   },
   "313": {
-   "headline": "Ms. Falcó replied Nov 30: no new offerings this year, but she will meet in February about next school year. You chose Tue Feb 2 (30 min, in person on campus); the exact time is still to be confirmed by Tiffany Day.",
+   "headline": "Ms. Falcó replied Nov 30: no new offerings this year, but she will meet in February about next school year. Meeting confirmed Tue Feb 2, 2027, 11:00-11:30 AM ET, in person at Ivy Preparatory Academy (calendar invite received Dec 1).",
    "lastReply": {
-    "d": "2026-11-30",
+    "d": "2026-12-01",
     "who": "Tiffany Day",
-    "text": "Ms. Falco would prefer to meet in person, so we would plan to host the meeting on campus. Please let me know which date and time work best for you."
+    "text": "I have you scheduled for Feb 2, 2027 at 11am- in person."
    },
    "facts": {
     "address": "",
@@ -2185,10 +2203,9 @@
    "schedule": [
     {
      "d": "2027-02-02",
-     "t": "Tue Feb 2",
+     "t": "Tue Feb 2, 11:00-11:30 AM",
      "title": "Meeting with Ms. Falcó (30 min, in person on campus)",
-     "detail": "You chose Tuesday, Feb 2. Ms. Falcó is free 11:00 a.m. to 1:00 p.m. that day. Exact time not confirmed in Gmail yet.",
-     "approx": true
+     "detail": "Confirmed by Tiffany Day on Dec 1 and by calendar invite from Ms. Falcó. Location: Ivy Preparatory Academy, 1807 Memorial Dr SE, Atlanta, GA 30317."
     }
    ],
    "contacts": [
@@ -2292,6 +2309,26 @@
        "sum": "Chose the Tuesday, February 2 time slot.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
        "mid": "1a22ed3f0a6cb87b"
+      },
+      {
+       "d": "2026-12-01",
+       "dir": "in",
+       "who": "Tiffany Day",
+       "sub": "Re: Ivy Prep after-school STEM partnership",
+       "sum": "Confirmed you are scheduled for Feb 2, 2027 at 11am, in person.",
+       "tag": "win",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882687821649865427",
+       "mid": "1a2326265c1ef845"
+      },
+      {
+       "d": "2026-12-01",
+       "dir": "invite",
+       "who": "Elisa Falcó",
+       "sub": "Invitation: Meeting w/ Raeven Brown",
+       "sum": "Calendar invite for Tue Feb 2, 2027, 11:00-11:30 AM ET at Ivy Preparatory Academy, 1807 Memorial Dr SE, Atlanta, GA 30317. In person.",
+       "tag": "meet",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883390961806830958",
+       "mid": "1a232619e3ad6d6e"
       }
      ]
     },
@@ -2303,7 +2340,7 @@
     }
    ],
    "todo": [
-    "Wait for Tiffany Day to confirm the exact time on Tue Feb 2 (Ms. Falcó is free 11:00 a.m. to 1:00 p.m.)."
+    "Accept the calendar invite from Ms. Falcó for Tue Feb 2, 2027, 11:00 AM (it shows attendance optional and is not on your calendar yet)."
    ],
    "flags": [
     "Your first email offered Spring 2027. Ms. Falcó said Ivy Prep cannot add more offerings this year, and the February meeting is about next school year."

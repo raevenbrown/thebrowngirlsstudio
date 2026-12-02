@@ -2068,6 +2068,94 @@
     "nextSteps": "Sends automatically. Tonight's Gmail check logs it as sent.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-201-20261201-0800",
+   "id": 201,
+   "emailSentDate": "2026-12-01",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-01",
+    "person": "Dr. Molly Bowden",
+    "title": "Emailed: Re: InspiHER Session",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "Asked Dr. Bowden to provide the location for each session as well as the times.",
+    "nextSteps": "Wait for her answer.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-201-20261201-0843",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-01",
+    "person": "Dr. Molly Bowden",
+    "title": "Reply: sessions are at Georgia Piedmont Technical College",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "Dr. Bowden said the sessions will be at Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington, GA 30014, and warned that searching GPTC in a map program may send you to the wrong location. If it is not obvious where to go on arrival, text her and she will meet you at the doors.",
+    "nextSteps": "Plan the drive to the Bob Williams Pkwy address for Wed Dec 2.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-201-20261201-1004",
+   "id": 201,
+   "emailSentDate": "2026-12-01",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-01",
+    "person": "Dr. Molly Bowden",
+    "title": "Emailed: Re: InspiHER Session",
+    "phone": "",
+    "email": "bowden.molly@newton.k12.ga.us",
+    "message": "Thanked Dr. Bowden for the location information and said you will see the group tomorrow.",
+    "nextSteps": "None.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-209-20261201-0900",
+   "id": 209,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-01",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-01",
+    "person": "Audria Bunting",
+    "title": "Emailed: Re: Locking in Q1 return! ( class portfolio review )",
+    "phone": "",
+    "email": "bunting.audria@newton.k12.ga.us",
+    "message": "Follow-up on the five STEAM Academy sessions. Mentioned the Think Big Corner and the district's workforce and career coursework plan, and asked for 15 minutes the week of December 7 or in early January to talk about what worked, what teachers want more of, and what Q1 should look like.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Follow up with Newton County STEAM Academy (Ms. Bunting)",
+    "desc": "No reply yet.",
+    "date": "2026-12-07",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "reply-313-20261201-1113",
+   "id": 313,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-01",
+    "person": "Tiffany Day",
+    "title": "Reply: meeting confirmed Feb 2, 2027 at 11am, in person",
+    "phone": "",
+    "email": "tday@ivyprepacademy.org",
+    "message": "Ms. Day confirmed you are scheduled for Feb 2, 2027 at 11am, in person. Ms. Falcó also sent a calendar invite: Tue Feb 2, 2027, 11:00-11:30 AM ET at Ivy Preparatory Academy, 1807 Memorial Dr SE, Atlanta, GA 30317.",
+    "nextSteps": "Attend the meeting on Feb 2.",
+    "followUpDone": false
+   }
   }
  ]
 }
