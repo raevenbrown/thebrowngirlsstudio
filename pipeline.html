@@ -546,7 +546,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div class="flex flex-wrap items-center gap-2 text-xs">
 <select id="galClass" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All classes</option></select>
 <select id="galGrade" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="">All grades</option><option>5th Grade</option><option>6–8</option><option>9–12</option></select>
-<select id="galShow" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="all">All groups</option><option value="help">Needs help</option><option value="approved">Approved</option></select>
+<select id="galShow" onchange="galRender()" class="rounded-xl bg-dark-700 border border-dark-600 px-3 py-2 text-slate-200"><option value="all">All groups</option><option value="help">Needs help</option><option value="approved">Approved</option><option value="hidden">Hidden</option></select>
 <button type="button" onclick="galLoad(true)" title="Reload the student sites (the page stays open)" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#8635; Reload sites</button>
 <button type="button" onclick="lwOpen()" title="Spin a wheel of the Lab numbers in this class right now" class="px-3 py-2 rounded-xl font-bold text-white" style="background:#E18498">&#127905; Spin the wheel</button>
 <button type="button" onclick="qrByGrade()" title="Every quiz answer, summed up by grade" class="px-3 py-2 rounded-xl border border-dark-600 text-slate-200 font-semibold">&#128202; Quiz report by grade</button>
@@ -6892,7 +6892,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.11.30-3"></script>
+<script src="pipeline-home.js?b=2026.12.02-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
@@ -6903,7 +6903,10 @@ function appRefresh() {
   location.replace(location.pathname + '?r=' + Date.now() + (location.hash || ''));
 }
 /* ===================== LIVE CLASS GALLERY + HELP CHAT ===================== */
-var GAL = { rows: [], codes: [], html: {}, stamp: {}, open: null, timer: 0, busy: false };
+var GAL = { rows: [], codes: [], html: {}, stamp: {}, open: null, timer: 0, busy: false, picked: false };
+/* Sites are never deleted from the gallery: the x only hides a card on this device (Dec 2 fix). */
+var GAL_HIDDEN = {}; try { GAL_HIDDEN = JSON.parse(localStorage.getItem('bgcs_gal_hidden') || '{}'); } catch (e) { GAL_HIDDEN = {}; }
+function galSaveHidden() { try { localStorage.setItem('bgcs_gal_hidden', JSON.stringify(GAL_HIDDEN)); } catch (e) {} }
 function galNextCode() { var n = 0; GAL.codes.forEach(function (c) { var m = /^BGCS(\d+)$/.exec(c.code); if (m) n = Math.max(n, +m[1]); }); return 'BGCS' + (n + 1); }
 function galRenderCodes() {
   var box = sxEl('galCodeList'); if (!box) return;
@@ -7030,11 +7033,13 @@ async function galLoad(force) {
 }
 function galClasses() {
   var sel = sxEl('galClass'), cur = sel.value;
-  sel.innerHTML = '<option value="">All classes</option>' + GAL.codes.map(function (c) { return '<option value="' + escHtml(c.code) + '"' + (c.code === cur ? ' selected' : '') + '>' + escHtml(c.code + ' \u00B7 ' + (c.grades || []).join(' + ')) + '</option>'; }).join('');
+  if (!GAL.picked) { GAL.picked = true; var op = GAL.codes.filter(function (c) { return c.active; })[0]; if (op && !cur) cur = op.code; }
+  sel.innerHTML = '<option value="">All classes</option>' + GAL.codes.map(function (c) { return '<option value="' + escHtml(c.code) + '"' + (c.code === cur ? ' selected' : '') + '>' + escHtml(c.code + ' \u00B7 ' + (c.grades || []).join(' + ') + (c.active ? ' \u00B7 open' : ' \u00B7 closed')) + '</option>'; }).join('');
+  sel.value = cur;
 }
 function galRender() {
   var box = sxEl('galBox'), e = escHtml, cls = sxEl('galClass').value, grd = sxEl('galGrade').value, show = sxEl('galShow').value;
-  var rows = GAL.rows.filter(function (r) { return (!cls || r.class_code === cls) && (!grd || r.grade === grd) && (show === 'all' || (show === 'help' ? r.needs_help : r.approved)); });
+  var rows = GAL.rows.filter(function (r) { var hid = !!GAL_HIDDEN[r.id]; return (!cls || r.class_code === cls) && (!grd || r.grade === grd) && (show === 'hidden' ? hid : !hid && (show === 'all' || (show === 'help' ? r.needs_help : r.approved))); });
   rows.sort(function (a, b) { return (b.needs_help - a.needs_help) || (a.updated_at < b.updated_at ? 1 : -1); });
   if (!rows.length) { box.innerHTML = '<p class="italic text-slate-500 py-6 text-center">' + (GAL.rows.length ? 'No groups match this filter.' : 'No groups yet. When students tap Save to Class, they show up here.') + '</p>'; return; }
   box.innerHTML = '<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">' + rows.map(function (r) {
@@ -7048,7 +7053,7 @@ function galRender() {
       '<p class="text-slate-500">Code ' + e(r.site_code) + ' &middot; ' + galAgo(r.updated_at) + '</p>' +
       '<div class="flex gap-2 pt-2"><button type="button" onclick="galOpen(' + r.id + ')" class="flex-1 py-2 rounded-xl ' + (r.needs_help ? 'bg-amber-500 text-dark-900' : 'bg-dark-600 text-slate-100') + ' font-semibold">' + (r.needs_help ? 'Open + help' : 'Open site') + '</button>' +
       '<button type="button" onclick="galApprove(' + r.id + ')" class="px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 hover:bg-emerald-500 text-dark-900') + '">' + (r.approved ? 'Unapprove' : 'Approve') + '</button>' +
-      '<button type="button" onclick="galRemove(' + r.id + ')" class="px-3 py-2 rounded-xl border border-rose-500/50 text-rose-400 font-semibold" title="Delete this site">&#10005;</button></div></div></div>';
+      '<button type="button" onclick="galRemove(' + r.id + ')" class="px-3 py-2 rounded-xl border border-dark-500 text-slate-300 font-semibold" title="' + (GAL_HIDDEN[r.id] ? 'Show this card again' : 'Hide this card (the site is kept)') + '">' + (GAL_HIDDEN[r.id] ? 'Unhide' : 'Hide') + '</button></div></div></div>';
   }).join('') + '</div>';
   box.querySelectorAll('iframe[data-gal]').forEach(function (f) { f.srcdoc = GAL.html[f.dataset.gal] || '<p style="font:14px sans-serif;padding:20px">Loading...</p>'; });
 }
@@ -7057,9 +7062,10 @@ async function galApprove(id) {
   var r = galRow(id); if (!r) return;
   try { await galFetch('class_sites?id=eq.' + id, { method: 'PATCH', body: { approved: !r.approved }, headers: { Prefer: 'return=minimal' } }); r.approved = !r.approved; galRender(); if (GAL.open === id) galRefreshOpen(false); } catch (e) { alert('Could not update: ' + e.message); }
 }
-async function galRemove(id) {
-  var r = galRow(id); if (!r || !confirm('Delete "' + (r.title || r.group_name) + '" from the gallery? Their code will stop working. This cannot be undone.')) return;
-  try { await galFetch('class_sites?id=eq.' + id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } }); GAL.rows = GAL.rows.filter(function (x) { return x.id !== id; }); if (GAL.open === id) galClose(); galRender(); } catch (e) { alert('Could not delete: ' + e.message); }
+function galRemove(id) {
+  /* Hide or unhide a card on this device only. The site, its code and its showcase copy are kept. */
+  if (GAL_HIDDEN[id]) delete GAL_HIDDEN[id]; else GAL_HIDDEN[id] = 1;
+  galSaveHidden(); if (GAL.open === id) galClose(); galRender();
 }
 function galOpen(id) {
   var r = galRow(id); if (!r) return;
