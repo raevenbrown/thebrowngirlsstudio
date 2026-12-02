@@ -48,6 +48,8 @@
   .s1 h2{color:#402E2A;font-size:1.3rem;margin-bottom:8px}
   .s1 p{color:#402E2A;font-size:.98rem;margin-top:8px}
   .s1 .btn{margin-top:14px}
+  .pick{display:flex;flex-wrap:wrap;gap:10px}.pick .btn{margin:12px 0 0;border:0;cursor:pointer;font:inherit;font-weight:700}
+  .s1 .alt2{background:#402E2A;color:#FFD7DB}
 </style>
 <link rel="stylesheet" href="brand.css?v=2">
 </head>
@@ -59,11 +61,22 @@
 
 <main class="wrap">
   <section class="s1" id="session-1">
-    <h2>A note for Wednesday's first 5th grade class</h2>
-    <p>If your daughter was in the <b>first 5th grade session on Wednesday, December 2</b>, her website was lost when I switched to the next class. That was my mistake, not anything she did, and I'm sorry. If her site code doesn't open, this is why.</p>
-    <p>To make it right, <b>she gets two free AI Lab classes</b>, where she'll rebuild her business and her website with me. Her ideas and her best prompt from the class quiz were saved.</p>
-    <a class="btn" href="https://forms.gle/EsHCzdzKTUwTjp7g8" target="_blank" rel="noopener">Save her two free classes</a>
-    <p style="font-size:.88rem">Join the list and write <b>"Session 1"</b> in the form. You'll hear the dates first. &mdash; Mrs. Brown</p>
+    <h2>Wednesday, Dec 2 &middot; 5th grade: which class was she in?</h2>
+    <p>Tap her class time. It's on her card or ask her.</p>
+    <div class="pick">
+      <button type="button" class="btn" onclick="s1Pick('a')">10&ndash;11 AM class</button>
+      <button type="button" class="btn alt2" onclick="s1Pick('b')">11 AM&ndash;12 PM class</button>
+    </div>
+    <div id="s1a" hidden>
+      <p><b>10&ndash;11 AM class:</b> her website was lost when I switched to the next class. That was my mistake, not anything she did, and I'm sorry. If her site code doesn't open, this is why.</p>
+      <p>To make it right, <b>she gets two free AI Lab classes</b>, where she'll rebuild her business and her website with me. Her ideas and her best prompt from the class quiz were saved.</p>
+      <a class="btn" href="https://forms.gle/EsHCzdzKTUwTjp7g8" target="_blank" rel="noopener">Save her two free classes</a>
+      <p style="font-size:.88rem">Join the list and write <b>"10 AM class"</b> in the form. You'll hear the dates first. &mdash; Mrs. Brown</p>
+    </div>
+    <div id="s1b" hidden>
+      <p><b>11 AM&ndash;12 PM class:</b> her website is saved and safe. Use her site code below to see it.</p>
+      <a class="btn" href="#her-site">See what she built</a>
+    </div>
   </section>
   <section class="hero">
     <div class="kicker">For InspiHER families</div>
@@ -114,6 +127,7 @@
 <footer><div class="wrap">
   Mrs. Brown, Founder &middot; <a href="index.html">The Brown Girls Creative Studio</a> | <a href="labs.html">The AI Lab</a> &middot; <a href="showcase.html">Student showcase</a>
 </div></footer>
+<script>function s1Pick(w){document.getElementById('s1a').hidden=w!=='a';document.getElementById('s1b').hidden=w!=='b';}</script>
 <script src="tracker.js" defer></script>
 </body>
 </html>
