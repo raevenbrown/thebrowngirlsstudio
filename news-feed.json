@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generated": "2026-12-01",
-  "note": "Checked Dec 1: Georgia district/state AI policy, open grants, funding risk and leads. Nothing new in the last 14 days that I could open and verify; dropped the Nov 10 smart-glasses item (21 days old). Society for Science grant confirmed (opens Dec 2026, due 2027-02-12, up to $5,000). Toshiba deadline is today. BOOST page still shows only the closed 2025-26 cycle. No Radar items this run.",
+  "generated": "2026-12-02",
+  "note": "Checked Dec 2: Georgia district/state AI policy, AI-in-education data, open grants, funding risk and leads. Nothing new in the last 14 days that I could open and verify with a date. Dropped Toshiba (deadline passed Dec 1); STEM Next AI Innovation Challenge closed Nov 19. No Radar items this run.",
   "items": [
     {
       "cat": "AI in education",
@@ -54,18 +54,6 @@
       "url": "https://www.ajc.com/education/2026/11/georgia-colleges-grapple-with-student-ai-use/",
       "source": "Atlanta Journal-Constitution",
       "date": "2026-11-12"
-    },
-    {
-      "cat": "Grants",
-      "title": "Toshiba America Foundation: grades 6-12 STEM project grants",
-      "why": "Teachers apply, you supply the project. Send to your NCSA and NCCA contacts: a teacher can request funds to bring you in.",
-      "url": "https://youthtoday.org/2026/10/grades-6-12-stem-education-project-grants/",
-      "source": "Youth Today",
-      "date": "2026-10-09",
-      "deadline": "2026-12-01",
-      "amount": "Up to $5,000, larger projects possible",
-      "who": "Grade 6-12 educators (not stated for schools or nonprofits)",
-      "verify": "Listing gives Nov 1 and Dec 1, 2026 without saying which tier. Check the funder page."
     }
   ]
 }
