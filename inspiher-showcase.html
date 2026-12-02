@@ -55,6 +55,7 @@
   .modal iframe{flex:1;width:100%;border:0;border-radius:10px;background:#fff}
   footer{border-top:1px solid var(--border);padding:24px 0 40px;color:var(--muted);font-size:.88rem;margin-top:20px}
   footer a{color:var(--gold-light)}
+  .quote{font-family:Fraunces,serif;font-size:1.15rem;color:var(--gold-light, #FFD7DB);border-left:3px solid #E18498;padding-left:14px}
 </style>
 <link rel="stylesheet" href="brand.css?v=2">
 </head>
@@ -74,6 +75,7 @@
   <section aria-labelledby="score-h">
     <h2 id="score-h">Event scorecard</h2>
     <div class="stats" id="stats"></div>
+    <div id="day1q" hidden style="display:grid;gap:8px;margin-top:14px"></div>
     <p class="note" id="scoreNote"></p>
   </section>
 
@@ -110,8 +112,11 @@ var SCORE = {
   students: '',        // e.g. '78'
   satisfaction: '',    // e.g. '96%'
   comeBack: '',        // e.g. '88% want to come back'
-  pendingText: 'Final scores are posted after all four sessions finish on December 3, 2026.'
+  pendingText: 'Day 1 results are from the two 5th grade sessions on December 2. Final scores are posted after Day 2 on December 3, 2026.'
 };
+/* Day 1 so far (Dec 2, from the end-of-class student quiz, BGCS1 + BGCS2) */
+var DAY1 = { show: true, surveys: '36', liked: '4.9 / 5', comeBack: '34 of 36',
+  quotes: ['\u201cWhen we created our own future job.\u201d', '\u201cMaking my own business.\u201d', '\u201cMy favorite part was making it and picking my own stuff.\u201d'] };
 var EVENT = 'inspiher-2026';
 var SB_URL = 'https://qlgnstoesdzmkcmyaqyw.supabase.co';
 var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsZ25zdG9lc2R6bWtjbXlhcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczNjg2NDgsImV4cCI6MjEwMjk0NDY0OH0.7p3zQALq-208_CLcHEsHAEePx0QoA4AN8BxCrzJ9CuQ';
@@ -127,8 +132,12 @@ function renderStats() {
     if (SCORE.comeBack) items.push([SCORE.comeBack, '']);
   }
   items.forEach(function (it) { var s = el('div', 'stat'); s.appendChild(el('b', null, it[0])); if (it[1]) s.appendChild(el('span', null, it[1])); box.appendChild(s); });
+  if (!SCORE.published && DAY1.show) {
+    [[DAY1.liked, 'Day 1: how much the girls liked it'], [DAY1.comeBack, 'Day 1: want to come back'], [DAY1.surveys, 'Day 1 student surveys']].forEach(function (it) { var s = el('div', 'stat'); s.appendChild(el('b', null, it[0])); s.appendChild(el('span', null, it[1])); box.appendChild(s); });
+  }
   if (!SCORE.published) {
-    var p = el('div', 'stat pending'); p.appendChild(el('b', null, 'Overall score: pending')); p.appendChild(el('span', null, 'Results after the last session')); box.appendChild(p);
+    var p = el('div', 'stat pending'); p.appendChild(el('b', null, 'Final score: after Day 2')); p.appendChild(el('span', null, 'Grades 6\u201312 build on Dec 3')); box.appendChild(p);
+    if (DAY1.show) { var q = document.getElementById('day1q'); if (q) { q.innerHTML = ''; DAY1.quotes.forEach(function (t) { q.appendChild(el('p', 'quote', t)); }); q.hidden = false; } }
     document.getElementById('scoreNote').textContent = SCORE.pendingText;
   }
 }
