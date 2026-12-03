@@ -3392,7 +3392,7 @@ ACT.newSite = () => {
   openModal('Start a fresh site?', '<p>This puts the practice shop back on the canvas. You can still press <b>Undo</b> right after.</p><div class="row"><button type="button" class="mb" data-act="newYes">Start fresh</button><button type="button" class="mb sec" data-act="modalNo">Keep working</button></div>');
 };
 ACT.newYes = () => { closeModal(); commit('start fresh', () => { state = DEFAULT_STATE(); }); meta.own = {}; toast('Fresh practice site'); };
-ACT.modalNo = () => closeModal();
+ACT.modalNo = () => closeModal(); ACT.restart1 = () => { openModal('Start over at step 1?', '<p>Your site goes back to the starting practice site and the Prompt Guide goes back to <b>step 1</b>. Changed your mind? Tap <b>⋯ → Undo last change</b> right after.</p><div class="row"><button type="button" class="mb" data-act="restart1Yes">Yes, start at step 1</button><button type="button" class="mb sec" data-act="modalNo">Keep working</button></div>'); }; ACT.restart1Yes = () => { closeModal(); const keepLearn = (state.learn || []).slice(); commit('restart at step 1', () => { state = DEFAULT_STATE(); state.learn = keepLearn; }, { flashAll: true }); meta.own = {}; meta.pgStep = 0; meta.pgSub = 0; meta.pgFinished = false; meta.pgDone = false; meta.lastDiff = null; meta.pgSel = null; ta.value = ''; meta.pgLast = ''; addMsg('sd', '<p><b>↺ Fresh start!</b> Your Prompt Guide is back on <b>step 1</b>.</p>'); feed.appendChild(pgEl); meta.pgAt = meta.log.length; pgTab = 'steps'; renderGuide(true); save(); scrollFeed(); toast('Back to step 1'); };
 ACT.home = () => { location.href = 'index.html'; };
 ACT.undoMenu = () => { undo(); };
 ACT.goalsMenu = () => ACT.goals($('bMore'));
@@ -3401,7 +3401,7 @@ $('bMore').addEventListener('click', (e) => {
   openPop(e.currentTarget, `<div class="mh">Studio</div>
 <button type="button" class="mi" data-act="goalsMenu">My goals<small>${gs.done.length} of ${gs.ids.length} done</small></button>
 <button type="button" class="mi" data-act="book">Prompt Book</button>
-<button type="button" class="mi" data-act="undoMenu">Undo last change</button>
+<button type="button" class="mi" data-act="undoMenu">Undo last change</button> <button type="button" class="mi" data-act="restart1">↺ Start over at step 1<small>Fresh site, guide back to prompt 1</small></button>
 <div class="sep"></div>
 <button type="button" class="mi" data-act="saveProj">Save project file</button>
 <button type="button" class="mi" data-act="openProj">Open project file</button>
