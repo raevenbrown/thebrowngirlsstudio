@@ -2236,7 +2236,7 @@ document.addEventListener('click', (e) => {
   const box = pgEl; if (!box.contains(e.target)) return;
   const t = e.target.closest('[data-pgtab]');
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
-  const nv = e.target.closest('[data-pgnav]'); if (nv) { const dir = +nv.dataset.pgnav, tv = (ta.value || '').trim(); /* Dec 3: Next step sends a filled-in sentence first, so the site changes; the guide then moves on by itself */ if (dir > 0 && tv && !/_{2,}/.test(tv) && !$('send').disabled) { $('send').click(); return; } pgAdvance(dir); return; }
+  const nv = e.target.closest('[data-pgnav]'); if (nv) { const dir = +nv.dataset.pgnav, tv = (ta.value || '').trim(); /* Dec 3: Next step sends a filled-in sentence first, so the site changes; the guide then moves on by itself */ if (dir > 0 && tv && !/_{2,}/.test(tv) && !$('send').disabled) { const at0 = (+meta.pgStep || 0) + '/' + (+meta.pgSub || 0); $('send').click(); /* nothing changed (already looks like that)? still move on */ setTimeout(() => { if (((+meta.pgStep || 0) + '/' + (+meta.pgSub || 0)) === at0 && !busy) pgAdvance(1); }, 2600); return; } pgAdvance(dir); return; }
   const ok = e.target.closest('[data-pgok]');
   if (ok) {
     if (ok.dataset.pgok === '1') { toast('👍 Nice checking! Real designers always check the AI.'); pgAdvance(1); }
