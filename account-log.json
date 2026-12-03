@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -482,6 +482,16 @@
        "sum": "Thanked her for the location information and said you will see them tomorrow.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
        "mid": "1a23222791b0be50"
+      },
+      {
+       "d": "2026-12-02",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "Fwd: InspiHER Session",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
+       "mid": "1a23724c7ea0e549"
       }
      ]
     }
