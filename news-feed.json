@@ -1,8 +1,19 @@
 {
   "version": 2,
   "generated": "2026-12-02",
-  "note": "Checked Dec 2: Georgia district/state AI policy, AI-in-education data, open grants, funding risk and leads. Nothing new in the last 14 days that I could open and verify with a date. Dropped Toshiba (deadline passed Dec 1); STEM Next AI Innovation Challenge closed Nov 19. No Radar items this run.",
+  "note": "Checked Dec 2: GA district/state AI policy, AI-in-education data, open grants, funding risk, leads. Added Dobbs Foundation grant (closes Dec 11). Nothing new and verifiable from Georgia districts or Radar in the last 14 days; Georgia's Own Foundation closed Nov 30 and BOOST page shows only a 2025 deadline, so both left out.",
   "items": [
+    {
+      "cat": "Grants",
+      "title": "R. Howard Dobbs Foundation Winter 2027 cycle open to Georgia nonprofits (education among focus areas)",
+      "why": "Send to a youth organization, library or church program you partner with: if a nonprofit applies for a program that includes your classes, the application closes Dec. 11, so this only works as a quick heads-up this week.",
+      "url": "https://opportunitiesforyouth.org/2026/11/12/r-howard-dobbs-foundation-winter-2027-grantmaking-cycle-applications-open-for-nonprofit-organisations-supporting-health-education-and-enustainability-in-georgia/?amp=1",
+      "source": "Opportunities for Youth (listing of Dobbs Foundation cycle)",
+      "date": "2026-11-12",
+      "deadline": "2026-12-11",
+      "who": "Mission-driven organizations in Georgia strengthening families, communities and the environment",
+      "verify": "No amount listed. Confirm eligibility, whether youth education or STEM programs fit, and whether a for-profit studio can be a paid partner on the official page http://www.dobbsfoundation.org/winter-loi/"
+    },
     {
       "cat": "AI in education",
       "title": "Op-ed: Georgia educators' access to AI training varies widely, least in high-poverty districts",
