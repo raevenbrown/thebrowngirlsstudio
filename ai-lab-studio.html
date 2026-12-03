@@ -1493,7 +1493,7 @@ function interpret(raw, d) {
   else if (/\bpill\b|\b(very|fully|totally|completely|extra|super|really|all the way) round(ed)?\b|bubbly corners|\bround corners?\b|\bcorners?\b.{0,20}\bround\b(?!ed)/.test(low)) { d.radius = 'round'; seen.detail = 1; ops.push('radius'); }
   else if (/\brounded\b|\bround(ed)?\b.{0,20}\bcorners?|\bcorners?\b.{0,20}\bround(ed)?\b|soft corners|smooth corners/.test(low)) { d.radius = 'soft'; seen.detail = 1; ops.push('radius'); }
   if (/\bleft[- ]?align|align (?:it |the hero |everything )?left|left aligned/.test(low)) { d.align = 'left'; seen.detail = 1; ops.push('align'); touch('align'); }
-  else if (/\bcenter(?:ed)?\b(?! of)/.test(low)) { d.align = 'center'; seen.detail = 1; ops.push('align'); touch('align'); }
+  else if (/\bcenter(?:ed)?\b(?! of)/.test(low)) { d.align = 'center'; seen.detail = 1; ops.push('align'); touch('align'); d.pos = {}; delete d.artW; }
 
   /* sizes */
   const sizeFor = (w) => (/head|title/.test(w) ? 'headline' : /para|body|text|sub/.test(w) ? 'sub' : /button/.test(w) ? 'cta1' : /brand|name/.test(w) ? 'brand' : 'headline');
@@ -3058,7 +3058,7 @@ siteEl.addEventListener('paste', (e) => {
 });
 siteEl.addEventListener('dblclick', (e) => {
   const dr = e.target.closest && e.target.closest('.dr');
-  if (!dr || editing) return;
+  if (!dr || editing) return; const did = dr.dataset.id || ''; if (/^[se]\d$/.test(did)) { e.preventDefault(); const isS = did[0] === 's', i = +did.slice(1) - 1, arr = isS ? 'stickers' : 'els', max = isS ? 6 : 8; if (!(i >= 0 && i < (state[arr] || []).length)) return; commit(isS ? 'remove sticker' : 'remove element', (st) => { st[arr].splice(i, 1); for (let j = i + 1; j <= max; j++) { const a = did[0] + j, b = did[0] + (j + 1); if (st.pos[b]) st.pos[a] = st.pos[b]; else delete st.pos[a]; } }, { flash: [] }); toast((isS ? 'Sticker' : 'Shape') + ' deleted. Oops? ⋯ menu → Undo last change.'); return; }
   const hit = document.elementFromPoint(e.clientX, e.clientY);
   startEdit(dr.dataset.id, (hit && hit.closest && hit.closest('[data-k]')) || e.target.closest('[data-k]'));
 });
@@ -3214,8 +3214,9 @@ function openIconPicker(n) {
   const order = best.concat(all).filter((x, i, a) => ICONS[x] && a.indexOf(x) === i);
   const btn = (k) => `<button type="button" class="pcard" data-act="pickIcon" data-n="${n}" data-icon="${k}" aria-label="Use the ${k} icon" style="display:flex;align-items:center;justify-content:center;padding:12px;${state.icons[n] === k ? 'outline:3px solid #E8368F' : ''}">${iconSVG(k)}</button>`;
   const title = esc(state.t['o' + (n + 1) + 't'] || 'this product');
-  openModal('Pick an icon', `<p>Pick a new icon for <b>${title}</b>.</p>${best.length ? '<h3>Best for your ' + esc(state.industry.toLowerCase()) + '</h3>' : ''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">${order.slice(0, best.length || order.length).map(btn).join('')}</div>${best.length ? '<h3>More icons</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">' + order.slice(best.length).map(btn).join('') + '</div>' : ''}`);
+  openModal('Pick an icon', `<p>Pick a new icon for <b>${title}</b>.</p><p><button type="button" class="mb" data-act="rmProd" data-n="${n}" style="border:2px solid #E8368F;color:#B4235F;background:#FFF0F6;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer">🗑 Delete this product</button></p>${best.length ? '<h3>Best for your ' + esc(state.industry.toLowerCase()) + '</h3>' : ''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">${order.slice(0, best.length || order.length).map(btn).join('')}</div>${best.length ? '<h3>More icons</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">' + order.slice(best.length).map(btn).join('') + '</div>' : ''}`);
 }
+ACT.rmProd = (el) => { const n = +el.dataset.n; const cnt = [1, 2, 3, 4, 5, 6, 7].filter((x) => state.t['o' + x + 't']).length; if (cnt <= 3) { closeModal(); toast('Every site keeps at least 3 products. Double-click the words to change this one instead.'); return; } closeModal(); commit('remove product', (st) => { for (let j = n + 1; j <= 7; j++) { ['t', 'p', '$'].forEach((s) => { const b = 'o' + (j + 1) + s; if (j < 7 && st.t[b] != null) st.t['o' + j + s] = st.t[b]; else delete st.t['o' + j + s]; }); if (j < 7 && st.pos['o' + (j + 1)]) st.pos['o' + j] = st.pos['o' + (j + 1)]; else delete st.pos['o' + j]; } if (Array.isArray(st.icons)) { st.icons.splice(n, 1); st.icons.push('sparkle'); } }, { flash: [] }); toast('Product deleted. Oops? ⋯ menu → Undo last change.'); };
 ACT.pickIcon = (el) => {
   const n = +el.dataset.n, k = el.dataset.icon; if (!ICONS[k] || !(n >= 0 && n < 7)) return;
   closeModal(); commit('change icon', (st) => { st.icons[n] = k; }, { flash: ['o' + (n + 1)] });
