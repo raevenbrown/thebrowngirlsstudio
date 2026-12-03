@@ -1,8 +1,35 @@
 {
   "version": 2,
-  "generated": "2026-12-02",
-  "note": "Checked Dec 2: GA district/state AI policy, AI-in-education data, open grants, funding risk, leads. Added Dobbs Foundation grant (closes Dec 11). Nothing new and verifiable from Georgia districts or Radar in the last 14 days; Georgia's Own Foundation closed Nov 30 and BOOST page shows only a 2025 deadline, so both left out.",
+  "generated": "2026-12-03",
+  "note": "Checked Dec 3: no new Georgia district AI policy and no new client lead found. Added Walton EMC grant (closes Dec 11, as does Dobbs), Gallup employer data and Rockdale's delayed consolidation vote.",
   "items": [
+    {
+      "cat": "Grants",
+      "title": "Walton EMC School EmPOWERment Grants close December 11",
+      "why": "Message a teacher or principal at a school served by Walton EMC today: schools and classroom teachers can apply for uses that further instructional programs, so ask whether they would put a short AI class in an application.",
+      "url": "https://www.waltonemc.com/community/youth-programs-and-scholarships/school-empowerment-grants/",
+      "source": "Walton EMC",
+      "deadline": "2026-12-11",
+      "who": "Public schools in Walton EMC's service territory, and private schools served by Walton EMC electric service",
+      "verify": "Confirm the school is in the service territory and read the guidelines PDF: the page does not say whether an outside instructor can be paid, or give a 2026-27 maximum award."
+    },
+    {
+      "cat": "AI in education",
+      "title": "Gallup-Lumina: employers rank critical thinking and communication above AI tool skills",
+      "why": "Quote to a principal: of 2,500 U.S. hiring decision-makers, 68% rate critical thinking very important and 48% say it is hard to find in entry-level hires, while 30% say the same of AI tool skills being very important. Pitch your classes as building judgment and communication through AI projects, not just tool use. It was an opt-in online panel with no margin of error.",
+      "url": "https://news.gallup.com/poll/716915/changing-hiring-human-skills-valued.aspx",
+      "source": "Gallup",
+      "date": "2026-12-01"
+    },
+    {
+      "cat": "Radar",
+      "title": "Rockdale schools delay vote on closing and consolidating schools",
+      "why": "Expect Rockdale budget and attendance plans to stay unsettled: lead with grant-funded or low-cost after-school options, and check a school's status before pitching it. The district cites falling enrollment; proposed closures are Sims, Barksdale, Hightower Trail and Shoal Creek elementaries and Memorial Middle for 2027-28, not final.",
+      "url": "https://ocgnews.com/rockdale-county-public-schools-to-delay-dec-vote-on-consolidation-rezoning-after-community-outcry/",
+      "source": "On Common Ground News (school list from Atlanta News First, Nov. 13)",
+      "date": "2026-11-30",
+      "kind": "funding-risk"
+    },
     {
       "cat": "Grants",
       "title": "R. Howard Dobbs Foundation Winter 2027 cycle open to Georgia nonprofits (education among focus areas)",
@@ -57,14 +84,6 @@
       "url": "https://www.atlantanewsfirst.com/video/2026/11/19/students-parents-react-school-systems-ai-policy/",
       "source": "Atlanta News First",
       "date": "2026-11-19"
-    },
-    {
-      "cat": "AI in education",
-      "title": "Georgia colleges add mandatory AI coursework while worrying students over-rely on AI",
-      "why": "Colleges now require AI classes and stress critical thinking over tool use. Use this in pitches: your program builds the thinking skills and basic AI literacy students need before college.",
-      "url": "https://www.ajc.com/education/2026/11/georgia-colleges-grapple-with-student-ai-use/",
-      "source": "Atlanta Journal-Constitution",
-      "date": "2026-11-12"
     }
   ]
 }
