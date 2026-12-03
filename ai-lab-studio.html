@@ -121,6 +121,7 @@ a.hbtn{text-decoration:none}
 .msg{animation:up .22s ease-out both;max-width:100%}
 @keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.msg{animation:none}}
+.me-undo{align-self:flex-end;margin-top:-4px}.me-undo .chip{font-size:.74rem;padding:4px 10px}
 .msg.me{align-self:flex-end;max-width:90%;background:var(--espresso);color:var(--cream);border-radius:16px 16px 4px 16px;padding:9px 13px;font-size:.84rem;line-height:1.5;overflow-wrap:anywhere}
 .msg.sd{align-self:stretch;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 14px;font-size:.82rem;line-height:1.55;color:#2A2420;overflow-wrap:anywhere}
 .sdh{display:flex;align-items:center;gap:8px;margin-bottom:8px}
@@ -596,15 +597,8 @@ const MOODS = [
   { re: /sunny|bright|energetic|energy|sporty|athletic/, pal: 'sunny', head: 'Bebas Neue', body: 'Poppins', radius: 'soft', label: 'bright and sunny' },
   { re: /\bbold\b|confident|fierce|streetwear/, pal: 'cherry', head: 'Bebas Neue', body: 'Montserrat', radius: 'sharp', label: 'bold' },
 ];
-/* every vibe word also changes the layout, so the WHOLE site changes, not just the color (Nov 30, 2026) */
-const MOOD_LOOK = {
-  'calm botanical': { pat: 'waves', align: 'left', hs: 52 }, 'fancy': { pat: 'stars', align: 'center', hs: 56 }, 'bold editorial': { pat: 'zebra', align: 'left', hs: 66 },
-  'elegant luxe': { pat: 'none', align: 'center', hs: 54 }, 'playful': { pat: 'dots', align: 'center', hs: 58, big: 1 }, 'clean modern': { pat: 'none', align: 'left', hs: 52 },
-  'futuristic': { pat: 'circuit', align: 'left', hs: 58 }, 'cute and sweet': { pat: 'hearts', align: 'center', hs: 56, big: 1 }, 'sunset warm': { pat: 'waves', align: 'center', hs: 52 },
-  'ocean cool': { pat: 'waves', align: 'left', hs: 54 }, 'berry bright': { pat: 'dots', align: 'center', hs: 56 }, 'dreamy': { pat: 'stars', align: 'center', hs: 54 },
-  'earthy': { pat: 'waves', align: 'left', hs: 52 }, 'fresh': { pat: 'dots', align: 'left', hs: 54 }, 'bright and sunny': { pat: 'stripes', align: 'center', hs: 62, big: 1 },
-  'bold': { pat: 'zebra', align: 'left', hs: 68 },
-};
+/* A vibe changes ONLY colors and fonts (Nov 30, 2026 fix). Size, alignment, corners, pictures and pattern
+   change only when the student picks them in a later step. */
 
 /* ---------- business types: art scene, headline, offers ---------- */
 const TYPES = [
@@ -1574,15 +1568,10 @@ function interpret(raw, d) {
   if (mood) {
     if (!ops.includes('headF')) { d.headF = mood.head; ops.push('headF'); }
     if (!ops.includes('bodyF')) { d.bodyF = mood.body; }
-    if (!ops.includes('radius')) { d.radius = mood.radius; }
     if (!ops.includes('font')) { seen.font = seen.font || 0; }
-    /* 2nd vibe: body font + soft color. Last vibe: background pattern. First vibe: headline size, layout, pictures. */
-    const m2 = moods[1], mL = moods[moods.length - 1], look = MOOD_LOOK[mood.label] || {}, lookL = MOOD_LOOK[mL.label] || {};
+    /* 2nd vibe: body font + soft color. Nothing else: no size, alignment, corners, pictures or pattern. */
+    const m2 = moods[1];
     if (m2) { if (!ops.includes('bodyF')) d.bodyF = m2.body; if (!named.length && !hexes.length) d.soft = d.dark ? mix(d.surface, PAL[m2.pal].a, 0.25) : mix(PAL[m2.pal].a, d.surface, 0.72); }
-    if (!ops.includes('pat') && lookL.pat) { d.pat = lookL.pat; ops.push('pat'); }
-    if (!ops.includes('align') && look.align) d.align = look.align;
-    if (!ops.includes('size') && look.hs) d.sizes.headline = look.hs;
-    if (!ops.includes('bigPics') && look.big) d.bigPics = true;
     seen.mood = moods.map((x) => x.label).join(' + ');
     touch('mood'); ops.push('mood');
   }
@@ -1982,7 +1971,7 @@ function restoreFeed() {
   if (!meta.log.length) { renderWelcome(); return; }
 
   (meta.log || []).forEach((m) => { if (m && (m.k === 'me' || m.k === 'sd') && typeof m.h === 'string') { const el = document.createElement('div'); el.className = 'msg ' + m.k; el.innerHTML = m.h; feed.appendChild(el); } });
-  pgMount();
+  pgMount(); pgUndoBtn();
   scrollFeed();
 }
 
@@ -2076,7 +2065,7 @@ function pgForShop(steps, key) {
     if (B && /^Make it look/.test(t)) return Object.assign({}, st, { ex: 'Make it look ' + B.vibe[0] + (/and ____/.test(t) ? ' and ' + B.vibe[1] : '') + '.', bank: [{ h: (key === '912' ? 'Tone' : 'Vibes') + ' for your ' + tag, items: B.vibe }] });
     if (B && /^Use ____ and ____/.test(t)) return Object.assign({}, st, { ex: 'Use ' + B.colors[0] + ' and ' + B.colors[1] + '.', bank: [{ h: 'Colors for your ' + tag, items: B.colors }] });
     if (B && /^Use hex/.test(t)) return Object.assign({}, st, { ex: 'Use hex #' + B.hex[0][1] + ' as my accent.', bank: [{ h: 'Hex colors for your ' + tag, items: B.hex }] });
-    if (/^Design a/.test(t)) return Object.assign({}, st, { fr: ['Design a ____ ' + kind + ' brand called {brand} for ____.'], ex: 'Design a bold, modern ' + kind + ' brand called ' + ((state.t && state.t.brand) || sh.name) + ' for ' + who[0] + '.', how: 'Pick 1, 2 or 3 vibes and who it is for. Each vibe changes something new on your site.', bank: [{ h: 'Vibes (pick up to 3)', items: ['playful', 'bold', 'cozy', 'modern', 'fancy', 'bright', 'dreamy', 'futuristic'] }, { h: 'Who it is for', items: who }] });
+    if (/^Design a/.test(t)) return Object.assign({}, st, { fr: ['Design a ____ ' + kind + ' brand called {brand} for ____.'], ex: 'Design a bold, modern ' + kind + ' brand called ' + ((state.t && state.t.brand) || sh.name) + ' for ' + who[0] + '.', how: 'Pick 1 or 2 vibes and who it is for. Your vibes change the colors and fonts.', bank: [{ h: 'Vibes (pick 1 or 2)', items: ['playful', 'bold', 'cozy', 'modern', 'fancy', 'bright', 'dreamy', 'futuristic'] }, { h: 'Who it is for', items: who }] });
     if (st.pitch) return Object.assign({}, st, { bank: [{ h: 'Who it is for', items: who }, { h: 'What they need', items: (PITCH_NEED[sh.k] || []).concat(['something fun to do', 'a gift for a friend']) }].concat(st.bank.slice(2)) });
     return st;
   });
@@ -2101,7 +2090,7 @@ ACT.pgShopReset = (el) => {
     state = old;
     Object.keys(st).forEach((x) => delete st[x]); Object.assign(st, d);
   }, { flashAll: true });
-  meta.pgStep = 0; meta.pgSub = 0; meta.pgFinished = false; meta.pgDone = false; meta.lastDiff = null; meta.pgSel = null; ta.value = ''; meta.pgLast = '';
+  meta.pgStep = 0; meta.pgSub = 0; meta.pgFinished = false; meta.pgDone = false; meta.lastDiff = null; meta.pgSel = null; ta.value = ''; meta.pgLast = ''; meta.pw = null; pgUndoClear();
   addMsg('sd', '<p><b>' + SHOP_BANK[k].em + ' Fresh start!</b> You are now a <b>' + esc(k.toLowerCase()) + '</b>. Your Prompt Guide is back on step 1.</p>');
   feed.appendChild(pgEl); meta.pgAt = meta.log.length;
   renderGuide(true); save(); scrollFeed();
@@ -2144,6 +2133,7 @@ function pgStepShow() {
     done.innerHTML = '<div class="pg-big">✅</div><p style="font-size:18px"><b>You finished all ' + n + ' steps!</b></p>' +
       '<div class="row2"><button type="button" class="bigbtn" data-pgdone="tell"' + (meta.pgDone ? ' disabled' : '') + '>' + (meta.pgDone ? '✅ Mrs. Brown knows you are done!' : '🙋 Tell Mrs. Brown I’m done') + '</button><button type="button" class="bigbtn alt" data-pgdone="quiz">📝 Take the quick quiz</button></div>' +
       '<p class="pg-dmsg" style="font-weight:700;margin-top:8px"></p>' +
+      (meta.pw ? (() => { const has = {}; POWER.forEach(([k]) => { has[k] = !!meta.pw[k]; }); return powerHTML({ has, n: Object.values(has).filter(Boolean).length }) + '<p class="tipl">Your Prompt Power counts every kind of detail you used in your prompts.</p>'; })() : '') +
       '<p>Now play! Drag things around, change your <b>Background</b>, add <b>Stickers</b>, <b>Elements</b> and more products.</p><p>Your site is in the spin! Watch the wheel to see if' + lab + ' gets picked to present.</p>';
     nav.innerHTML = '<button type="button" class="pg-tab" data-pgnav="-1">&larr; Back to step ' + n + '</button>';
   } else {
@@ -2208,10 +2198,10 @@ function pgPrefill(force) {
   if (b >= 0) pgSelBlank();
 }
 /* after a prompt works: next part of the same step, or the next step */
-function pgAfterSend() {
+function pgAfterSend(quiet) {
   const li = pgSteps()[+meta.pgStep || 0], frs = pgFrs(li).filter(pgSendable);
   if (frs.length > 1 && (+meta.pgSub || 0) < frs.length - 1) { meta.pgSub = (+meta.pgSub || 0) + 1; meta.pgSel = null; meta.pgLast = ''; ta.value = ''; pgHow(li); pgPrefill(true); pgMarkChips(li); save(); return; }
-  pgAdvance(1);
+  pgAdvance(1, quiet);
 }
 function pgInsert(text, full, tpl, aud) {
   let v = ta.value;
@@ -2236,7 +2226,7 @@ document.addEventListener('click', (e) => {
   const box = pgEl; if (!box.contains(e.target)) return;
   const t = e.target.closest('[data-pgtab]');
   if (t) { pgTab = t.dataset.pgtab; box.querySelectorAll('[data-pgtab]').forEach((b) => b.classList.toggle('on', b === t)); box.querySelectorAll('.pg-pane').forEach((p) => p.classList.toggle('on', p.dataset.pane === pgTab)); return; }
-  const nv = e.target.closest('[data-pgnav]'); if (nv) { const dir = +nv.dataset.pgnav, tv = (ta.value || '').trim(); /* Dec 3: Next step sends a filled-in sentence first, so the site changes; the guide then moves on by itself */ if (dir > 0 && tv && !/_{2,}/.test(tv) && !$('send').disabled) { const at0 = (+meta.pgStep || 0) + '/' + (+meta.pgSub || 0); $('send').click(); /* nothing changed (already looks like that)? still move on */ setTimeout(() => { if (((+meta.pgStep || 0) + '/' + (+meta.pgSub || 0)) === at0 && !busy) pgAdvance(1); }, 2600); return; } pgAdvance(dir); return; }
+  const nv = e.target.closest('[data-pgnav]'); if (nv) { const dir = +nv.dataset.pgnav, tv = (ta.value || '').trim(); /* Dec 3: Next step sends a filled-in sentence first so the site changes; if nothing changes it still moves on */ if (dir > 0 && tv && !/_{2,}/.test(tv) && !$('send').disabled) { const at0 = (+meta.pgStep || 0) + '/' + (+meta.pgSub || 0); $('send').click(); setTimeout(() => { if (((+meta.pgStep || 0) + '/' + (+meta.pgSub || 0)) === at0 && !busy) pgAdvance(1); }, 2600); return; } pgAdvance(dir); return; }
   const ok = e.target.closest('[data-pgok]');
   if (ok) {
     if (ok.dataset.pgok === '1') { toast('👍 Nice checking! Real designers always check the AI.'); pgAdvance(1); }
@@ -2338,11 +2328,11 @@ function pgOpenQuiz() {
   }).catch(() => { if (msg) msg.textContent = 'Could not check the quiz. Check the wifi and tap again.'; });
 }
 
-function pgAdvance(dir) {
+function pgAdvance(dir, quiet) {
   {
     if (dir > 0) {
       const cur = [...pgEl.querySelectorAll('.pg-pane[data-pane="steps"] li.st')][+meta.pgStep || 0];
-      if (cur) {
+      if (cur && !quiet) {
         const h = pgSnapHTML(cur), el = mkMsg('sd', h); feed.insertBefore(el, pgEl);
         const at = Math.min(meta.log.length, Math.max(0, +meta.pgAt || 0)); meta.log.splice(at, 0, { k: 'sd', h: el.innerHTML });
       }
@@ -2357,12 +2347,12 @@ function pgAdvance(dir) {
       addMsg('sd', '<p><b>You did all ' + n + ' steps! 🎉</b> Now make it yours: tap the big picture or a product icon to pick a new one, double-click words or prices to change them, and try new colors or a new <b>Background</b> pattern (button under your products). Tap <b>Preview site</b> at the top to try your buttons and shop your site like a customer.</p>');
       feed.appendChild(pgEl); meta.pgAt = meta.log.length;
     }
-    save(); scrollFeed();
+    pgUndoBtn(); save(); scrollFeed();
   }
 }
 function setTools(on) { meta.tools = !!on; document.body.classList.toggle('tools', meta.tools); const b = $('bTools'); if (b) b.setAttribute('aria-pressed', String(meta.tools)); }
 function renderWelcome() {
-  meta.log = []; feed.innerHTML = ''; meta.pgStep = 0; meta.pgFinished = false;
+  meta.log = []; feed.innerHTML = ''; meta.pgStep = 0; meta.pgFinished = false; meta.pw = null; meta.pgUndo = null;
   addMsg('sd', SD_INTRO, { top: true }); meta.pgAt = meta.log.length;
   pgMount(); renderGuide(true); feed.scrollTop = 0;
 }
@@ -2569,6 +2559,40 @@ function nextStep() {
   }
 }
 
+/* ---- Undo under the latest student bubble (Nov 30 fix) ---- */
+let undoMark = null;
+function pgUndoClear() { meta.pgUndo = null; feed.querySelectorAll('.me-undo').forEach((x) => x.remove()); }
+function pgUndoBtn() {
+  feed.querySelectorAll('.me-undo').forEach((x) => x.remove());
+  const u = meta.pgUndo; if (!u) return;
+  const msgs = [...feed.children].filter((c) => c !== pgEl && c.classList.contains('msg'));
+  const el = msgs[u.logLen];
+  if (!el || !el.classList.contains('me') || el.textContent.trim() !== String(u.text).trim()) { meta.pgUndo = null; return; }
+  const b = document.createElement('div'); b.className = 'me-undo';
+  b.innerHTML = '<button type="button" class="chip" data-act="pgUndo">↩ Undo</button>';
+  el.after(b);
+}
+ACT.pgUndo = () => {
+  const u = meta.pgUndo; if (!u || busy) return;
+  const before = clone(state);
+  state = sanitizeState(JSON.parse(u.s));
+  if (history.length > u.hl && u.hl >= 0) history.length = u.hl;
+  markChanged(before);
+  if (u.prompts && meta.prompts && meta.prompts.length && meta.prompts[0].t === u.text) meta.prompts.shift();
+  meta.lastDiff = u.lastDiff; meta.pw = u.pw;
+  meta.log.length = Math.min(meta.log.length, u.logLen); meta.pgAt = u.pgAt; meta.pgFinished = u.fin;
+  meta.pgStep = u.step; meta.pgSub = u.sub; meta.pgSel = u.sel; meta.pgUndo = null;
+  restoreFeed();
+  pgWait = false; renderGuide(true);
+  ta.value = u.text; meta.pgLast = ''; updateCount(); /* '' = her own words, so the guide never refills over them */
+  const li = pgSteps()[u.step]; if (li) pgMarkChips(li);
+  refresh({ flashAll: true });
+  checkGoals(); renderStrip(); updateBookCount(); save();
+  toast('↩ Undone. Your sentence is back in the box.');
+};
+/* Prompt Power: added up across her own prompts, shown once on the ✅ Finish screen */
+function pwAdd(seen) { const h = powerOf(seen || {}).has; meta.pw = meta.pw || {}; Object.keys(h).forEach((k) => { if (h[k]) meta.pw[k] = true; }); }
+
 function runPrompt(raw, o) {
   o = o || {};
   if (busy) return false;
@@ -2578,6 +2602,8 @@ function runPrompt(raw, o) {
   if (pe) { showPriv(pe); return false; }
   hidePriv();
   busy = true; $('send').disabled = true;
+  pgUndoClear();
+  undoMark = { text, step: +meta.pgStep || 0, sub: +meta.pgSub || 0, sel: meta.pgSel || null, logLen: meta.log.length, pgAt: meta.pgAt, fin: !!meta.pgFinished, lastDiff: meta.lastDiff || null, pw: meta.pw ? Object.assign({}, meta.pw) : null };
   addMsg('me', esc(text));
   const prev = clone(state), base = o.fresh ? DEFAULT_STATE() : clone(state);
   const th = addMsg('sd', '<div class="thinking"><span class="dots"><i></i><i></i><i></i></span> Reading your prompt&hellip;</div>', { noLog: true });
@@ -2621,9 +2647,16 @@ function finishPrompt(text, o, prev, base, d, res, aiReply, th) {
       meta.lastDiff = diff.slice(0, 14).map((x) => ({ cat: x.cat, label: x.label, from: x.from, to: x.to }));
       refresh({ flash, flashAll: diff.some((x) => x.cat !== 'layout' || /pattern|Illustration|Alignment/.test(x.label)) });
     }
-    addMsg('sd', aiReply != null ? aiReplyHTML(aiReply, diff) : replyHTML(res, diff, o), { top: true });
+    /* Prompt Guide send (Nov 30 fix): the chat keeps only the student's sentence. No diff card, no score card.
+       The changes show on the site with the pink ✨ Changed tags. Undo sits under her latest bubble. */
+    const quiet = diff.length && o.sample == null && !o.ex && !o.wheel && !o.fresh && pgEl.parentNode === feed;
+    if (quiet) {
+      if (aiReply == null) pwAdd(res.seen);
+      meta.pgUndo = Object.assign(undoMark, { s: JSON.stringify(prev), hl: history.length - 1, prompts: true });
+      pgUndoBtn();
+    } else addMsg('sd', aiReply != null ? aiReplyHTML(aiReply, diff) : replyHTML(res, diff, o), { top: true });
     advanceGuided(res, o);
-    if (diff.length && o.sample == null && !o.ex && !o.wheel && !o.fresh && pgEl.parentNode === feed && (+meta.pgStep || 0) < (pgSteps().length || 10)) { pgWait = true; setTimeout(() => { pgWait = false; if (!busy) pgAfterSend(); }, 1000); } else pgWait = false;
+    if (quiet && (+meta.pgStep || 0) < (pgSteps().length || 10)) { pgWait = true; setTimeout(() => { pgWait = false; if (!busy) pgAfterSend(true); }, reduceMotion ? 0 : 450); } else pgWait = false;
     checkGoals(); renderStrip(); updateBookCount();
     busy = false; $('send').disabled = false; save();
     if (o.sample != null && window.innerWidth < 900) toast('Scroll down to see your site change');
@@ -3215,8 +3248,7 @@ function openIconPicker(n) {
   const title = esc(state.t['o' + (n + 1) + 't'] || 'this product');
   openModal('Pick an icon', `<p>Pick a new icon for <b>${title}</b>.</p><p><button type="button" class="mb" data-act="rmProd" data-n="${n}" style="border:2px solid #E8368F;color:#B4235F;background:#FFF0F6;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer">🗑 Delete this product</button></p>${best.length ? '<h3>Best for your ' + esc(state.industry.toLowerCase()) + '</h3>' : ''}<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">${order.slice(0, best.length || order.length).map(btn).join('')}</div>${best.length ? '<h3>More icons</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px">' + order.slice(best.length).map(btn).join('') + '</div>' : ''}`);
 }
-ACT.rmProd = (el) => { const n = +el.dataset.n; const cnt = [1, 2, 3, 4, 5, 6, 7].filter((x) => state.t['o' + x + 't']).length; if (cnt <= 3) { closeModal(); toast('Every site keeps at least 3 products. Double-click the words to change this one instead.'); return; } closeModal(); commit('remove product', (st) => { for (let j = n + 1; j <= 7; j++) { ['t', 'p', '$'].forEach((s) => { const b = 'o' + (j + 1) + s; if (j < 7 && st.t[b] != null) st.t['o' + j + s] = st.t[b]; else delete st.t['o' + j + s]; }); if (j < 7 && st.pos['o' + (j + 1)]) st.pos['o' + j] = st.pos['o' + (j + 1)]; else delete st.pos['o' + j]; } if (Array.isArray(st.icons)) { st.icons.splice(n, 1); st.icons.push('sparkle'); } }, { flash: [] }); toast('Product deleted. Oops? ⋯ menu → Undo last change.'); };
-ACT.pickIcon = (el) => {
+ACT.rmProd = (el) => { const n = +el.dataset.n; const cnt = [1, 2, 3, 4, 5, 6, 7].filter((x) => state.t['o' + x + 't']).length; if (cnt <= 3) { closeModal(); toast('Every site keeps at least 3 products. Double-click the words to change this one instead.'); return; } closeModal(); commit('remove product', (st) => { for (let j = n + 1; j <= 7; j++) { ['t', 'p', '$'].forEach((s) => { const b = 'o' + (j + 1) + s; if (j < 7 && st.t[b] != null) st.t['o' + j + s] = st.t[b]; else delete st.t['o' + j + s]; }); if (j < 7 && st.pos['o' + (j + 1)]) st.pos['o' + j] = st.pos['o' + (j + 1)]; else delete st.pos['o' + j]; } if (Array.isArray(st.icons)) { st.icons.splice(n, 1); st.icons.push('sparkle'); } }, { flash: [] }); toast('Product deleted. Oops? ⋯ menu → Undo last change.'); }; ACT.pickIcon = (el) => {
   const n = +el.dataset.n, k = el.dataset.icon; if (!ICONS[k] || !(n >= 0 && n < 7)) return;
   closeModal(); commit('change icon', (st) => { st.icons[n] = k; }, { flash: ['o' + (n + 1)] });
   toast('Icon changed');
