@@ -236,6 +236,9 @@ Meeting Outline
 <a href="#view=events" onclick="switchMainView('events')" id="nav-events" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
 </a>
+<a href="#view=grants" onclick="switchMainView('grants')" id="nav-grants" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
+<i data-lucide="landmark" class="w-4 h-4 mr-3 text-amber-300"></i> Grants
+</a>
 <a href="#view=links" onclick="switchMainView('links')" id="nav-links" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="link" class="w-4 h-4 mr-3 text-amber-300"></i> Links &amp; Files
 </a>
@@ -531,6 +534,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="mainView-links" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="linksPage"></div><div id="filesPage"></div></div>
 <div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"></div>
 <div id="mainView-clipping" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="clipPage"></div></div>
+<div id="mainView-grants" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="grantsPage" class="space-y-4"></div></div>
 <div id="mainView-events" class="p-4 sm:p-8 space-y-4 max-w-5xl mx-auto w-full hidden">
 <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Classes &amp; Events</h2>
 <p class="text-xs text-slate-400 mt-1">Every class you teach, with the deliverables you made for it. Tick what you actually used, then copy the list into the next event.</p></div>
@@ -5352,13 +5356,13 @@ document.getElementById('mobileSidebarOverlay').classList.add('hidden');
 }
 return;
 }
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
 document.getElementById('profileView').classList.add('hidden');
 document.getElementById('pipelineView').classList.add('hidden');
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants'].forEach(v => {
 const btn = document.getElementById('nav-' + v);
 if (btn) btn.className = "flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition";
 });
@@ -5394,6 +5398,10 @@ renderDashboard(true);
 if (viewName === 'feedback') {
 document.getElementById('pageTitle').innerText = "Feedback";
 renderFeedbackView();
+}
+if (viewName === 'grants') {
+document.getElementById('pageTitle').innerText = "Grants";
+try { grRender(); } catch (e) {}
 }
 if (viewName === 'clipping') {
 document.getElementById('pageTitle').innerText = "Digital Marketing: Clipping";
@@ -6274,7 +6282,7 @@ window.location.hash = `profile=${id}&tab=${tabToOpen}`;
 const lead = financialProspects.find(l => l.id === id);
 if(!lead) return;
 // Hide all views explicitly
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
@@ -7108,5 +7116,82 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && GA
 if (galVisible() || (sxEl('mainView-ailab') && !sxEl('mainView-ailab').classList.contains('hidden'))) galLoad(true);
 </script>
 
+
+<script>
+/* ===== Grants (Dec 4, 2026). Stored in Supabase table public.grants (owner-only), so every device sees the same list. ===== */
+var GR_STATUS = ['researching','applied','pending','awarded','received','declined'];
+var GR_LABEL = {researching:'Researching',applied:'Applied',pending:'Pending',awarded:'Awarded',received:'Money received',declined:'Declined'};
+function grEsc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function grMoney(n) { return n == null || n === '' ? '—' : '$' + Number(n).toLocaleString('en-US', {maximumFractionDigits: 2}); }
+async function grRender() {
+  var el = document.getElementById('grantsPage'); if (!el) return;
+  el.innerHTML = '<p class="text-sm text-slate-400">Loading grants…</p>';
+  var rows;
+  try { rows = await galFetch('grants?select=*&order=created_at.desc') || []; }
+  catch (e) {
+    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your grants.' : 'Could not load grants: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn()">Sign in</button></div><p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
+    return;
+  }
+  var sum = function (st) { return rows.filter(function (r) { return st.indexOf(r.status) >= 0; }).reduce(function (a, r) { return a + (+r.amount || 0); }, 0); };
+  var stat = function (l, v) { return '<div class="rounded-xl px-4 py-3" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35)"><p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">' + l + '</p><p class="text-xl font-extrabold" style="color:#FFD7DB">' + v + '</p></div>'; };
+  var h = '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' + stat('Grants tracked', rows.length) + stat('Pending', grMoney(sum(['applied','pending']))) + stat('Awarded', grMoney(sum(['awarded']))) + stat('Received', grMoney(sum(['received']))) + '</div>';
+  h += '<p class="text-xs text-slate-400">Pending and awarded money is not income until it is received and the terms are signed. Saved to your account, so it matches on every device.</p>';
+  h += rows.map(function (r) {
+    var opts = GR_STATUS.map(function (s) { return '<option value="' + s + '"' + (s === r.status ? ' selected' : '') + '>' + GR_LABEL[s] + '</option>'; }).join('');
+    return '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-base font-bold text-slate-100">' + grEsc(r.funder) + ' <span class="font-extrabold" style="color:#FFD7DB">' + grMoney(r.amount) + '</span></p>' +
+      (r.title ? '<p class="text-sm text-slate-300">' + grEsc(r.title) + '</p>' : '') + '</div>' +
+      '<select class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="grSetStatus(' + r.id + ', this.value)">' + opts + '</select></div>' +
+      (r.contact ? '<p class="text-xs text-slate-400"><b class="text-slate-300">Contact:</b> ' + grEsc(r.contact) + '</p>' : '') +
+      (r.next_step ? '<p class="text-xs text-slate-400"><b class="text-slate-300">Next step:</b> ' + grEsc(r.next_step) + '</p>' : '') +
+      (r.due_date ? '<p class="text-xs text-slate-400"><b class="text-slate-300">Due:</b> ' + grEsc(r.due_date) + '</p>' : '') +
+      (r.notes ? '<p class="text-xs text-slate-400 whitespace-pre-line"><b class="text-slate-300">Notes:</b> ' + grEsc(r.notes) + '</p>' : '') +
+      '<div class="flex gap-3 pt-1"><button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="grEditNotes(' + r.id + ')">Edit next step</button><button class="text-xs text-rose-400 hover:text-rose-300 underline" onclick="grDelete(' + r.id + ', \'' + grEsc(r.funder).replace(/'/g, '') + '\')">Delete</button></div></div>';
+  }).join('') || '<p class="text-sm text-slate-400">No grants yet.</p>';
+  h += '<div class="rounded-2xl p-5 space-y-3" style="border:1px dashed rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Add a grant</p>' +
+    '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' +
+    '<input id="grFunder" maxlength="200" placeholder="Funder (e.g. Amazon)" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">' +
+    '<input id="grAmount" type="number" min="0" step="0.01" placeholder="Amount ($)" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">' +
+    '<input id="grTitle" maxlength="300" placeholder="What it is for" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">' +
+    '<input id="grContact" maxlength="300" placeholder="Contact" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">' +
+    '<input id="grNext" maxlength="1000" placeholder="Next step" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">' +
+    '<input id="grDue" type="date" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">' +
+    '<select id="grStatus" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100">' + GR_STATUS.map(function (s) { return '<option value="' + s + '"' + (s === 'researching' ? ' selected' : '') + '>' + GR_LABEL[s] + '</option>'; }).join('') + '</select></div>' +
+    '<button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grAdd()">Add grant</button> <span id="grMsg" class="text-xs text-rose-400"></span></div>';
+  el.innerHTML = h;
+}
+async function grSignIn() {
+  var er = document.getElementById('grErr');
+  try {
+    var r = await fetch(SB_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: document.getElementById('grEm').value.trim(), password: document.getElementById('grPw').value }) });
+    if (!r.ok) { er.textContent = 'Wrong email or password.'; return; }
+    sbSave(await r.json()); grRender();
+  } catch (e) { er.textContent = 'Could not reach Supabase. Check your connection.'; }
+}
+async function grAdd() {
+  var v = function (id) { return document.getElementById(id).value.trim(); };
+  var m = document.getElementById('grMsg');
+  if (!v('grFunder')) { m.textContent = 'Add the funder name.'; return; }
+  var body = { funder: v('grFunder'), title: v('grTitle') || null, amount: v('grAmount') === '' ? null : Number(v('grAmount')), contact: v('grContact') || null, next_step: v('grNext') || null, due_date: v('grDue') || null, status: v('grStatus') };
+  try { await galFetch('grants', { method: 'POST', body: JSON.stringify(body), headers: { Prefer: 'return=minimal' } }); grRender(); }
+  catch (e) { m.textContent = 'Could not save: ' + (e.signin ? 'please sign in.' : e.message); }
+}
+async function grSetStatus(id, st) {
+  try { await galFetch('grants?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ status: st, updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }); grRender(); }
+  catch (e) { alertSafe('Could not update: ' + e.message); }
+}
+async function grEditNotes(id) {
+  var t = window.prompt('Next step for this grant:'); if (t == null) return;
+  try { await galFetch('grants?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ next_step: t.slice(0, 1000), updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }); grRender(); }
+  catch (e) { alertSafe('Could not update: ' + e.message); }
+}
+async function grDelete(id, name) {
+  if (!window.confirm('Delete the ' + name + ' grant? This cannot be undone.')) return;
+  try { await galFetch('grants?id=eq.' + id, { method: 'DELETE' }); grRender(); }
+  catch (e) { alertSafe('Could not delete: ' + e.message); }
+}
+try { var _gv = document.getElementById('mainView-grants'); if (_gv && !_gv.classList.contains('hidden')) grRender(); } catch (e) {}
+function alertSafe(t) { var m = document.getElementById('grMsg'); if (m) m.textContent = t; else console.log(t); }
+</script>
 </body>
 </html>
