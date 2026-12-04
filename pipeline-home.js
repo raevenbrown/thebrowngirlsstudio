@@ -495,14 +495,23 @@
   }
 
   /* ---------- upcoming events ---------- */
-  var PREP = ['Send Dr. Bowden the student link and your AI tools answer (promised by Fri Nov 20)', 'Get rooms and start times for all 4 sessions', 'Ask if the parent take-home card with the QR code is approved', 'Print the QR cards once approved', 'Test the student page on a Chromebook', 'Pack laptop, USB-C and HDMI adapters, hotspot, printed class codes', 'Confirm W-9 and payment timing with accounts payable', 'Finalize the 4 session plans (game plan below)', 'After Dec 3: ask for a testimonial and an introduction to other schools'];
-  function prepGet() { try { return JSON.parse(ls.get('bgcs_home_prep', '{}')) || {}; } catch (e) { return {}; } }
-  window.hxPrep = function (i) { var t = prepGet(); if (t[i]) delete t[i]; else { t[i] = 1; winsAdd(); buzz(10); } ls.set('bgcs_home_prep', JSON.stringify(t)); renderHome(); };
+  /* Cohort 1 launch prep replaced the finished InspiHER list, Dec 4, 2026 (new storage key so old ticks don't carry over). */
+  var PREP = ['Call Porter Memorial Library Mon Dec 7 at 10 AM: room, Saturday closing time, fee, Wi-Fi (770) 787-3231', 'Put the class address on the booking page and in the 3 parent drafts', 'Send the Ariel, Isabell and Mackenzie emails', 'Test "Free class first" on the laptop with code INSPIHER, then delete the test booking', 'Follow up with the other InspiHER families so they book Dec 12', 'Set the Dec 12 lesson plan and the class code', 'Make a Google Meet link as the online backup for Dec 12', 'Pack laptop, adapters, hotspot and printed class code'];
+  var PREP_KEY = 'bgcs_home_prep_c1';
+  /* Cohort 1 dates that always show in Coming up */
+  var C1_MILESTONES = [
+    { d: '2026-12-07', t: '10:00 AM', title: 'Call the library + send parent emails', org: 'Porter Memorial (770) 787-3231' },
+    { d: '2026-12-12', t: '4:00-5:00 PM', title: 'Saturday AI Lab: first class', org: 'Cohort 1 · free classes + EARLYBIRD12 ends' },
+    { d: '2027-03-20', t: '4:00-5:00 PM', title: 'Cohort 1 last Saturday', org: 'Cohort 2 opens in April' }
+  ];
+  function prepGet() { try { return JSON.parse(ls.get(PREP_KEY, '{}')) || {}; } catch (e) { return {}; } }
+  window.hxPrep = function (i) { var t = prepGet(); if (t[i]) delete t[i]; else { t[i] = 1; winsAdd(); buzz(10); } ls.set(PREP_KEY, JSON.stringify(t)); renderHome(); };
   function eventsCard(m) {
     var today = m.today, ev = [];
     if (S.trail && S.trail.accounts) Object.keys(S.trail.accounts).forEach(function (id) {
       (S.trail.accounts[id].schedule || []).forEach(function (s) { if (s.d && s.d >= today) { var q = m.P.find(function (x) { return String(x.id) === id; }); ev.push({ d: s.d, approx: s.approx, t: s.t, title: s.title, org: q ? q.org : '', id: id }); } });
     });
+    C1_MILESTONES.forEach(function (c) { if (c.d >= today) ev.push({ d: c.d, t: c.t, title: c.title, org: c.org, cal: 1 }); });
     /* Classes & Events (InspiHER, etc.) also show here, Nov 30, 2026 */
     try {
       if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
@@ -516,11 +525,11 @@
     } catch (e) {}
     ev.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
     function inDays(d) { var n = Math.round((new Date(d + 'T00:00:00') - new Date(today + 'T00:00:00')) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
-    var list = ev.slice(0, 6).map(function (e) { return '<div class="hx-row" onclick="' + (e.ev ? 'switchMainView(\'events\')' : 'homeOpen(' + e.id + ',\'trail\')') + '" style="cursor:pointer"><div class="ev-d"><b>' + E(e.approx ? e.t : fmtD(e.d)) + '</b>' + (e.approx ? '' : '<small>' + inDays(e.d) + '</small>') + '</div><div style="min-width:0"><b style="color:#F5EADC">' + E(e.title) + '</b><div class="hx-mu" style="font-size:12px">' + E(e.org) + (e.t && !e.approx ? ' &middot; ' + E(e.t) : '') + '</div></div></div>'; }).join('') || '<p class="hx-mu">Nothing dated yet.</p>';
+    var list = ev.slice(0, 6).map(function (e) { return '<div class="hx-row" onclick="' + (e.cal ? 'switchMainView(\'calendar\')' : e.ev ? 'switchMainView(\'events\')' : 'homeOpen(' + e.id + ',\'trail\')') + '" style="cursor:pointer"><div class="ev-d"><b>' + E(e.approx ? e.t : fmtD(e.d)) + '</b>' + (e.approx ? '' : '<small>' + inDays(e.d) + '</small>') + '</div><div style="min-width:0"><b style="color:#F5EADC">' + E(e.title) + '</b><div class="hx-mu" style="font-size:12px">' + E(e.org) + (e.t && !e.approx ? ' &middot; ' + E(e.t) : '') + '</div></div></div>'; }).join('') || '<p class="hx-mu">Nothing dated yet.</p>';
     var pr = prepGet(), done = 0; PREP.forEach(function (_, i) { if (pr[i]) done++; });
     var prep = PREP.map(function (t, i) { return '<label class="tr-todo' + (pr[i] ? ' on' : '') + '"><input type="checkbox" ' + (pr[i] ? 'checked ' : '') + 'onchange="hxPrep(' + i + ')"><span>' + E(t) + '</span></label>'; }).join('');
-    return '<div class="hx-card fx-tilt hx-in"><div class="hx-k">Coming up &middot; plan for it</div>' + list +
-      '<div class="hx-k" style="margin-top:12px">InspiHER prep &middot; ' + done + ' of ' + PREP.length + ' done</div>' + bar(done, PREP.length) + prep +
+    return '<div class="hx-card fx-tilt hx-in"><div class="hx-k">Coming up &middot; plan for it</div>' + list + '<div class="hx-btnrow" style="margin-top:8px"><button class="hx-btn" onclick="switchMainView(\'calendar\')">Open full calendar</button></div>' +
+      '<div class="hx-k" style="margin-top:12px">Cohort 1 launch prep &middot; ' + done + ' of ' + PREP.length + ' done</div>' + bar(done, PREP.length) + prep +
       '<div class="ev-qr"><img src="inspiher-qr.png" alt="QR code to the Season 2 parent sign-up page" width="112" height="112"><div style="min-width:0;flex:1"><b style="color:#F5EADC">Parent QR code</b><p class="hx-mu" style="font-size:12px;margin:2px 0 8px">Scans to the Season 2 sign-up page. Do not hand out until the district approves the take-home card.</p><div class="hx-btnrow"><a class="hx-btn pri" href="season2.html?src=inspiher" target="_blank" rel="noopener">Open the page</a><a class="hx-btn" href="inspiher-qr.png" download="inspiher-season2-qr.png">Download QR</a><a class="hx-btn" href="parent-card.html" target="_blank" rel="noopener">Print card</a><a class="hx-btn" href="inspiher-plan.html" target="_blank" rel="noopener">Session plan</a></div></div></div></div>';
   }
 

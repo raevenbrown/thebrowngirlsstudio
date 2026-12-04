@@ -206,6 +206,9 @@ shadow-sm transition">
 Prospects
 </a>
 
+<a href="#view=calendar" onclick="switchMainView('calendar')" id="nav-calendar" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
+<i data-lucide="calendar-days" class="w-4 h-4 mr-3 text-pink-300"></i> Calendar
+</a>
 <a href="#view=dashboard" onclick="switchMainView('dashboard')" id="nav-dashboard" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="filter" class="w-4 h-4 mr-3 text-emerald-400"></i> Funnel &amp; Dashboard
 </a>
@@ -541,6 +544,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="mainView-links" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="linksPage"></div><div id="filesPage"></div></div>
 <div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"></div>
 <div id="mainView-clipping" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="clipPage"></div></div>
+<div id="mainView-calendar" class="p-4 sm:p-8 space-y-6 max-w-6xl mx-auto w-full hidden"><div id="calPage" class="space-y-4"></div></div>
 <div id="mainView-cohort1" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="cohortPage" class="space-y-4"></div></div>
 <div id="mainView-grants" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="grantsPage" class="space-y-4"></div></div>
 <div id="mainView-events" class="p-4 sm:p-8 space-y-4 max-w-5xl mx-auto w-full hidden">
@@ -5392,13 +5396,13 @@ document.getElementById('mobileSidebarOverlay').classList.add('hidden');
 }
 return;
 }
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'calendar'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
 document.getElementById('profileView').classList.add('hidden');
 document.getElementById('pipelineView').classList.add('hidden');
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'calendar'].forEach(v => {
 const btn = document.getElementById('nav-' + v);
 if (btn) btn.className = "flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition";
 });
@@ -5434,6 +5438,10 @@ renderDashboard(true);
 if (viewName === 'feedback') {
 document.getElementById('pageTitle').innerText = "Feedback";
 renderFeedbackView();
+}
+if (viewName === 'calendar') {
+document.getElementById('pageTitle').innerText = "Calendar";
+try { calRender(); } catch (e) {}
 }
 if (viewName === 'cohort1') {
 document.getElementById('pageTitle').innerText = "Cohort 1 · Saturday AI Lab";
@@ -6322,7 +6330,7 @@ window.location.hash = `profile=${id}&tab=${tabToOpen}`;
 const lead = financialProspects.find(l => l.id === id);
 if(!lead) return;
 // Hide all views explicitly
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'calendar'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
@@ -6943,7 +6951,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.04-1"></script>
+<script src="pipeline-home.js?b=2026.12.04-2"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
@@ -7294,6 +7302,112 @@ async function c1EditLocation() {
   try { await galFetch('cohort_info?cohort=eq.Cohort%201', { method: 'PATCH', body: JSON.stringify({ location: t.slice(0, 500), updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }); c1Render(); }
   catch (e) { window.alert('Could not update: ' + e.message); }
 }
+/* ===== Calendar (Dec 4, 2026). One month view: Cohort 1 Saturdays with booked counts, Classes & Events,
+   promo deadlines, and the studio Google Calendar (through the studio-calendar Edge Function, owner only). ===== */
+var CAL = { y: null, m: null, sel: null, data: null, key: '' };
+var C1_OFF = ['2026-12-26', '2027-01-02'];
+function calYmd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function calParse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function calAdd(s, n) { var d = calParse(s); d.setDate(d.getDate() + n); return calYmd(d); }
+function calSaturdays() { var out = [], d = '2026-12-12'; while (d <= '2027-03-20') { if (C1_OFF.indexOf(d) < 0) out.push(d); d = calAdd(d, 7); } return out; }
+function calMove(n) { CAL.m += n; if (CAL.m < 0) { CAL.m = 11; CAL.y--; } if (CAL.m > 11) { CAL.m = 0; CAL.y++; } CAL.sel = null; calRender(); }
+function calToday() { var t = new Date(); CAL.y = t.getFullYear(); CAL.m = t.getMonth(); CAL.sel = calYmd(t); calRender(); }
+function calPick(d) { CAL.sel = d; calDraw(); }
+async function calLoad(from, to) {
+  var key = from + '|' + to; if (CAL.data && CAL.key === key) return CAL.data;
+  var bookings = await galFetch('class_bookings?cohort=eq.Cohort%201&select=student_name,student_grade,format,status,class_dates') || [];
+  var feed = { gcal: 'error', google: [], promos: [] };
+  try {
+    var tok = await sbToken();
+    var r = await fetch(SB_URL + '/functions/v1/studio-calendar?from=' + from + '&to=' + to, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + tok } });
+    if (r.ok) feed = await r.json(); else feed.gcal = r.status === 404 ? 'missing' : 'error';
+  } catch (e) {}
+  CAL.data = { bookings: bookings, feed: feed }; CAL.key = key;
+  return CAL.data;
+}
+function calItems(data, from, to) {
+  var items = [], add = function (d, o) { if (d >= from && d <= to) { o.d = d; items.push(o); } };
+  var live = data.bookings.filter(function (b) { return b.status !== 'cancelled'; });
+  calSaturdays().forEach(function (d) {
+    var kids = live.filter(function (b) { return (b.class_dates || []).indexOf(d) >= 0; });
+    add(d, { k: 'class', time: '4:00 PM', sort: '16:00', title: 'Saturday AI Lab · ' + kids.length + '/20', sub: kids.map(function (b) { return b.student_name + (b.format === 'online' ? ' (online)' : ''); }).join(', ') || 'No one booked yet', go: 'cohort1' });
+  });
+  try {
+    if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
+    (bgcsEvents || []).forEach(function (v) { if (v.removed) return; (v.dates || []).forEach(function (d) { add(d, { k: 'event', time: '', sort: '00:00', title: v.name, sub: v.sessions || v.org || '', go: 'events' }); }); });
+  } catch (e) {}
+  ((data.feed && data.feed.promos) || []).forEach(function (p) {
+    var last = calYmd(new Date(new Date(p.ends).getTime() - 1));
+    add(last, { k: 'deadline', time: '', sort: '00:01', title: 'Last day: ' + p.code, sub: p.label || '' });
+  });
+  ((data.feed && data.feed.google) || []).forEach(function (g) {
+    if (g.allDay) {
+      var d = g.start, end = g.end > g.start ? g.end : calAdd(g.start, 1), n = 0;
+      while (d < end && n++ < 62) { add(d, { k: 'google', time: 'All day', sort: '00:02', title: g.title, sub: g.location || '' }); d = calAdd(d, 1); }
+    } else {
+      var s = new Date(g.start);
+      add(calYmd(s), { k: 'google', time: s.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }), sort: String(s.getHours()).padStart(2, '0') + ':' + String(s.getMinutes()).padStart(2, '0'), title: g.title, sub: g.location || '' });
+    }
+  });
+  items.sort(function (a, b) { return a.d === b.d ? (a.sort < b.sort ? -1 : 1) : (a.d < b.d ? -1 : 1); });
+  return items;
+}
+var CAL_COLOR = { class: '#E18498', google: '#7DD3FC', event: '#FCD34D', deadline: '#FDA4AF' };
+var CAL_NAME = { class: 'Saturday class', google: 'Google Calendar', event: 'Classes & Events', deadline: 'Deadline' };
+function calChip(it, full) {
+  var c = CAL_COLOR[it.k];
+  if (!full) return '<div class="truncate text-[10px] leading-tight px-1 py-0.5 rounded" style="background:' + c + '22;color:' + c + '">' + grEsc((it.time && it.time !== 'All day' ? it.time.replace(':00', '').replace(' ', '').toLowerCase() + ' ' : '') + it.title) + '</div>';
+  return '<div class="flex gap-3 py-2 border-b border-dark-600 last:border-0' + (it.go ? ' cursor-pointer' : '') + '"' + (it.go ? ' onclick="switchMainView(\'' + it.go + '\')"' : '') + '>' +
+    '<span class="w-1 rounded-full shrink-0" style="background:' + c + '"></span>' +
+    '<div class="min-w-0"><p class="text-sm text-slate-100 font-semibold">' + grEsc(it.title) + '</p><p class="text-xs text-slate-400">' + grEsc([it.time, CAL_NAME[it.k], it.sub].filter(Boolean).join(' · ')) + '</p></div></div>';
+}
+function calDraw() {
+  var el = document.getElementById('calPage'); if (!el || !CAL.items) return;
+  var today = calYmd(new Date()), first = new Date(CAL.y, CAL.m, 1), start = calAdd(calYmd(first), -first.getDay());
+  var monthName = first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  var byDay = {}; CAL.items.forEach(function (it) { (byDay[it.d] = byDay[it.d] || []).push(it); });
+  var b = 'px-3 py-1.5 rounded-xl bg-dark-700 border border-dark-600 text-xs text-slate-200 hover:bg-dark-600';
+  var h = '<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-xl font-bold text-slate-100">' + monthName + '</h2>' +
+    '<div class="flex gap-2"><button class="' + b + '" onclick="calMove(-1)">&larr; Prev</button><button class="' + b + '" onclick="calToday()">Today</button><button class="' + b + '" onclick="calMove(1)">Next &rarr;</button><button class="' + b + '" onclick="CAL.data=null;calRender()">Refresh</button></div></div>';
+  h += '<div class="flex flex-wrap gap-3 text-[11px] text-slate-400">' + Object.keys(CAL_COLOR).map(function (k) { return '<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:' + CAL_COLOR[k] + '"></span>' + CAL_NAME[k] + '</span>'; }).join('') + '</div>';
+  h += '<div class="grid grid-cols-7 gap-1 text-[10px] uppercase tracking-wider text-slate-500 font-bold text-center">' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div><div class="grid grid-cols-7 gap-1">';
+  for (var i = 0; i < 42; i++) {
+    var d = calAdd(start, i), inM = calParse(d).getMonth() === CAL.m, its = byDay[d] || [];
+    if (i === 35 && !inM) break;
+    var ring = d === CAL.sel ? 'border-color:#E18498;' : d === today ? 'border-color:rgba(225,132,152,0.6);' : '';
+    h += '<button type="button" onclick="calPick(\'' + d + '\')" class="text-left rounded-lg border border-dark-600 p-1 min-h-[64px] sm:min-h-[86px] space-y-0.5 hover:bg-dark-700" style="' + ring + (inM ? '' : 'opacity:.4;') + '">' +
+      '<div class="text-[11px] font-bold ' + (d === today ? 'text-rose-300' : 'text-slate-300') + '">' + calParse(d).getDate() + '</div>' +
+      its.slice(0, 3).map(function (it) { return calChip(it, false); }).join('') + (its.length > 3 ? '<div class="text-[10px] text-slate-400">+' + (its.length - 3) + ' more</div>' : '') + '</button>';
+  }
+  h += '</div>';
+  var sel = CAL.sel || today, selIts = byDay[sel] || [];
+  h += '<div class="grid md:grid-cols-2 gap-4"><div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">' + calParse(sel).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + '</p>' +
+    (selIts.length ? selIts.map(function (it) { return calChip(it, true); }).join('') : '<p class="text-sm text-slate-500">Nothing on this day.</p>') + '</div>';
+  var soon = CAL.items.filter(function (it) { return it.d >= today && it.d <= calAdd(today, 14); });
+  h += '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Next 14 days</p>' +
+    (soon.length ? soon.map(function (it) { return '<p class="text-[11px] text-slate-500 mt-2">' + calParse(it.d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + '</p>' + calChip(it, true); }).join('') : '<p class="text-sm text-slate-500">Nothing in the next two weeks.</p>') + '</div></div>';
+  var g = CAL.data.feed.gcal;
+  if (g === 'not_set') h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px dashed rgba(125,211,252,0.5)"><p class="text-sm font-bold text-sky-300">Connect your Google Calendar (one time, about 3 minutes)</p><ol class="text-xs text-slate-300 list-decimal ml-5 space-y-1"><li>On your laptop, open Google Calendar signed in as creativemetrixbgcs@gmail.com.</li><li>Settings (gear) &rarr; click your calendar under "Settings for my calendars" &rarr; scroll to <b>Integrate calendar</b>.</li><li>Copy <b>Secret address in iCal format</b>. Treat it like a password: anyone with it can read your calendar.</li><li>In Supabase: Edge Functions &rarr; Secrets &rarr; Add new secret. Name: <b>GCAL_ICS_URL</b>. Value: paste the address. Save.</li><li>Come back here and press Refresh. Google can take a few minutes to show brand-new events.</li></ol></div>';
+  else if (g === 'error' || g === 'missing') h += '<p class="text-xs text-amber-300">Google Calendar could not be read right now. Your classes and deadlines above are still correct. Press Refresh to try again.</p>';
+  el.innerHTML = h;
+}
+async function calRender() {
+  var el = document.getElementById('calPage'); if (!el) return;
+  if (CAL.y === null) { var t = new Date(); CAL.y = t.getFullYear(); CAL.m = t.getMonth(); }
+  var first = new Date(CAL.y, CAL.m, 1), today = calYmd(new Date());
+  var from = calAdd(calYmd(first), -7), to = calAdd(calYmd(new Date(CAL.y, CAL.m + 1, 0)), 7);
+  if (today < from && calAdd(today, 14) >= from) from = today;
+  if (today >= from && today <= to && calAdd(today, 14) > to) to = calAdd(today, 14);
+  if (!CAL.items) el.innerHTML = '<p class="text-sm text-slate-400">Loading your calendar…</p>';
+  try {
+    var data = await calLoad(from, to);
+    CAL.items = calItems(data, from, to);
+    calDraw();
+  } catch (e) {
+    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your calendar.' : 'Could not load the calendar: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(calRender)">Sign in</button></div><p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
+  }
+}
+try { var _cal = document.getElementById('mainView-calendar'); if (_cal && !_cal.classList.contains('hidden')) calRender(); } catch (e) {}
 try { var _cv = document.getElementById('mainView-cohort1'); if (_cv && !_cv.classList.contains('hidden')) c1Render(); } catch (e) {}
 function alertSafe(t) { var m = document.getElementById('grMsg'); if (m) m.textContent = t; else console.log(t); }
 </script>
