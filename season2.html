@@ -75,6 +75,8 @@
   .day{display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-size:.92rem}
   .day:has(input:checked){border-color:var(--gold);background:rgba(225,132,152,.18)}
   .day.off{opacity:.45;cursor:default;text-decoration:line-through}
+  .day small{display:block;font-size:.72rem;opacity:.75;font-weight:400}.day.closed{opacity:.45;cursor:default}
+  .deadline{margin-top:14px;padding:14px 18px;border-radius:12px;border:2px solid #E18498;background:#F5EADC;color:#402E2A;font-size:.95rem}
   .seatline{margin-top:8px;font-weight:700;color:var(--gold-light)!important}
   .bk-title{font-size:clamp(1.9rem,6vw,2.8rem);color:var(--text);margin:4px 0 16px}
   .bk-title em{font-style:italic;color:var(--gold);font-weight:500}
@@ -148,7 +150,8 @@
       <div class="card"><h3>Two ways to pay</h3><p><b>Pay in full:</b> seat guaranteed, and the $75 early-bird applies.</p><p><b>Pay monthly:</b> $125 a month (December prorated). Seat not guaranteed.</p></div>
       <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class Dec 26, Jan 2 or Mar 27.</p><p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
     </div>
-    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book all 13 Saturdays, choose <b>Pay in full</b>, and enter the code below. <b>Valid until Dec 12.</b> Works with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
+    <div class="deadline" id="deadlineBox"><b>Sign-up deadlines:</b> each Saturday closes for sign-ups the <b>Tuesday before at 11:59 PM</b>, so we have time to receive your Family Packet and build your student&rsquo;s learning plan. <b>Last day to join Cohort 1: Tuesday, January 5.</b> After that, the next chance to join is Cohort 2 in April.</div>
+    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every open Saturday, choose <b>Pay in full</b>, and enter the code below. <b>Valid until Dec 12.</b> Works with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
     </div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
@@ -160,7 +163,7 @@
         <label class="opt"><input type="radio" name="format" value="both"> Both: in person some Saturdays, online others</label>
       </div>
       <h3 style="margin-top:18px">2. Check off your Saturdays</h3>
-      <p class="note" style="margin-top:0">Check each Saturday your student will attend. Your total updates on the right as you go. Holiday weekends are off.</p><button type="button" class="btn alt" id="selAll" style="margin:4px 0 6px;padding:9px 16px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer">Select every Saturday (best value: save the seat)</button>
+      <p class="note" style="margin-top:0">Check each Saturday your student will attend. Your total updates on the right as you go. Holiday weekends are off. <b>Each Saturday closes for sign-ups the Tuesday before at 11:59 PM</b> (shown under each date).</p><button type="button" class="btn alt" id="selAll" style="margin:4px 0 6px;padding:9px 16px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer">Select every Saturday (best value: save the seat)</button>
       <div id="sats"></div>
       <h3 style="margin-top:18px">3. Your details</h3>
       <div class="fields">
@@ -284,11 +287,22 @@
   while(d<=new Date(END+"T12:00:00")){
     var iso=d.toISOString().slice(0,10), mk=M[d.getMonth()]+" "+d.getFullYear();
     if(mk!==cur){html+=(cur?"</div></div>":"")+'<div class="mon"><h4>'+mk+'</h4><div class="days">';cur=mk;}
-    html+=OFF[iso]?'<span class="day off" title="'+OFF[iso]+'">'+M[d.getMonth()]+" "+d.getDate()+'</span>'
-      :'<label class="day"><input type="checkbox" name="sat" value="'+iso+'"> '+M[d.getMonth()]+" "+d.getDate()+'</label>';
+    var dl=new Date(iso+"T23:59:59-05:00"); dl.setDate(dl.getDate()-4); /* Tuesday before, 11:59 PM ET */
+    var tu=new Date(d.getTime()); tu.setDate(tu.getDate()-4);
+    var lab=M[d.getMonth()]+" "+d.getDate(), by="Book by Tue "+M[tu.getMonth()]+" "+tu.getDate();
+    html+=OFF[iso]?'<span class="day off" title="'+OFF[iso]+'">'+lab+'</span>'
+      :Date.now()>dl.getTime()?'<span class="day closed" title="Sign-ups closed">'+lab+'<small>Sign-ups closed</small></span>'
+      :'<label class="day"><input type="checkbox" name="sat" value="'+iso+'"> <span>'+lab+'<small>'+by+'</small></span></label>';
     d.setDate(d.getDate()+7);
   }
   box.innerHTML=html+"</div></div>";
+  var JOIN_END=new Date("2027-01-05T23:59:59-05:00");
+  if((Date.now()>JOIN_END.getTime()||!f.querySelectorAll("input[name=sat]").length)&&!/[?&]paid=1/.test(location.search)){
+    var cl=document.createElement("div"); cl.className="deadline";
+    cl.innerHTML='<b>Cohort 1 enrollment is closed.</b> The last day to join was Tuesday, January 5. Cohort 2 starts in April. Check back here for dates.';
+    f.parentNode.insertBefore(cl,f); f.style.display="none";
+    var db=document.getElementById("deadlineBox"); if(db) db.style.display="none";
+  }
   function money(n){return "$"+n.toFixed(2).replace(/\.00$/,"");}
   function picked(){return Array.prototype.map.call(f.querySelectorAll("input[name=sat]:checked"),function(i){return i.value;});}
   function nice(x){var y=new Date(x+"T12:00:00");return "Sat, "+M[y.getMonth()]+" "+y.getDate();}
