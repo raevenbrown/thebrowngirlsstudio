@@ -93,3 +93,8 @@ alter table public.class_bookings add column if not exists early_bird boolean no
 -- EARLYBIRD12 = $75 off, valid until 2026-12-12 00:00 ET, needs all 13 Saturdays; stacks with a free-class code.
 -- check_early(code) returns the $ off; book_class(..., p_dates, p_early) stores early_code + amount_off.
 -- Session codes: INSPIHER10AM (2 free), INSPIHER11AM, INSPIHER68, INSPIHER912 (1 free); INSPIHER / INSPIHER10 still active.
+
+-- Dec 4: book_class now RETURNS the new booking id (bigint). Added columns stripe_session_id, amount_due_cents.
+-- Edge Function `create-checkout` (verify_jwt off; checks booking id + matching parent email) computes the exact amount
+-- server-side and creates a Stripe Checkout Session. Needs Supabase secret STRIPE_SECRET_KEY (restricted key, Checkout Sessions: write).
+-- If the secret is missing or Stripe errors, the page falls back to the static Payment Link (quantity typed by parent).

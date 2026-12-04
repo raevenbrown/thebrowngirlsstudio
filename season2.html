@@ -353,21 +353,32 @@
     var fm=f.querySelector("input[name=format]:checked");
     if(!fm){msg.textContent="Pick in person or online first.";return;}
     if(!picked().length){msg.textContent="Pick at least one Saturday.";return;}
-    if(!f.pname.value.trim()||!f.sname.value.trim()||!f.email.checkValidity()||!f.email.value){msg.textContent="Please add your name, a valid email and her name.";return;}
-    b.disabled=true; msg.textContent="Saving her seat...";
+    if(!f.pname.value.trim()||!f.sname.value.trim()||!f.email.checkValidity()||!f.email.value){msg.textContent="Please add your name, a valid email and your student's name.";return;}
+    b.disabled=true; msg.textContent="Saving your seat...";
     fetch(SB+"/rest/v1/rpc/book_class",{method:"POST",headers:H,body:JSON.stringify({
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
       p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value,p_plan:(window.BK||{}).plan||"full"})})
-    .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(){
-      var B=window.BK||{}, full=B.plan!=="monthly", qty=full?B.paidCount:B.firstCount, due=full?B.sum:B.first;
-      var url=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(f.email.value.trim())+(full&&B.early?"&prefilled_promo_code=EARLYBIRD12":""):"";
+    .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(bookingId){
+      var B=window.BK||{}, full=B.plan!=="monthly", qty=full?B.paidCount:B.firstCount, due=full?B.sum:B.first, em=f.email.value.trim();
+      var fallbackUrl=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(em)+(full&&B.early?"&prefilled_promo_code=EARLYBIRD12":""):"";
+      var fallbackHtml=fallbackUrl?'<p class="note">On the secure payment page, set <b>Quantity</b> to <b>'+qty+'</b>.'+(full&&B.early?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+fallbackUrl+'">Pay '+money(due)+' securely</a>'
+           :'<p>Mrs. Brown will text or email your secure payment link shortly.</p>';
       f.innerHTML='<div class="paystep"><div class="kicker">Last step</div><h3>'+(full?'Pay in full to guarantee your seat':'Pay this month to start')+'</h3>'+
         '<p>'+(full?'Cohort 1 has only 20 seats. Paying in full guarantees yours'+(B.early?' and includes your $75 early-bird savings.':'.'):'Monthly seats are first come, first served and not guaranteed. Each month, Mrs. Brown sends your next $125 payment link.')+'</p>'+
-        '<div class="paybox"><div><span>Classes in this payment</span><b>'+qty+'</b></div><div><span>Due today</span><b>'+money(due)+'</b></div></div>'+
-        (due<=0?'<p>Nothing is due today. Mrs. Brown will email your class details.</p>':
-         url?'<p class="note">On the secure payment page, set <b>Quantity</b> to <b>'+qty+'</b>.'+(full&&B.early?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+url+'">Pay '+money(due)+' securely</a>'
-           :'<p>Mrs. Brown will text or email your secure payment link shortly.</p>')+
+        '<div class="paybox"><div><span>Classes in this payment</span><b>'+qty+'</b></div><div><span>Due today</span><b id="dueNow">'+money(due)+'</b></div></div>'+
+        '<div id="payArea">'+(due<=0?'<p>Nothing is due today. Mrs. Brown will email your class details.</p>':'<p class="note">Preparing your secure checkout&hellip;</p>')+'</div>'+
         '<p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
+      var pa=document.getElementById("payArea");
+      if(due>0){
+        fetch(SB+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({booking_id:bookingId,email:em})})
+        .then(function(r){return r.json();}).then(function(j){
+          if(j&&j.url){
+            document.getElementById("dueNow").textContent=money(j.amount/100);
+            pa.innerHTML='<a class="btn" href="'+j.url+'">Pay '+money(j.amount/100)+' securely</a><p class="note">Your total is already set on the secure Stripe page. Nothing to fill in but your card or bank.</p>';
+          } else if(j&&j.free){ pa.innerHTML='<p>Nothing is due today. Mrs. Brown will email your class details.</p>'; }
+          else { throw 0; }
+        }).catch(function(){ pa.innerHTML=fallbackHtml; });
+      }
       try{window.scrollTo({top:f.getBoundingClientRect().top+scrollY-20,behavior:"smooth"});}catch(e){}
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
