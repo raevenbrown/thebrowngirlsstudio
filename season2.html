@@ -333,7 +333,7 @@
   f.promo.addEventListener("input",function(){clearTimeout(t);t=setTimeout(check,500);});
   var earlyOff=0, t2;
   /* Paste the Stripe Payment Link here (Saturday AI Lab class, $31.25, adjustable quantity, promotion codes on). */
-  var PAY_LINK="";
+  var PAY_LINK="https://buy.stripe.com/aFa8wO0yJ1k19m977idAk00";
   function earlyOk(){return ((f.querySelector("input[name=plan]:checked")||{}).value!=="monthly") && earlyOff>0 && Date.now()<new Date("2026-12-12T00:00:00-05:00").getTime() && picked().length===f.querySelectorAll("input[name=sat]").length;}
   function checkEarly(){
     var c=f.early.value.trim(), m=document.getElementById("earlyMsg");
