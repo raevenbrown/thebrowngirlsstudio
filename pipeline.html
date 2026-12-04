@@ -244,7 +244,7 @@ Meeting Outline
 <i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
 </a>
 <a href="#view=cohort1" onclick="switchMainView('cohort1')" id="nav-cohort1" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Cohort 1
+<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Saturday Classes
 </a>
 <a href="#view=grants" onclick="switchMainView('grants')" id="nav-grants" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="landmark" class="w-4 h-4 mr-3 text-amber-300"></i> Grants
@@ -2265,6 +2265,19 @@ function funnelNumbers() {
   var open = val['Prospect'] + val['Email Drafted'] + val['First Touch Sent'];
   return { P: P, by: by, val: val, reached: reached, closed: closed, pending: pending, open: open, goal: 14000 };
 }
+/* Click a funnel box or summary card to see which prospect files make up that number. */
+var FP_OPEN = null;
+var FP_CARDS = { 'card:won': ['Closed Won'], 'card:pending': ['Lead', 'Invoice Pending'], 'card:open': ['Prospect', 'Email Drafted', 'First Touch Sent'] };
+function fpToggle(key) { FP_OPEN = FP_OPEN === key ? null : key; renderFunnelPage(); }
+function fpWhoList(P, stages, w) {
+  var list = P.filter(function (p) { return stages.indexOf(p.stage) > -1; });
+  var rows = list.length ? list.map(function (p) {
+    return '<li><button type="button" onclick="openQuickProspectModal(' + JSON.stringify(p.id).replace(/"/g, '&quot;') + ')" class="w-full text-left flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 hover:bg-dark-600 focus:outline-none focus:ring-2 focus:ring-rose-400">' +
+      '<span class="font-semibold text-slate-100">' + escHtml(p.org) + '</span>' +
+      '<span class="text-[11px] text-slate-400">' + (stages.length > 1 ? escHtml(p.stage) + ' &middot; ' : '') + '<span class="privacy-field">' + fpMoney(fpPot(p)) + '</span> &middot; open file &rarr;</span></button></li>';
+  }).join('') : '<li class="px-3 py-2 text-slate-400">Nobody here right now.</li>';
+  return '<div class="mx-auto mt-2 mb-1 rounded-xl border border-dark-600 bg-dark-900 p-2 text-sm" style="width:' + w + '%;min-width:260px"><p class="px-3 pt-1 pb-2 text-[10px] uppercase tracking-wider font-bold text-rose-400">' + list.length + ' file' + (list.length === 1 ? '' : 's') + ' &middot; ' + escHtml(stages.join(' + ')) + '</p><ul class="space-y-0.5">' + rows + '</ul></div>';
+}
 function renderFunnelPage() {
   var el = document.getElementById('funnelPage'); if (!el) return;
   var n = funnelNumbers(), goal = n.goal;
@@ -2272,8 +2285,9 @@ function renderFunnelPage() {
   var gap = Math.max(0, goal - n.closed - n.pending);
   var today = new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
   var money = function (v) { return '<span class="privacy-field">' + fpMoney(v) + '</span>'; };
-  var card = function (label, v, sub, color) {
-    return '<div class="rounded-2xl border border-dark-600 bg-dark-700/40 p-4"><p class="text-[10px] uppercase tracking-wider font-bold" style="color:' + color + '">' + label + '</p><p class="text-2xl font-extrabold text-slate-100 mt-1">' + money(v) + '</p><p class="text-[11px] text-slate-400 mt-0.5">' + sub + '</p></div>';
+  var card = function (label, v, sub, color, key) {
+    var click = key ? ' role="button" tabindex="0" title="Show who makes up this number" onclick="fpToggle(\'' + key + '\')" onkeydown="if(event.key===\'Enter\'){fpToggle(\'' + key + '\')}"' : '';
+    return '<div' + click + ' class="rounded-2xl border ' + (key && FP_OPEN === key ? 'border-rose-400' : 'border-dark-600') + ' bg-dark-700/40 p-4' + (key ? ' cursor-pointer hover:border-rose-400' : '') + '"><p class="text-[10px] uppercase tracking-wider font-bold" style="color:' + color + '">' + label + '</p><p class="text-2xl font-extrabold text-slate-100 mt-1">' + money(v) + '</p><p class="text-[11px] text-slate-400 mt-0.5">' + sub + '</p></div>';
   };
   var markers = GOAL_PHASES.map(function (ph) {
     var left = ph.amount / goal * 100;
@@ -2281,16 +2295,17 @@ function renderFunnelPage() {
       '<div class="absolute text-[10px] font-bold text-slate-300" style="top:26px;left:' + left + '%;transform:translateX(' + (left > 95 ? '-100%' : '-50%') + ')">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '</div>';
   }).join('');
   var funnel = FUNNEL_STAGES.map(function (st, i) {
-    var w = 100 - i * 13, cnt = n.by[st.name], v = n.val[st.name];
+    var w = 100 - i * 13, cnt = n.by[st.name], v = n.val[st.name], isOpen = FP_OPEN === st.name;
     var conv = '';
     if (i > 0) {
       var prev = n.reached[i - 1], cur = n.reached[i];
       conv = '<div class="text-center text-[11px] text-slate-300 py-1.5">&darr; ' + (prev ? Math.round(cur / prev * 100) + '% of those moved on' : 'no data yet') + '</div>';
     }
     var label = st.name === 'Lead' ? 'Lead / Pending revenue' : st.name;
-    return conv + '<div class="mx-auto fp-keep rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2" style="width:' + w + '%;min-width:260px;background:linear-gradient(90deg,' + st.color + '1F,' + st.color + '33);border:1.5px solid ' + st.color + 'B3;box-shadow:0 6px 18px -10px rgba(0,0,0,0.6)">' +
+    return conv + '<div role="button" tabindex="0" aria-expanded="' + isOpen + '" title="Show who is in this stage" onclick="fpToggle(\'' + st.name + '\')" onkeydown="if(event.key===\'Enter\'){fpToggle(\'' + st.name + '\')}" class="mx-auto fp-keep rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:brightness-125 focus:outline-none focus:ring-2 focus:ring-rose-400" style="width:' + w + '%;min-width:260px;background:linear-gradient(90deg,' + st.color + '1F,' + st.color + '33);border:1.5px solid ' + st.color + (isOpen ? '' : 'B3') + ';box-shadow:0 6px 18px -10px rgba(0,0,0,0.6)">' +
       '<div><p class="text-sm font-bold" style="color:' + st.color + '">' + label + '</p><p class="text-[11px] text-slate-400">' + st.hint + '</p></div>' +
-      '<div class="text-right"><p class="text-lg font-extrabold text-slate-100">' + cnt + ' <span class="text-[11px] font-medium text-slate-400">now here</span></p><p class="text-[11px] text-slate-300">' + money(v) + ' potential</p></div></div>';
+      '<div class="text-right"><p class="text-lg font-extrabold text-slate-100">' + cnt + ' <span class="text-[11px] font-medium text-slate-400">now here</span></p><p class="text-[11px] text-slate-300">' + money(v) + ' potential &middot; ' + (isOpen ? 'hide &uarr;' : 'see who &darr;') + '</p></div></div>' +
+      (isOpen ? fpWhoList(n.P, [st.name], w) : '');
   }).join('');
   var phases = GOAL_PHASES.map(function (ph) {
     var got = n.closed >= ph.amount, withPending = n.closed + n.pending >= ph.amount;
@@ -2307,10 +2322,11 @@ function renderFunnelPage() {
     '<div class="absolute top-0 h-full fp-keep" style="left:' + pc + '%;width:' + pp + '%;background:#E18498"></div>' + markers + '</div>' +
     '<div class="flex flex-wrap gap-4 mt-10 text-[11px] text-slate-400"><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#FFD7DB"></span> Closed / paid</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#E18498"></span> Pending revenue</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-dark-600"></span> Still to win</span></div></div>' +
     '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
-    card('Closed / paid', n.closed, n.by['Closed Won'] + ' deals won', '#FFD7DB') +
-    card('Pending revenue', n.pending, (n.by['Lead'] + n.by['Invoice Pending']) + ' deal' + ((n.by['Lead'] + n.by['Invoice Pending']) === 1 ? '' : 's') + ' waiting on payment or signature', '#FFD7DB') +
-    card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#E18498') +
+    card('Closed / paid', n.closed, n.by['Closed Won'] + ' deals won', '#FFD7DB', 'card:won') +
+    card('Pending revenue', n.pending, (n.by['Lead'] + n.by['Invoice Pending']) + ' deal' + ((n.by['Lead'] + n.by['Invoice Pending']) === 1 ? '' : 's') + ' waiting on payment or signature', '#FFD7DB', 'card:pending') +
+    card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#E18498', 'card:open') +
     card('Gap to ' + fpMoney(goal), gap, 'after closed and pending', '#FFD7DB') + '</div>' +
+    (FP_CARDS[FP_OPEN] ? fpWhoList(n.P, FP_CARDS[FP_OPEN], 100) : '') +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Sales funnel</p><div class="space-y-0">' + funnel + '</div>' +
     '<p class="text-[11px] text-slate-500 mt-3 text-center">Closed lost: ' + n.by['Closed Lost'] + ' &middot; Potential counts only prospects who replied (Lead and later): classes x 20 students x price per student, or the flat event fee.</p></div>' +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Goal phases</p><div class="grid md:grid-cols-3 gap-3">' + phases + '</div></div>' +
@@ -5447,7 +5463,7 @@ document.getElementById('pageTitle').innerText = "Calendar";
 try { calRender(); } catch (e) {}
 }
 if (viewName === 'cohort1') {
-document.getElementById('pageTitle').innerText = "Cohort 1 · Saturday AI Lab";
+document.getElementById('pageTitle').innerText = "AI Lab Saturday Classes · Cohort 1";
 try { c1Render(); } catch (e) {}
 }
 if (viewName === 'grants') {
