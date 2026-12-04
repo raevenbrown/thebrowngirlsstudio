@@ -99,6 +99,15 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
   letter-spacing:0.02em; white-space:nowrap; transition:background .2s, transform .15s;
 }
 .bgx-cta:hover{ background:var(--bgx-gold-bright); transform:translateY(-1px); }
+.bgx-ribbon{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;padding:9px 16px;background:#E18498;color:#402E2A;text-decoration:none;font-size:13.5px;line-height:1.35;text-align:center;font-family:inherit}
+.bgx-ribbon u{text-decoration:none;font-weight:700;border-bottom:1.5px solid #402E2A}
+.bgx-ribbon:hover{background:#FFD7DB}
+.bgx-book{margin-right:10px}
+.bgx-book:hover{background:#FFD7DB}
+.bgx-links a.bgx-links-book{background:#E18498!important}
+@media (max-width:1060px){ .bgx-book{display:none} }
+@media (max-width:600px){ .bgx-ribbon span{display:none} }
+
 .bgx-burger{
   display:none; background:none; border:1px solid var(--bgx-line); color:var(--bgx-cream);
   width:42px; height:40px; border-radius:2px; font-size:20px; line-height:1; cursor:pointer;
@@ -770,7 +779,7 @@ body[data-grade="5th Grade"] .pt-panel p{ font-size:1.08rem; }
     studio:  { href: 'index.html',          label: 'The Studio',     kicker: 'The Studio',      title: 'Data, AI & growth systems for business', text: 'Creative Metrix, done-with-you and done-for-you tiers, and the free growth audit.', cta: 'Visit the studio →' },
     metrix:  { href: 'index.html#metrix',   label: 'Creative Metrix' },
     clients: { href: 'lab-projects.html',   label: 'Demo Labs',      kicker: 'Demo Labs',       title: 'See the demo platforms we build', text: 'Working demo dashboards and analytics engines built in our labs with sample data.', cta: 'View demo labs →' },
-    lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'A hands-on 4-week studio where middle and high school students build working AI web apps. Now enrolling: join the waitlist.', cta: 'Explore The AI Lab →' },
+    lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'A hands-on 4-week studio where middle and high school students build working AI web apps. Saturday Cohort 1 now booking, 20 seats.', cta: 'Explore The AI Lab →' },
     after:   { href: 'labs.html#schools',   label: 'After School',   kicker: 'For schools',     title: 'Bring The AI Lab to your school', text: 'A 6–12 month after school program for cohorts of 20 students, built on our Career Day model.', cta: 'See the school program →' },
     work:    { href: 'showcase.html',       label: 'Student Work',   kicker: 'Student showcase', title: 'Student websites from every school', text: 'Newton County STEAM Academy, InspiHER 2026, and every school The AI Lab visits next.', cta: 'See the showcase →' }
   };
@@ -789,9 +798,11 @@ body[data-grade="5th Grade"] .pt-panel p{ font-size:1.08rem; }
       var p = PAGES[k], cur = p.href.split('#')[0] === file && p.href.indexOf('#') < 0;
       return '<a href="' + p.href + '"' + (cur ? ' class="is-current" aria-current="page"' : '') + '>' + p.label + '</a>';
     }).join('');
-    return '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
+    return '<a class="bgx-ribbon" href="season2.html#book"><b>Saturday AI Lab &middot; Cohort 1</b><span> Only 20 seats. In person or online, 4&ndash;5 PM.</span><u>Book her Saturdays &rarr;</u></a>' +
+      '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
       '<a class="bgx-logo" href="index.html">the brown girls <span>creative studio</span></a>' +
-      '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
+      '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta bgx-links-book" href="season2.html#book">Book Saturday AI Lab</a><a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
+      '<a class="bgx-cta bgx-book" href="season2.html#book">Book Saturday AI Lab</a>' +
       '<a class="bgx-cta" href="index.html#audit">Run Free Audit</a>' +
       '<button class="bgx-burger" id="bgxBurger" aria-label="Open menu" aria-expanded="false">☰</button>' +
       '</div></header>';
@@ -1028,8 +1039,8 @@ body[data-grade="5th Grade"] .pt-panel p{ font-size:1.08rem; }
 
   <section class="pt-sec" id="parentSection">
     <h2>For parents and guardians</h2>
-    <p>Your daughter built something with AI today. Interested in a 4-week AI Builders Club? Join the waitlist and we will send you the details.</p>
-    <a class="pt-btn2" href="https://docs.google.com/forms/d/e/1FAIpQLSc3iR7g3Suo_yJnBKXmLaYNYc2sHLgG4pxm6IsJuq1nZ6Rvfw/viewform" target="_blank" rel="noopener">Join the waitlist</a>
+    <p>Your daughter built something with AI today. Keep her building: Saturday AI Lab, Cohort 1, every Saturday 4&ndash;5 PM, in person or online. Only 20 seats.</p>
+    <a class="pt-btn2" href="season2.html#book">Book her Saturdays</a>
   </section>
   </div>
   <div class="ck-console" aria-hidden="true"><div class="ck-pad"></div><div class="ck-mid">The Brown<br>Girls</div><div class="ck-pad"></div></div>

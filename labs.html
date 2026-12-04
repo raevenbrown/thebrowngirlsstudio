@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The AI Lab: a hands-on 4-week studio where middle and high school students build working AI web apps. Join the waitlist.">
+<meta name="description" content="The AI Lab: a hands-on 4-week studio where middle and high school students build working AI web apps. Saturday classes, Cohort 1: book now.">
 <meta name="theme-color" content="#402E2A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Brown Girls Creative Studio">
 <meta property="og:title" content="The AI Lab — The Brown Girls Creative Studio">
-<meta property="og:description" content="The AI Lab: a hands-on 4-week studio where middle and high school students build working AI web apps. Join the waitlist.">
+<meta property="og:description" content="The AI Lab: a hands-on 4-week studio where middle and high school students build working AI web apps. Saturday classes, Cohort 1: book now.">
 
 
   <title>The AI Lab — The Brown Girls Creative Studio</title>
@@ -752,6 +752,15 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
   letter-spacing:0.02em; white-space:nowrap; transition:background .2s, transform .15s;
 }
 .bgx-cta:hover{ background:var(--bgx-gold-bright); transform:translateY(-1px); }
+.bgx-ribbon{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;padding:9px 16px;background:#E18498;color:#402E2A;text-decoration:none;font-size:13.5px;line-height:1.35;text-align:center;font-family:inherit}
+.bgx-ribbon u{text-decoration:none;font-weight:700;border-bottom:1.5px solid #402E2A}
+.bgx-ribbon:hover{background:#FFD7DB}
+.bgx-book{margin-right:10px}
+.bgx-book:hover{background:#FFD7DB}
+.bgx-links a.bgx-links-book{background:#E18498!important}
+@media (max-width:1060px){ .bgx-book{display:none} }
+@media (max-width:600px){ .bgx-ribbon span{display:none} }
+
 .bgx-burger{
   display:none; background:none; border:1px solid var(--bgx-line); color:var(--bgx-cream);
   width:42px; height:40px; border-radius:2px; font-size:20px; line-height:1; cursor:pointer;
@@ -1026,7 +1035,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     studio:  { href: 'index.html',          label: 'The Studio',     kicker: 'The Studio',      title: 'Data, AI & growth systems for business', text: 'Creative Metrix, done-with-you and done-for-you tiers, and the free growth audit.', cta: 'Visit the studio →' },
     metrix:  { href: 'index.html#metrix',   label: 'Creative Metrix' },
     clients: { href: 'lab-projects.html',   label: 'Demo Labs',      kicker: 'Demo Labs',       title: 'See the demo platforms we build', text: 'Working demo dashboards and analytics engines built in our labs with sample data.', cta: 'View demo labs →' },
-    lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'A hands-on 4-week studio where middle and high school students build working AI web apps. Now enrolling: join the waitlist.', cta: 'Explore The AI Lab →' },
+    lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'A hands-on 4-week studio where middle and high school students build working AI web apps. Saturday Cohort 1 now booking, 20 seats.', cta: 'Explore The AI Lab →' },
     after:   { href: 'after-school.html',   label: 'After School',   kicker: 'For schools',     title: 'Bring The AI Lab to your school', text: 'Start with a free class, then weekly one-hour classes for groups of about 20. No long-term contract.', cta: 'See the school program →' },
     work:    { href: 'showcase.html',       label: 'Student Work',   kicker: 'Student showcase', title: 'Student websites from every school', text: 'Newton County STEAM Academy, InspiHER 2026, and every school The AI Lab visits next.', cta: 'See the showcase →' }
   };
@@ -1045,9 +1054,11 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       var p = PAGES[k], cur = p.href.split('#')[0] === file && p.href.indexOf('#') < 0;
       return '<a href="' + p.href + '"' + (cur ? ' class="is-current" aria-current="page"' : '') + '>' + p.label + '</a>';
     }).join('');
-    return '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
+    return '<a class="bgx-ribbon" href="season2.html#book"><b>Saturday AI Lab &middot; Cohort 1</b><span> Only 20 seats. In person or online, 4&ndash;5 PM.</span><u>Book her Saturdays &rarr;</u></a>' +
+      '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
       '<a class="bgx-logo" href="index.html">the brown girls <span>creative studio</span></a>' +
-      '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
+      '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta bgx-links-book" href="season2.html#book">Book Saturday AI Lab</a><a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
+      '<a class="bgx-cta bgx-book" href="season2.html#book">Book Saturday AI Lab</a>' +
       '<a class="bgx-cta" href="index.html#audit">Run Free Audit</a>' +
       '<button class="bgx-burger" id="bgxBurger" aria-label="Open menu" aria-expanded="false">☰</button>' +
       '</div></header>';
@@ -1099,7 +1110,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
           </p>
           <div class="hero-buttons">
             <a href="after-school.html" class="btn btn-primary">For schools: After School program</a>
-            <a href="#families" class="btn btn-secondary">For families: Join the waitlist</a>
+            <a href="season2.html#book" class="btn btn-secondary">For families: Book Saturday classes</a>
           </div>
         </div>
         <aside class="lab-readout" aria-label="Lab readout">
@@ -1139,11 +1150,11 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
           <span>Start with a free class, then weekly one-hour classes for groups of about 20. No long-term contract.</span>
           <em>See the program →</em>
         </a>
-        <a href="#families" class="lab-path">
+        <a href="season2.html#book" class="lab-path">
           <small>For families</small>
-          <b>Now enrolling: the next cohort</b>
-          <span>Four guided sessions for middle and high school students. Join the free waitlist.</span>
-          <em>See the cohort →</em>
+          <b>Saturday AI Lab: Cohort 1</b>
+          <span>Every Saturday, 4&ndash;5 PM, in person or online. Only 20 seats.</span>
+          <em>Book her Saturdays →</em>
         </a>
         <a href="index.html?inquiry=career-day#edu-intake" class="lab-path">
           <small>Not sure yet?</small>
@@ -1165,10 +1176,10 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
         </div>
         <div class="pilot-cta-bar">
           <div class="pilot-cta-text">
-            <strong>Now enrolling: join the waitlist</strong>
+            <strong>Saturday Cohort 1 is booking now</strong>
             <span>With 54 student inquiries already generated from Career Day, seats are allocated on a rolling basis.</span>
           </div>
-          <a href="https://forms.gle/EsHCzdzKTUwTjp7g8" class="btn btn-primary" target="_blank" rel="noopener">Join Official Waitlist →</a>
+          <a href="season2.html#book" class="btn btn-primary">Book Saturday AI Lab →</a>
         </div>
       </div>
     </div>
@@ -1229,16 +1240,17 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       <div class="lab-tag">For families</div>
       <div class="cohort-box">
         <div class="eyebrow">Now enrolling</div>
-        <h2>The next AI Lab Cohort</h2>
+        <h2>Saturday AI Lab: Cohort 1</h2>
         <p class="cohort-lede">
-          Move beyond the one-day experience. The AI Lab cohort gives students four weeks to take an idea further,
-          practice new AI skills, and develop a project they can actually show.
+          Move beyond the one-day experience. Every Saturday, she takes her idea further, practices new AI skills,
+          and builds a project she can actually show.
           <br><br>
-          <strong style="color:#F5EADC;">Exact dates:</strong> Coming soon<br>
-          <strong style="color:#F5EADC;">Location:</strong> To be announced
+          <strong style="color:#F5EADC;">When:</strong> Every Saturday, 4&ndash;5 PM (off on holiday weekends)<br>
+          <strong style="color:#F5EADC;">Where:</strong> In person or online, your choice<br>
+          <strong style="color:#F5EADC;">Seats:</strong> Cohort 1 is limited to 20
         </p>
         <ul class="cohort-list">
-          <li>4 guided AI Lab sessions</li>
+          <li>Weekly one-hour guided sessions</li>
           <li>Hands-on project development</li>
           <li>Prompt engineering practice</li>
           <li>Website or prototype creation</li>
@@ -1247,12 +1259,10 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
           <li>Final project showcase</li>
           <li>Portfolio-ready project experience</li>
         </ul>
-        <a href="https://forms.gle/EsHCzdzKTUwTjp7g8" class="btn btn-primary" target="_blank" rel="noopener">Join the waitlist →</a>
+        <a href="season2.html#book" class="btn btn-primary">Book her Saturdays →</a>
         <div class="parent-note">
-          Joining the waitlist is free and does not commit your student to enrollment.
-          The AI Lab Cohort will be a paid program. Program pricing,
-          exact dates, location, schedule, and enrollment options will be shared with
-          waitlist families before registration opens.
+          Pick the Saturdays that work for your family. Billed monthly, no long-term contract.
+          No payment is taken when you book; Mrs. Brown emails your invoice and class details.
         </div>
       </div>
     </div>
@@ -1320,7 +1330,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       <p>Use the options below to view your class projects or explore more work created through The AI Lab and The Brown Girls Creative Studio.</p>
       <div class="access-buttons">
         <a href="showcase.html" class="access-card"><span>Student Access</span><strong>See My Class Project Site →</strong></a>
-        <a href="#families" class="access-card"><span>Keep Building</span><strong>Join the AI Lab waitlist →</strong></a>
+        <a href="season2.html#book" class="access-card"><span>Keep Building</span><strong>Book Saturday AI Lab →</strong></a>
       </div>
     </div>
   </section>
@@ -1343,9 +1353,9 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     <div class="container">
       <div class="eyebrow">Your Next Step</div>
       <h2>Keep creating.</h2>
-      <p>Join the next AI Lab cohort, bring the lab to your school, or explore student work.</p>
+      <p>Book Saturday AI Lab, bring the lab to your school, or explore student work.</p>
       <div class="final-buttons">
-        <a href="https://forms.gle/EsHCzdzKTUwTjp7g8" class="btn btn-primary" target="_blank" rel="noopener">Join the Waitlist</a>
+        <a href="season2.html#book" class="btn btn-primary">Book Saturday AI Lab</a>
         <a href="index.html?inquiry=after-school#edu-intake" class="btn btn-secondary">Book a Call for Your School</a>
         <a href="showcase.html" class="btn btn-secondary">View Class Projects</a>
         <a href="index.html" class="btn btn-secondary">Visit The Brown Girls Creative Studio</a>
