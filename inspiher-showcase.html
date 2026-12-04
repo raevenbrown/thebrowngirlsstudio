@@ -108,10 +108,10 @@
    Keep published:false until all four sessions are done.
    On Dec 3 set published:true and fill in the numbers. */
 var SCORE = {
-  published: false,
-  students: '',        // e.g. '78'
-  satisfaction: '',    // e.g. '96%'
-  comeBack: '',        // e.g. '88% want to come back'
+  published: true,
+  students: '63',      // end-of-class surveys (BGCS1-4)
+  satisfaction: '4.7 / 5',
+  comeBack: '51 of 63',
   pendingText: 'Day 1 results are from the two 5th grade sessions on December 2. Final scores are posted after Day 2 on December 3, 2026.'
 };
 /* Day 1 so far (Dec 2, from the end-of-class student quiz, BGCS1 + BGCS2) */
@@ -127,9 +127,9 @@ function renderStats() {
   var box = document.getElementById('stats');
   var items = [['4', 'one-hour sessions'], ['5–12', 'grades, all girls'], ['Dec 2–3', '2026']];
   if (SCORE.published) {
-    if (SCORE.students) items.push([SCORE.students, 'students built a site']);
+    if (SCORE.students) items.push([SCORE.students, 'student surveys']);
     if (SCORE.satisfaction) items.push([SCORE.satisfaction, 'liked the class']);
-    if (SCORE.comeBack) items.push([SCORE.comeBack, '']);
+    if (SCORE.comeBack) items.push([SCORE.comeBack, 'want to come back']);
   }
   items.forEach(function (it) { var s = el('div', 'stat'); s.appendChild(el('b', null, it[0])); if (it[1]) s.appendChild(el('span', null, it[1])); box.appendChild(s); });
   if (!SCORE.published && DAY1.show) {
