@@ -175,6 +175,7 @@
         <label class="opt"><input type="radio" name="plan" value="monthly"> Pay monthly: seat not guaranteed</label>
       </div>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.95rem"><input type="checkbox" name="final_sale" required style="margin-top:4px"> <span><b>I understand all payments are final and non-refundable.</b> If The AI Lab cancels a class, it will be made up or credited.</span></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:.95rem"><input type="checkbox" name="ai_consent" required style="margin-top:4px"> <span><b>I give permission for my child to use AI tools during AI Lab classes,</b> with guidance and supervision from Mrs. Brown.</span></label>
       <p id="promoMsg" class="note" aria-live="polite"></p>
       </div>
       <aside class="receipt">
@@ -357,6 +358,7 @@
     if(!picked().length){msg.textContent="Pick at least one Saturday.";return;}
     if(!f.pname.value.trim()||!f.sname.value.trim()||!f.email.checkValidity()||!f.email.value){msg.textContent="Please add your name, a valid email and your student's name.";return;}
     if(!f.final_sale.checked){msg.textContent="Please check the box confirming payments are final and non-refundable.";return;}
+    if(!f.ai_consent.checked){msg.textContent="Please check the box giving permission for your child to use AI tools in class.";return;}
     b.disabled=true; msg.textContent="Saving your seat...";
     fetch(SB+"/rest/v1/rpc/book_class",{method:"POST",headers:H,body:JSON.stringify({
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
