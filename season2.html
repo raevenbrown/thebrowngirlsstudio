@@ -373,6 +373,17 @@
       var fallbackUrl=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(em)+(full&&B.early?"&prefilled_promo_code=EARLYBIRD12":""):"";
       var fallbackHtml=fallbackUrl?'<p class="note">On the secure payment page, set <b>Quantity</b> to <b>'+qty+'</b>.'+(full&&B.early?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+fallbackUrl+'">Pay '+money(due)+' securely</a>'
            :'<p>Mrs. Brown will text or email your secure payment link shortly.</p>';
+      if(due<=0){
+        /* Free-class-only booking: nothing to pay, so no Stripe. Tell the server to mark it booked, then confirm. */
+        fetch(SB+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({booking_id:bookingId,email:em})}).catch(function(){});
+        var sn=f.sname.value.trim().replace(/[<>&"]/g,""), d0=picked().slice().sort()[0], dl=new Date(d0+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+        f.innerHTML='<div class="paystep"><div class="kicker">You\'re booked!</div><h3>'+sn+'\'s free class is confirmed</h3>'+
+          '<p><b>'+dl+', 4:00&ndash;5:00 PM.</b> Nothing is due today.</p>'+
+          '<p>Mrs. Brown will email the location or class link and what to bring. When you\'re ready to keep going after the free class, she\'ll send your secure payment link.</p>'+
+          '<p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
+        try{window.scrollTo({top:f.getBoundingClientRect().top+scrollY-20,behavior:"smooth"});}catch(e){}
+        return;
+      }
       f.innerHTML='<div class="paystep"><div class="kicker">Last step</div><h3>'+(full?'Pay in full to guarantee your seat':'Pay this month to start')+'</h3>'+
         '<p>'+(full?'Cohort 1 has only 20 seats. Paying in full guarantees yours'+(B.early?' and includes your $75 early-bird savings.':'.'):'Monthly seats are first come, first served and not guaranteed. Each month, Mrs. Brown sends your next $125 payment link.')+'</p>'+
         '<div class="paybox"><div><span>Classes in this payment</span><b>'+qty+'</b></div><div><span>Due today</span><b id="dueNow">'+money(due)+'</b></div></div>'+
