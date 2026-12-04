@@ -57,6 +57,10 @@
   .fields input{font:inherit;font-size:16px;padding:11px 12px;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.18);color:var(--text)}
   .total{margin-top:14px;padding:14px 16px;border-radius:10px;background:rgba(225,132,152,.12);color:var(--text);font-size:.95rem}
   .total b{color:var(--gold-light)}
+  .r-item{display:flex;justify-content:space-between;font-size:.88rem;padding:6px 0;border-bottom:1px dashed rgba(64,46,42,.25)}
+  .r-item span:last-child{font-weight:700}
+  .r-empty{font-size:.88rem;opacity:.65;padding:10px 0;text-align:center}
+  .receipt .total{max-height:340px;overflow:auto}
   .mon{margin-top:10px}.mon h4{font-size:.85rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
   .days{display:flex;flex-wrap:wrap;gap:8px}
   .day{display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;color:var(--text);font-size:.92rem}
@@ -76,7 +80,7 @@
   .r-line,.r-due{display:flex;justify-content:space-between;gap:10px;font-size:.92rem;padding:6px 0}
   .receipt .total{background:none;color:#402E2A;padding:6px 0;margin:0;border-bottom:1px solid rgba(64,46,42,.25);border-radius:0}
   .receipt .total b{color:#402E2A}
-  .r-due{font-weight:700;font-size:1.05rem;border-top:0}
+  .r-due{font-weight:700;font-size:1.15rem;border-top:0;padding-top:12px}
   .r-note{font-size:.8rem;opacity:.8;margin-top:6px}
   .bk-go{width:100%;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:700;margin:14px 0 0;background:#402E2A;color:#FFD7DB}
   .receipt .note{color:#402E2A}
@@ -127,22 +131,22 @@
 
   <section id="book" style="padding:28px 0 0">
     <div class="kicker">Saturday AI Lab &middot; Cohort 1 &middot; 20 seats</div>
-    <h2 class="bk-title"><em>Book</em> her Saturdays</h2>
+    <h2 class="bk-title"><em>Book</em> Saturday classes</h2>
     <div class="grid">
       <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>One class, two ways to join: <b>in person</b> or <b>online</b>. Same teacher, same lesson, same time. No class on holiday weekends.</p></div>
       <div class="card"><h3>$125 a month</h3><p>Billed monthly, no long-term contract. Booking only part of a month? It's $31.25 a class, never more than $125 a month. December is prorated.</p></div>
-      <div class="card"><h3>Cohort 1: only 20 seats</h3><p>We teach across multiple school districts, so Cohort 1 is capped at 20 girls. Seats go first come, first served. Book now to save hers.</p><p class="seatline" id="seatsLeft"></p></div>
+      <div class="card"><h3>Cohort 1: only 20 seats</h3><p>We teach across multiple school districts, so Cohort 1 is capped at 20 students. Seats go first come, first served, so book early.</p><p class="seatline" id="seatsLeft"></p></div>
     </div>
     <form id="bookForm" class="bk" novalidate>
-      <ol class="stepbar"><li>1. How she joins</li><li>2. Her Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
+      <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
       <div class="bk-main card">
-      <h3>1. How will she join?</h3>
+      <h3>1. How will your student join?</h3>
       <div class="pick" role="radiogroup">
         <label class="opt"><input type="radio" name="format" value="in_person" required> Saturday in person</label>
         <label class="opt"><input type="radio" name="format" value="online"> Saturday online</label>
       </div>
-      <h3 style="margin-top:18px">2. Pick her Saturdays</h3>
-      <p class="note" style="margin-top:0">Every Saturday through March is checked. Uncheck any she'll miss. Holiday weekends are off.</p>
+      <h3 style="margin-top:18px">2. Check off your Saturdays</h3>
+      <p class="note" style="margin-top:0">Check each Saturday your student will attend. Your total updates on the right as you go. Holiday weekends are off.</p><button type="button" class="btn alt" id="selAll" style="margin:4px 0 6px;padding:9px 16px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer">Select every Saturday (best value: save the seat)</button>
       <div id="sats"></div>
       <h3 style="margin-top:18px">3. Your details</h3>
       <div class="fields">
@@ -154,17 +158,18 @@
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
       <h3 style="margin-top:18px">4. Discount code</h3>
-      <div class="fields"><label>Have a code? Enter it for her free class<input name="promo" maxlength="40" autocapitalize="characters" placeholder="Code from Mrs. Brown"></label></div>
+      <div class="fields"><label>Have a code? Enter it for a free class<input name="promo" maxlength="40" autocapitalize="characters" placeholder="Code from Mrs. Brown"></label></div>
       <p id="promoMsg" class="note" aria-live="polite"></p>
       </div>
       <aside class="receipt">
         <h3>Your booking</h3>
         <p class="r-sub">The AI Lab &middot; Saturdays 4&ndash;5 PM</p>
-        <div id="rJoin" class="r-line"><span>How she joins</span><span>Pick one</span></div>
+        <div id="rJoin" class="r-line"><span>How they join</span><span>Pick one</span></div>
         <div class="total" id="total"></div>
-        <div class="r-due"><span>Due now</span><span>$0</span></div>
+        <div class="r-due"><span>Total</span><span>$0</span></div>
+        <div class="r-line" id="rFirst" style="font-size:.85rem"></div>
         <p class="r-note">No payment is taken here. Mrs. Brown emails your invoice, the location or class link, and what to bring.</p>
-        <button type="submit" class="btn bk-go">Book her Saturdays</button>
+        <button type="submit" class="btn bk-go">Book Saturday Classes</button>
         <p id="bookMsg" class="note" aria-live="polite"></p>
       </aside>
     </form>
@@ -196,7 +201,7 @@
     <div class="kicker">For InspiHER families</div>
     <h1>Her idea. Her brand. <span style="color:var(--gold-light);font-style:italic">Her website.</span></h1>
     <p class="lead">She invented a business, wrote the prompts, and built her own website. Ask her to show you. Then book her Saturday AI Lab classes. Cohort 1 has only 20 seats.</p>
-    <a class="btn" href="#book" id="join">Book her Saturdays</a>
+    <a class="btn" href="#book" id="join">Book Saturday Classes</a>
     <a class="btn alt" href="#her-site">See what she built</a>
     <p class="note">No payment is taken when you book.</p>
   </section>
@@ -255,24 +260,31 @@
     var iso=d.toISOString().slice(0,10), mk=M[d.getMonth()]+" "+d.getFullYear();
     if(mk!==cur){html+=(cur?"</div></div>":"")+'<div class="mon"><h4>'+mk+'</h4><div class="days">';cur=mk;}
     html+=OFF[iso]?'<span class="day off" title="'+OFF[iso]+'">'+M[d.getMonth()]+" "+d.getDate()+'</span>'
-      :'<label class="day"><input type="checkbox" name="sat" value="'+iso+'" checked> '+M[d.getMonth()]+" "+d.getDate()+'</label>';
+      :'<label class="day"><input type="checkbox" name="sat" value="'+iso+'"> '+M[d.getMonth()]+" "+d.getDate()+'</label>';
     d.setDate(d.getDate()+7);
   }
   box.innerHTML=html+"</div></div>";
   function money(n){return "$"+n.toFixed(2).replace(/\.00$/,"");}
   function picked(){return Array.prototype.map.call(f.querySelectorAll("input[name=sat]:checked"),function(i){return i.value;});}
+  function nice(x){var y=new Date(x+"T12:00:00");return "Sat, "+M[y.getMonth()]+" "+y.getDate();}
   function total(){
-    var ds=picked(), freeD=ds.slice(0,free), byM={}, order=[], lines=[], sum=0;
-    ds.slice(free).forEach(function(x){var k=x.slice(0,7);if(!byM[k]){byM[k]=0;order.push(k);}byM[k]++;});
-    order.forEach(function(k){var c=Math.min(byM[k]*PER,CAP);sum+=c;lines.push(M[+k.slice(5)-1]+": <b>"+money(c)+"</b> ("+byM[k]+" class"+(byM[k]>1?"es":"")+")");});
-    function nice(x){var y=new Date(x+"T12:00:00");return M[y.getMonth()]+" "+y.getDate();}
-    document.getElementById("total").innerHTML=!ds.length?"Pick at least one Saturday.":
-      (freeD.length?"Free: <b>"+freeD.map(nice).join(" and ")+"</b><br>":"")+lines.join("<br>")+
-      "<br>"+ds.length+" Saturday"+(ds.length>1?"s":"")+" &middot; billed one month at a time";
-    var first=order.length?Math.min(byM[order[0]]*PER,CAP):0;
-    document.querySelector(".r-due").innerHTML="<span>First invoice"+(order.length?" ("+M[+order[0].slice(5)-1]+")":"")+"</span><span>"+money(first)+"</span>";
+    var ds=picked(), byM={}, lines=[], sum=0;
+    if(!ds.length){document.getElementById("total").innerHTML='<div class="r-empty">Check a Saturday on the left to see your total &rarr;</div>';
+      document.querySelector(".r-due").innerHTML="<span>Total</span><span>$0</span>";document.getElementById("rFirst").innerHTML="";return;}
+    ds.forEach(function(x,i){
+      var k=x.slice(0,7); byM[k]=(byM[k]||0);
+      var isFree=i<free, price=0;
+      if(!isFree){ price=Math.min(PER, CAP-byM[k]*PER); price=Math.max(0,price); byM[k]++; }
+      sum+=price;
+      lines.push('<div class="r-item"><span>'+nice(x)+'</span><span>'+(isFree?"FREE":money(price))+'</span></div>');
+    });
+    document.getElementById("total").innerHTML=lines.join("");
+    var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?Math.min(byM[months[0]]*PER,CAP):0;
+    document.querySelector(".r-due").innerHTML="<span>Total &middot; "+ds.length+" Saturday"+(ds.length>1?"s":"")+"</span><span>"+money(sum)+"</span>";
+    document.getElementById("rFirst").innerHTML='<span>Billed monthly. First invoice'+(months.length?" ("+M[+months[0].slice(5)-1]+")":"")+'</span><span>'+money(first)+'</span>';
   }
   box.addEventListener("change",total);
+  document.getElementById("selAll").addEventListener("click",function(){f.querySelectorAll("input[name=sat]").forEach(function(i){i.checked=true;});total();steps&&steps();});
   var J={in_person:"Saturday in person",online:"Saturday online"};
   function steps(){var li=f.querySelectorAll(".stepbar li"),fm=f.querySelector("input[name=format]:checked");
     var n=!fm?0:!picked().length?1:(!f.pname.value.trim()||!f.email.value||!f.sname.value.trim())?2:3;
@@ -303,7 +315,7 @@
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
       p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked()})})
     .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(){
-      f.innerHTML='<h3>Her seat is booked!</h3><p>Thank you. Mrs. Brown will email you within a day with your invoice, the location or class link, and what to bring. See you Saturday, 4&ndash;5 PM!</p>';
+      f.innerHTML='<h3>Your seat is booked!</h3><p>Thank you. Mrs. Brown will email you within a day with your invoice, the location or class link, and what to bring. See you Saturday, 4&ndash;5 PM!</p>';
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
   fetch(SB+"/rest/v1/rpc/seats_left",{method:"POST",headers:H,body:"{}"}).then(function(r){return r.json();}).then(function(n){
