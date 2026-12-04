@@ -2156,6 +2156,125 @@
     "nextSteps": "Attend the meeting on Feb 2.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-201-20261204-0823",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-04",
+    "person": "Dr. Jennifer Williams, Dr. Molly Bowden, Mrs. Chantal Hendrix",
+    "title": "Emailed: Thank you for InspiHER x BGCS x The AI Lab",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Thanked all three. Shared results: 63 girls did the survey, rated the class 4.7 of 5, 51 want to come back, 11 maybe. Told Dr. Williams you will reach out Monday about next steps.",
+    "nextSteps": "Email Dr. Williams Monday Dec 7 about the February event, plus a separate private email with the February quote.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-201-20261204-1040",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-04",
+    "person": "Dr. Jennifer Williams",
+    "title": "Reply: Thank you! (InspiHER 10th anniversary)",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "District thank-you to presenters: 550 girls attended InspiHER on Dec 2-3 at Georgia Piedmont Technical College, Newton Campus. Thanked Brown Girls Studio for the AI & Me! session.",
+    "nextSteps": "Use as a testimonial/proof point (ask permission before quoting).",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "task-201-20261207-feb",
+   "id": 201,
+   "addTask": {
+    "title": "Email Dr. Williams: February STEM Academy event next steps + separate private quote",
+    "desc": "Promised in the Dec 4 thank-you. February event is paid from her grant money, not district money. Use the school fee schedule for the upgraded session.",
+    "date": "2026-12-07",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "task-201-20261211-amazon",
+   "id": 201,
+   "addTask": {
+    "title": "Check for the Amazon $10K award letter",
+    "desc": "Expected next week. Do not announce it on the site until the official email arrives and everything is signed.",
+    "date": "2026-12-11",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "hold-301-20261204",
+   "id": 301,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-302-20261204",
+   "id": 302,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-303-20261204",
+   "id": 303,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-304-20261204",
+   "id": 304,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-307-20261204",
+   "id": 307,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-308-20261204",
+   "id": 308,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-309-20261204",
+   "id": 309,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-310-20261204",
+   "id": 310,
+   "set": {
+    "hold": true
+   }
+  },
+  {
+   "key": "hold-311-20261204",
+   "id": 311,
+   "set": {
+    "hold": true
+   }
   }
  ]
 }
