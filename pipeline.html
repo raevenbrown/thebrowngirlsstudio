@@ -2250,7 +2250,9 @@ var GOAL_PHASES = [
   { label: 'Phase 3', amount: 14000, note: 'AI developer, assistant, teacher, your salary and tax reserves.' }
 ];
 function fpMoney(n) { return '$' + Math.round(n).toLocaleString(); }
-function fpPot(p) { return String(p.org).indexOf('InspiHER') > -1 ? 750 : ((p.classes || 0) * 20 * (p.price || 0)); }
+/* Potential only counts prospects who replied (Lead, Invoice Pending, Closed Won). No reply = $0. */
+var FP_REPLIED = { 'Lead': 1, 'Invoice Pending': 1, 'Closed Won': 1 };
+function fpPot(p) { if (!FP_REPLIED[p.stage]) return 0; return String(p.org).indexOf('InspiHER') > -1 ? 750 : ((p.classes || 0) * 20 * (p.price || 0)); }
 function funnelNumbers() {
   var P = (typeof financialProspects !== 'undefined' && financialProspects) || [];
   var by = {}, val = {};
@@ -2310,7 +2312,7 @@ function renderFunnelPage() {
     card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#E18498') +
     card('Gap to ' + fpMoney(goal), gap, 'after closed and pending', '#FFD7DB') + '</div>' +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Sales funnel</p><div class="space-y-0">' + funnel + '</div>' +
-    '<p class="text-[11px] text-slate-500 mt-3 text-center">Closed lost: ' + n.by['Closed Lost'] + ' &middot; Potential = classes x 20 students x price per student, or the flat event fee.</p></div>' +
+    '<p class="text-[11px] text-slate-500 mt-3 text-center">Closed lost: ' + n.by['Closed Lost'] + ' &middot; Potential counts only prospects who replied (Lead and later): classes x 20 students x price per student, or the flat event fee.</p></div>' +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Goal phases</p><div class="grid md:grid-cols-3 gap-3">' + phases + '</div></div>' +
     '</div>';
   if (typeof privacyModeActive !== 'undefined' && privacyModeActive) el.querySelectorAll('.privacy-field').forEach(function (f) { f.classList.add('privacy-mask'); });
@@ -6952,7 +6954,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.04-5"></script>
+<script src="pipeline-home.js?b=2026.12.04-6"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
