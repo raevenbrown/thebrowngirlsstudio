@@ -4087,6 +4087,7 @@ localStorage.setItem('bgcs_quick_declined', '1');
 document.getElementById('quOfferModal').classList.add('hidden');
 }
 function finUnlockedNow() {
+return true; /* Dec 4, 2026: extra Funnel & Dashboard password removed at Raeven's request; the app sign-in already protects it. */
 try { return (parseInt(sessionStorage.getItem('bgcs_fin_until')) || 0) > Date.now(); } catch (e) { return false; }
 }
 function finUnlockNow() {
@@ -6951,7 +6952,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.04-4"></script>
+<script src="pipeline-home.js?b=2026.12.04-5"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */

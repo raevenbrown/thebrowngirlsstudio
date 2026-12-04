@@ -456,6 +456,41 @@
    ],
    "taxReceipts": [],
    "_u": 1795397000000
+  },
+  {
+   "id": 314,
+   "org": "Amazon $10K sponsorship grant (via Dr. Williams)",
+   "stage": "Invoice Pending",
+   "classes": 1,
+   "price": 10000.0,
+   "donation": 0,
+   "email": "williams.jennifer@newton.k12.ga.us",
+   "activities": [
+    {
+     "type": "Note",
+     "date": "2026-12-03",
+     "person": "Dr. Jennifer Williams",
+     "title": "Amazon wants to sponsor the studio with a $10,000 grant",
+     "phone": "",
+     "email": "williams.jennifer@newton.k12.ga.us",
+     "message": "Told in person after InspiHER, from a district business event where Amazon was present. Grant is for speaking at multiple places. Waiting on the official award email (from Amazon or the district/foundation handling payout).",
+     "nextSteps": "Watch for the award letter. Do not announce on the site until it arrives and is signed.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Check for the Amazon $10K award letter",
+     "desc": "Expected next week.",
+     "date": "2026-12-11",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1796400000000
   }
  ],
  "updates": [
@@ -2274,6 +2309,22 @@
    "id": 311,
    "set": {
     "hold": true
+   }
+  },
+  {
+   "key": "won-201-20261204",
+   "id": 201,
+   "stage": "Closed Won",
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-04",
+    "person": "Raeven Brown",
+    "title": "InspiHER delivered: marked Closed Won",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "All 4 InspiHER sessions delivered Dec 2-3.",
+    "nextSteps": "February STEM Academy event is the next sale.",
+    "followUpDone": false
    }
   }
  ]
