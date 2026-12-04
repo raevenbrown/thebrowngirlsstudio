@@ -1409,6 +1409,12 @@ mb-1">Community Donation (%)</label>
 rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200 font-semibold">
 </div>
 </div>
+<div>
+<label class="block font-bold text-slate-400 uppercase tracking-wider
+mb-1">Flat amount ($) <span class="normal-case font-normal text-slate-500">for an event, grant or one family. Leave 0 to use classes x 20 x price.</span></label>
+<input type="number" step="0.01" min="0" id="qpFlatInput" value="0" class="w-full
+rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200 font-semibold">
+</div>
 <!-- Closed Lost reason -->
 <div id="qpLostBox" class="hidden border border-rose-500/30 bg-rose-500/5 rounded-xl p-3 space-y-3">
 <p class="font-bold text-rose-400 uppercase tracking-wider text-[10px]">Closed Lost: why?</p>
@@ -1672,6 +1678,10 @@ class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200
 mb-1">Donation / PTO Share (%)</label>
 <input type="number" step="1" id="fpDonation" value="10" required class="w-full
 rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200">
+</div>
+<div>
+<label class="block font-bold text-slate-400 uppercase tracking-wider mb-1">Flat amount ($), optional</label>
+<input type="number" step="0.01" min="0" id="fpFlat" value="0" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200">
 </div>
 <input type="text" id="fpAddress" placeholder="Physical Address (Street, City, State, ZIP)" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200">
 <input type="text" id="fpPerson" placeholder="Main contact person (first and last name)" class="w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200">
@@ -2252,7 +2262,9 @@ var GOAL_PHASES = [
 function fpMoney(n) { return '$' + Math.round(n).toLocaleString(); }
 /* Potential only counts prospects who replied (Lead, Invoice Pending, Closed Won). No reply = $0. */
 var FP_REPLIED = { 'Lead': 1, 'Invoice Pending': 1, 'Closed Won': 1 };
-function fpPot(p) { if (!FP_REPLIED[p.stage]) return 0; return String(p.org).indexOf('InspiHER') > -1 ? 750 : ((p.classes || 0) * 20 * (p.price || 0)); }
+/* Deal value: a flat amount (event, grant, one family) wins; otherwise classes x 20 students x price. */
+function fpBase(p) { var f = parseFloat(p && p.flatAmount) || 0; if (f > 0) return f; return String(p.org).indexOf('InspiHER') > -1 ? 750 : ((p.classes || 0) * 20 * (p.price || 0)); }
+function fpPot(p) { if (!FP_REPLIED[p.stage]) return 0; return fpBase(p); }
 function funnelNumbers() {
   var P = (typeof financialProspects !== 'undefined' && financialProspects) || [];
   var by = {}, val = {};
@@ -2328,7 +2340,7 @@ function renderFunnelPage() {
     card('Gap to ' + fpMoney(goal), gap, 'after closed and pending', '#FFD7DB') + '</div>' +
     (FP_CARDS[FP_OPEN] ? fpWhoList(n.P, FP_CARDS[FP_OPEN], 100) : '') +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Sales funnel</p><div class="space-y-0">' + funnel + '</div>' +
-    '<p class="text-[11px] text-slate-500 mt-3 text-center">Closed lost: ' + n.by['Closed Lost'] + ' &middot; Potential counts only prospects who replied (Lead and later): classes x 20 students x price per student, or the flat event fee.</p></div>' +
+    '<p class="text-[11px] text-slate-500 mt-3 text-center">Closed lost: ' + n.by['Closed Lost'] + ' &middot; Potential counts only prospects who replied (Lead and later): the flat amount if set, otherwise classes x 20 students x price per student.</p></div>' +
     '<div><p class="text-xs font-bold text-slate-200 mb-3 uppercase tracking-wider">Goal phases</p><div class="grid md:grid-cols-3 gap-3">' + phases + '</div></div>' +
     '</div>';
   if (typeof privacyModeActive !== 'undefined' && privacyModeActive) el.querySelectorAll('.privacy-field').forEach(function (f) { f.classList.add('privacy-mask'); });
@@ -2923,7 +2935,7 @@ function bkBanner() {
 }
 document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { bkBanner(); bkSnapshot(false); renderBackupCard(); }, 1500); });
 
-function dashPot(p) { return String(p.org).indexOf('InspiHER') > -1 ? 750 : ((p.classes || 0) * 20 * (p.price || 0)); }
+function dashPot(p) { return fpBase(p); }
 function dashMoney(n) { return '$' + Math.round(n).toLocaleString(); }
 function dashCard(l, v, s) { return '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-4"><p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">' + l + '</p><p class="text-2xl font-extrabold text-slate-100 mt-1">' + v + '</p>' + (s ? '<p class="text-[11px] text-slate-400 mt-0.5">' + s + '</p>' : '') + '</div>'; }
 function dashBars(rows, color) {
@@ -3696,16 +3708,26 @@ function bgcsDataPatchDec4() {
     financialProspects.push({ id: id, org: 'Ivy Preparatory Academy (Tiffany Day / Elisa Falco)', stage: 'Lead', classes: 0, price: 0, donation: 0,
       activities: [{ type: 'Email', date: '2026-12-01', person: 'Tiffany Day', title: 'Meeting booked', phone: '', email: '', message: 'Tiffany Day confirmed an in-person meeting for Tue Feb 2, 2027 at 11 AM. Elisa Falco sent the calendar invite; Raeven accepted it Dec 4. Ivy Preparatory Academy, 1807 Memorial Dr SE, Atlanta.', nextSteps: 'Bring the after-school offer, pricing and InspiHER results.', followUpDone: false }],
       clientTasks: [{ title: 'In-person meeting at Ivy Prep, 11 AM', desc: 'After-school STEM partnership. 1807 Memorial Dr SE, Atlanta.', date: '2027-02-02', assignee: 'Raeven Brown', urgency: 'High', done: false, active: true }],
-      taxReceipts: [], email: 'tday@ivyprepacademy.org', stageSince: now, stageSinceStage: 'Lead' });
+      taxReceipts: [], stageSince: now, stageSinceStage: 'Lead' });
     try { logActivity(id, 'created', 'Added Ivy Prep as a Lead (meeting Feb 2, 2027)'); } catch (e) {}
     changed = true;
   }
   if (!financialProspects.some(function (p) { return /February AI event/i.test(p.org || ''); })) {
     var id2 = financialProspects.reduce(function (m, p) { return Math.max(m, Number(p.id) || 0); }, 0) + 1;
     financialProspects.push({ id: id2, org: 'Newton County Schools - February AI event (Dr. Jennifer Williams)', stage: 'Lead', classes: 0, price: 0, donation: 0, tbdMonth: '2027-02',
-      activities: [{ type: 'Note', date: now.slice(0, 10), person: 'Dr. Jennifer Williams', title: 'Invited back for February (date TBD)', phone: '', email: 'williams.jennifer@newton.k12.ga.us', message: 'Dr. Williams invited Raeven back for a February 2027 AI event, funded by grant money she is getting. Date and details still to be set; quote to follow.', nextSteps: 'Talk with Dr. Williams: set the date, send the quote.', followUpDone: false }],
-      clientTasks: [], taxReceipts: [], email: 'williams.jennifer@newton.k12.ga.us', stageSince: now, stageSinceStage: 'Lead' });
+      activities: [{ type: 'Note', date: now.slice(0, 10), person: 'Dr. Jennifer Williams', title: 'Invited back for February (date TBD)', phone: '', message: 'Dr. Williams invited Raeven back for a February 2027 AI event, funded by grant money she is getting. Date and details still to be set; quote to follow.', nextSteps: 'Talk with Dr. Williams: set the date, send the quote.', followUpDone: false }],
+      clientTasks: [], taxReceipts: [], stageSince: now, stageSinceStage: 'Lead' });
     try { logActivity(id2, 'created', 'Added Newton County February AI event as a Lead (date TBD)'); } catch (e) {}
+    changed = true;
+  }
+  var setFlat = function (re, amt) { var c = financialProspects.find(function (p) { return re.test(p.org || ''); }); if (c && !(parseFloat(c.flatAmount) > 0) && !c.__flatSetDec4) { c.flatAmount = amt; c.__flatSetDec4 = 1; changed = true; } };
+  setFlat(/February AI event/i, 1200);
+  setFlat(/Ivy Prep/i, 1200);
+  if (!financialProspects.some(function (p) { return /Cohort 1 family #1/i.test(p.org || ''); })) {
+    var id3 = financialProspects.reduce(function (m, p) { return Math.max(m, Number(p.id) || 0); }, 0) + 1;
+    financialProspects.push({ id: id3, org: 'Saturday AI Lab - Cohort 1 family #1 (see Saturday Classes roster)', stage: 'Lead', classes: 0, price: 0, donation: 0, flatAmount: 300, __flatSetDec4: 1,
+      activities: [{ type: 'Note', date: now.slice(0, 10), person: 'Parent', title: 'Booked free trial, paying monthly', phone: '', email: '', message: 'Student booked Cohort 1 in person with a free trial class. Parent plans to start monthly payments next week. Pending: 3 months at $125 minus the $75 early-bird = $300 (EARLYBIRD12 ends Dec 11).', nextSteps: 'Monday: send family packet + location; packet due Wed Dec 9, 8 PM; send payment link the day of the trial.', followUpDone: false }],
+      clientTasks: [], taxReceipts: [], stageSince: now, stageSinceStage: 'Lead' });
     changed = true;
   }
   if (changed) { saveFinancialProspects(); try { refreshAllViews(); } catch (e) {} try { renderFunnelPage(); } catch (e) {} try { CAL.data = null; if (!document.getElementById('mainView-calendar').classList.contains('hidden')) calRender(); } catch (e) {} }
@@ -5799,7 +5821,7 @@ wonDeals.forEach(d => {
 if (d.org.includes('InspiHER')) {
 totalWonRevenue += 750.00;
 } else {
-totalWonRevenue += (d.classes * 20 * d.price);
+totalWonRevenue += fpBase(d);
 }
 });
 // Calculate individual percentages for the 3 distinct meters
@@ -5861,8 +5883,7 @@ const items = financialProspects.filter(p => p.stage === stage);
 let cards = '';
 if (items.length > 0) {
 items.forEach((item, idx) => {
-let potentialTotal = item.org.includes('InspiHER') ? 750.00 : (item.classes * 20 *
-item.price);
+let potentialTotal = fpBase(item);
 let donationAmount = item.org.includes('InspiHER') ? 0.00 : (potentialTotal *
 (item.donation / 100));
 cards += `
@@ -5934,6 +5955,7 @@ document.getElementById('qpOrgInput').value = item.org;
 document.getElementById('qpStageSelect').value = item.stage;
 document.getElementById('qpClassesInput').value = item.classes;
 document.getElementById('qpPriceInput').value = item.price;
+document.getElementById('qpFlatInput').value = item.flatAmount || 0;
 document.getElementById('qpDonationInput').value = item.donation;
 document.getElementById('qpAddressInput').value = item.address || '';
 document.getElementById('qpPhoneInput').value = item.phone || '';
@@ -6015,6 +6037,7 @@ item.stage = stage;
 item.classes = classes;
 item.price = price;
 item.donation = donation;
+item.flatAmount = parseFloat(document.getElementById('qpFlatInput').value) || 0;
 item.address = document.getElementById('qpAddressInput').value;
 item.phone = document.getElementById('qpPhoneInput').value;
 item.email = document.getElementById('qpEmailInput').value;
@@ -6106,7 +6129,7 @@ const classes = parseInt(document.getElementById('fpClasses').value) || 1;
 const price = parseFloat(document.getElementById('fpPrice').value) || 125.00;
 const donation = parseFloat(document.getElementById('fpDonation').value) || 10;
 if (!window.__dupMergeId) { const _d = findDupProspect(org, document.getElementById('fpEmail').value, document.getElementById('fpPhone').value, null, document.getElementById('fpPerson').value); if (_d) { dupPrompt(_d).then(function (c) { if (c === 'merge') { window.__dupMergeId = _d.p.id; saveFinancialProspectCore(event); } }); return; } }
-financialProspects.push({ id: Date.now(), org, stage, classes, price, donation,
+financialProspects.push({ id: Date.now(), org, stage, classes, price, donation, flatAmount: parseFloat((document.getElementById('fpFlat') || {}).value) || 0,
 address: document.getElementById('fpAddress').value,
 phone: document.getElementById('fpPhone').value,
 email: document.getElementById('fpEmail').value,
@@ -6639,8 +6662,7 @@ const container = document.getElementById('profileEmbeddedTicketCard');
 if (!container) return;
 const lead = financialProspects.find(l => l.id === currentProfileId);
 if (!lead) return;
-let potentialTotal = lead.org.includes('InspiHER') ? 750.00 : (lead.classes * 20 *
-lead.price);
+let potentialTotal = fpBase(lead);
 let donationAmount = lead.org.includes('InspiHER') ? 0.00 : (potentialTotal *
 (lead.donation / 100));
 let lastContactInfo = "No contact logged yet this week.";
@@ -6809,11 +6831,9 @@ f.classList.add('privacy-mask'));
 function renderClientRevenue() {
 const lead = financialProspects.find(l => l.id === currentProfileId);
 if (!lead) return;
-let total = lead.stage === 'Closed Won' ? (lead.org.includes('InspiHER') ? 750.00 :
-lead.classes * 20 * lead.price) : 0;
+let total = lead.stage === 'Closed Won' ? fpBase(lead) : 0;
 
-let pending = (lead.stage === 'Lead' || lead.stage === 'Invoice Pending') ? (lead.org.includes('InspiHER') ? 750.00 :
-lead.classes * 20 * lead.price) : 0;
+let pending = (lead.stage === 'Lead' || lead.stage === 'Invoice Pending') ? fpBase(lead) : 0;
 let closed = lead.stage === 'Closed Won' ? total : 0;
 const auditTable = document.getElementById('auditTableBody');
 if (auditTable) {
@@ -7003,7 +7023,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.04-9"></script>
+<script src="pipeline-home.js?b=2026.12.04-10"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
