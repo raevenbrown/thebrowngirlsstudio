@@ -130,12 +130,12 @@
   </section>
 
   <section id="book" style="padding:28px 0 0">
-    <div class="kicker">Saturday AI Lab &middot; Cohort 1 &middot; 20 seats</div>
+    <div class="kicker">Saturday AI Lab &middot; Cohort 1 &middot; Dec&ndash;Mar &middot; Only 20 seats</div>
     <h2 class="bk-title"><em>Book</em> Saturday classes</h2>
     <div class="grid">
       <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>One class, two ways to join: <b>in person</b> or <b>online</b>. Same teacher, same lesson, same time. No class on holiday weekends.</p></div>
       <div class="card"><h3>$125 a month</h3><p>Billed monthly, no long-term contract. Booking only part of a month? It's $31.25 a class, never more than $125 a month. December is prorated.</p></div>
-      <div class="card"><h3>Cohort 1: only 20 seats</h3><p>We teach across multiple school districts, so Cohort 1 is capped at 20 students. Seats go first come, first served, so book early.</p><p class="seatline" id="seatsLeft"></p></div>
+      <div class="card"><h3>Cohort 1: only 20 seats</h3><p>Cohort 1 runs <b>December through March</b>. Each quarter starts a new cohort, and because we also teach across multiple school districts, each one is capped at 20 students. Seats go first come, first served. Book now to hold yours.</p></div>
     </div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
@@ -318,12 +318,6 @@
       f.innerHTML='<h3>Your seat is booked!</h3><p>Thank you. Mrs. Brown will email you within a day with your invoice, the location or class link, and what to bring. See you Saturday, 4&ndash;5 PM!</p>';
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
-  fetch(SB+"/rest/v1/rpc/seats_left",{method:"POST",headers:H,body:"{}"}).then(function(r){return r.json();}).then(function(n){
-    var el=document.getElementById("seatsLeft"); n=Number(n);
-    if(isNaN(n)) return;
-    el.textContent=n>0?n+" of 20 seats left":"Cohort 1 is full. Email Mrs. Brown to join the Cohort 2 list.";
-    if(n<=0){f.querySelector(".bk-go").disabled=true;}
-  }).catch(function(){});
   total();steps();
 })();
 </script>
