@@ -1,8 +1,16 @@
 {
   "version": 2,
   "generated": "2026-12-03",
-  "note": "Checked Dec 3: no new Georgia district AI policy and no new client lead found. Added Walton EMC grant (closes Dec 11, as does Dobbs), Gallup employer data and Rockdale's delayed consolidation vote.",
+  "note": "Checked Dec 3: no new Georgia district AI policy, open grant or client lead since the last update; added Stanford's November AI evidence review. Walton EMC and Dobbs close Dec 11.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "Stanford review: using AI to offload schoolwork can reduce learning",
+      "why": "Tell a principal: Stanford's November 2026 review says AI appears better when students use it for learning support than to produce work, though neither consistently improves learning, and 'Using AI to offload academic tasks can reduce student learning.' Pitch your class as teacher-guided practice in using and checking AI, without promising higher scores.",
+      "url": "https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20November%202026%20Review.pdf",
+      "source": "Stanford SCALE Initiative",
+      "date": "2026-11"
+    },
     {
       "cat": "Grants",
       "title": "Walton EMC School EmPOWERment Grants close December 11",
