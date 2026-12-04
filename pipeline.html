@@ -236,6 +236,9 @@ Meeting Outline
 <a href="#view=events" onclick="switchMainView('events')" id="nav-events" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
 </a>
+<a href="#view=cohort1" onclick="switchMainView('cohort1')" id="nav-cohort1" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
+<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Cohort 1
+</a>
 <a href="#view=grants" onclick="switchMainView('grants')" id="nav-grants" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="landmark" class="w-4 h-4 mr-3 text-amber-300"></i> Grants
 </a>
@@ -534,6 +537,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="mainView-links" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="linksPage"></div><div id="filesPage"></div></div>
 <div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"></div>
 <div id="mainView-clipping" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="clipPage"></div></div>
+<div id="mainView-cohort1" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="cohortPage" class="space-y-4"></div></div>
 <div id="mainView-grants" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="grantsPage" class="space-y-4"></div></div>
 <div id="mainView-events" class="p-4 sm:p-8 space-y-4 max-w-5xl mx-auto w-full hidden">
 <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Classes &amp; Events</h2>
@@ -5356,13 +5360,13 @@ document.getElementById('mobileSidebarOverlay').classList.add('hidden');
 }
 return;
 }
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
 document.getElementById('profileView').classList.add('hidden');
 document.getElementById('pipelineView').classList.add('hidden');
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1'].forEach(v => {
 const btn = document.getElementById('nav-' + v);
 if (btn) btn.className = "flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition";
 });
@@ -5398,6 +5402,10 @@ renderDashboard(true);
 if (viewName === 'feedback') {
 document.getElementById('pageTitle').innerText = "Feedback";
 renderFeedbackView();
+}
+if (viewName === 'cohort1') {
+document.getElementById('pageTitle').innerText = "Cohort 1 · Saturday AI Lab";
+try { c1Render(); } catch (e) {}
 }
 if (viewName === 'grants') {
 document.getElementById('pageTitle').innerText = "Grants";
@@ -6282,7 +6290,7 @@ window.location.hash = `profile=${id}&tab=${tabToOpen}`;
 const lead = financialProspects.find(l => l.id === id);
 if(!lead) return;
 // Hide all views explicitly
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
@@ -7191,6 +7199,67 @@ async function grDelete(id, name) {
   catch (e) { alertSafe('Could not delete: ' + e.message); }
 }
 try { var _gv = document.getElementById('mainView-grants'); if (_gv && !_gv.classList.contains('hidden')) grRender(); } catch (e) {}
+/* ===== Cohort 1 roster (Dec 4, 2026). Reads public.class_bookings + public.cohort_info (owner-only), same sign-in as Grants. ===== */
+var C1_SEATS = 20;
+var C1_STATUS = ['new','free_booked','paid','cancelled'];
+var C1_LABEL = {new:'Booked, payment pending',free_booked:'Free class booked',paid:'Paid',cancelled:'Cancelled'};
+var C1_FMT = {in_person:'In person',online:'Online',both:'In person + online'};
+function c1Date(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'}); }
+async function c1Render() {
+  var el = document.getElementById('cohortPage'); if (!el) return;
+  el.innerHTML = '<p class="text-sm text-slate-400">Loading Cohort 1…</p>';
+  var rows, info;
+  try {
+    rows = await galFetch('class_bookings?cohort=eq.Cohort%201&select=*&order=created_at.asc') || [];
+    info = (await galFetch('cohort_info?cohort=eq.Cohort%201&select=*') || [])[0] || {};
+  } catch (e) {
+    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your Cohort 1 roster.' : 'Could not load Cohort 1: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(c1Render)">Sign in</button></div><p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
+    return;
+  }
+  var active = rows.filter(function (r) { return r.status !== 'cancelled'; });
+  var cnt = function (st) { return active.filter(function (r) { return r.status === st; }).length; };
+  var today = new Date().toISOString().slice(0, 10);
+  var next = active.reduce(function (a, r) { (r.class_dates || []).forEach(function (d) { if (d >= today && (!a || d < a)) a = d; }); return a; }, null);
+  var nextKids = next ? active.filter(function (r) { return (r.class_dates || []).indexOf(next) >= 0; }) : [];
+  var stat = function (l, v) { return '<div class="rounded-xl px-4 py-3" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35)"><p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">' + l + '</p><p class="text-xl font-extrabold" style="color:#FFD7DB">' + v + '</p></div>'; };
+  var h = '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' + stat('Seats taken', active.length + ' / ' + C1_SEATS) + stat('Paid', cnt('paid')) + stat('Free class booked', cnt('free_booked')) + stat('Payment pending', cnt('new')) + '</div>';
+  h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-xs uppercase tracking-wider text-slate-400 font-bold">In-person location</p>' +
+    '<p class="text-sm text-slate-100">' + grEsc(info.location || 'Not set') + '</p>' +
+    '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1EditLocation()">Edit location</button>' +
+    '<p class="text-xs text-slate-400">Saturdays 4–5 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>';
+  if (next) {
+    h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 4–5 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p>' +
+      nextKids.map(function (r) { return '<p class="text-sm text-slate-300">• ' + grEsc(r.student_name) + ' <span class="text-slate-500">(' + grEsc(r.student_grade || '') + ', ' + (C1_FMT[r.format] || r.format) + ')</span></p>'; }).join('') + '</div>';
+  }
+  h += rows.map(function (r) {
+    var opts = C1_STATUS.map(function (s) { return '<option value="' + s + '"' + (s === r.status ? ' selected' : '') + '>' + C1_LABEL[s] + '</option>'; }).join('');
+    var dates = (r.class_dates || []).slice().sort();
+    return '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)' + (r.status === 'cancelled' ? ';opacity:.5' : '') + '">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-base font-bold text-slate-100">' + grEsc(r.student_name) + ' <span class="text-sm font-normal text-slate-400">' + grEsc(r.student_grade || '') + '</span></p>' +
+      '<p class="text-xs text-slate-400">' + (C1_FMT[r.format] || grEsc(r.format)) + ' · ' + (r.pay_plan === 'monthly' ? 'Monthly' : 'Pay in full') + (r.promo_code ? ' · code ' + grEsc(r.promo_code) + ' (' + r.free_classes + ' free)' : '') + (r.early_bird ? ' · early-bird' : '') + '</p></div>' +
+      '<select class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="c1Set(' + r.id + ', {status: this.value})">' + opts + '</select></div>' +
+      '<p class="text-xs text-slate-400"><b class="text-slate-300">Parent:</b> ' + grEsc(r.parent_name) + ' · <a class="underline" href="mailto:' + grEsc(r.parent_email) + '">' + grEsc(r.parent_email) + '</a>' + (r.parent_phone ? ' · <a class="underline" href="tel:' + grEsc(r.parent_phone) + '">' + grEsc(r.parent_phone) + '</a>' : '') + '</p>' +
+      '<p class="text-xs text-slate-400"><b class="text-slate-300">Saturdays (' + dates.length + '):</b> ' + dates.map(c1Date).join(', ') + '</p>' +
+      (r.amount_due_cents != null ? '<p class="text-xs text-slate-400"><b class="text-slate-300">Last amount due:</b> $' + (r.amount_due_cents / 100).toFixed(2) + '</p>' : '') +
+      (r.notes ? '<p class="text-xs text-slate-400 whitespace-pre-line"><b class="text-slate-300">Notes:</b> ' + grEsc(r.notes) + '</p>' : '') +
+      '<div class="flex gap-3 pt-1"><button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1Notes(' + r.id + ')">Edit notes</button>' +
+      '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1Format(' + r.id + ')">Change format</button></div></div>';
+  }).join('') || '<p class="text-sm text-slate-400">No bookings yet.</p>';
+  h += '<p class="text-xs text-slate-400">New bookings from the family page land here automatically. Status "Paid" is set by hand for now, until Stripe syncs payments.</p>';
+  el.innerHTML = h;
+}
+async function c1Set(id, patch) {
+  try { await galFetch('class_bookings?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(patch), headers: { Prefer: 'return=minimal' } }); c1Render(); }
+  catch (e) { window.alert('Could not update: ' + e.message); }
+}
+function c1Notes(id) { var t = window.prompt('Notes for this student:'); if (t != null) c1Set(id, { notes: t.slice(0, 2000) }); }
+function c1Format(id) { var t = window.prompt('Format: type in_person, online or both'); if (t == null) return; t = t.trim().toLowerCase().replace(/\s+/g, '_'); if (!C1_FMT[t]) { window.alert('Use in_person, online or both.'); return; } c1Set(id, { format: t }); }
+async function c1EditLocation() {
+  var t = window.prompt('In-person location for Cohort 1:'); if (t == null) return;
+  try { await galFetch('cohort_info?cohort=eq.Cohort%201', { method: 'PATCH', body: JSON.stringify({ location: t.slice(0, 500), updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }); c1Render(); }
+  catch (e) { window.alert('Could not update: ' + e.message); }
+}
+try { var _cv = document.getElementById('mainView-cohort1'); if (_cv && !_cv.classList.contains('hidden')) c1Render(); } catch (e) {}
 function alertSafe(t) { var m = document.getElementById('grMsg'); if (m) m.textContent = t; else console.log(t); }
 </script>
 </body>
