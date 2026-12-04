@@ -88,3 +88,8 @@ alter table public.class_bookings drop constraint if exists class_bookings_forma
 alter table public.class_bookings add constraint class_bookings_format_check check (format in ('in_person','online','both'));
 alter table public.class_bookings add column if not exists early_bird boolean not null default false;
 -- book_class() replaced: only Cohort 1 Saturdays are kept, and early_bird = (now() < 2026-12-12 00:00 ET) and all 13 Saturdays booked.
+
+-- Dec 3 (latest): early-bird is now a CODE. class_promos gained amount_off, valid_until, needs_full_cohort.
+-- EARLYBIRD12 = $75 off, valid until 2026-12-12 00:00 ET, needs all 13 Saturdays; stacks with a free-class code.
+-- check_early(code) returns the $ off; book_class(..., p_dates, p_early) stores early_code + amount_off.
+-- Session codes: INSPIHER10AM (2 free), INSPIHER11AM, INSPIHER68, INSPIHER912 (1 free); INSPIHER / INSPIHER10 still active.

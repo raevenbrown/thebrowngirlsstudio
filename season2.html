@@ -61,7 +61,7 @@
   .r-item span:last-child{font-weight:700}
   .r-save span{color:#2f7d4a!important;font-weight:700}
   .r-hint{font-size:.8rem;padding:8px 0;color:#8a3d52;font-weight:600}
-  .early{margin-top:14px;padding:14px 18px;border-radius:12px;background:#FFD7DB;color:#402E2A;font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.early span{flex:1 1 320px}
+  .early{margin-top:14px;padding:14px 18px;border-radius:12px;background:#FFD7DB;color:#402E2A;font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.early > span{flex:1 1 320px}.ecode{font-family:monospace;font-size:1.05em;background:#fff;padding:2px 7px;border-radius:6px;letter-spacing:1px}
   .early-go{border:0;background:#402E2A;color:#FFD7DB;font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer}
   .r-empty{font-size:.88rem;opacity:.65;padding:10px 0;text-align:center}
   .receipt .total{max-height:340px;overflow:auto}
@@ -141,7 +141,7 @@
       <div class="card"><h3>$125 a month</h3><p>Billed monthly, no long-term contract. Booking only part of a month? It's $31.25 a class, never more than $125 a month. December is prorated.</p></div>
       <div class="card"><h3>Cohort 1: only 20 seats</h3><p>Cohort 1 runs <b>December through March</b>. Each quarter starts a new cohort, and because we also teach across multiple school districts, each one is capped at 20 students. Seats go first come, first served. Book now to hold yours.</p></div>
     </div>
-    <div class="early" id="earlyBox"><span><b>Early-bird: save $75.</b> Book every Cohort 1 Saturday (Dec 12 through Mar 20) before our first class on <b>Saturday, Dec 12</b> and take $75 off. After Dec 12, it's full price.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
+    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every Cohort 1 Saturday (Dec 12 through Mar 20) and enter the code below. <b>Valid until our first class on Saturday, Dec 12.</b> After that, it's full price. It works together with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
       <div class="bk-main card">
@@ -163,8 +163,9 @@
         <label>Student grade<input name="grade" maxlength="20" placeholder="e.g. 5th"></label>
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
-      <h3 style="margin-top:18px">4. Discount code</h3>
-      <div class="fields"><label>Have a code? Enter it for a free class<input name="promo" maxlength="40" autocapitalize="characters" placeholder="Code from Mrs. Brown"></label></div>
+      <h3 style="margin-top:18px">4. Discount codes</h3>
+      <div class="fields"><label>Free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><label>Early-bird code (valid until Dec 12)<input name="early" maxlength="40" autocapitalize="characters" placeholder="EARLYBIRD12"></label></div>
+      <p id="earlyMsg" class="note" aria-live="polite"></p>
       <p id="promoMsg" class="note" aria-live="polite"></p>
       </div>
       <aside class="receipt">
@@ -286,10 +287,11 @@
       lines.push('<div class="r-item"><span>'+nice(x)+'</span><span>'+(isFree?"FREE":money(price))+'</span></div>');
     });
     var EB_END=new Date("2026-12-12T00:00:00-05:00"), allBoxes=f.querySelectorAll("input[name=sat]").length;
-    var early=(Date.now()<EB_END.getTime() && ds.length===allBoxes);
+    var early=(earlyOff>0 && Date.now()<EB_END.getTime() && ds.length===allBoxes);
     var sv=document.getElementById("rSave");
-    if(early){ sum=Math.max(0,sum-75); sv.innerHTML='<div class="r-item r-save"><span>Early-bird: full Cohort 1</span><span>&minus;$75</span></div>'; }
-    else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Check all '+allBoxes+' Saturdays before Dec 12 to save $75.</div>'; }
+    if(early){ sum=Math.max(0,sum-earlyOff); sv.innerHTML='<div class="r-item r-save"><span>Early-bird EARLYBIRD12</span><span>&minus;'+money(earlyOff)+'</span></div>'; }
+    else if(earlyOff>0){ sv.innerHTML='<div class="r-hint">Check all '+allBoxes+' Saturdays to use your $75 early-bird code.</div>'; }
+    else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Book all '+allBoxes+' Saturdays + code EARLYBIRD12 to save $75 (until Dec 12).</div>'; }
     else sv.innerHTML="";
     document.getElementById("total").innerHTML=lines.join("");
     var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?Math.min(byM[months[0]]*PER,CAP):0;
@@ -315,6 +317,18 @@
       }).catch(function(){m.textContent="We couldn't check the code right now. Book anyway and Mrs. Brown will apply it.";});
   }
   f.promo.addEventListener("input",function(){clearTimeout(t);t=setTimeout(check,500);});
+  var earlyOff=0, t2;
+  function checkEarly(){
+    var c=f.early.value.trim(), m=document.getElementById("earlyMsg");
+    if(!c){earlyOff=0;m.textContent="";total();return;}
+    fetch(SB+"/rest/v1/rpc/check_early",{method:"POST",headers:H,body:JSON.stringify({p_code:c})})
+      .then(function(r){return r.json();}).then(function(n){
+        earlyOff=Number(n)||0;
+        m.textContent=earlyOff?"Early-bird applied: $"+earlyOff+" off when all Saturdays are booked.":"That early-bird code isn't valid (it ends at our first class, Dec 12).";
+        total();
+      }).catch(function(){m.textContent="We couldn't check the code right now. Book anyway and Mrs. Brown will apply it.";});
+  }
+  f.early.addEventListener("input",function(){clearTimeout(t2);t2=setTimeout(checkEarly,500);});
   var sb=document.getElementById("stickyBook");if(sb&&"IntersectionObserver" in window){new IntersectionObserver(function(e){sb.style.visibility=e[0].isIntersecting?"hidden":"visible";}).observe(f);}
   f.addEventListener("submit",function(e){
     e.preventDefault(); var msg=document.getElementById("bookMsg"), b=f.querySelector("button[type=submit]");
@@ -326,7 +340,7 @@
     b.disabled=true; msg.textContent="Saving her seat...";
     fetch(SB+"/rest/v1/rpc/book_class",{method:"POST",headers:H,body:JSON.stringify({
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
-      p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked()})})
+      p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value})})
     .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(){
       f.innerHTML='<h3>Your seat is booked!</h3><p>Thank you. Mrs. Brown will email you within a day with your invoice, the location or class link, and what to bring. See you Saturday, 4&ndash;5 PM!</p>';
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
