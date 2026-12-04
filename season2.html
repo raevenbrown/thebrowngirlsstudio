@@ -140,10 +140,10 @@
     <h2 class="bk-title"><em>Book</em> Saturday classes</h2>
     <div class="grid">
       <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b> (mix it up week to week). Same teacher, same lesson, same time. No class on holiday weekends.</p></div>
-      <div class="card"><h3>$125 a month</h3><p>Billed monthly, no long-term contract. Booking only part of a month? It's $31.25 a class, never more than $125 a month. December is prorated.</p></div>
+      <div class="card"><h3>Two ways to pay</h3><p><b>Pay in full:</b> your seat is guaranteed, and the $75 early-bird applies.<br><b>Pay monthly:</b> $125 a month (December prorated). Monthly seats are first come, first served and not guaranteed.</p></div>
       <div class="card"><h3>Cohort 1: only 20 seats</h3><p>Cohort 1 runs <b>December through March</b>. Each quarter starts a new cohort, and because we also teach across multiple school districts, each one is capped at 20 students. Seats go first come, first served. Book now to hold yours.</p></div>
     </div>
-    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every Cohort 1 Saturday (Dec 12 through Mar 20) and enter the code below. <b>Valid until our first class on Saturday, Dec 12.</b> After that, it's full price. It works together with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
+    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every Cohort 1 Saturday (Dec 12 through Mar 20), choose <b>Pay in full</b>, and enter the code below. <b>Valid until our first class on Saturday, Dec 12.</b> After that, it's full price. It works together with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
       <div class="bk-main card">
@@ -168,6 +168,11 @@
       <h3 style="margin-top:18px">4. Discount codes</h3>
       <div class="fields"><label>Free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><label>Early-bird code (valid until Dec 12)<input name="early" maxlength="40" autocapitalize="characters" placeholder="EARLYBIRD12"></label></div>
       <p id="earlyMsg" class="note" aria-live="polite"></p>
+      <h3 style="margin-top:18px">5. How do you want to pay?</h3>
+      <div class="pick" role="radiogroup">
+        <label class="opt"><input type="radio" name="plan" value="full" checked> Pay in full: seat guaranteed + early-bird</label>
+        <label class="opt"><input type="radio" name="plan" value="monthly"> Pay monthly: seat not guaranteed</label>
+      </div>
       <p id="promoMsg" class="note" aria-live="polite"></p>
       </div>
       <aside class="receipt">
@@ -289,18 +294,25 @@
       lines.push('<div class="r-item"><span>'+nice(x)+'</span><span>'+(isFree?"FREE":money(price))+'</span></div>');
     });
     var EB_END=new Date("2026-12-12T00:00:00-05:00"), allBoxes=f.querySelectorAll("input[name=sat]").length;
-    var early=(earlyOff>0 && Date.now()<EB_END.getTime() && ds.length===allBoxes);
+    var plan=(f.querySelector("input[name=plan]:checked")||{}).value||"full";
+    var early=(plan==="full" && earlyOff>0 && Date.now()<EB_END.getTime() && ds.length===allBoxes);
     var sv=document.getElementById("rSave");
     if(early){ sum=Math.max(0,sum-earlyOff); sv.innerHTML='<div class="r-item r-save"><span>Early-bird EARLYBIRD12</span><span>&minus;'+money(earlyOff)+'</span></div>'; }
+    else if(earlyOff>0 && plan!=="full"){ sv.innerHTML='<div class="r-hint">The $75 early-bird is for Pay in full only.</div>'; }
     else if(earlyOff>0){ sv.innerHTML='<div class="r-hint">Check all '+allBoxes+' Saturdays to use your $75 early-bird code.</div>'; }
     else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Book all '+allBoxes+' Saturdays + code EARLYBIRD12 to save $75 (until Dec 12).</div>'; }
     else sv.innerHTML="";
     document.getElementById("total").innerHTML=lines.join("");
     var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?Math.min(byM[months[0]]*PER,CAP):0;
     document.querySelector(".r-due").innerHTML="<span>Total &middot; "+ds.length+" Saturday"+(ds.length>1?"s":"")+"</span><span>"+money(sum)+"</span>";
-    document.getElementById("rFirst").innerHTML='<span>Billed monthly. First invoice'+(months.length?" ("+M[+months[0].slice(5)-1]+")":"")+'</span><span>'+money(first)+'</span>';
+    var firstCount=months.length?byM[months[0]]:0, paidCount=ds.length-Math.min(free,ds.length);
+    window.BK={plan:plan,sum:sum,first:first,firstCount:firstCount,paidCount:paidCount,early:early};
+    document.getElementById("rFirst").innerHTML=plan==="full"
+      ?'<span><b>Due today (pay in full)</b></span><span><b>'+money(sum)+'</b></span>'
+      :'<span><b>Due today ('+(months.length?M[+months[0].slice(5)-1]:"")+' only)</b><br><small>Then $125/month. Seat not guaranteed.</small></span><span><b>'+money(first)+'</b></span>';
   }
   box.addEventListener("change",total);
+  f.addEventListener("change",function(e){if(e.target&&e.target.name==="plan")total();});
   document.getElementById("selAll").addEventListener("click",function(){f.querySelectorAll("input[name=sat]").forEach(function(i){i.checked=true;});total();steps&&steps();});
   var J={in_person:"Saturday in person",online:"Saturday online",both:"In person + online"};
   function steps(){var li=f.querySelectorAll(".stepbar li"),fm=f.querySelector("input[name=format]:checked");
@@ -322,7 +334,7 @@
   var earlyOff=0, t2;
   /* Paste the Stripe Payment Link here (Saturday AI Lab class, $31.25, adjustable quantity, promotion codes on). */
   var PAY_LINK="";
-  function earlyOk(){return earlyOff>0 && Date.now()<new Date("2026-12-12T00:00:00-05:00").getTime() && picked().length===f.querySelectorAll("input[name=sat]").length;}
+  function earlyOk(){return ((f.querySelector("input[name=plan]:checked")||{}).value!=="monthly") && earlyOff>0 && Date.now()<new Date("2026-12-12T00:00:00-05:00").getTime() && picked().length===f.querySelectorAll("input[name=sat]").length;}
   function checkEarly(){
     var c=f.early.value.trim(), m=document.getElementById("earlyMsg");
     if(!c){earlyOff=0;m.textContent="";total();return;}
@@ -345,20 +357,22 @@
     b.disabled=true; msg.textContent="Saving her seat...";
     fetch(SB+"/rest/v1/rpc/book_class",{method:"POST",headers:H,body:JSON.stringify({
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
-      p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value})})
+      p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value,p_plan:(window.BK||{}).plan||"full"})})
     .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(){
-      var ds=picked(), paid=Math.max(0, ds.length-free), due=Math.max(0, paid*PER-(earlyOk()?earlyOff:0));
-      var url=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(f.email.value.trim())+(earlyOk()?"&prefilled_promo_code=EARLYBIRD12":""):"";
-      f.innerHTML='<div class="paystep"><div class="kicker">Last step</div><h3>Pay now to lock in your seat</h3>'+
-        '<p>Cohort 1 has only 20 seats, and a seat is held once payment is in.</p>'+
-        '<div class="paybox"><div><span>Classes to pay for</span><b>'+paid+'</b></div><div><span>Amount due</span><b>'+money(due)+'</b></div></div>'+
-        (url?'<p class="note">On the payment page, set <b>Quantity</b> to <b>'+paid+'</b>.'+(earlyOk()?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+url+'">Pay '+money(due)+' securely</a>'
+      var B=window.BK||{}, full=B.plan!=="monthly", qty=full?B.paidCount:B.firstCount, due=full?B.sum:B.first;
+      var url=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(f.email.value.trim())+(full&&B.early?"&prefilled_promo_code=EARLYBIRD12":""):"";
+      f.innerHTML='<div class="paystep"><div class="kicker">Last step</div><h3>'+(full?'Pay in full to guarantee your seat':'Pay this month to start')+'</h3>'+
+        '<p>'+(full?'Cohort 1 has only 20 seats. Paying in full guarantees yours'+(B.early?' and includes your $75 early-bird savings.':'.'):'Monthly seats are first come, first served and not guaranteed. Each month, Mrs. Brown sends your next $125 payment link.')+'</p>'+
+        '<div class="paybox"><div><span>Classes in this payment</span><b>'+qty+'</b></div><div><span>Due today</span><b>'+money(due)+'</b></div></div>'+
+        (due<=0?'<p>Nothing is due today. Mrs. Brown will email your class details.</p>':
+         url?'<p class="note">On the secure payment page, set <b>Quantity</b> to <b>'+qty+'</b>.'+(full&&B.early?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+url+'">Pay '+money(due)+' securely</a>'
            :'<p>Mrs. Brown will text or email your secure payment link shortly.</p>')+
         '<p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
       try{window.scrollTo({top:f.getBoundingClientRect().top+scrollY-20,behavior:"smooth"});}catch(e){}
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
   if(Date.now()>=new Date("2026-12-12T00:00:00-05:00").getTime()){var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}
+  if(/[?&]paid=1/.test(location.search)){var bk=document.getElementById("book");if(bk){var d=document.createElement("div");d.className="early";d.style.background="#d9f2e1";d.innerHTML='<span><b>Payment received. Thank you!</b> Your Saturday AI Lab seat is confirmed. Mrs. Brown will email your class details, the location or class link, and what to bring.</span>';bk.insertBefore(d,bk.children[2]);f.style.display="none";var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}}
   total();steps();
 })();
 </script>
