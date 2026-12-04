@@ -3547,6 +3547,7 @@ applyCloudData(cloud);
 setSyncStatus('Synced ' + syncTimeStr());
 }
 BGCS_CLOUD.ready = true;
+try { bgcsDataPatchDec4(); } catch (e) { console.error(e); }
 if (BGCS_CLOUD.unsub) BGCS_CLOUD.unsub();
 BGCS_CLOUD.unsub = fs.onSnapshot(BGCS_CLOUD.ref, function (s) {
 if (!s.exists() || (s.metadata && s.metadata.hasPendingWrites)) return;
@@ -3678,6 +3679,30 @@ try { const sp = JSON.parse(localStorage.getItem('bgcs_people') || 'null'); if (
 function savePeopleLocal() { try { localStorage.setItem('bgcs_people', JSON.stringify(bgcsPeople)); } catch (e) {} }
 function saveActivityLocal() { try { localStorage.setItem('bgcs_activity_log', JSON.stringify(activityLog)); } catch (e) {} }
 
+/* One-time data fix (Dec 4, 2026, asked by Raeven): Audria Bunting / STEAM Academy -> Closed Lost; add Ivy Prep as a Lead.
+   Runs after cloud sync has loaded the real data (or 20 s after load with no cloud). Safe to run twice: it checks before changing. */
+function bgcsDataPatchDec4() {
+  if (typeof financialProspects === 'undefined' || !financialProspects || !financialProspects.length) return;
+  var changed = false, now = new Date().toISOString();
+  var steam = financialProspects.find(function (p) { return /Audria Bunting/i.test(p.org || ''); });
+  if (steam && steam.stage !== 'Closed Lost') {
+    steam.stage = 'Closed Lost'; steam.stageSince = now; steam.stageSinceStage = 'Closed Lost';
+    (steam.activities = steam.activities || []).push({ type: 'Note', date: now.slice(0, 10), person: 'Audria Bunting', title: 'Closed as lost', phone: '', email: '', message: 'No reply to the Oct 7 and Dec 1 follow-ups. Raeven closed this out on Dec 4, 2026.', nextSteps: '', followUpDone: true });
+    try { logActivity(steam.id, 'stage', 'Moved to Closed Lost (no reply after two follow-ups)'); } catch (e) {}
+    changed = true;
+  }
+  if (!financialProspects.some(function (p) { return /Ivy Prep/i.test(p.org || ''); })) {
+    var id = financialProspects.reduce(function (m, p) { return Math.max(m, Number(p.id) || 0); }, 0) + 1;
+    financialProspects.push({ id: id, org: 'Ivy Preparatory Academy (Tiffany Day / Elisa Falco)', stage: 'Lead', classes: 0, price: 0, donation: 0,
+      activities: [{ type: 'Email', date: '2026-12-01', person: 'Tiffany Day', title: 'Meeting booked', phone: '', email: '', message: 'Tiffany Day confirmed an in-person meeting for Tue Feb 2, 2027 at 11 AM. Elisa Falco sent the calendar invite; Raeven accepted it Dec 4. Ivy Preparatory Academy, 1807 Memorial Dr SE, Atlanta.', nextSteps: 'Bring the after-school offer, pricing and InspiHER results.', followUpDone: false }],
+      clientTasks: [{ title: 'In-person meeting at Ivy Prep, 11 AM', desc: 'After-school STEM partnership. 1807 Memorial Dr SE, Atlanta.', date: '2027-02-02', assignee: 'Raeven Brown', urgency: 'High', done: false, active: true }],
+      taxReceipts: [], email: 'tday@ivyprepacademy.org', stageSince: now, stageSinceStage: 'Lead' });
+    try { logActivity(id, 'created', 'Added Ivy Prep as a Lead (meeting Feb 2, 2027)'); } catch (e) {}
+    changed = true;
+  }
+  if (changed) { saveFinancialProspects(); try { refreshAllViews(); } catch (e) {} try { renderFunnelPage(); } catch (e) {} }
+}
+setTimeout(function () { try { if (typeof bgcsCloudConfigured === 'function' && !bgcsCloudConfigured()) bgcsDataPatchDec4(); } catch (e) {} }, 20000);
 function logActivity(prospectId, type, text, orgOverride) {
 const pid = (prospectId === undefined || prospectId === null) ? null : prospectId;
 const p = pid !== null ? financialProspects.find(function (x) { return x.id === pid; }) : null;
