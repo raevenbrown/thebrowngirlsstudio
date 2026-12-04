@@ -82,3 +82,9 @@ returns int language sql security definer set search_path = public stable as $$
 $$;
 revoke all on function public.seats_left() from public;
 grant execute on function public.seats_left() to anon;
+
+-- Dec 3 (later): "both" format + early-bird flag (full Cohort 1 booked before Dec 12 class = $75 off; Raeven applies it on the invoice)
+alter table public.class_bookings drop constraint if exists class_bookings_format_check;
+alter table public.class_bookings add constraint class_bookings_format_check check (format in ('in_person','online','both'));
+alter table public.class_bookings add column if not exists early_bird boolean not null default false;
+-- book_class() replaced: only Cohort 1 Saturdays are kept, and early_bird = (now() < 2026-12-12 00:00 ET) and all 13 Saturdays booked.

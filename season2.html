@@ -59,6 +59,10 @@
   .total b{color:var(--gold-light)}
   .r-item{display:flex;justify-content:space-between;font-size:.88rem;padding:6px 0;border-bottom:1px dashed rgba(64,46,42,.25)}
   .r-item span:last-child{font-weight:700}
+  .r-save span{color:#2f7d4a!important;font-weight:700}
+  .r-hint{font-size:.8rem;padding:8px 0;color:#8a3d52;font-weight:600}
+  .early{margin-top:14px;padding:14px 18px;border-radius:12px;background:#FFD7DB;color:#402E2A;font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.early span{flex:1 1 320px}
+  .early-go{border:0;background:#402E2A;color:#FFD7DB;font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer}
   .r-empty{font-size:.88rem;opacity:.65;padding:10px 0;text-align:center}
   .receipt .total{max-height:340px;overflow:auto}
   .mon{margin-top:10px}.mon h4{font-size:.85rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
@@ -133,10 +137,11 @@
     <div class="kicker">Saturday AI Lab &middot; Cohort 1 &middot; Dec&ndash;Mar &middot; Only 20 seats</div>
     <h2 class="bk-title"><em>Book</em> Saturday classes</h2>
     <div class="grid">
-      <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>One class, two ways to join: <b>in person</b> or <b>online</b>. Same teacher, same lesson, same time. No class on holiday weekends.</p></div>
+      <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b> (mix it up week to week). Same teacher, same lesson, same time. No class on holiday weekends.</p></div>
       <div class="card"><h3>$125 a month</h3><p>Billed monthly, no long-term contract. Booking only part of a month? It's $31.25 a class, never more than $125 a month. December is prorated.</p></div>
       <div class="card"><h3>Cohort 1: only 20 seats</h3><p>Cohort 1 runs <b>December through March</b>. Each quarter starts a new cohort, and because we also teach across multiple school districts, each one is capped at 20 students. Seats go first come, first served. Book now to hold yours.</p></div>
     </div>
+    <div class="early" id="earlyBox"><span><b>Early-bird: save $75.</b> Book every Cohort 1 Saturday (Dec 12 through Mar 20) before our first class on <b>Saturday, Dec 12</b> and take $75 off. After Dec 12, it's full price.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
       <div class="bk-main card">
@@ -144,6 +149,7 @@
       <div class="pick" role="radiogroup">
         <label class="opt"><input type="radio" name="format" value="in_person" required> Saturday in person</label>
         <label class="opt"><input type="radio" name="format" value="online"> Saturday online</label>
+        <label class="opt"><input type="radio" name="format" value="both"> Both: in person some Saturdays, online others</label>
       </div>
       <h3 style="margin-top:18px">2. Check off your Saturdays</h3>
       <p class="note" style="margin-top:0">Check each Saturday your student will attend. Your total updates on the right as you go. Holiday weekends are off.</p><button type="button" class="btn alt" id="selAll" style="margin:4px 0 6px;padding:9px 16px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer">Select every Saturday (best value: save the seat)</button>
@@ -166,6 +172,7 @@
         <p class="r-sub">The AI Lab &middot; Saturdays 4&ndash;5 PM</p>
         <div id="rJoin" class="r-line"><span>How they join</span><span>Pick one</span></div>
         <div class="total" id="total"></div>
+        <div id="rSave"></div>
         <div class="r-due"><span>Total</span><span>$0</span></div>
         <div class="r-line" id="rFirst" style="font-size:.85rem"></div>
         <p class="r-note">No payment is taken here. Mrs. Brown emails your invoice, the location or class link, and what to bring.</p>
@@ -270,7 +277,7 @@
   function total(){
     var ds=picked(), byM={}, lines=[], sum=0;
     if(!ds.length){document.getElementById("total").innerHTML='<div class="r-empty">Check a Saturday on the left to see your total &rarr;</div>';
-      document.querySelector(".r-due").innerHTML="<span>Total</span><span>$0</span>";document.getElementById("rFirst").innerHTML="";return;}
+      document.querySelector(".r-due").innerHTML="<span>Total</span><span>$0</span>";document.getElementById("rFirst").innerHTML="";document.getElementById("rSave").innerHTML="";return;}
     ds.forEach(function(x,i){
       var k=x.slice(0,7); byM[k]=(byM[k]||0);
       var isFree=i<free, price=0;
@@ -278,6 +285,12 @@
       sum+=price;
       lines.push('<div class="r-item"><span>'+nice(x)+'</span><span>'+(isFree?"FREE":money(price))+'</span></div>');
     });
+    var EB_END=new Date("2026-12-12T00:00:00-05:00"), allBoxes=f.querySelectorAll("input[name=sat]").length;
+    var early=(Date.now()<EB_END.getTime() && ds.length===allBoxes);
+    var sv=document.getElementById("rSave");
+    if(early){ sum=Math.max(0,sum-75); sv.innerHTML='<div class="r-item r-save"><span>Early-bird: full Cohort 1</span><span>&minus;$75</span></div>'; }
+    else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Check all '+allBoxes+' Saturdays before Dec 12 to save $75.</div>'; }
+    else sv.innerHTML="";
     document.getElementById("total").innerHTML=lines.join("");
     var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?Math.min(byM[months[0]]*PER,CAP):0;
     document.querySelector(".r-due").innerHTML="<span>Total &middot; "+ds.length+" Saturday"+(ds.length>1?"s":"")+"</span><span>"+money(sum)+"</span>";
@@ -285,7 +298,7 @@
   }
   box.addEventListener("change",total);
   document.getElementById("selAll").addEventListener("click",function(){f.querySelectorAll("input[name=sat]").forEach(function(i){i.checked=true;});total();steps&&steps();});
-  var J={in_person:"Saturday in person",online:"Saturday online"};
+  var J={in_person:"Saturday in person",online:"Saturday online",both:"In person + online"};
   function steps(){var li=f.querySelectorAll(".stepbar li"),fm=f.querySelector("input[name=format]:checked");
     var n=!fm?0:!picked().length?1:(!f.pname.value.trim()||!f.email.value||!f.sname.value.trim())?2:3;
     li.forEach(function(x,i){x.classList.toggle("on",i===n);});
@@ -318,6 +331,7 @@
       f.innerHTML='<h3>Your seat is booked!</h3><p>Thank you. Mrs. Brown will email you within a day with your invoice, the location or class link, and what to bring. See you Saturday, 4&ndash;5 PM!</p>';
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
+  if(Date.now()>=new Date("2026-12-12T00:00:00-05:00").getTime()){var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}
   total();steps();
 })();
 </script>
