@@ -144,9 +144,9 @@
     <div class="bk-intro">
     <div class="notice"><h3>Please read everything before you book</h3><p>Seats are <b>first come, first served</b>. Cohorts run in quarters, one every three months, and <b>Cohort 1 (December&ndash;March) has only 20 seats</b> because we are also teaching in partner schools right now. <b>The next cohort won&rsquo;t open until April.</b> Please book your child&rsquo;s seat now.</p></div>
     <div class="grid">
-      <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b>, and mix it up week to week. Same teacher, same lesson, same time.</p></div>
+      <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b>, and mix it up week to week. Same teacher, same lesson, same time.</p><p><b>In-person location:</b> coming soon. We&rsquo;ll email it before your first class.</p></div>
       <div class="card"><h3>Two ways to pay</h3><p><b>Pay in full:</b> seat guaranteed, and the $75 early-bird applies.</p><p><b>Pay monthly:</b> $125 a month (December prorated). Seat not guaranteed.</p></div>
-      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class Dec 26, Jan 2 or Mar 27.</p></div>
+      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class Dec 26, Jan 2 or Mar 27.</p><p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
     </div>
     <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book all 13 Saturdays, choose <b>Pay in full</b>, and enter the code below. <b>Valid until Dec 12.</b> Works with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
     </div>
@@ -155,7 +155,7 @@
       <div class="bk-main card">
       <h3>1. How will your student join?</h3>
       <div class="pick" role="radiogroup">
-        <label class="opt"><input type="radio" name="format" value="in_person" required> Saturday in person</label>
+        <label class="opt"><input type="radio" name="format" value="in_person" required> Saturday in person <small>(location coming soon)</small></label>
         <label class="opt"><input type="radio" name="format" value="online"> Saturday online</label>
         <label class="opt"><input type="radio" name="format" value="both"> Both: in person some Saturdays, online others</label>
       </div>
@@ -178,10 +178,12 @@
       <div class="pick" role="radiogroup">
         <label class="opt"><input type="radio" name="plan" value="full" checked> Pay in full: seat guaranteed + early-bird</label>
         <label class="opt"><input type="radio" name="plan" value="monthly"> Pay monthly: seat not guaranteed</label>
+        <label class="opt"><input type="radio" name="plan" value="trial"> Free class first: book just your free class now, pay nothing today, decide after</label>
       </div>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.95rem"><input type="checkbox" name="final_sale" required style="margin-top:4px"> <span><b>I understand all payments are final and non-refundable.</b> If The AI Lab cancels a class, it will be made up or credited.</span></label>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:.95rem"><input type="checkbox" name="ai_consent" required style="margin-top:4px"> <span><b>I give permission for my child to use AI tools during AI Lab classes,</b> with guidance and supervision from Mrs. Brown.</span></label>
       <p id="promoMsg" class="note" aria-live="polite"></p>
+      <p id="trialMsg" class="note" aria-live="polite"></p>
       </div>
       <aside class="receipt">
         <h3>Your booking</h3>
@@ -302,7 +304,7 @@
       lines.push('<div class="r-item"><span>'+nice(x)+'</span><span>'+(isFree?"FREE":money(price))+'</span></div>');
     });
     var EB_END=new Date("2026-12-12T00:00:00-05:00"), allBoxes=f.querySelectorAll("input[name=sat]").length;
-    var plan=(f.querySelector("input[name=plan]:checked")||{}).value||"full";
+    var plan=(f.querySelector("input[name=plan]:checked")||{}).value||"full"; if(plan==="trial") plan="full";
     var early=(plan==="full" && earlyOff>0 && Date.now()<EB_END.getTime() && ds.length===allBoxes);
     var sv=document.getElementById("rSave");
     if(early){ sum=Math.max(0,sum-earlyOff); sv.innerHTML='<div class="r-item r-save"><span>Early-bird EARLYBIRD12</span><span>&minus;'+money(earlyOff)+'</span></div>'; }
@@ -315,12 +317,20 @@
     document.querySelector(".r-due").innerHTML="<span>Total &middot; "+ds.length+" Saturday"+(ds.length>1?"s":"")+"</span><span>"+money(sum)+"</span>";
     var firstCount=months.length?byM[months[0]]:0, paidCount=ds.length-Math.min(free,ds.length);
     window.BK={plan:plan,sum:sum,first:first,firstCount:firstCount,paidCount:paidCount,early:early};
-    document.getElementById("rFirst").innerHTML=plan==="full"
+    document.getElementById("rFirst").innerHTML=isTrial()?'<span><b>Due today (free class first)</b></span><span><b>$0</b></span>':plan==="full"
       ?'<span><b>Due today (pay in full)</b></span><span><b>'+money(sum)+'</b></span>'
       :'<span><b>Due today ('+(months.length?M[+months[0].slice(5)-1]:"")+' only)</b><br><small>Then $125/month. Seat not guaranteed.</small></span><span><b>'+money(first)+'</b></span>';
   }
+  function isTrial(){return ((f.querySelector("input[name=plan]:checked")||{}).value)==="trial";}
+  function trialPick(){
+    var tm=document.getElementById("trialMsg"); if(!isTrial()){tm.textContent="";return;}
+    if(!free){tm.textContent="To book a free class first, enter your free-class code in step 4.";return;}
+    var bx=f.querySelectorAll("input[name=sat]");
+    bx.forEach(function(i,n){i.checked=n<free;});
+    tm.textContent="We picked your first "+(free>1?free+" Saturdays":"Saturday")+" for your free class"+(free>1?"es":"")+". Nothing to pay today.";
+  }
   box.addEventListener("change",total);
-  f.addEventListener("change",function(e){if(e.target&&e.target.name==="plan")total();});
+  f.addEventListener("change",function(e){if(e.target&&e.target.name==="plan"){trialPick();total();}});
   document.getElementById("selAll").addEventListener("click",function(){f.querySelectorAll("input[name=sat]").forEach(function(i){i.checked=true;});total();steps&&steps();});
   var J={in_person:"Saturday in person",online:"Saturday online",both:"In person + online"};
   function steps(){var li=f.querySelectorAll(".stepbar li"),fm=f.querySelector("input[name=format]:checked");
@@ -335,7 +345,7 @@
       .then(function(r){return r.json();}).then(function(n){
         free=Number(n)||0;
         m.textContent=free?"Code applied: "+free+" free class"+(free>1?"es":"")+"!":"That code didn't work. Check the spelling or email Mrs. Brown.";
-        total();
+        trialPick(); total();
       }).catch(function(){m.textContent="We couldn't check the code right now. Book anyway and Mrs. Brown will apply it.";});
   }
   f.promo.addEventListener("input",function(){clearTimeout(t);t=setTimeout(check,500);});
@@ -360,6 +370,7 @@
     if(f.website.value) return;
     var fm=f.querySelector("input[name=format]:checked");
     if(!fm){msg.textContent="Pick in person or online first.";return;}
+    if(isTrial()){ if(!free){msg.textContent="Enter your free-class code in step 4 to book a free class first.";return;} trialPick(); total(); }
     if(!picked().length){msg.textContent="Pick at least one Saturday.";return;}
     if(!f.pname.value.trim()||!f.sname.value.trim()||!f.email.checkValidity()||!f.email.value){msg.textContent="Please add your name, a valid email and your student's name.";return;}
     if(!f.final_sale.checked){msg.textContent="Please check the box confirming payments are final and non-refundable.";return;}
@@ -379,7 +390,8 @@
         var sn=f.sname.value.trim().replace(/[<>&"]/g,""), d0=picked().slice().sort()[0], dl=new Date(d0+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
         f.innerHTML='<div class="paystep"><div class="kicker">You\'re booked!</div><h3>'+sn+'\'s free class is confirmed</h3>'+
           '<p><b>'+dl+', 4:00&ndash;5:00 PM.</b> Nothing is due today.</p>'+
-          '<p>Mrs. Brown will email the location or class link and what to bring. When you\'re ready to keep going after the free class, she\'ll send your secure payment link.</p>'+
+          '<p>Mrs. Brown will email the location or class link before class. When you\'re ready to keep going after the free class, come back to this page to book more Saturdays.</p>'+
+          '<p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p>'+
           '<p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
         try{window.scrollTo({top:f.getBoundingClientRect().top+scrollY-20,behavior:"smooth"});}catch(e){}
         return;
@@ -388,7 +400,7 @@
         '<p>'+(full?'Cohort 1 has only 20 seats. Paying in full guarantees yours'+(B.early?' and includes your $75 early-bird savings.':'.'):'Monthly seats are first come, first served and not guaranteed. Each month, Mrs. Brown sends your next $125 payment link.')+'</p>'+
         '<div class="paybox"><div><span>Classes in this payment</span><b>'+qty+'</b></div><div><span>Due today</span><b id="dueNow">'+money(due)+'</b></div></div>'+
         '<div id="payArea">'+(due<=0?'<p>Nothing is due today. Mrs. Brown will email your class details.</p>':'<p class="note">Preparing your secure checkout&hellip;</p>')+'</div>'+
-        '<p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
+        '<p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p><p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
       var pa=document.getElementById("payArea");
       if(due>0){
         fetch(SB+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({booking_id:bookingId,email:em})})
@@ -404,7 +416,7 @@
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
   if(Date.now()>=new Date("2026-12-12T00:00:00-05:00").getTime()){var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}
-  if(/[?&]paid=1/.test(location.search)){var bk=document.getElementById("book");if(bk){var d=document.createElement("div");d.className="early";d.style.background="#d9f2e1";d.innerHTML='<span><b>Payment received. Thank you!</b> Your Saturday AI Lab seat is confirmed. Mrs. Brown will email your class details, the location or class link, and what to bring.</span>';bk.insertBefore(d,bk.children[2]);f.style.display="none";var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}}
+  if(/[?&]paid=1/.test(location.search)){var bk=document.getElementById("book");if(bk){var d=document.createElement("div");d.className="early";d.style.background="#d9f2e1";d.innerHTML='<span><b>Payment received. Thank you!</b> Your Saturday AI Lab seat is confirmed. Mrs. Brown will email your class details and the location or class link. <b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</span>';bk.insertBefore(d,bk.children[2]);f.style.display="none";var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}}
   total();steps();
 })();
 </script>
