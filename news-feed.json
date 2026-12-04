@@ -1,8 +1,16 @@
 {
   "version": 2,
-  "generated": "2026-12-03",
-  "note": "Checked Dec 3: no new Georgia district AI policy, open grant or client lead since the last update; added Stanford's November AI evidence review. Walton EMC and Dobbs close Dec 11.",
+  "generated": "2026-12-04",
+  "note": "Checked Dec 4: added the Dec 3 parent lawsuit over Google's school AI; no new Georgia district AI policy, open grant or client lead found. Walton EMC and Dobbs close Dec 11.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "Parents in Georgia and seven other states sue Google over Gemini AI in school products",
+      "why": "If a principal or parent raises concerns about Google's AI in schools, acknowledge it and describe your class as teacher-present, with clear rules on which tools are used and what student information is entered. These are allegations in a lawsuit, not findings, and the article names no Georgia district.",
+      "url": "https://nowgeorgia.com/parents-across-8-states-including-georgia-sue-google-over-ai-in-schools/",
+      "source": "Now Georgia",
+      "date": "2026-12-03"
+    },
     {
       "cat": "AI in education",
       "title": "Stanford review: using AI to offload schoolwork can reduce learning",
@@ -14,7 +22,7 @@
     {
       "cat": "Grants",
       "title": "Walton EMC School EmPOWERment Grants close December 11",
-      "why": "Message a teacher or principal at a school served by Walton EMC today: schools and classroom teachers can apply for uses that further instructional programs, so ask whether they would put a short AI class in an application.",
+      "why": "Message a teacher or principal at a school served by Walton EMC before December 11: schools and classroom teachers can apply for uses that further instructional programs, so ask whether they would put a short AI class in an application.",
       "url": "https://www.waltonemc.com/community/youth-programs-and-scholarships/school-empowerment-grants/",
       "source": "Walton EMC",
       "deadline": "2026-12-11",
@@ -56,14 +64,6 @@
       "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
       "source": "Atlanta Journal-Constitution (opinion)",
       "date": "2026-11-24"
-    },
-    {
-      "cat": "AI in education",
-      "title": "Google says schools that turn off AI Overviews will lose Google Search access",
-      "why": "Schools that stay fully AI-free may lose Search for students, which pushes districts toward guided, teacher-led AI use. Tell principals your classes teach students to question and check AI answers with a teacher present, and offer that as the controlled option. The article gives no start date or grade range, so do not quote either.",
-      "url": "https://www.opb.org/article/2026/11/13/to-use-google-search-schools-have-to-keep-ai-overviews/",
-      "source": "OPB (NPR)",
-      "date": "2026-11-13"
     },
     {
       "cat": "GA schools",
