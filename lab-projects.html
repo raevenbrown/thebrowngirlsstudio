@@ -289,9 +289,12 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
 .bgx-ribbon u{text-decoration:none;font-weight:700;border-bottom:1.5px solid #402E2A}
 .bgx-ribbon:hover{background:#FFD7DB}
 .bgx-book{margin-right:10px}
+.bgx-book .bk-short{display:none}
+@media (max-width:1060px){ .bgx-cta.bgx-book{display:inline-block!important;margin-left:auto;margin-right:10px;padding:9px 13px;font-size:12.5px} .bgx-book .bk-full{display:none} .bgx-book .bk-short{display:inline} }
+@media (max-width:480px){ .bgx-cta.bgx-book{padding:8px 10px;font-size:12px;margin-right:8px} .bgx-logo{font-size:15px!important;white-space:normal;line-height:1.15;max-width:52vw} }
 .bgx-book:hover{background:#FFD7DB}
 .bgx-links a.bgx-links-book{background:#E18498!important}
-@media (max-width:1060px){ .bgx-book{display:none} }
+
 @media (max-width:600px){ .bgx-ribbon span{display:none} }
 
 .bgx-burger{
@@ -590,7 +593,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
       '<a class="bgx-logo" href="index.html">the brown girls <span>creative studio</span></a>' +
       '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta bgx-links-book" href="season2.html#book">Book Saturday AI Lab</a><a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
-      '<a class="bgx-cta bgx-book" href="season2.html#book">Book Saturday AI Lab</a>' +
+      '<a class="bgx-cta bgx-book" href="season2.html#book"><span class="bk-full">Book Saturday AI Lab</span><span class="bk-short">Book AI Lab</span></a>' +
       '<a class="bgx-cta" href="index.html#audit">Run Free Audit</a>' +
       '<button class="bgx-burger" id="bgxBurger" aria-label="Open menu" aria-expanded="false">☰</button>' +
       '</div></header>';
