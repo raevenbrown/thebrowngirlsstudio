@@ -62,6 +62,9 @@
   .r-save span{color:#2f7d4a!important;font-weight:700}
   .r-hint{font-size:.8rem;padding:8px 0;color:#8a3d52;font-weight:600}
   .early{margin-top:14px;padding:14px 18px;border-radius:12px;background:#FFD7DB;color:#402E2A;font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.early > span{flex:1 1 320px}.ecode{font-family:monospace;font-size:1.05em;background:#fff;padding:2px 7px;border-radius:6px;letter-spacing:1px}
+  .bk-intro{display:grid;gap:16px;margin-top:8px}.bk-intro>.early{margin-top:0;padding:18px 22px}.bk-intro .grid{gap:16px}
+  .notice{background:#FFD7DB;color:#402E2A;border-left:5px solid #d6336c;border-radius:12px;padding:18px 22px}.notice h3{margin:0 0 6px;font-size:1.15rem;color:#402E2A}.notice p{margin:0;line-height:1.55}
+  .card h3{margin-top:0}.card p{margin:0 0 8px;line-height:1.5}.card p:last-child{margin-bottom:0}
   .early-go{border:0;background:#402E2A;color:#FFD7DB;font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer}
   .paystep h3{font-family:Fraunces,serif;font-size:1.5rem;color:var(--gold-light);margin:4px 0 6px}
   .paybox{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.paybox div{flex:1 1 140px;background:rgba(225,132,152,.12);border-radius:10px;padding:12px 14px}.paybox span{display:block;font-size:.8rem;color:var(--muted)}.paybox b{font-size:1.5rem;color:var(--gold-light)}
@@ -138,13 +141,15 @@
   <section id="book" style="padding:28px 0 0">
     <div class="kicker">Saturday AI Lab &middot; Cohort 1 &middot; Dec&ndash;Mar &middot; Only 20 seats</div>
     <h2 class="bk-title"><em>Book</em> Saturday classes</h2>
-    <div class="early" style="background:#fde8ef;border-left:4px solid #d6336c;display:block"><b style="font-size:1.05rem">Please read everything before you book.</b><br>Seats are <b>first come, first served</b>. Cohorts run in quarters, one every three months, and <b>Cohort 1 (December&ndash;March) has only 20 seats</b>, because we are also teaching in partner schools right now. <b>The next cohort won&rsquo;t open until April.</b> Please book your child&rsquo;s seat now.</div>
+    <div class="bk-intro">
+    <div class="notice"><h3>Please read everything before you book</h3><p>Seats are <b>first come, first served</b>. Cohorts run in quarters, one every three months, and <b>Cohort 1 (December&ndash;March) has only 20 seats</b> because we are also teaching in partner schools right now. <b>The next cohort won&rsquo;t open until April.</b> Please book your child&rsquo;s seat now.</p></div>
     <div class="grid">
-      <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b> (mix it up week to week). Same teacher, same lesson, same time. No class on holiday weekends.</p></div>
-      <div class="card"><h3>Two ways to pay</h3><p><b>Pay in full:</b> your seat is guaranteed, and the $75 early-bird applies.<br><b>Pay monthly:</b> $125 a month (December prorated). Monthly seats are first come, first served and not guaranteed.</p></div>
-      <div class="card"><h3>Cohort 1: only 20 seats</h3><p>Cohort 1 runs <b>December through March</b>. Each quarter starts a new cohort, and because we also teach across multiple school districts, each one is capped at 20 students. Seats go first come, first served. Book now to hold yours.</p></div>
+      <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b>, and mix it up week to week. Same teacher, same lesson, same time.</p></div>
+      <div class="card"><h3>Two ways to pay</h3><p><b>Pay in full:</b> seat guaranteed, and the $75 early-bird applies.</p><p><b>Pay monthly:</b> $125 a month (December prorated). Seat not guaranteed.</p></div>
+      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class Dec 26, Jan 2 or Mar 27.</p></div>
     </div>
-    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every Cohort 1 Saturday (Dec 12 through Mar 20), choose <b>Pay in full</b>, and enter the code below. <b>Valid until our first class on Saturday, Dec 12.</b> After that, it's full price. It works together with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
+    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book all 13 Saturdays, choose <b>Pay in full</b>, and enter the code below. <b>Valid until Dec 12.</b> Works with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
+    </div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
       <div class="bk-main card">
