@@ -3700,7 +3700,15 @@ function bgcsDataPatchDec4() {
     try { logActivity(id, 'created', 'Added Ivy Prep as a Lead (meeting Feb 2, 2027)'); } catch (e) {}
     changed = true;
   }
-  if (changed) { saveFinancialProspects(); try { refreshAllViews(); } catch (e) {} try { renderFunnelPage(); } catch (e) {} }
+  if (!financialProspects.some(function (p) { return /February AI event/i.test(p.org || ''); })) {
+    var id2 = financialProspects.reduce(function (m, p) { return Math.max(m, Number(p.id) || 0); }, 0) + 1;
+    financialProspects.push({ id: id2, org: 'Newton County Schools - February AI event (Dr. Jennifer Williams)', stage: 'Lead', classes: 0, price: 0, donation: 0, tbdMonth: '2027-02',
+      activities: [{ type: 'Note', date: now.slice(0, 10), person: 'Dr. Jennifer Williams', title: 'Invited back for February (date TBD)', phone: '', email: 'williams.jennifer@newton.k12.ga.us', message: 'Dr. Williams invited Raeven back for a February 2027 AI event, funded by grant money she is getting. Date and details still to be set; quote to follow.', nextSteps: 'Talk with Dr. Williams: set the date, send the quote.', followUpDone: false }],
+      clientTasks: [], taxReceipts: [], email: 'williams.jennifer@newton.k12.ga.us', stageSince: now, stageSinceStage: 'Lead' });
+    try { logActivity(id2, 'created', 'Added Newton County February AI event as a Lead (date TBD)'); } catch (e) {}
+    changed = true;
+  }
+  if (changed) { saveFinancialProspects(); try { refreshAllViews(); } catch (e) {} try { renderFunnelPage(); } catch (e) {} try { CAL.data = null; if (!document.getElementById('mainView-calendar').classList.contains('hidden')) calRender(); } catch (e) {} }
 }
 setTimeout(function () { try { if (typeof bgcsCloudConfigured === 'function' && !bgcsCloudConfigured()) bgcsDataPatchDec4(); } catch (e) {} }, 20000);
 function logActivity(prospectId, type, text, orgOverride) {
@@ -6995,7 +7003,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.04-8"></script>
+<script src="pipeline-home.js?b=2026.12.04-9"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
@@ -7380,6 +7388,16 @@ function calItems(data, from, to) {
     if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
     (bgcsEvents || []).forEach(function (v) { if (v.removed) return; (v.dates || []).forEach(function (d) { add(d, { k: 'event', time: '', sort: '00:00', title: v.name, sub: v.sessions || v.org || '', go: 'events' }); }); });
   } catch (e) {}
+  try {
+    (financialProspects || []).forEach(function (p) {
+      if (!CAL_PENDING[p.stage]) return;
+      (p.clientTasks || []).forEach(function (t) {
+        if (!t || t.done || !t.date) return;
+        var tm = /(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(t.title || ''), hh = tm ? (+tm[1] % 12) + (/pm/i.test(tm[3]) ? 12 : 0) : 0;
+        add(String(t.date).slice(0, 10), { k: 'meeting', time: tm ? tm[0].toUpperCase() : '', sort: tm ? String(hh).padStart(2, '0') + ':' + (tm[2] || '00') : '00:03', title: (t.title || 'Meeting').replace(/,?\s*\d{1,2}(:\d{2})?\s*(AM|PM)/i, ''), sub: p.org + ' · ' + p.stage + ' (pending)', pid: p.id });
+      });
+    });
+  } catch (e) {}
   ((data.feed && data.feed.promos) || []).forEach(function (p) {
     var last = calYmd(new Date(new Date(p.ends).getTime() - 1));
     add(last, { k: 'deadline', time: '', sort: '00:01', title: 'Last day: ' + p.code, sub: p.label || '' });
@@ -7396,12 +7414,14 @@ function calItems(data, from, to) {
   items.sort(function (a, b) { return a.d === b.d ? (a.sort < b.sort ? -1 : 1) : (a.d < b.d ? -1 : 1); });
   return items;
 }
-var CAL_COLOR = { class: '#E18498', google: '#7DD3FC', event: '#FCD34D', deadline: '#FDA4AF' };
-var CAL_NAME = { class: 'Saturday class', google: 'Google Calendar', event: 'Classes & Events', deadline: 'Deadline' };
+var CAL_PENDING = { 'Lead': 1, 'Invoice Pending': 1 };
+var CAL_COLOR = { meeting: '#F43F5E', class: '#E18498', google: '#7DD3FC', event: '#FCD34D', deadline: '#FDA4AF' };
+var CAL_NAME = { meeting: 'Prospect meeting', class: 'Saturday class', google: 'Google Calendar', event: 'Classes & Events', deadline: 'Deadline' };
 function calChip(it, full) {
   var c = CAL_COLOR[it.k];
   if (!full) return '<div class="truncate text-[10px] leading-tight px-1 py-0.5 rounded" style="background:' + c + '22;color:' + c + '">' + grEsc((it.time && it.time !== 'All day' ? it.time.replace(':00', '').replace(' ', '').toLowerCase() + ' ' : '') + it.title) + '</div>';
-  return '<div class="flex gap-3 py-2 border-b border-dark-600 last:border-0' + (it.go ? ' cursor-pointer' : '') + '"' + (it.go ? ' onclick="switchMainView(\'' + it.go + '\')"' : '') + '>' +
+  var act = it.pid != null ? ' onclick="openQuickProspectModal(' + JSON.stringify(it.pid).replace(/"/g, '&quot;') + ')"' : (it.go ? ' onclick="switchMainView(\'' + it.go + '\')"' : '');
+  return '<div class="flex gap-3 py-2 border-b border-dark-600 last:border-0' + (act ? ' cursor-pointer' : '') + '"' + act + '>' +
     '<span class="w-1 rounded-full shrink-0" style="background:' + c + '"></span>' +
     '<div class="min-w-0"><p class="text-sm text-slate-100 font-semibold">' + grEsc(it.title) + '</p><p class="text-xs text-slate-400">' + grEsc([it.time, CAL_NAME[it.k], it.sub].filter(Boolean).join(' · ')) + '</p></div></div>';
 }
@@ -7414,11 +7434,15 @@ function calDraw() {
   var h = '<div class="flex flex-wrap items-center justify-between gap-3"><h2 class="text-xl font-bold text-slate-100">' + monthName + '</h2>' +
     '<div class="flex gap-2"><button class="' + b + '" onclick="calMove(-1)">&larr; Prev</button><button class="' + b + '" onclick="calToday()">Today</button><button class="' + b + '" onclick="calMove(1)">Next &rarr;</button><button class="' + b + '" onclick="CAL.data=null;calRender()">Refresh</button></div></div>';
   h += '<div class="flex flex-wrap gap-3 text-[11px] text-slate-400">' + Object.keys(CAL_COLOR).map(function (k) { return '<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:' + CAL_COLOR[k] + '"></span>' + CAL_NAME[k] + '</span>'; }).join('') + '</div>';
+  var ym = CAL.y + '-' + String(CAL.m + 1).padStart(2, '0');
+  var tbd = (typeof financialProspects !== 'undefined' ? financialProspects : []).filter(function (p) { return p.tbdMonth === ym && p.stage !== 'Closed Lost'; });
+  if (tbd.length) h += '<div class="rounded-2xl p-4 space-y-1" style="border:2px dashed #F43F5E;background:rgba(244,63,94,0.08)"><p class="text-xs uppercase tracking-wider font-bold" style="color:#F43F5E">Pending this month · date to be determined</p>' + tbd.map(function (p) { return '<p class="text-sm text-slate-100 cursor-pointer hover:underline" onclick="openQuickProspectModal(' + JSON.stringify(p.id).replace(/"/g, '&quot;') + ')">' + grEsc(p.org) + ' <span class="text-xs text-slate-400">(' + grEsc(p.stage) + ')</span></p>'; }).join('') + '</div>';
   h += '<div class="grid grid-cols-7 gap-1 text-[10px] uppercase tracking-wider text-slate-500 font-bold text-center">' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div><div class="grid grid-cols-7 gap-1">';
   for (var i = 0; i < 42; i++) {
     var d = calAdd(start, i), inM = calParse(d).getMonth() === CAL.m, its = byDay[d] || [];
     if (i === 35 && !inM) break;
-    var ring = d === CAL.sel ? 'border-color:#E18498;' : d === today ? 'border-color:rgba(225,132,152,0.6);' : '';
+    var hasMeet = its.some(function (it) { return it.k === 'meeting'; });
+    var ring = (d === CAL.sel ? 'border-color:#E18498;' : d === today ? 'border-color:rgba(225,132,152,0.6);' : '') + (hasMeet ? 'background:rgba(244,63,94,0.18);border:2px solid #F43F5E;' : '');
     h += '<button type="button" onclick="calPick(\'' + d + '\')" class="text-left rounded-lg border border-dark-600 p-1 min-h-[64px] sm:min-h-[86px] space-y-0.5 hover:bg-dark-700" style="' + ring + (inM ? '' : 'opacity:.4;') + '">' +
       '<div class="text-[11px] font-bold ' + (d === today ? 'text-rose-300' : 'text-slate-300') + '">' + calParse(d).getDate() + '</div>' +
       its.slice(0, 3).map(function (it) { return calChip(it, false); }).join('') + (its.length > 3 ? '<div class="text-[10px] text-slate-400">+' + (its.length - 3) + ' more</div>' : '') + '</button>';
