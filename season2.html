@@ -63,6 +63,8 @@
   .r-hint{font-size:.8rem;padding:8px 0;color:#8a3d52;font-weight:600}
   .early{margin-top:14px;padding:14px 18px;border-radius:12px;background:#FFD7DB;color:#402E2A;font-size:.95rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}.early > span{flex:1 1 320px}.ecode{font-family:monospace;font-size:1.05em;background:#fff;padding:2px 7px;border-radius:6px;letter-spacing:1px}
   .early-go{border:0;background:#402E2A;color:#FFD7DB;font:inherit;font-weight:700;padding:9px 14px;border-radius:9px;cursor:pointer}
+  .paystep h3{font-family:Fraunces,serif;font-size:1.5rem;color:var(--gold-light);margin:4px 0 6px}
+  .paybox{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}.paybox div{flex:1 1 140px;background:rgba(225,132,152,.12);border-radius:10px;padding:12px 14px}.paybox span{display:block;font-size:.8rem;color:var(--muted)}.paybox b{font-size:1.5rem;color:var(--gold-light)}
   .r-empty{font-size:.88rem;opacity:.65;padding:10px 0;text-align:center}
   .receipt .total{max-height:340px;overflow:auto}
   .mon{margin-top:10px}.mon h4{font-size:.85rem;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
@@ -176,7 +178,7 @@
         <div id="rSave"></div>
         <div class="r-due"><span>Total</span><span>$0</span></div>
         <div class="r-line" id="rFirst" style="font-size:.85rem"></div>
-        <p class="r-note">No payment is taken here. Mrs. Brown emails your invoice, the location or class link, and what to bring.</p>
+        <p class="r-note">After you book, you go straight to secure checkout to pay and lock in your seat.</p>
         <button type="submit" class="btn bk-go">Book Saturday Classes</button>
         <p id="bookMsg" class="note" aria-live="polite"></p>
       </aside>
@@ -318,6 +320,9 @@
   }
   f.promo.addEventListener("input",function(){clearTimeout(t);t=setTimeout(check,500);});
   var earlyOff=0, t2;
+  /* Paste the Stripe Payment Link here (Saturday AI Lab class, $31.25, adjustable quantity, promotion codes on). */
+  var PAY_LINK="";
+  function earlyOk(){return earlyOff>0 && Date.now()<new Date("2026-12-12T00:00:00-05:00").getTime() && picked().length===f.querySelectorAll("input[name=sat]").length;}
   function checkEarly(){
     var c=f.early.value.trim(), m=document.getElementById("earlyMsg");
     if(!c){earlyOff=0;m.textContent="";total();return;}
@@ -342,7 +347,15 @@
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
       p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value})})
     .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(){
-      f.innerHTML='<h3>Your seat is booked!</h3><p>Thank you. Mrs. Brown will email you within a day with your invoice, the location or class link, and what to bring. See you Saturday, 4&ndash;5 PM!</p>';
+      var ds=picked(), paid=Math.max(0, ds.length-free), due=Math.max(0, paid*PER-(earlyOk()?earlyOff:0));
+      var url=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(f.email.value.trim())+(earlyOk()?"&prefilled_promo_code=EARLYBIRD12":""):"";
+      f.innerHTML='<div class="paystep"><div class="kicker">Last step</div><h3>Pay now to lock in your seat</h3>'+
+        '<p>Cohort 1 has only 20 seats, and a seat is held once payment is in.</p>'+
+        '<div class="paybox"><div><span>Classes to pay for</span><b>'+paid+'</b></div><div><span>Amount due</span><b>'+money(due)+'</b></div></div>'+
+        (url?'<p class="note">On the payment page, set <b>Quantity</b> to <b>'+paid+'</b>.'+(earlyOk()?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+url+'">Pay '+money(due)+' securely</a>'
+           :'<p>Mrs. Brown will text or email your secure payment link shortly.</p>')+
+        '<p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
+      try{window.scrollTo({top:f.getBoundingClientRect().top+scrollY-20,behavior:"smooth"});}catch(e){}
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
   if(Date.now()>=new Date("2026-12-12T00:00:00-05:00").getTime()){var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}
