@@ -1,8 +1,27 @@
 {
   "version": 2,
-  "generated": "2026-12-04",
-  "note": "Checked Dec 4: added the Dec 3 parent lawsuit over Google's school AI; no new Georgia district AI policy, open grant or client lead found. Walton EMC and Dobbs close Dec 11.",
+  "generated": "2026-12-05",
+  "note": "Checked Dec 5: added a Virginia school AI survey and a Burns & McDonnell STEM grant; nothing new from Georgia districts and no new client lead found.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "Virginia survey: most responding school divisions let students use AI, but few feel fully ready",
+      "why": "If a Georgia district hesitates, say: in Virginia's fall 2026 state survey, 78% of responding divisions allow student AI use in some or all classrooms, but only 31% felt well or fully prepared. Offer your teacher-guided class as help closing that gap, and say clearly these are Virginia figures (94 of 131 divisions responded).",
+      "url": "https://www.29news.com/2026/12/04/statewide-survey-finds-gaps-virginia-schools-readiness-ai/",
+      "source": "29News (WVIR)",
+      "date": "2026-12-04"
+    },
+    {
+      "cat": "Grants",
+      "title": "Burns & McDonnell STEM grants: up to $5,000 for schools and homeschool groups near Atlanta, due March 12",
+      "why": "Send to a STEM coordinator, charter school or homeschool group now so they can plan: it funds equipment for coding and other STEM kits and ongoing project-based STEM programs, and a school staff member must apply. The page says applications open in early January, for 2027-28.",
+      "url": "https://info.burnsmcd.com/stem-grant-program",
+      "source": "Burns & McDonnell",
+      "deadline": "2027-03-12",
+      "amount": "Up to $5,000 per applicant",
+      "who": "K-12 public, private, parochial, charter or independent schools and homeschool consortiums within 75 miles of an eligible community (Atlanta is one)",
+      "verify": "Ask stem@burnsmcd.com whether an outside instructor's fees can be paid: staff salaries and stipends are excluded and the page does not address outside instructors. Confirm the school is within 75 miles of Atlanta."
+    },
     {
       "cat": "AI in education",
       "title": "Parents in Georgia and seven other states sue Google over Gemini AI in school products",
