@@ -2326,6 +2326,52 @@
     "nextSteps": "February STEM Academy event is the next sale.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "draft-201-20261203-personal",
+   "id": 201,
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-03",
+    "person": "Dr. Jennifer Williams",
+    "title": "Draft: A personal ask",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Draft waiting. Not sent.",
+    "nextSteps": "Review before sending.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "draft-201-20261204-february",
+   "id": 201,
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-04",
+    "person": "Dr. Jennifer Williams",
+    "title": "Draft: February AI Lab, next steps, and an after-school introduction",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Draft waiting. Not sent.",
+    "nextSteps": "Review and send early next week.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-201-20261204-1436",
+   "id": 201,
+   "emailSentDate": "2026-12-04",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-04",
+    "person": "Dr. Jennifer Williams",
+    "title": "Emailed: Re: Thank you!",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Congratulated her on ten years of InspiHER and said you will follow up early next week about February.",
+    "nextSteps": "Follow up early next week about February.",
+    "followUpDone": false
+   }
   }
  ]
 }

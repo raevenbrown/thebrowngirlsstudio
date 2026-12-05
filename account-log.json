@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-02",
+ "generated": "2026-12-04",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
-   "headline": "Booked for InspiHER Dec 2-3 (4 one-hour sessions, 10:00 and 11:00 each day). Dec 1: Dr. Bowden said the sessions are at Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington. Still open: payment is her understanding (check Thursday after sessions), not confirmed by Dr. Williams.",
+   "headline": "InspiHER delivered Dec 2-3 and thank-you notes exchanged Dec 4. Still open: your February follow-up to Dr. Williams (draft not sent) and no email confirming payment.",
    "lastReply": {
-    "d": "2026-12-01",
-    "who": "Dr. Molly Bowden",
-    "text": "We will be at Georgia Piedmont Technical College at 8100 Bob Williams Pkwy, Covington, GA 30014."
+    "d": "2026-12-04",
+    "who": "Dr. Jennifer Williams",
+    "text": "Thank you for sharing your perspective and preparing a session for our students."
    },
    "facts": {
     "address": "10245 Eagle Drive, Covington, GA 30014 (district office, from email signatures; the InspiHER venue has not been given yet)",
@@ -492,17 +492,62 @@
        "tag": "draft",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
        "mid": "1a23724c7ea0e549"
+      },
+      {
+       "d": "2026-12-03",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "A personal ask",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883610176409364774",
+       "mid": "1a23ed79c430e926"
+      },
+      {
+       "d": "2026-12-04",
+       "dir": "out",
+       "who": "You to Dr. Williams, Dr. Bowden and Mrs. Hendrix",
+       "sub": "Thank you for InspiHER x BGCS x The AI Lab",
+       "sum": "Thanked all three. Shared that 63 girls completed the survey and rated the class 4.7 out of 5; 51 want to come back, 11 said maybe and one said no. Told Dr. Williams you will reach out Monday about next steps.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883651281706440187",
+       "mid": "1a24139633e6f2c1"
+      },
+      {
+       "d": "2026-12-04",
+       "dir": "in",
+       "who": "Dr. Jennifer Williams",
+       "sub": "Thank you!",
+       "sum": "Thanked you for the AI & Me! session. Said presenters and partners helped welcome 550 girls to InspiHER on Dec 2-3.",
+       "tag": "win",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883660713900876429",
+       "mid": "1a241b70716ba28d"
+      },
+      {
+       "d": "2026-12-04",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "February AI Lab, next steps, and an after-school introduction",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883675182499917340",
+       "mid": "1a2428992d206e1c"
+      },
+      {
+       "d": "2026-12-04",
+       "dir": "out",
+       "who": "You to Dr. Williams",
+       "sub": "Re: Thank you!",
+       "sum": "Congratulated her on ten years of InspiHER and said you will follow up early next week about February.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883660713900876429",
+       "mid": "1a2428f0fe1d0d84"
       }
      ]
     }
    ],
    "todo": [
-    "Sessions are at Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington, GA 30014 (not the district office). Dr. Bowden warned a map search for GPTC may go to the wrong place.",
-    "Arrive by 8:30 on Wed Dec 2 and check in with Jennifer Williams (packet ready). Classroom 119c.",
-    "Pack: laptop, USB-C and HDMI adapters for either projector or Cleartouch panel, hotspot backup, printed class codes. Keep class codes off until the day of each session.",
-    "Dr. Bowden understands the check arrives Thursday Dec 3 after sessions. Confirm it comes.",
-    "Dr. Bowden will say if any student cannot be on video.",
-    "After Dec 3: ask Dr. Williams for a short testimonial and an introduction to other Newton schools."
+    "After Dec 3: ask Dr. Williams for a short testimonial and an introduction to other Newton schools.",
+    "Confirm the InspiHER check arrived (Dr. Bowden's understanding was Thursday Dec 3; no email confirms it).",
+    "Follow up with Dr. Williams early next week about February."
    ],
    "flags": [
     "Your first email went to Chantal Hendrix, not Dr. Williams.",
