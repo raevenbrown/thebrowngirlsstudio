@@ -166,9 +166,9 @@
     <div class="bk-intro">
     <div class="notice"><h3>Please read everything before you book</h3><p>Seats are <b>first come, first served</b>. Cohorts run in quarters, one every three months, and <b>Cohort 1 (December&ndash;March) has only 20 seats</b> because we are also teaching in partner schools right now. <b>The next cohort won&rsquo;t open until April.</b> Please book your child&rsquo;s seat now.</p></div>
     <div class="grid">
-      <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b>, and mix it up week to week. Same teacher, same lesson, same time.</p><p><b>In-person location:</b> coming soon. We&rsquo;ll email it before your first class.</p></div>
+      <div class="card"><h3>Every Saturday, 2:30&ndash;3:30 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b>, and mix it up week to week. Same teacher, same lesson, same time.</p><p><b>In-person location:</b> coming soon. We&rsquo;ll email it before your first class.</p></div>
       <div class="card"><h3>Two ways to pay</h3><p><b>Pay monthly:</b> $125 every month, due on the 1st. The deadline is the 15th, and a $15 late fee applies after that.</p><p><b>Pay in full:</b> your seat is guaranteed. Pay January, February and March up front before Dec 25 and save $75.</p></div>
-      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class on holidays: Dec 26, Jan 2 and Mar 27 (Easter weekend). The last class is Sat, Mar 20.</p><p><b>Parents stay on site</b> for the full hour, in another room or waiting outside. Arrive between 3:50 and 4:00 PM. Pick-up is at 5:00 PM.</p><p><b>Bring a charged laptop</b> (Windows or Mac), the charger, and headphones. <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
+      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class on holidays: Dec 26, Jan 2 and Mar 27 (Easter weekend). The last class is Sat, Mar 20.</p><p><b>Parents stay on site</b> for the full hour, in another room or waiting outside. Arrive between 2:20 and 2:30 PM. Pick-up is at 3:30 PM.</p><p><b>Bring a charged laptop</b> (Windows or Mac), the charger, and headphones. <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
     </div>
 
     <div class="how" id="how">
@@ -239,7 +239,7 @@
       </div>
       <aside class="receipt">
         <h3>Your booking</h3>
-        <p class="r-sub">The AI Lab &middot; Saturdays 4&ndash;5 PM</p>
+        <p class="r-sub">The AI Lab &middot; Saturdays 2:30&ndash;3:30 PM</p>
         <div id="rJoin" class="r-line"><span>How they join</span><span>Pick one</span></div>
         <div class="total" id="total"></div>
         <div id="rSave"></div>
@@ -303,7 +303,7 @@
     <div class="grid">
       <div class="card"><h3>She builds, not just watches</h3><p>Every class ends with something she made and can show you.</p></div>
       <div class="card"><h3>Small groups by grade</h3><p>About 20 girls per class, grouped by grade from 5th through 12th, so the work fits her level.</p></div>
-      <div class="card"><h3>About an hour</h3><p>Short and hands-on. Every Saturday, 4&ndash;5 PM, in person or online.</p></div>
+      <div class="card"><h3>About an hour</h3><p>Short and hands-on. Every Saturday, 2:30&ndash;3:30 PM, in person or online.</p></div>
     </div>
   </section>
 
@@ -451,7 +451,7 @@
         fetch(SB+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({booking_id:bookingId,email:em})}).catch(function(){});
         var sn=f.sname.value.trim().replace(/[<>&"]/g,""), d0=picked().slice().sort()[0], dl=new Date(d0+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
         f.innerHTML='<div class="paystep"><div class="kicker">You\'re booked!</div><h3>'+sn+'\'s free class is confirmed</h3>'+
-          '<p><b>'+dl+', 4:00&ndash;5:00 PM.</b> Nothing is due today.</p>'+
+          '<p><b>'+dl+', 2:30&ndash;3:30 PM.</b> Nothing is due today.</p>'+
           '<p>Mrs. Brown will email the location or class link before class. When you\'re ready to keep going after the free class, come back to this page to book more Saturdays.</p>'+
           '<p><b>Bring a charged laptop</b> (Windows or Mac), the charger, and headphones. <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p>'+
           '<p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';

@@ -501,8 +501,8 @@
   /* Cohort 1 dates that always show in Coming up */
   var C1_MILESTONES = [
     { d: '2026-12-07', t: '10:00 AM', title: 'Call the library + send parent emails', org: 'Porter Memorial (770) 787-3231' },
-    { d: '2026-12-12', t: '4:00-5:00 PM', title: 'Saturday AI Lab: first class', org: 'Cohort 1 · free classes + EARLYBIRD12 ends' },
-    { d: '2027-03-20', t: '4:00-5:00 PM', title: 'Cohort 1 last Saturday', org: 'Cohort 2 opens in April' }
+    { d: '2026-12-12', t: '2:30-3:30 PM', title: 'Saturday AI Lab: first class', org: 'Cohort 1 · free classes + EARLYBIRD12 ends' },
+    { d: '2027-03-20', t: '2:30-3:30 PM', title: 'Cohort 1 last Saturday', org: 'Cohort 2 opens in April' }
   ];
   function prepGet() { try { return JSON.parse(ls.get(PREP_KEY, '{}')) || {}; } catch (e) { return {}; } }
   window.hxPrep = function (i) { var t = prepGet(); if (t[i]) delete t[i]; else { t[i] = 1; winsAdd(); buzz(10); } ls.set(PREP_KEY, JSON.stringify(t)); renderHome(); };

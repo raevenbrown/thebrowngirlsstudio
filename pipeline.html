@@ -7341,9 +7341,9 @@ async function c1Render() {
   h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-xs uppercase tracking-wider text-slate-400 font-bold">In-person location</p>' +
     '<p class="text-sm text-slate-100">' + grEsc(info.location || 'Not set') + '</p>' +
     '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1EditLocation()">Edit location</button>' +
-    '<p class="text-xs text-slate-400">Saturdays 4–5 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>';
+    '<p class="text-xs text-slate-400">Saturdays 2:30–3:30 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>';
   if (next) {
-    h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 4–5 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p>' +
+    h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 2:30–3:30 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p>' +
       nextKids.map(function (r) { return '<p class="text-sm text-slate-300">• ' + grEsc(r.student_name) + ' <span class="text-slate-500">(' + grEsc(r.student_grade || '') + ', ' + (C1_FMT[r.format] || r.format) + ')</span></p>'; }).join('') + '</div>';
   }
   h += rows.map(function (r) {
@@ -7402,7 +7402,7 @@ function calItems(data, from, to) {
   var live = data.bookings.filter(function (b) { return b.status !== 'cancelled'; });
   calSaturdays().forEach(function (d) {
     var kids = live.filter(function (b) { return (b.class_dates || []).indexOf(d) >= 0; });
-    add(d, { k: 'class', time: '4:00 PM', sort: '16:00', title: 'Saturday AI Lab · ' + kids.length + '/20', sub: kids.map(function (b) { return b.student_name + (b.format === 'online' ? ' (online)' : ''); }).join(', ') || 'No one booked yet', go: 'cohort1' });
+    add(d, { k: 'class', time: '2:30 PM', sort: '14:30', title: 'Saturday AI Lab · ' + kids.length + '/20', sub: kids.map(function (b) { return b.student_name + (b.format === 'online' ? ' (online)' : ''); }).join(', ') || 'No one booked yet', go: 'cohort1' });
   });
   try {
     if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
