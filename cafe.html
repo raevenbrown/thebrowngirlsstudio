@@ -64,6 +64,15 @@ input:focus,select:focus,button:focus-visible{outline:3px solid var(--rose);outl
 footer{text-align:center;padding:10px 16px 30px;color:var(--soft);font-size:14px}
 footer button{font:inherit;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
 #sync{font-weight:700}
+.ss{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin:8px 0}
+.ss>div{background:light-dark(#f7f1ec,#2a1e22);border-radius:14px;padding:8px 10px;text-align:center}
+.ss small{display:block;font-size:12px;font-weight:800;color:var(--soft);line-height:1.2}
+.ss b{display:block;font-family:Fredoka;font-size:26px}
+.ssc{background:light-dark(#e9fbf4,#1f3a32)!important;border:2px solid var(--mint)}.ssc b{color:var(--mint);font-size:32px}
+.ssc.cz{background:light-dark(#fff1d6,#3d3020)!important;border-color:var(--gold)}.ssc.cz b{color:#c98d12}
+.ss b.up{animation:up .6s ease}.ss b.down{animation:down .6s ease}
+@keyframes up{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}@keyframes down{0%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}100%{transform:translateX(0)}}
+.zone{font-weight:800;font-size:14px;text-align:right;color:var(--soft);margin:-2px 0 4px}
 .pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -97,7 +106,7 @@ const SB='https://qlgnstoesdzmkcmyaqyw.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5c
 const rpc=(fn,body)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 
 const KEY='aicafe-v2';
-const blank={code:'',first:'',level:'',offline:false,name:'',sells:'',color:'#E18498',coins:0,done:{},owned:{},menu:[],slogan:'',myQs:[],unlocked:false,scores:{},missed:{},pos:null,now:null,certAt:null,t:0};
+const blank={code:'',first:'',level:'',offline:false,name:'',sells:'',color:'#E18498',coins:0,done:{},owned:{},menu:[],slogan:'',myQs:[],unlocked:false,scores:{},missed:{},smart:{},pos:null,now:null,certAt:null,t:0};
 let S=load();
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')return Object.assign({},blank,v)}catch(e){}return Object.assign({},blank)}
 let pushT=null;
@@ -209,7 +218,7 @@ function top(){
   const w=$('who');if(S.code&&S.first){w.hidden=false;w.textContent=S.first+(S.level?' · '+S.level:'')}else w.hidden=true;
   const next=DAYS.find(d=>!S.done[d.n]);$('dayPill').textContent=next?'Day '+next.n:'All 8 days done!';
   $('days').innerHTML=DAYS.map(d=>{const L=locked(d.n),cls=S.done[d.n]?'done':(next&&next.n===d.n&&!L?'now':'');
-    return `<button class="day ${cls} ${L?'lock':''}" data-day="${d.n}" ${L?'aria-disabled="true"':''}><b>${S.done[d.n]?'✓':L?'🔒':d.n}</b><small>${esc(d.title)}</small><small>${L?'Opens Dec 19':esc(d.learn)}</small></button>`}).join('');
+    const sc=(S.smart[d.n]||{}).score;return `<button class="day ${cls} ${L?'lock':''}" data-day="${d.n}" ${L?'aria-disabled="true"':''}><b>${sc>=100?'⭐':L?'🔒':SKILL(d.n)}</b><small>${esc(d.learn)}</small><small>${L?'Opens Dec 19':sc!=null?'SmartScore '+sc:esc(d.title)}</small></button>`}).join('');
 }
 function render(){top();scene();save()}
 
@@ -278,33 +287,66 @@ function buildList(n){
   if(n===6)base=S.myQs.map(q=>({q:q.q+' (your own question!)',opts:[q.a,q.b],a:0,why:'Nice! You wrote this one last week.'})).concat(base);
   return base;
 }
+/* IXL-style SmartScore: 0–100 per skill. Right answers raise it (big jumps early, small near the top),
+   misses lower it, 90+ is the Challenge Zone (a miss costs more). 80 = proficient (day done), 100 = mastered. */
+const SKILL=n=>'A.'+n;
+const gain=(sc,ok)=>ok?Math.min(100,sc+(sc<60?20:sc<90?10:5)):Math.max(0,sc-(sc>=90?12:8));
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function scoreBox(sm,bump){
+  const z=sm.score>=100?'Mastered! ⭐':sm.score>=90?'Challenge Zone 🔥':sm.score>=80?'Proficient ✓':'';
+  return `<div class="ss"><div><small>Questions answered</small><b>${sm.answered}</b></div><div><small>Time</small><b>${mmss(sm.secs)}</b></div>
+  <div class="ssc ${sm.score>=90?'cz':''}"><small>SmartScore out of 100</small><b class="${bump||''}">${sm.score}</b></div></div>${z?`<div class="zone">${z}</div>`:''}`;
+}
 function play(n,resume){
   if(locked(n))return teaser();
   const d=DAYS[n-1];
   if(n===4)return resume?day4(d):intro(d,()=>day4(d));
   if(n===5)return resume?day5(d):intro(d,()=>day5(d));
   const list=buildList(n),first=!S.done[n];
-  let order,i,right,miss;
-  if(resume&&S.pos&&S.pos.day===n&&S.pos.order&&S.pos.order.length===list.length){({order,i,right}=S.pos);miss=S.pos.miss||[]}
-  else{const own=n===6?S.myQs.length:0;order=[...Array(own).keys()].concat(shuffle([...Array(list.length-own).keys()].map(k=>k+own)));i=0;right=0;miss=[]}
+  const sm=S.smart[n]||(S.smart[n]={score:0,answered:0,correct:0,secs:0});
+  const practice=sm.score>=100;
+  const own=n===6?S.myQs.length:0;
+  const mk=r=>r===1?[...Array(own).keys()].concat(shuffle([...Array(list.length-own).keys()].map(k=>k+own))):shuffle([...Array(list.length).keys()]);
+  let order,i,right,miss,round;
+  if(resume&&S.pos&&S.pos.day===n&&S.pos.order&&S.pos.order.length===list.length){({order,i,right}=S.pos);miss=S.pos.miss||[];round=S.pos.round||1}
+  else{round=1;order=mk(1);i=0;right=0;miss=[]}
+  let t0;
+  const done=(msgFirst)=>{S.pos=null;finish(n,sm.correct,sm.answered,msgFirst)};
   const step=()=>{
-    if(i>=list.length){S.pos=null;if(first){S.scores[n]={right,total:list.length};S.missed[n]=miss}return finish(n,right,list.length,first)}
-    S.pos={day:n,order,i,right,miss};live(n,i+1,list.length);save();
+    if(i>=list.length){
+      if(round===1&&first&&!S.scores[n]){S.scores[n]={right,total:list.length};S.missed[n]=miss}
+      if(practice)return (S.pos=null,finish(n,right,list.length,false));
+      round++;order=mk(round);i=0;   // IXL keeps going: new mix of questions until mastery
+    }
+    S.pos={day:n,order,i,right,miss,round};live(n,sm.answered+1,practice?list.length:100);save();
     const it=list[order[i]],idx=it.opts.map((_,k)=>k),show=it.opts.length>2?shuffle(idx):idx;
-    $('panel').innerHTML=say(i===0?d.byte:'Next customer!')+
-      `<div class="tag">Day ${n} · ${esc(d.title)} · ${i+1} of ${list.length}${first?'':' · practice'}</div><div class="prog"><i style="width:${i/list.length*100}%"></i></div>
+    $('panel').innerHTML=say(sm.answered===0?d.byte:practice?'Practice round: no score change.':'Next customer!')+
+      `<div class="tag">${SKILL(n)} · ${esc(d.learn)}${practice?' · practice':''}</div>${practice?'':scoreBox(sm)}
       <p class="q">${esc(it.q)}</p><div class="opts">${show.map(k=>`<button class="opt" data-k="${k}">${esc(it.opts[k])}</button>`).join('')}</div><div id="fb"></div>`;
+    t0=Date.now();
     $('panel').querySelector('.opts').onclick=e=>{
       const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.k,ok=k===it.a;
       $('panel').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===it.a)x.classList.add('ok')});
-      if(ok)right++;else{b.classList.add('no');miss.push(it.q)}
-      if(first)S.coins+=ok?10:3;
-      i++;S.pos={day:n,order,i,right,miss};render();
+      if(ok)right++;else{b.classList.add('no');if(round===1)miss.push(it.q)}
+      let pay='';
+      if(!practice){
+        const before=sm.score;sm.score=gain(sm.score,ok);sm.answered++;if(ok)sm.correct++;sm.secs+=Math.min(120,Math.round((Date.now()-t0)/1000));
+        if(!sm.mastered){S.coins+=ok?10:3;pay=ok?' +10 coins!':' +3 coins.'}
+        const box=$('panel').querySelector('.ss');box.outerHTML=scoreBox(sm,sm.score>before?'up':sm.score<before?'down':'');
+        const z=$('panel').querySelectorAll('.zone');if(z.length>1)z[0].remove();
+      }
+      i++;S.pos={day:n,order,i,right,miss,round};render();
       const w=it.why;
       const expl=Array.isArray(w)?`<b>How AI would guess it (pretend numbers):</b>`+w.map(([word,p])=>`<div class="bar"><span>${esc(word)}</span><i style="width:${p}%"></i><span>${p}%</span></div>`).join('')+`<p style="margin:6px 0 0">AI picks the word that shows up most in everything it has read. That's a guess, not magic!</p>`:esc(w);
-      const pay=first?(ok?'<b>+10 coins!</b> ':'<b>Good try! +3 coins.</b> '):(ok?'<b>Right!</b> ':'<b>Good try!</b> ');
-      $('fb').innerHTML=`<div class="why pop">${pay}${expl}</div><button class="btn" id="nx">Next</button>`;
-      $('nx').onclick=step;$('nx').focus();
+      const head=ok?`<b>Correct!${pay}</b> `:`<b>Sorry, not quite.${pay}</b> The answer is <b>${esc(it.opts[it.a])}</b>. `;
+      let btns=`<button class="btn" id="nx">${ok?'Next':'Got it'}</button>`;
+      if(!practice&&sm.score>=100&&!sm.mastered){sm.mastered=true;S.coins+=25;S.done[n]=true;render();
+        btns=`<div class="why pop"><b>⭐ You MASTERED ${SKILL(n)}! +25 bonus coins.</b></div><button class="btn" id="fin">Celebrate!</button>`}
+      else if(!practice&&sm.score>=80&&!S.done[n]){S.done[n]=true;render();
+        btns=`<div class="why pop"><b>✓ Proficient! Day ${n} is done.</b> Go for 100 to master it, or open the next day.</div><div class="row"><button class="btn" id="nx">Keep going for 100</button><button class="btn ghost" id="fin">Next day</button></div>`}
+      $('fb').innerHTML=`<div class="why pop">${head}${expl}</div>${btns}`;
+      if($('nx')){$('nx').onclick=step;$('nx').focus()}
+      if($('fin'))$('fin').onclick=()=>done(first);
     };
   };
   if(resume)step();else intro(d,step);
@@ -329,7 +371,7 @@ function day4(d){
   $('cp').onclick=()=>{try{navigator.clipboard.writeText($('pr').textContent).then(()=>$('cp').textContent='Copied!',()=>$('cp').textContent='Select and copy the text above')}catch(e){$('cp').textContent='Select and copy the text above'}};
   $('ok4').onclick=()=>{const sg=$('sg').value.trim(),m=[0,1,2].map(i=>$('m'+i).value.trim()).filter(Boolean);
     if(!sg||m.length<1){$('ok4').textContent='Add a slogan and at least 1 menu item';return}
-    S.slogan=sg;S.menu=m;S.pos=null;if(!S.done[4]){S.coins+=50;S.scores[4]={right:1,total:1}}finish(4)};
+    S.slogan=sg;S.menu=m;S.pos=null;S.smart[4]={score:100,answered:1,correct:1,secs:0,mastered:true};if(!S.done[4]){S.coins+=50;S.scores[4]={right:1,total:1}}finish(4)};
 }
 
 function day5(d){
@@ -340,7 +382,7 @@ function day5(d){
   <div class="row" style="margin-top:14px"><button class="btn" id="ok5">Grand opening!${S.done[5]?'':' (+50)'}</button></div>`;
   $('ok5').onclick=()=>{const qs=[0,1].map(i=>({q:$('q'+i).value.trim(),a:$('a'+i).value.trim(),b:$('b'+i).value.trim()})).filter(x=>x.q&&x.a&&x.b);
     if(qs.length<2){$('ok5').textContent='Fill in both questions first';return}
-    S.myQs=qs;S.pos=null;if(!S.done[5]){S.coins+=50;S.scores[5]={right:1,total:1}}finish(5)};
+    S.myQs=qs;S.pos=null;S.smart[5]={score:100,answered:2,correct:2,secs:0,mastered:true};if(!S.done[5]){S.coins+=50;S.scores[5]={right:1,total:1}}finish(5)};
 }
 
 function finish(n,right,total,first){
@@ -348,7 +390,7 @@ function finish(n,right,total,first){
   S.done[n]=true;if(n===8){S.owned.award=true;if(!S.certAt)S.certAt=new Date().toISOString()}live(n,0,0);render();
   const can=SHOP.filter(x=>!S.owned[x.id]&&S.done[x.need]&&S.coins>=x.cost).length;
   if(n===5)return opening();if(n===8)return cert();
-  $('panel').innerHTML=say(first?`Day ${n} done! ${total?`You got ${right} of ${total}.`:''} I'm learning so much from you!`:`Practice round done${total?`: ${right} of ${total}`:''}. Nice!`)+
+  $('panel').innerHTML=say(first?`Day ${n} done! ${S.smart[n]?`SmartScore ${S.smart[n].score}.`:''} I'm learning so much from you!`:`Practice round done${total?`: ${right} of ${total}`:''}. Nice!`)+
   `<h2 class="pop">Day ${n} complete!</h2><p>You have <b>${S.coins} coins</b>.${can?` You can buy ${can} upgrade${can>1?'s':''} right now!`:''}</p>
   <div class="row"><button class="btn" id="sh">Visit the upgrade shop</button><button class="btn ghost" id="nd">Next day</button></div>`;
   $('sh').onclick=shop;$('nd').onclick=home;
