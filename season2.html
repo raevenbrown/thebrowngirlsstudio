@@ -418,7 +418,7 @@
     fetch(SB+"/rest/v1/rpc/check_early",{method:"POST",headers:H,body:JSON.stringify({p_code:c})})
       .then(function(r){return r.json();}).then(function(n){
         earlyOff=Number(n)||0;
-        m.textContent=earlyOff?"Early-bird applied: $"+earlyOff+" off when all Saturdays are booked.":"That early-bird code isn't valid (it ends Dec 25).";
+        m.textContent=earlyOff?"Early-bird applied: $"+earlyOff+" off when every January\u2013March Saturday is booked and paid in full.":"That early-bird code isn't valid (it ends Dec 25).";
         total();
       }).catch(function(){m.textContent="We couldn't check the code right now. Book anyway and Mrs. Brown will apply it.";});
   }
