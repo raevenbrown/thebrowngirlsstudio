@@ -1,8 +1,27 @@
 {
   "version": 2,
-  "generated": "2026-12-06",
-  "note": "Rechecked Dec 6: added one grant (NASA, due Feb 1); no new verifiable Georgia district AI news or client leads. Walton EMC and Dobbs close Dec 11.",
+  "generated": "2026-12-07",
+  "note": "Checked Dec 7: added the Dec 18 school AI seal and the incoming state superintendent's AI comments; no new district AI policy, grant or client lead verified. Walton EMC and Dobbs close Dec 11.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "White House school AI readiness seal: K-12 schools must register by December 18",
+      "why": "Email a principal at a public, charter, private or faith-based school this week: schools register by Dec. 18 and show milestone evidence by April 30, 2027, so offer your classes as hands-on student AI learning toward that plan. The program calls AI 'SI'; do not promise your class earns the seal.",
+      "url": "https://www.govtech.com/education/k-12/white-house-initiatives-challenge-schools-to-prove-ai-readiness",
+      "source": "Government Technology",
+      "date": "2026-12-03",
+      "deadline": "2026-12-18",
+      "who": "Individual K-12 schools; homeschoolers are not eligible for the school seal",
+      "verify": "Read the milestones and eligibility on the official page https://orise.orau.gov/si-challenge/seal/index.html before saying which milestone your class supports. No funding is listed."
+    },
+    {
+      "cat": "GA schools",
+      "title": "Georgia's incoming school superintendent says AI can help prepare students for careers, with balance",
+      "why": "Tell a principal or district contact: Superintendent-elect Lydia Powell, who takes office in January, has said AI could benefit students with disabilities and help prepare students for technology-reliant careers, while stressing balance with its challenges. Present it as her comment, not state policy.",
+      "url": "https://www.wsbtv.com/news/local/atlanta/georgias-incoming-school-superintendent-names-transition-team-outlines-priorities/O32HIFNJORFCHFP2YOK73S6SF4/",
+      "source": "WSB-TV",
+      "date": "2026-12-04"
+    },
     {
       "cat": "Grants",
       "title": "NASA TEAM II STEM Innovator grants: libraries and youth nonprofits can lead, grades 5-8, due February 1",
