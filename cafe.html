@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Café Tycoon · The AI Lab</title>
+<meta name="description" content="The AI Lab's December game: run a café and learn what AI is, how it guesses, when it's wrong, and how to talk to it.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7f1,#22171a);--card:light-dark(#ffffff,#33242a);--ink:light-dark(#402E2A,#fbeee6);--soft:light-dark(#7a6460,#cdb6b0);
+--rose:#E18498;--blush:light-dark(#FFD7DB,#5a3540);--brown:#402E2A;--cream:#F5EADC;--mint:#3fbf9b;--gold:#f2b632;--line:light-dark(#f0d9d4,#4a353c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:14px max(4vw,14px);background:var(--brown);color:var(--cream)}
+header h1{font-size:clamp(24px,3.4vw,34px)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;font-weight:800;white-space:nowrap}
+.coin{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe28a,var(--gold) 60%,#c98d12);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15);flex:none}
+main{max-width:1240px;margin:0 auto;padding:18px max(3vw,12px) 40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.scene{background:var(--card);border-radius:24px;padding:10px;box-shadow:0 8px 24px rgba(64,46,42,.12)}
+.scene svg{display:block;width:100%;height:auto}
+.card{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(64,46,42,.12);min-height:420px}
+.byte{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.byte svg{width:58px;height:58px;flex:none}
+.bubble{background:var(--blush);border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:700}
+.days{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.day{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.day b{display:block;font-family:Fredoka;font-size:20px}
+.day small{display:block;font-size:13px;color:var(--soft);line-height:1.25}
+.day.done{border-color:var(--mint);background:light-dark(#e9fbf4,#1f3a32)}
+.day.now{border-color:var(--rose);box-shadow:0 0 0 3px rgba(225,132,152,.3)}
+.day.lock{opacity:.6;cursor:not-allowed;border-style:dashed}
+.wk{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;color:var(--soft);font-size:14px;margin-bottom:-4px}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt,.btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer;text-align:left;background:var(--blush);color:var(--ink)}
+.opt:hover:not(:disabled){outline:3px solid var(--rose)}
+.opt.ok{background:var(--mint);color:#fff}.opt.no{background:#e86a6a;color:#fff}
+.btn{background:var(--rose);color:#fff;text-align:center}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.q{font-family:Fredoka;font-size:clamp(22px,2.6vw,28px);margin:6px 0}
+.why{background:light-dark(#f7f1ec,#2a1e22);border-radius:14px;padding:12px 14px;margin:10px 0}
+.story{background:linear-gradient(135deg,light-dark(#fff1d6,#3d3020),light-dark(#ffe3ea,#3d2530));border:2px dashed var(--gold);border-radius:18px;padding:16px 18px;margin:8px 0 14px}
+.story .tag{text-transform:uppercase;letter-spacing:.08em}
+.story p{margin:8px 0 0;font-size:18px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-weight:700;margin:4px 0;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--rose)}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:4px 0 10px}.prog i{display:block;height:100%;background:var(--mint)}
+label{display:block;font-weight:800;margin:10px 0 4px}
+input,select{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+input.code{font-family:Fredoka;font-size:30px;letter-spacing:.3em;text-transform:uppercase;text-align:center}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.item{border:2px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:6px}
+.item b{font-family:Fredoka;font-size:18px}
+.tag{font-size:13px;color:var(--soft);font-weight:700}
+.prompt{background:var(--brown);color:var(--cream);border-radius:14px;padding:14px;font-weight:700}
+.cert{border:4px double var(--rose);border-radius:20px;padding:22px;text-align:center;background:var(--card)}
+.muted{color:var(--soft);font-size:14px}
+footer{text-align:center;padding:10px 16px 30px;color:var(--soft);font-size:14px}
+footer button{font:inherit;background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px}
+#sync{font-weight:700}
+.pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media print{
+  @page{size:landscape;margin:12mm}
+  body{background:#fff;color:#402E2A}
+  header,footer,.scene,.days,.wk,.byte,.noprint{display:none!important}
+  main{display:block;padding:0}
+  .card{box-shadow:none;padding:0;min-height:0;background:#fff}
+  .cert{border-width:8px;padding:60px 40px;min-height:150mm;display:flex;flex-direction:column;justify-content:center}
+  .cert h2{font-size:54px!important}.cert p{font-size:20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="cname">AI Café Tycoon</h1>
+  <div class="row"><span class="pill" id="who" hidden></span><span class="pill"><span class="coin"></span><span id="coins">0</span> coins</span><span class="pill" id="dayPill">Day 1</span></div>
+</header>
+<main>
+  <div class="scene" id="scene" aria-label="Your café"></div>
+  <section class="card" id="panel" aria-live="polite"></section>
+  <div class="wk"><span>Saturday, December 12 · Days 1–5</span><span>Saturday, December 19 · Days 6–8</span></div>
+  <nav class="days" id="days" aria-label="Café days"></nav>
+</main>
+<footer>The AI Lab · Mrs. Brown · <span id="sync"></span> · <button id="saveBtn">My code</button> · <button id="shopBtn">Upgrade shop</button> · <button id="teachBtn">Teacher</button></footer>
+<script>
+{
+/* Saves to this device AND, with a student code, to Mrs. Brown's class database (only through game_join / game_save). */
+const SB='https://qlgnstoesdzmkcmyaqyw.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsZ25zdG9lc2R6bWtjbXlhcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczNjg2NDgsImV4cCI6MjEwMjk0NDY0OH0.7p3zQALq-208_CLcHEsHAEePx0QoA4AN8BxCrzJ9CuQ';
+const rpc=(fn,body)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+
+const KEY='aicafe-v2';
+const blank={code:'',first:'',level:'',offline:false,name:'',sells:'',color:'#E18498',coins:0,done:{},owned:{},menu:[],slogan:'',myQs:[],unlocked:false,scores:{},missed:{},pos:null,now:null,certAt:null,t:0};
+let S=load();
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')return Object.assign({},blank,v)}catch(e){}return Object.assign({},blank)}
+let pushT=null;
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(!S.code)return;clearTimeout(pushT);pushT=setTimeout(push,500)}
+function push(){const {code,first,level,offline,...prog}=S;setSync('Saving…');
+  rpc('game_save',{p_code:code,p_progress:prog}).then(ok=>setSync(ok?'Saved ✓':'Code not found')).catch(()=>{setSync('Offline: will save again');clearTimeout(pushT);pushT=setTimeout(push,8000)})}
+function setSync(t){const el=$('sync');if(el)el.textContent=S.code?t:'Saved on this device'}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const t=new Date(),today=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();
+const locked=n=>n>=6&&!(today>=20261219||S.unlocked);
+const live=(day,q,of)=>{S.now={day,q,of,at:new Date().toISOString()}};
+
+const DAYS=[
+{n:1,title:'Opening day',learn:'What is AI?',byte:"Customers keep asking: is this thing AI? Tap AI or Not AI. Hint: AI learns from lots of examples and then makes a guess.",
+ story:['Story time','In the summer of 1956, a group of scientists met at Dartmouth College to ask a giant question: can a machine learn like a person? They gave the idea a name: <b>artificial intelligence</b>. That name turns 70 years old in 2026!']},
+{n:2,title:'The guessing game',learn:'AI guesses',byte:"Finish each customer's order. Then peek at how AI would guess it!",
+ story:['Fun fact','Chatbots like ChatGPT write one tiny piece at a time. They guess the next word (or part of a word), add it, then guess again, super fast. Your phone keyboard uses the same trick, just much smaller.']},
+{n:3,title:'The fib customer',learn:'AI can be wrong',byte:"One fact in each list is a FIB. Catch it before it goes on your menu!",
+ story:['True story','In 2023, two lawyers in New York used a chatbot to help with a court case. The chatbot made up court cases that never happened, and the lawyers didn\'t check. A judge fined them $5,000! AI can sound totally sure and still be wrong.']},
+{n:4,title:'Boss mode',learn:'Talk to AI',byte:"Time to use real AI! Build a great instruction (a prompt), then ask Mrs. Brown to run it.",
+ story:['Fun fact','"Prompt" is an old theater word. A <b>prompter</b> hides near the stage and whispers lines to actors who forget what to say. Today YOU are the prompter, telling AI exactly what to do.']},
+{n:5,title:'Grand opening',learn:'Teach it',byte:"You're the game designer now. Write 2 AI questions for the next kid who plays!",
+ story:['Did you know?','You may have already helped teach a computer! Those "click every picture with a traffic light" puzzles on websites have helped computers learn to read old books and spot things in photos. Good examples and good questions are how AI learns.']},
+{n:6,title:'New tools',learn:'AI tools',byte:"Welcome back, boss! First, your own questions. Then pick the right AI tool for each job.",
+ story:['Fun fact','Every AI tool learned from different examples. An image maker studied millions of pictures. A voice maker listened to hours of people talking. A translator read the same sentences in many languages. That\'s why a smart boss picks the right tool for the job.']},
+{n:7,title:'Real AI wins',learn:'What AI has done',byte:"True or false? Some of these are real things AI has done. Some are silly.",
+ story:['True story','Proteins are tiny machines inside your body, and figuring out the shape of just one used to take scientists years. An AI called AlphaFold predicted the shapes of over 200 million proteins. In 2024, two of the people who built it shared a Nobel Prize!']},
+{n:8,title:'Café rules',learn:"Do's and don'ts",byte:"Every great café has rules. Is each one a DO or a DON'T?",
+ story:['Did you know?','Many AI chat apps say you must be at least 13 to use them, and kids need a parent\'s OK. That\'s why a grown-up is always nearby in the AI Lab. Rules keep bosses AND customers safe.']}];
+
+const Q={
+1:[['Face unlock on a phone',['AI','Not AI'],0,"AI! It learned what your face looks like from lots of pictures."],
+['YouTube picking your next video',['AI','Not AI'],0,"AI! It learns what you like and guesses what you'll watch next."],
+['A light switch',['AI','Not AI'],1,"Not AI. It just turns on and off. It never learns anything."],
+['Siri or another voice helper',['AI','Not AI'],0,"AI! It learned to understand voices from tons of examples."],
+['A calculator',['AI','Not AI'],1,"Not AI. It follows exact math rules. It doesn't learn or guess."],
+['Your phone guessing the next word you type',['AI','Not AI'],0,"AI! It guesses the word you probably want."],
+['A toaster',['AI','Not AI'],1,"Not AI. It heats bread for the time you set. Yum, but no learning."],
+['A robot vacuum that learns the map of your room',['AI','Not AI'],0,"AI! It learns your room so it can clean smarter."]],
+2:[['Peanut butter and ___',['bananas','jelly','socks'],1,[['jelly',85],['bananas',9],['socks',1]]],
+['Once upon a ___',['pizza','bus','time'],2,[['time',95],['pizza',2],['bus',1]]],
+['Happy birthday to ___',['you','Tuesday','the dog'],0,[['you',92],['the dog',3],['Tuesday',1]]],
+['Twinkle, twinkle, little ___',['car','star','spoon'],1,[['star',97],['car',1],['spoon',1]]],
+['The cat says ___',['hello','moo','meow'],2,[['meow',90],['hello',4],['moo',2]]]],
+3:[['Bees: which one is the FIB?',['Honey bees make honey from flower nectar.','A bee has 5 eyes.','Bees sleep in tiny beds made of honey.','Bees dance to tell other bees where flowers are.'],2],
+['Octopus: which one is the FIB?',['An octopus has 8 arms.','An octopus can fly over the ocean.','An octopus has 3 hearts.','An octopus can change color.'],1],
+['The Moon: which one is the FIB?',['The Moon goes around the Earth.','People first walked on the Moon in 1969.','The Moon has no air to breathe.','The Moon makes its own light.'],3],
+['Food: which one is the FIB?',['Carrots were first grown in outer space.','Chocolate comes from cacao beans.','Strawberries have seeds on the outside.','Bananas grow on big plants.'],0]],
+6:[['You want a picture of a pink robot baker.',['Chatbot','Image maker','Translator'],1,"An image maker turns your words into pictures."],
+['You want help writing a thank-you note.',['Chatbot','Music maker','Image maker'],0,"A chatbot is great with words: notes, ideas, explanations."],
+['You want your story read out loud in a fun voice.',['Translator','Voice maker','Chatbot'],1,"A voice maker turns writing into speech."],
+['You want your menu in Spanish.',['Image maker','Music maker','Translator'],2,"A translator changes words from one language to another."],
+['You want a short song for your café.',['Music maker','Chatbot','Voice maker'],0,"A music maker can make a tune from your idea."]],
+7:[['AI helps weather forecasters predict storms.',['True','False'],0,"True! AI looks at tons of weather data to help."],
+['AI can read your mind.',['True','False'],1,"False! AI only knows what you type, say or show it."],
+['AI helps doctors spot eye disease in photos of the eye.',['True','False'],0,"True! It helps doctors, and the doctor still decides."],
+['AI helped scientists figure out the shapes of proteins, tiny building blocks inside living things.',['True','False'],0,"True! That helps scientists study diseases and make medicines."],
+['AI is always right, so you never need to check it.',['True','False'],1,"False! You're the boss. Always check important things."],
+['AI helps people talk across different languages.',['True','False'],0,"True! Translation is one of AI's big jobs."]],
+8:[['Ask AI to explain a hard idea step by step.',['DO',"DON'T"],0,"DO! That's AI as a study buddy."],
+['Type your home address into AI.',['DO',"DON'T"],1,"DON'T! Keep private info private."],
+['Check important facts with a trusted adult.',['DO',"DON'T"],0,"DO! Smart bosses double-check."],
+['Make a fake picture of a real classmate.',['DO',"DON'T"],1,"DON'T! That can hurt people. Never fake real people."],
+['Tell AI clearly what you want and who it is for.',['DO',"DON'T"],0,"DO! Clear prompts get great answers."],
+['Copy AI\'s answer and say you wrote it.',['DO',"DON'T"],1,"DON'T! Use AI to learn, then do your own work."],
+['Type your password into AI.',['DO',"DON'T"],1,"DON'T! Passwords are never shared."]]};
+Q[3].forEach(r=>r[3]="AI sometimes mixes up facts and still sounds sure. That's called a fib, or a mistake. Always check with a trusted adult or a good source.");
+
+const SHOP=[
+{id:'sign',name:'Café sign',cost:30,need:1},{id:'flowers',name:'Flower boxes',cost:20,need:1},
+{id:'menu',name:'Menu board',cost:30,need:2},{id:'lights',name:'String lights',cost:20,need:2},
+{id:'robot',name:'Robot barista',cost:40,need:3},{id:'neon',name:'Neon OPEN sign',cost:40,need:4},
+{id:'second',name:'Second location',cost:60,need:6},{id:'drive',name:'Drive-thru',cost:60,need:7}];
+
+const BYTE=`<svg viewBox="0 0 60 60" aria-hidden="true"><line x1="30" y1="4" x2="30" y2="12" stroke="#402E2A" stroke-width="3"/><circle cx="30" cy="5" r="4" fill="#E18498"/><rect x="10" y="12" width="40" height="32" rx="10" fill="#F5EADC" stroke="#402E2A" stroke-width="3"/><circle cx="23" cy="27" r="5" fill="#402E2A"/><circle cx="37" cy="27" r="5" fill="#402E2A"/><circle cx="24.5" cy="25.5" r="1.6" fill="#fff"/><circle cx="38.5" cy="25.5" r="1.6" fill="#fff"/><path d="M23 36q7 5 14 0" stroke="#E18498" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="18" y="46" width="24" height="10" rx="4" fill="#E18498"/></svg>`;
+const say=txt=>`<div class="byte">${BYTE}<div class="bubble">${txt}</div></div>`;
+
+function scene(){
+  const o=S.owned,c=/^#[0-9a-f]{6}$/i.test(S.color)?S.color:'#E18498',nm=esc(S.name||'My Café');
+  let aw='';for(let i=0;i<6;i++)aw+=`<rect x="${150+i*50}" y="150" width="50" height="34" fill="${i%2?'#fff':c}"/><circle cx="${175+i*50}" cy="184" r="25" fill="${i%2?'#fff':c}" clip-path="url(#cl)"/>`;
+  const menu=S.menu.slice(0,3).map((m,i)=>`<text x="510" y="${250+i*15}" font-size="10" fill="#F5EADC" text-anchor="middle" font-family="Nunito" font-weight="700">${esc(m.length>13?m.slice(0,12)+'…':m)}</text>`).join('');
+  const lights=o.lights?`<path d="M150 146 Q225 160 300 146 T450 146" fill="none" stroke="#402E2A" stroke-width="1.5"/>`+[0,1,2,3,4,5,6,7,8].map(i=>`<circle cx="${160+i*35}" cy="${150+(i%2?4:0)}" r="4" fill="${['#f2b632','#E18498','#3fbf9b'][i%3]}"/>`).join(''):'';
+  $('scene').innerHTML=`<svg viewBox="0 0 640 360" role="img" aria-label="${nm} storefront">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd7db"/><stop offset="1" stop-color="#fff3e6"/></linearGradient>
+  <clipPath id="cl"><rect x="150" y="184" width="300" height="20"/></clipPath><filter id="glow"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
+  <rect width="640" height="360" rx="18" fill="url(#sky)"/><circle cx="560" cy="60" r="28" fill="#ffe28a"/>
+  <rect y="300" width="640" height="60" fill="#e9c9b6"/><rect y="300" width="640" height="6" fill="#d9b49d"/>
+  ${o.second?`<g><rect x="20" y="190" width="110" height="110" fill="#fff5ec" stroke="#402E2A" stroke-width="3"/><rect x="14" y="182" width="122" height="20" rx="4" fill="${c}"/><rect x="40" y="225" width="36" height="75" fill="#402E2A"/><rect x="84" y="225" width="34" height="30" fill="#bfe3f0" stroke="#402E2A" stroke-width="2"/><text x="75" y="176" font-size="13" text-anchor="middle" font-family="Fredoka" fill="#402E2A">Location #2</text></g>`:''}
+  <rect x="150" y="110" width="300" height="190" fill="#fff5ec" stroke="#402E2A" stroke-width="3"/>
+  ${aw}${lights}
+  ${o.award?`<g><circle cx="300" cy="92" r="20" fill="#f2b632" stroke="#402E2A" stroke-width="2"/><text x="300" y="98" font-size="18" text-anchor="middle" font-family="Fredoka" fill="#402E2A">★</text><path d="M290 110l-6 18 10-5 6 9 2-22z M310 110l6 18-10-5-6 9-2-22z" fill="${c}"/></g>`:''}
+  ${o.sign?`<rect x="185" y="116" width="230" height="30" rx="6" fill="#402E2A"/><text x="300" y="137" font-size="17" text-anchor="middle" fill="#F5EADC" font-family="Fredoka">${nm}</text>`:''}
+  <rect x="175" y="210" width="130" height="70" fill="#bfe3f0" stroke="#402E2A" stroke-width="3"/><line x1="240" y1="210" x2="240" y2="280" stroke="#402E2A" stroke-width="2"/>
+  ${o.robot?`<g transform="translate(212 222)"><line x1="14" y1="0" x2="14" y2="8" stroke="#402E2A" stroke-width="2"/><circle cx="14" cy="2" r="3" fill="${c}"/><rect x="0" y="8" width="28" height="22" rx="7" fill="#F5EADC" stroke="#402E2A" stroke-width="2"/><circle cx="9" cy="18" r="3" fill="#402E2A"/><circle cx="19" cy="18" r="3" fill="#402E2A"/><rect x="2" y="31" width="24" height="20" rx="4" fill="${c}"/><rect x="30" y="38" width="10" height="12" rx="2" fill="#fff" stroke="#402E2A"/></g>`:''}
+  ${o.flowers?`<rect x="170" y="280" width="140" height="14" fill="#8a5a44"/>`+[0,1,2,3,4,5].map(i=>`<circle cx="${182+i*23}" cy="276" r="7" fill="${i%2?'#E18498':'#f2b632'}"/><circle cx="${182+i*23}" cy="276" r="2.5" fill="#fff"/>`).join(''):''}
+  <rect x="330" y="205" width="80" height="95" fill="#402E2A"/><circle cx="398" cy="255" r="4" fill="#f2b632"/><rect x="340" y="215" width="60" height="30" fill="#bfe3f0"/>
+  ${o.neon?`<text x="370" y="236" font-size="15" text-anchor="middle" font-family="Fredoka" fill="#ff5c8a" filter="url(#glow)">OPEN</text><text x="370" y="236" font-size="15" text-anchor="middle" font-family="Fredoka" fill="#ffd1dc">OPEN</text>`:''}
+  ${o.menu?`<g><line x1="485" y1="300" x2="495" y2="270" stroke="#402E2A" stroke-width="4"/><line x1="535" y1="300" x2="525" y2="270" stroke="#402E2A" stroke-width="4"/><rect x="465" y="222" width="90" height="70" rx="6" fill="#2d3b36" stroke="#8a5a44" stroke-width="5"/><text x="510" y="237" font-size="11" text-anchor="middle" fill="#ffd7db" font-family="Fredoka">MENU</text>${menu||'<text x="510" y="262" font-size="10" text-anchor="middle" fill="#F5EADC">coming soon</text>'}</g>`:''}
+  ${o.drive?`<g><rect x="572" y="226" width="56" height="74" fill="#fff5ec" stroke="#402E2A" stroke-width="3"/><rect x="580" y="240" width="40" height="26" fill="#bfe3f0" stroke="#402E2A" stroke-width="2"/><rect x="566" y="206" width="68" height="18" rx="4" fill="${c}"/><text x="600" y="219" font-size="10" text-anchor="middle" fill="#fff" font-family="Fredoka">DRIVE-THRU</text></g>`:''}
+  ${S.slogan?`<text x="320" y="335" font-size="16" text-anchor="middle" fill="#402E2A" font-family="Fredoka">“${esc(S.slogan.length>48?S.slogan.slice(0,47)+'…':S.slogan)}”</text>`:''}
+  </svg>`;
+}
+
+function top(){
+  $('cname').textContent=S.name||'AI Café Tycoon';$('coins').textContent=S.coins;
+  const w=$('who');if(S.code&&S.first){w.hidden=false;w.textContent=S.first+(S.level?' · '+S.level:'')}else w.hidden=true;
+  const next=DAYS.find(d=>!S.done[d.n]);$('dayPill').textContent=next?'Day '+next.n:'All 8 days done!';
+  $('days').innerHTML=DAYS.map(d=>{const L=locked(d.n),cls=S.done[d.n]?'done':(next&&next.n===d.n&&!L?'now':'');
+    return `<button class="day ${cls} ${L?'lock':''}" data-day="${d.n}" ${L?'aria-disabled="true"':''}><b>${S.done[d.n]?'✓':L?'🔒':d.n}</b><small>${esc(d.title)}</small><small>${L?'Opens Dec 19':esc(d.learn)}</small></button>`}).join('');
+}
+function render(){top();scene();save()}
+
+/* ---------- student code ---------- */
+function codeScreen(msg){
+  $('panel').innerHTML=say("Hi boss! I'm Byte. Type the student code Mrs. Brown gave you, so your café saves wherever you play.")+
+  `<h2>Your student code</h2><label for="sc">6 letters and numbers</label><input id="sc" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234">
+  <p class="muted" id="cmsg">${esc(msg||'')}</p>
+  <div class="row"><button class="btn" id="cgo">Let's go</button><button class="btn ghost" id="coff">Play without a code</button></div>
+  <p class="muted" style="margin-top:14px">Without a code, your café only saves on this device.</p>`;
+  const go=()=>{const c=$('sc').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){$('cmsg').textContent='Codes have 6 letters and numbers.';return}
+    $('cmsg').textContent='Checking…';$('cgo').disabled=true;
+    rpc('game_join',{p_code:c}).then(r=>{$('cgo').disabled=false;
+      if(!r){$('cmsg').textContent="Hmm, that code didn't work. Check it with Mrs. Brown.";return}
+      adopt(c,r);home()}).catch(()=>{$('cgo').disabled=false;$('cmsg').textContent="Can't reach the internet. Try again, or play without a code."})};
+  $('cgo').onclick=go;$('sc').onkeydown=e=>{if(e.key==='Enter')go()};$('sc').focus();
+  $('coff').onclick=()=>{S.offline=true;render();home()};
+}
+function adopt(code,r){
+  const cloud=r.progress&&typeof r.progress==='object'?r.progress:{};
+  const keepLocal=S.code===code&&(S.t||0)>=(cloud.t||0);
+  if(!keepLocal){
+    if(cloud.name)S=Object.assign({},blank,cloud);          // her café from the cloud
+    else if(S.code&&S.code!==code)S=Object.assign({},blank); // a different student's café was on this device
+    /* else: carry the café she started without a code into her account */
+  }
+  S.code=code;S.first=r.first_name||'';S.level=r.level||'';S.offline=false;render();setSync('Saved ✓');
+}
+function refresh(){ // pick up level changes and progress from another device
+  if(!S.code)return;rpc('game_join',{p_code:S.code}).then(r=>{if(!r)return;
+    const cloud=r.progress||{};if((cloud.t||0)>(S.t||0)&&cloud.name){const c=S.code;S=Object.assign({},blank,cloud);S.code=c;S.first=r.first_name||'';S.level=r.level||'';render();home();return}
+    S.first=r.first_name||'';S.level=r.level||'';top();setSync('Saved ✓')}).catch(()=>setSync('Offline: saving on this device'));
+}
+
+function home(){
+  if(!S.code&&!S.offline)return codeScreen();
+  if(!S.name)return setup();
+  if(S.pos&&!S.done[S.pos.day]&&!locked(S.pos.day))return play(S.pos.day,true);
+  const next=DAYS.find(d=>!S.done[d.n]);
+  if(!next)return cert();
+  if(locked(next.n))return teaser();
+  play(next.n);
+}
+function setup(){
+  live(0,0,0);save();
+  $('panel').innerHTML=say(`Hi ${S.first?esc(S.first)+', ':''}boss! I'm Byte, your brand-new AI helper. I don't know much yet. Teach me, and we'll grow your café together!`)+
+  `<h2>Open your café</h2><label for="nm">Café name</label><input id="nm" maxlength="28" placeholder="Authentic Girls Café" value="${esc(S.name)}">
+  <label for="sl">What does it sell?</label><input id="sl" maxlength="40" placeholder="cupcakes, smoothies, bracelets…" value="${esc(S.sells)}">
+  <label>Awning color</label><div class="row" id="cols">${['#E18498','#3fbf9b','#6aa8f0','#f2b632','#9b7fe0'].map(x=>`<button class="opt" data-col="${x}" style="background:${x};width:56px" aria-label="color ${x}">${S.color===x?'✓':''}</button>`).join('')}</div>
+  <div class="row" style="margin-top:16px"><button class="btn" id="go">Open my café</button></div>`;
+  $('cols').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;S.color=b.dataset.col;S.name=$('nm').value.trim();S.sells=$('sl').value.trim();render();setup()};
+  $('go').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();return}S.name=n;S.sells=$('sl').value.trim();render();play(1)};
+}
+
+function storyCard(d){return `<div class="story"><div class="tag">⭐ ${esc(d.story[0])}</div><p>${d.story[1]}</p></div>`}
+function intro(d,next){
+  live(d.n,0,0);save();
+  $('panel').innerHTML=say(S.done[d.n]?`Practice round for Day ${d.n}! No coins this time, just bragging rights.`:`Day ${d.n}: ${esc(d.title)}! Before we open, a quick one from me.`)+storyCard(d)+
+  `<div class="row"><button class="btn" id="go">Open the café!</button></div>`;
+  $('go').onclick=next;$('go').focus();
+}
+
+function buildList(n){
+  let base=Q[n].map(r=>({q:r[0],opts:r[1],a:r[2],why:r[3]}));
+  if(n===6)base=S.myQs.map(q=>({q:q.q+' (your own question!)',opts:[q.a,q.b],a:0,why:'Nice! You wrote this one last week.'})).concat(base);
+  return base;
+}
+function play(n,resume){
+  if(locked(n))return teaser();
+  const d=DAYS[n-1];
+  if(n===4)return resume?day4(d):intro(d,()=>day4(d));
+  if(n===5)return resume?day5(d):intro(d,()=>day5(d));
+  const list=buildList(n),first=!S.done[n];
+  let order,i,right,miss;
+  if(resume&&S.pos&&S.pos.day===n&&S.pos.order&&S.pos.order.length===list.length){({order,i,right}=S.pos);miss=S.pos.miss||[]}
+  else{const own=n===6?S.myQs.length:0;order=[...Array(own).keys()].concat(shuffle([...Array(list.length-own).keys()].map(k=>k+own)));i=0;right=0;miss=[]}
+  const step=()=>{
+    if(i>=list.length){S.pos=null;if(first){S.scores[n]={right,total:list.length};S.missed[n]=miss}return finish(n,right,list.length,first)}
+    S.pos={day:n,order,i,right,miss};live(n,i+1,list.length);save();
+    const it=list[order[i]],idx=it.opts.map((_,k)=>k),show=it.opts.length>2?shuffle(idx):idx;
+    $('panel').innerHTML=say(i===0?d.byte:'Next customer!')+
+      `<div class="tag">Day ${n} · ${esc(d.title)} · ${i+1} of ${list.length}${first?'':' · practice'}</div><div class="prog"><i style="width:${i/list.length*100}%"></i></div>
+      <p class="q">${esc(it.q)}</p><div class="opts">${show.map(k=>`<button class="opt" data-k="${k}">${esc(it.opts[k])}</button>`).join('')}</div><div id="fb"></div>`;
+    $('panel').querySelector('.opts').onclick=e=>{
+      const b=e.target.closest('.opt');if(!b||b.disabled)return;const k=+b.dataset.k,ok=k===it.a;
+      $('panel').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===it.a)x.classList.add('ok')});
+      if(ok)right++;else{b.classList.add('no');miss.push(it.q)}
+      if(first)S.coins+=ok?10:3;
+      i++;S.pos={day:n,order,i,right,miss};render();
+      const w=it.why;
+      const expl=Array.isArray(w)?`<b>How AI would guess it (pretend numbers):</b>`+w.map(([word,p])=>`<div class="bar"><span>${esc(word)}</span><i style="width:${p}%"></i><span>${p}%</span></div>`).join('')+`<p style="margin:6px 0 0">AI picks the word that shows up most in everything it has read. That's a guess, not magic!</p>`:esc(w);
+      const pay=first?(ok?'<b>+10 coins!</b> ':'<b>Good try! +3 coins.</b> '):(ok?'<b>Right!</b> ':'<b>Good try!</b> ');
+      $('fb').innerHTML=`<div class="why pop">${pay}${expl}</div><button class="btn" id="nx">Next</button>`;
+      $('nx').onclick=step;$('nx').focus();
+    };
+  };
+  if(resume)step();else intro(d,step);
+}
+
+function day4(d){
+  live(4,1,1);S.pos={day:4};save();
+  const cafe=`my café called ${S.name}${S.sells?' that sells '+S.sells:''}`;
+  $('panel').innerHTML=say(d.byte)+`<div class="tag">Day 4 · Boss mode</div><h2>Build your prompt</h2>
+  <p class="muted">A prompt is your instruction to AI. The formula: <b>who AI should be + what to make + who it's for + how it should sound</b>.</p>
+  <label for="r">Who should AI be?</label><select id="r"><option>a friendly café chef</option><option>a fun marketing helper</option><option>a creative menu designer</option></select>
+  <label for="k">What should it make?</label><select id="k"><option>a short, catchy slogan</option><option>3 new menu items with fun names</option><option>a slogan and 3 new menu items</option></select>
+  <label for="w">Who is it for?</label><select id="w"><option>kids my age</option><option>families</option><option>teens</option></select>
+  <label for="s">How should it sound?</label><select id="s"><option>fun and happy</option><option>fancy</option><option>silly</option></select>
+  <p class="prompt" id="pr"></p><div class="row"><button class="btn ghost" id="cp">Copy prompt</button><span class="muted">Mrs. Brown runs it in AI Lab Studio.</span></div>
+  <h3 style="margin-top:18px">Pick your favorites from what AI wrote</h3><p class="muted">You're the boss: change anything you don't love.</p>
+  <label for="sg">Your slogan</label><input id="sg" maxlength="60" value="${esc(S.slogan)}">
+  ${[0,1,2].map(i=>`<label for="m${i}">Menu item ${i+1}</label><input id="m${i}" maxlength="30" value="${esc(S.menu[i]||'')}">`).join('')}
+  <div class="row" style="margin-top:14px"><button class="btn" id="ok4">Put it in my café${S.done[4]?'':' (+50)'}</button></div>`;
+  const build=()=>{$('pr').textContent=`You are ${$('r').value}. Please write ${$('k').value} for ${cafe}. It's for ${$('w').value}. Make it ${$('s').value}.`;S.prompt=$('pr').textContent};
+  ['r','k','w','s'].forEach(x=>$(x).onchange=build);build();
+  $('cp').onclick=()=>{try{navigator.clipboard.writeText($('pr').textContent).then(()=>$('cp').textContent='Copied!',()=>$('cp').textContent='Select and copy the text above')}catch(e){$('cp').textContent='Select and copy the text above'}};
+  $('ok4').onclick=()=>{const sg=$('sg').value.trim(),m=[0,1,2].map(i=>$('m'+i).value.trim()).filter(Boolean);
+    if(!sg||m.length<1){$('ok4').textContent='Add a slogan and at least 1 menu item';return}
+    S.slogan=sg;S.menu=m;S.pos=null;if(!S.done[4]){S.coins+=50;S.scores[4]={right:1,total:1}}finish(4)};
+}
+
+function day5(d){
+  live(5,1,1);S.pos={day:5};save();
+  const f=i=>`<h3 style="margin-top:14px">Question ${i+1}</h3><label for="q${i}">Your question</label><input id="q${i}" maxlength="90" value="${esc(S.myQs[i]?.q)}" placeholder="Is a toaster AI?">
+  <label for="a${i}">The right answer</label><input id="a${i}" maxlength="40" value="${esc(S.myQs[i]?.a)}"><label for="b${i}">A wrong answer</label><input id="b${i}" maxlength="40" value="${esc(S.myQs[i]?.b)}">`;
+  $('panel').innerHTML=say(d.byte)+`<div class="tag">Day 5 · Grand opening</div><h2>Design the game</h2><p class="muted">Use anything you learned today. Your questions show up for the next player, and for you next Saturday!</p>${f(0)}${f(1)}
+  <div class="row" style="margin-top:14px"><button class="btn" id="ok5">Grand opening!${S.done[5]?'':' (+50)'}</button></div>`;
+  $('ok5').onclick=()=>{const qs=[0,1].map(i=>({q:$('q'+i).value.trim(),a:$('a'+i).value.trim(),b:$('b'+i).value.trim()})).filter(x=>x.q&&x.a&&x.b);
+    if(qs.length<2){$('ok5').textContent='Fill in both questions first';return}
+    S.myQs=qs;S.pos=null;if(!S.done[5]){S.coins+=50;S.scores[5]={right:1,total:1}}finish(5)};
+}
+
+function finish(n,right,total,first){
+  if(first===undefined)first=!S.done[n];
+  S.done[n]=true;if(n===8){S.owned.award=true;if(!S.certAt)S.certAt=new Date().toISOString()}live(n,0,0);render();
+  const can=SHOP.filter(x=>!S.owned[x.id]&&S.done[x.need]&&S.coins>=x.cost).length;
+  if(n===5)return opening();if(n===8)return cert();
+  $('panel').innerHTML=say(first?`Day ${n} done! ${total?`You got ${right} of ${total}.`:''} I'm learning so much from you!`:`Practice round done${total?`: ${right} of ${total}`:''}. Nice!`)+
+  `<h2 class="pop">Day ${n} complete!</h2><p>You have <b>${S.coins} coins</b>.${can?` You can buy ${can} upgrade${can>1?'s':''} right now!`:''}</p>
+  <div class="row"><button class="btn" id="sh">Visit the upgrade shop</button><button class="btn ghost" id="nd">Next day</button></div>`;
+  $('sh').onclick=shop;$('nd').onclick=home;
+}
+function opening(){
+  $('panel').innerHTML=say("WE'RE OPEN! You taught me what AI is, how it guesses, how to catch a fib, how to give it instructions, and you even wrote questions. That's a real AI boss.")+
+  `<h2 class="pop">Grand opening of ${esc(S.name)}!</h2><div class="why"><b>Pitch it to Mom:</b> say your café name, your slogan, your 3 menu items, and one thing you learned about AI.</div>
+  <h3>Coming Saturday, December 19</h3><p>🔒 Day 6: new AI tools · 🔒 Day 7: real things AI has done · 🔒 Day 8: café rules</p>
+  <p>Unlock a <b>second location</b>, a <b>drive-thru</b>, and the <b>Café of the Month</b> award!</p>
+  <div class="row"><button class="btn" id="sh">Spend my coins</button></div>`;
+  $('sh').onclick=shop;
+}
+function teaser(){
+  $('panel').innerHTML=say("Your café is open, boss! The next 3 days unlock on Saturday, December 19.")+
+  `<h2>See you December 19!</h2><p>Coming next: new AI tools, real things AI has done, and the café rules. Unlock a <b>second location</b>, a <b>drive-thru</b> and the <b>Café of the Month</b> award.</p>
+  <div class="row"><button class="btn" id="sh">Upgrade shop</button><button class="btn ghost" id="rp">Replay a day</button></div>`;
+  $('sh').onclick=shop;$('rp').onclick=()=>$('days').querySelector('.day')?.focus();
+}
+function cert(){
+  const d=new Date(S.certAt||Date.now()).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  $('panel').innerHTML=say("Café of the Month! You finished all of December. You're ready for Level 1.")+
+  `<div class="cert pop"><div class="tag">The AI Lab · December Mission</div><h2 style="font-size:30px;margin:8px 0">Café of the Month</h2>
+  <p>Awarded to <b>${esc(S.first||'the owner')}</b>${S.first?', owner of':' of'} <b>${esc(S.name)}</b>, for finishing all 8 café days: what AI is, how it guesses, catching fibs, prompting, designing questions, AI tools, real AI wins, and the café rules.</p><p class="muted">${esc(d)} · Mrs. Brown, The AI Lab</p></div>
+  <div class="row noprint" style="margin-top:12px"><button class="btn" id="pr">Print my certificate</button><button class="btn ghost" id="sh">Upgrade shop</button></div>`;
+  $('pr').onclick=()=>window.print();$('sh').onclick=shop;
+}
+function shop(){
+  $('panel').innerHTML=say("Spend your coins! Every upgrade shows up on your café.")+`<h2>Upgrade shop</h2><p><b>${S.coins} coins</b></p><div class="shop">${SHOP.map(x=>{
+    const have=S.owned[x.id],open=S.done[x.need],ok=open&&!have&&S.coins>=x.cost;
+    return `<div class="item"><b>${esc(x.name)}</b><span class="tag">${have?'In your café ✓':open?x.cost+' coins':'Finish Day '+x.need+' to unlock'}</span>${have?'':`<button class="btn" data-buy="${x.id}" ${ok?'':'disabled style="opacity:.45"'}>Buy</button>`}</div>`}).join('')}</div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" id="bk">Back to my café</button></div>`;
+  $('panel').querySelector('.shop').onclick=e=>{const b=e.target.closest('[data-buy]');if(!b||b.disabled)return;const x=SHOP.find(s=>s.id===b.dataset.buy);
+    if(S.coins>=x.cost){S.coins-=x.cost;S.owned[x.id]=true;render();shop()}};
+  $('bk').onclick=home;
+}
+function codes(){
+  if(S.code){$('panel').innerHTML=say("Your café saves to the cloud. Type this code on any laptop or iPad and your café comes with you!")+
+    `<h2>Your student code</h2><p class="q" style="letter-spacing:.3em">${esc(S.code)}</p><div class="row"><button class="btn ghost" id="bk">Back</button></div>`;$('bk').onclick=home;return}
+  $('panel').innerHTML=say("Your café only saves on this device right now. Got a student code from Mrs. Brown? Add it and your café saves everywhere.")+
+  `<div class="row"><button class="btn" id="add">Add my student code</button><button class="btn ghost" id="bk">Back</button></div>`;
+  $('add').onclick=()=>{S.offline=false;codeScreen()};$('bk').onclick=home;
+}
+function teacher(){
+  $('panel').innerHTML=`<h2>Teacher tools</h2><label for="pc">Teacher code</label><input id="pc" autocomplete="off">
+  <div class="row" style="margin-top:10px"><button class="btn" id="ul">Unlock Days 6–8 now</button><button class="btn ghost" id="sw">Switch student</button><button class="btn ghost" id="rs">Start this café over</button><button class="btn ghost" id="bk">Back</button></div><p class="muted" id="msg"></p>`;
+  const okc=()=>{if($('pc').value.trim().toUpperCase()==='BROWN19')return true;$('msg').textContent='Enter the teacher code first.';return false};
+  $('ul').onclick=()=>{if(okc()){S.unlocked=true;render();home()}};
+  $('sw').onclick=()=>{if(!okc())return;clearTimeout(pushT);if(S.code)push();S=Object.assign({},blank);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}top();scene();codeScreen('Next student: type your code.')};
+  $('rs').onclick=()=>{if(!okc())return;if(!confirm('Erase this café and start over? This also clears it from the class database.'))return;const {code,first,level}=S;S=Object.assign({},blank,{code,first,level,offline:!code});render();home()};
+  $('bk').onclick=home;
+}
+$('days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;const n=+b.dataset.day;if(!S.code&&!S.offline)return codeScreen();if(!S.name)return setup();if(locked(n))return teaser();S.pos=null;play(n)};
+$('saveBtn').onclick=codes;$('shopBtn').onclick=()=>S.name?shop():home();$('teachBtn').onclick=teacher;
+const qc=new URLSearchParams(location.search).get('code');
+top();scene();setSync(S.code?'Saved ✓':'');
+if(qc&&qc.toUpperCase()!==S.code){rpc('game_join',{p_code:qc.trim().toUpperCase()}).then(r=>{if(r)adopt(qc.trim().toUpperCase(),r);home()}).catch(()=>home())}
+else{home();refresh()}
+setInterval(()=>{if(S.code&&document.visibilityState==='visible'){S.now&&(S.now.at=new Date().toISOString());save()}},60000);
+}
+</script>
+</body>
+</html>

@@ -7123,7 +7123,7 @@ async function galDelCode(code) {
 async function galFetch(path, opt) {
   var tok = await sbToken(); if (!tok) { var e = new Error('signin'); e.signin = true; throw e; }
   opt = opt || {};
-  var r = await fetch(SB_URL + '/rest/v1/' + path, { method: opt.method || 'GET', headers: Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, opt.headers || {}), body: opt.body ? JSON.stringify(opt.body) : undefined });
+  var r = await fetch(SB_URL + '/rest/v1/' + path, { method: opt.method || 'GET', headers: Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, opt.headers || {}), body: opt.body == null ? undefined : (typeof opt.body === 'string' ? opt.body : JSON.stringify(opt.body)) });
   if (r.status === 401 || r.status === 403) { try { localStorage.removeItem('bgcs_sb_rt'); sessionStorage.removeItem('bgcs_sb_at'); } catch (x) {} var e2 = new Error('signin'); e2.signin = true; throw e2; }
   if (!r.ok) throw new Error(r.status + ' ' + (await r.text()).slice(0, 140));
   var t = await r.text(); return t ? JSON.parse(t) : null;
@@ -7342,6 +7342,7 @@ async function c1Render() {
     '<p class="text-sm text-slate-100">' + grEsc(info.location || 'Not set') + '</p>' +
     '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1EditLocation()">Edit location</button>' +
     '<p class="text-xs text-slate-400">Saturdays 2:30–3:30 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>';
+  h += '<div id="c1Live" class="space-y-3"></div>';
   if (next) {
     h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 2:30–3:30 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p>' +
       nextKids.map(function (r) { return '<p class="text-sm text-slate-300">• ' + grEsc(r.student_name) + ' <span class="text-slate-500">(' + grEsc(r.student_grade || '') + ', ' + (C1_FMT[r.format] || r.format) + ')</span></p>'; }).join('') + '</div>';
@@ -7362,6 +7363,7 @@ async function c1Render() {
   }).join('') || '<p class="text-sm text-slate-400">No bookings yet.</p>';
   h += '<p class="text-xs text-slate-400">New bookings from the family page land here automatically. Status "Paid" is set by hand for now, until Stripe syncs payments.</p>';
   el.innerHTML = h;
+  c1LiveRender();
 }
 async function c1Set(id, patch) {
   try { await galFetch('class_bookings?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(patch), headers: { Prefer: 'return=minimal' } }); c1Render(); }
@@ -7374,6 +7376,76 @@ async function c1EditLocation() {
   try { await galFetch('cohort_info?cohort=eq.Cohort%201', { method: 'PATCH', body: JSON.stringify({ location: t.slice(0, 500), updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }); c1Render(); }
   catch (e) { window.alert('Could not update: ' + e.message); }
 }
+/* ===== Live class + levels (Dec 7, 2026). Reads public.student_profiles (owner-only). Students' game (cafe.html)
+   writes progress through game_save with their 6-letter code; this panel refreshes every 15 seconds while open. ===== */
+var C1_LEVELS = ['Placement', 'Level 1', 'Level 2', 'Level 3'];
+var C1_PATHS = ['AI Business', 'AI Scholar', 'AI Creator'];
+var C1_DAYS = ['What is AI?', 'AI guesses', 'AI can be wrong', 'Talk to AI', 'Teach it', 'AI tools', 'Real AI wins', "Do's & don'ts"];
+var C1_GAME = 'https://raevenbrown.github.io/thebrowngirlsstudio/cafe.html';
+function c1Ago(iso) {
+  if (!iso) return null; var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago';
+  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+async function c1LiveRender(quiet) {
+  var el = document.getElementById('c1Live'); if (!el) return;
+  var rows;
+  try { rows = await galFetch('student_profiles?select=id,student_name,student_grade,level,pathway,game_code,game_progress,game_updated_at&order=id.asc') || []; }
+  catch (e) { if (!quiet) el.innerHTML = '<p class="text-sm text-slate-400">Could not load student progress: ' + grEsc(e.message) + '</p>'; return; }
+  var box = 'rounded-2xl p-5 space-y-3" style="border:1px solid rgba(225,132,152,0.45)';
+  var counts = C1_LEVELS.map(function (l) { return rows.filter(function (r) { return (r.level || 'Placement') === l; }).length; });
+  var playing = rows.filter(function (r) { return r.game_updated_at && Date.now() - new Date(r.game_updated_at).getTime() < 180000; }).length;
+  var h = '<div class="' + box + '"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-bold text-slate-100">Live class · AI Café Tycoon</p>' +
+    '<p class="text-xs text-slate-400">' + (playing ? '<span style="color:#3fbf9b">● ' + playing + ' playing now</span> · ' : '') + 'updates every 15 sec · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '">open the game</a></p></div>' +
+    '<div class="flex flex-wrap items-center gap-2">' + C1_LEVELS.map(function (l, i) {
+      return (i ? '<span class="text-slate-500">→</span>' : '') + '<span class="rounded-xl px-3 py-2 text-xs font-bold" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35);color:#FFD7DB">' + l + ' <span class="text-slate-300">· ' + counts[i] + '</span></span>';
+    }).join('') + '</div></div>';
+  h += rows.map(function (r) {
+    var p = r.game_progress || {}, done = p.done || {}, sc = p.scores || {}, nd = Object.keys(done).length, now = p.now || {};
+    var live = r.game_updated_at && Date.now() - new Date(r.game_updated_at).getTime() < 180000;
+    var status = live ? '<span style="color:#3fbf9b" class="font-bold">● Playing now</span>' : (r.game_updated_at ? 'Last played ' + c1Ago(r.game_updated_at) : 'Has not played yet');
+    var where = !p.name ? 'Not started' : now.day ? (now.q ? 'Day ' + now.day + ' · question ' + now.q + ' of ' + now.of : (done[now.day] ? 'Finished Day ' + now.day : 'Starting Day ' + now.day + ' (story)')) : (nd ? nd + ' of 8 days done' : 'Opening the café');
+    if (p.certAt) where = 'All 8 days done 🏆';
+    var chips = C1_DAYS.map(function (t, i) {
+      var n = i + 1, s = sc[n], d = done[n], cur = now.day === n && !d;
+      return '<span title="' + grEsc(t) + '" class="rounded-lg px-2 py-1 text-[11px] font-bold" style="border:1px solid ' + (d ? '#3fbf9b' : cur ? '#E18498' : 'rgba(148,163,184,0.3)') + ';color:' + (d ? '#3fbf9b' : cur ? '#FFD7DB' : '#94a3b8') + '">D' + n + (s && s.total > 1 ? ' ' + s.right + '/' + s.total : d ? ' ✓' : '') + '</span>';
+    }).join('');
+    var lv = C1_LEVELS.map(function (l) { return '<option' + ((r.level || 'Placement') === l ? ' selected' : '') + '>' + l + '</option>'; }).join('');
+    var pw = '<option value="">Pathway: not set</option>' + C1_PATHS.map(function (l) { return '<option' + (r.pathway === l ? ' selected' : '') + '>' + l + '</option>'; }).join('');
+    var missed = Object.keys(p.missed || {}).map(function (n) { return (p.missed[n] || []).map(function (q) { return '<li>Day ' + grEsc(n) + ': ' + grEsc(q) + '</li>'; }).join(''); }).join('');
+    var mine = (p.myQs || []).map(function (q) { return '<li>' + grEsc(q.q) + ' <span class="text-slate-500">(answer: ' + grEsc(q.a) + ')</span></li>'; }).join('');
+    return '<div class="' + box + '">' +
+      '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-base font-bold text-slate-100">' + grEsc(r.student_name) + ' <span class="text-sm font-normal text-slate-400">' + grEsc(r.student_grade || '') + '</span></p>' +
+      '<p class="text-xs text-slate-400">' + status + ' · ' + grEsc(where) + '</p></div>' +
+      '<div class="flex flex-wrap gap-2"><select aria-label="Level" class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="c1Profile(' + r.id + ', {level: this.value})">' + lv + '</select>' +
+      '<select aria-label="Pathway" class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="c1Profile(' + r.id + ', {pathway: this.value || null})">' + pw + '</select></div></div>' +
+      '<div class="flex flex-wrap gap-1.5">' + chips + '</div>' +
+      '<div style="height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden"><div style="height:100%;width:' + Math.round(nd / 8 * 100) + '%;background:#3fbf9b"></div></div>' +
+      (p.name ? '<p class="text-xs text-slate-400"><b class="text-slate-300">Café:</b> ' + grEsc(p.name) + (p.sells ? ' (sells ' + grEsc(p.sells) + ')' : '') + ' · ' + (+p.coins || 0) + ' coins' +
+        (p.slogan ? ' · <b class="text-slate-300">Slogan:</b> “' + grEsc(p.slogan) + '”' : '') + ((p.menu || []).length ? ' · <b class="text-slate-300">Menu:</b> ' + p.menu.map(grEsc).join(', ') : '') + '</p>' : '') +
+      '<p class="text-xs text-slate-400"><b class="text-slate-300">Certificate:</b> ' + (p.certAt ? 'Café of the Month, earned ' + new Date(p.certAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Not yet (unlocks after Day 8)') + '</p>' +
+      (mine ? '<details class="text-xs text-slate-400"><summary class="cursor-pointer text-slate-300">Questions she wrote</summary><ul class="list-disc pl-5 mt-1 space-y-0.5">' + mine + '</ul></details>' : '') +
+      (missed ? '<details class="text-xs text-slate-400"><summary class="cursor-pointer text-slate-300">Missed on first try (reteach these)</summary><ul class="list-disc pl-5 mt-1 space-y-0.5">' + missed + '</ul></details>' : '') +
+      '<p class="text-xs text-slate-400"><b class="text-slate-300">Student code:</b> ' + (r.game_code ? '<span class="font-mono font-bold" style="color:#FFD7DB;letter-spacing:.15em">' + grEsc(r.game_code) + '</span> · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '?code=' + encodeURIComponent(r.game_code) + '">game link with code</a>' : '<button class="underline" onclick="c1NewCode(' + r.id + ')">Make a code</button>') + '</p>' +
+      '</div>';
+  }).join('') || '<p class="text-sm text-slate-400">No student profiles yet. A profile is made when a family returns their packet.</p>';
+  el.innerHTML = h;
+}
+async function c1Profile(id, patch) {
+  patch.updated_at = new Date().toISOString();
+  try { await galFetch('student_profiles?id=eq.' + id, { method: 'PATCH', body: patch, headers: { Prefer: 'return=minimal' } }); c1LiveRender(); }
+  catch (e) { window.alert('Could not update: ' + e.message); }
+}
+async function c1NewCode(id) {
+  try { var code = await galFetch('rpc/new_game_code', { method: 'POST', body: {} }); await c1Profile(id, { game_code: code }); }
+  catch (e) { window.alert('Could not make a code: ' + e.message); }
+}
+setInterval(function () {
+  var v = document.getElementById('mainView-cohort1'), el = document.getElementById('c1Live');
+  if (!v || v.classList.contains('hidden') || !el || document.hidden) return;
+  if (document.activeElement && el.contains(document.activeElement)) return; // don't yank a dropdown she's using
+  c1LiveRender(true);
+}, 15000);
 /* ===== Calendar (Dec 4, 2026). One month view: Cohort 1 Saturdays with booked counts, Classes & Events,
    promo deadlines, and the studio Google Calendar (through the studio-calendar Edge Function, owner only). ===== */
 var CAL = { y: null, m: null, sel: null, data: null, key: '' };
