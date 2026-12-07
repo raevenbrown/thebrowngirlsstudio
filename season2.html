@@ -165,7 +165,7 @@
     <div class="grid">
       <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b>, and mix it up week to week. Same teacher, same lesson, same time.</p><p><b>In-person location:</b> coming soon. We&rsquo;ll email it before your first class.</p></div>
       <div class="card"><h3>Two ways to pay</h3><p><b>Pay monthly:</b> $125 every month, due on the 1st. The deadline is the 15th, and a $15 late fee applies after that.</p><p><b>Pay in full:</b> your seat is guaranteed. Pay January, February and March up front before Dec 25 and save $75.</p></div>
-      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class Dec 26 or Jan 2. The last class is Sat, Mar 27.</p><p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
+      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class on holidays: Dec 26, Jan 2 and Mar 27 (Easter weekend). The last class is Sat, Mar 20.</p><p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
     </div>
 
     <div class="how" id="how">
@@ -327,7 +327,7 @@
   var H={"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"};
   var f=document.getElementById("bookForm"); if(!f) return;
   /* Saturdays offered. Edit OFF to change holiday weekends. */
-  var START="2026-12-12", END="2027-03-27", OFF={"2026-12-26":"Holiday","2027-01-02":"New Year's"};
+  var START="2026-12-12", END="2027-03-27", OFF={"2026-12-26":"Holiday","2027-01-02":"New Year's","2027-03-27":"Easter weekend"};
   var PER=31.25, CAP=125, free=0, t, M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var box=document.getElementById("sats"), d=new Date(START+"T12:00:00"), cur="", html="";
   while(d<=new Date(END+"T12:00:00")){
@@ -355,13 +355,13 @@
     var ds=picked(), byM={}, lines=[], sum=0;
     if(!ds.length){document.getElementById("total").innerHTML='<div class="r-empty">Check a Saturday on the left to see your total &rarr;</div>';
       document.querySelector(".r-due").innerHTML="<span>Total</span><span>$0</span>";document.getElementById("rFirst").innerHTML="";document.getElementById("rSave").innerHTML="";return;}
-    ds.forEach(function(x,i){
-      var k=x.slice(0,7); byM[k]=(byM[k]||0);
-      var isFree=i<free, price=0;
-      if(!isFree){ price=Math.min(PER, CAP-byM[k]*PER); price=Math.max(0,price); byM[k]++; }
-      sum+=price;
-      lines.push('<div class="r-item"><span>'+nice(x)+'</span><span>'+(isFree?"FREE":money(price))+'</span></div>');
+    var MF={}, FULLM=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    ds.forEach(function(x,i){ var k=x.slice(0,7); MF[k]=MF[k]||{n:0,f:0}; MF[k].n++; if(i<free) MF[k].f++; else byM[k]=(byM[k]||0)+1; });
+    Object.keys(MF).sort().forEach(function(k){
+      var m=MF[k], price=(m.n-m.f)>0?CAP:0; sum+=price;
+      lines.push('<div class="r-item"><span>'+FULLM[+k.slice(5)-1]+' &middot; '+m.n+' Saturday'+(m.n>1?'s':'')+(m.f?' ('+m.f+' free)':'')+'</span><span>'+(price?money(price):"FREE")+'</span></div>');
     });
+    var gross=sum;
     var EB_END=new Date("2026-12-25T00:00:00-05:00"), allBoxes=f.querySelectorAll("input[name=sat]").length, q1=f.querySelectorAll("input[name=sat][value^='2027']").length, q1Picked=ds.filter(function(x){return x.slice(0,4)==="2027";}).length;
     var plan=(f.querySelector("input[name=plan]:checked")||{}).value||"full"; if(plan==="trial") plan="full";
     var early=(plan==="full" && earlyOff>0 && Date.now()<EB_END.getTime() && q1>0 && q1Picked===q1);
@@ -372,10 +372,10 @@
     else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Book every Jan&ndash;Mar Saturday + code EARLYBIRD12 to save $75 (until Dec 25).</div>'; }
     else sv.innerHTML="";
     document.getElementById("total").innerHTML=lines.join("");
-    var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?Math.min(byM[months[0]]*PER,CAP):0;
+    var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?CAP:0;
     document.querySelector(".r-due").innerHTML="<span>Total &middot; "+ds.length+" Saturday"+(ds.length>1?"s":"")+"</span><span>"+money(sum)+"</span>";
     var firstCount=months.length?byM[months[0]]:0, paidCount=ds.length-Math.min(free,ds.length);
-    window.BK={plan:plan,sum:sum,first:first,firstCount:firstCount,paidCount:paidCount,early:early};
+    window.BK={plan:plan,sum:sum,first:first,firstCount:firstCount,paidCount:paidCount,early:early,units:Math.round(gross/PER),firstUnits:months.length?Math.round(CAP/PER):0};
     document.getElementById("rFirst").innerHTML=isTrial()?'<span><b>Due today (free class first)</b></span><span><b>$0</b></span>':plan==="full"
       ?'<span><b>Due today (pay in full)</b></span><span><b>'+money(sum)+'</b></span>'
       :'<span><b>Due today ('+(months.length?M[+months[0].slice(5)-1]:"")+' only)</b><br><small>Then $125/month. Seat not guaranteed.</small></span><span><b>'+money(first)+'</b></span>';
@@ -439,7 +439,7 @@
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
       p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value,p_plan:(window.BK||{}).plan||"full"})})
     .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(bookingId){
-      var B=window.BK||{}, full=B.plan!=="monthly", qty=full?B.paidCount:B.firstCount, due=full?B.sum:B.first, em=f.email.value.trim();
+      var B=window.BK||{}, full=B.plan!=="monthly", qty=full?B.units:B.firstUnits, due=full?B.sum:B.first, em=f.email.value.trim();
       var fallbackUrl=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(em)+(full&&B.early?"&prefilled_promo_code=EARLYBIRD12":""):"";
       var fallbackHtml=fallbackUrl?'<p class="note">On the secure payment page, set <b>Quantity</b> to <b>'+qty+'</b>.'+(full&&B.early?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+fallbackUrl+'">Pay '+money(due)+' securely</a>'
            :'<p>Mrs. Brown will text or email your secure payment link shortly.</p>';
@@ -457,7 +457,7 @@
       }
       f.innerHTML='<div class="paystep"><div class="kicker">Last step</div><h3>'+(full?'Pay in full to guarantee your seat':'Pay this month to start')+'</h3>'+
         '<p>'+(full?'Cohort 1 has only 20 seats. Paying in full guarantees yours'+(B.early?' and includes your $75 early-bird savings.':'.'):'Monthly seats are first come, first served and not guaranteed. Each month, Mrs. Brown sends your next $125 payment link.')+'</p>'+
-        '<div class="paybox"><div><span>Classes in this payment</span><b>'+qty+'</b></div><div><span>Due today</span><b id="dueNow">'+money(due)+'</b></div></div>'+
+        '<div class="paybox"><div><span>Months in this payment</span><b>'+(full?Math.round(B.units/4):1)+'</b></div><div><span>Due today</span><b id="dueNow">'+money(due)+'</b></div></div>'+
         '<div id="payArea">'+(due<=0?'<p>Nothing is due today. Mrs. Brown will email your class details.</p>':'<p class="note">Preparing your secure checkout&hellip;</p>')+'</div>'+
         '<p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p><p class="note">Questions? Reply to your email from Mrs. Brown.</p></div>';
       var pa=document.getElementById("payArea");
