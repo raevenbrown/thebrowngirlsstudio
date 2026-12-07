@@ -214,11 +214,11 @@ function top(){
 function render(){top();scene();save()}
 
 /* ---------- student code ---------- */
-function codeScreen(msg){
+function codeScreen(msg,pre){
   $('panel').innerHTML=say("Hi boss! I'm Byte. Type the student code Mrs. Brown gave you, so your café saves wherever you play.")+
-  `<h2>Your student code</h2><label for="sc">6 letters and numbers</label><input id="sc" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234">
+  `<div class="tag">Step 1 of 2</div><h2>Enter your student code</h2><label for="sc">6 letters and numbers</label><input id="sc" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234" value="${esc(pre||'')}">
   <p class="muted" id="cmsg">${esc(msg||'')}</p>
-  <div class="row"><button class="btn" id="cgo">Let's go</button><button class="btn ghost" id="coff">Play without a code</button></div>
+  <div class="row"><button class="btn" id="cgo">Let's go</button>${pre?'<button class="btn ghost" id="cnew">Not me</button>':''}<button class="btn ghost" id="coff">Play without a code</button></div>
   <p class="muted" style="margin-top:14px">Without a code, your café only saves on this device.</p>`;
   const go=()=>{const c=$('sc').value.trim().toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c)){$('cmsg').textContent='Codes have 6 letters and numbers.';return}
     $('cmsg').textContent='Checking…';$('cgo').disabled=true;
@@ -227,6 +227,7 @@ function codeScreen(msg){
       adopt(c,r);home()}).catch(()=>{$('cgo').disabled=false;$('cmsg').textContent="Can't reach the internet. Try again, or play without a code."})};
   $('cgo').onclick=go;$('sc').onkeydown=e=>{if(e.key==='Enter')go()};$('sc').focus();
   $('coff').onclick=()=>{S.offline=true;render();home()};
+  if($('cnew'))$('cnew').onclick=()=>{$('sc').value='';$('cmsg').textContent='Type your own code.';$('sc').focus()};
 }
 function adopt(code,r){
   const cloud=r.progress&&typeof r.progress==='object'?r.progress:{};
@@ -256,10 +257,10 @@ function home(){
 function setup(){
   live(0,0,0);save();
   $('panel').innerHTML=say(`Hi ${S.first?esc(S.first)+', ':''}boss! I'm Byte, your brand-new AI helper. I don't know much yet. Teach me, and we'll grow your café together!`)+
-  `<h2>Open your café</h2><label for="nm">Café name</label><input id="nm" maxlength="28" placeholder="Authentic Girls Café" value="${esc(S.name)}">
+  `${S.code?'<div class="tag">Step 2 of 2</div>':''}<h2>Create your account</h2><p class="muted">${S.first?'Welcome, <b>'+esc(S.first)+'</b>! ':''}Name your café and pick your colors. This is your café all month.</p><label for="nm">Café name</label><input id="nm" maxlength="28" placeholder="Authentic Girls Café" value="${esc(S.name)}">
   <label for="sl">What does it sell?</label><input id="sl" maxlength="40" placeholder="cupcakes, smoothies, bracelets…" value="${esc(S.sells)}">
   <label>Awning color</label><div class="row" id="cols">${['#E18498','#3fbf9b','#6aa8f0','#f2b632','#9b7fe0'].map(x=>`<button class="opt" data-col="${x}" style="background:${x};width:56px" aria-label="color ${x}">${S.color===x?'✓':''}</button>`).join('')}</div>
-  <div class="row" style="margin-top:16px"><button class="btn" id="go">Open my café</button></div>`;
+  <div class="row" style="margin-top:16px"><button class="btn" id="go">Create my account</button></div>`;
   $('cols').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;S.color=b.dataset.col;S.name=$('nm').value.trim();S.sells=$('sl').value.trim();render();setup()};
   $('go').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();return}S.name=n;S.sells=$('sl').value.trim();render();play(1)};
 }
@@ -403,8 +404,9 @@ $('days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;const n=+b.d
 $('saveBtn').onclick=codes;$('shopBtn').onclick=()=>S.name?shop():home();$('teachBtn').onclick=teacher;
 const qc=new URLSearchParams(location.search).get('code');
 top();scene();setSync(S.code?'Saved ✓':'');
-if(qc&&qc.toUpperCase()!==S.code){rpc('game_join',{p_code:qc.trim().toUpperCase()}).then(r=>{if(r)adopt(qc.trim().toUpperCase(),r);home()}).catch(()=>home())}
-else{home();refresh()}
+if(qc)codeScreen('',qc.trim().toUpperCase());
+else if(S.code)codeScreen('Welcome back! Is this your code? Tap Let\'s go.',S.code);
+else home();
 setInterval(()=>{if(S.code&&document.visibilityState==='visible'){S.now&&(S.now.at=new Date().toISOString());save()}},60000);
 }
 </script>
