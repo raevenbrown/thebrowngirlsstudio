@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-07",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
-   "headline": "InspiHER delivered Dec 2-3 and thank-you notes exchanged Dec 4. Still open: your February follow-up to Dr. Williams (draft not sent) and no email confirming payment.",
+   "headline": "InspiHER delivered Dec 2-3 and your February and Amazon grant follow-up went to Dr. Williams Dec 7; still open: her event details, your quote and invoice, and no email confirming InspiHER payment.",
    "lastReply": {
     "d": "2026-12-04",
     "who": "Dr. Jennifer Williams",
@@ -488,8 +488,7 @@
        "dir": "note",
        "who": "Draft",
        "sub": "Fwd: InspiHER Session",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
+       "sum": "No longer in Gmail Drafts or Scheduled. Not sent.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1880226189151113974",
        "mid": "1a23724c7ea0e549"
       },
@@ -524,22 +523,21 @@
       },
       {
        "d": "2026-12-04",
-       "dir": "note",
-       "who": "Draft",
-       "sub": "February AI Lab, next steps, and an after-school introduction",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883675182499917340",
-       "mid": "1a2428992d206e1c"
-      },
-      {
-       "d": "2026-12-04",
        "dir": "out",
        "who": "You to Dr. Williams",
        "sub": "Re: Thank you!",
        "sum": "Congratulated her on ten years of InspiHER and said you will follow up early next week about February.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883660713900876429",
        "mid": "1a2428f0fe1d0d84"
+      },
+      {
+       "d": "2026-12-07",
+       "dir": "out",
+       "who": "You to Dr. Williams",
+       "sub": "February AI Lab event and the Amazon grant",
+       "sum": "Thanked her for inviting you back in February. Asked about the event's focus, presenters, days and sessions, grade levels, student count and preferred dates so you can send a quote and invoice; said your school events start at $1,200. Also asked about next steps for the Amazon grant.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883675182499917340",
+       "mid": "1a250816f010e377"
       }
      ]
     }
@@ -547,7 +545,7 @@
    "todo": [
     "After Dec 3: ask Dr. Williams for a short testimonial and an introduction to other Newton schools.",
     "Confirm the InspiHER check arrived (Dr. Bowden's understanding was Thursday Dec 3; no email confirms it).",
-    "Follow up with Dr. Williams early next week about February."
+    "Send Dr. Williams the February quote and invoice once she shares the event details (you asked for them Dec 7)."
    ],
    "flags": [
     "Your first email went to Chantal Hendrix, not Dr. Williams.",
@@ -2402,6 +2400,47 @@
    ],
    "related": [],
    "gq": "from:efalco@ivyprepacademy.org OR to:efalco@ivyprepacademy.org"
+  },
+  "314": {
+   "headline": "Asked Dr. Williams on Dec 7 about next steps for the Amazon grant; no reply yet and no award email seen.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us"
+   },
+   "schedule": [],
+   "contacts": [],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Grant follow-up",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-07",
+       "dir": "out",
+       "who": "You to Dr. Williams",
+       "sub": "February AI Lab event and the Amazon grant",
+       "sum": "Thanked her for thinking of you for the Amazon grant and asked about next steps, timing and anything Amazon will need from you.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883675182499917340",
+       "mid": "1a250816f010e377"
+      }
+     ]
+    }
+   ],
+   "todo": [
+    "Watch for the Amazon award letter."
+   ],
+   "flags": [],
+   "related": [
+    {
+     "id": 201,
+     "why": "InspiHER and the February event, same contact"
+    }
+   ],
+   "gq": "subject:Amazon (from:williams.jennifer@newton.k12.ga.us OR to:williams.jennifer@newton.k12.ga.us)"
   }
  }
 }

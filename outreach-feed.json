@@ -2372,6 +2372,36 @@
     "nextSteps": "Follow up early next week about February.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-201-20261207-0736",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-07",
+    "person": "Dr. Jennifer Williams",
+    "title": "Emailed: February AI Lab event and the Amazon grant",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Thanked her for inviting you back in February. Asked about the event's focus, presenters, days and sessions, grade levels, student count and preferred dates so you can send a quote and invoice; said your school events start at $1,200. Also asked about next steps for the Amazon grant.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-314-20261207-0736",
+   "id": 314,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-07",
+    "person": "Dr. Jennifer Williams",
+    "title": "Emailed: February AI Lab event and the Amazon grant",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Thanked her for thinking of you for the Amazon grant and asked about next steps, timing and anything Amazon will need from you.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   }
   }
  ]
 }
