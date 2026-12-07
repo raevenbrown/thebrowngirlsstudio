@@ -101,18 +101,21 @@
   .how{background:#fff;border:1px solid #E18498;border-radius:16px;padding:24px 22px;color:#402E2A}
   .how h3{margin:0 0 4px;font-size:1.4rem}.how>p{margin:0 0 16px}
   .tree{display:flex;flex-direction:column;align-items:center;gap:0}
-  .node{width:min(440px,100%);border-radius:14px;padding:14px 16px;text-align:center;background:#F5EADC;border:2px solid #E18498}
-  .node .ic{font-size:1.9rem;line-height:1}.node b{display:block;font-family:'Fraunces',serif;font-size:1.12rem;margin:4px 0 2px}
-  .node span{font-size:.9rem}.node .tag{display:table;margin:8px auto 0;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#402E2A;color:#FFD7DB;border-radius:99px;padding:3px 10px}
+  .node{position:relative;width:min(520px,100%);border-radius:12px;padding:12px 16px 12px 58px;text-align:left;background:#F5EADC;color:#402E2A;border:1.5px solid #E18498}
+  .node .num{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#E18498;color:#402E2A;font-family:'Fraunces',serif;font-weight:600;font-size:1rem;display:flex;align-items:center;justify-content:center}
+  .node b{display:block;font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;margin:0 0 2px;padding-right:96px}
+  .node span{display:block;font-size:.88rem;line-height:1.45}.node .tag{position:absolute;top:11px;right:12px;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#402E2A;color:#FFD7DB;border-radius:99px;padding:3px 9px}
   .node.dark{background:#402E2A;color:#F5EADC;border-color:#402E2A}.node.dark .tag{background:#E18498;color:#402E2A}
   .node.pink{background:#FFD7DB}
-  .arrow{width:2px;height:26px;background:#E18498;position:relative}.arrow:after{content:"";position:absolute;bottom:-2px;left:-6px;border:7px solid transparent;border-top:9px solid #E18498;border-bottom:0}
-  .branch{width:min(680px,100%);height:22px;border:2px solid #E18498;border-bottom:0;border-radius:14px 14px 0 0;margin-top:0}
-  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(720px,100%)}
-  .paths .node{width:auto}
+  .arrow{width:1.5px;height:16px;background:#E18498;position:relative}.arrow:after{content:"";position:absolute;bottom:-1px;left:-4px;border:5px solid transparent;border-top:6px solid #E18498;border-bottom:0}
+  .branch{width:1.5px;height:14px;background:#E18498}
+  .paths{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(620px,100%);padding-top:14px}
+  .paths:before{content:"";position:absolute;top:0;left:16.67%;right:16.67%;height:1.5px;background:#E18498}
+  .paths .node{width:auto;padding:12px 14px;text-align:center}.paths .node:before{content:"";position:absolute;top:-15px;left:50%;width:1.5px;height:14px;background:#E18498}
+  .paths .node b{padding-right:0}
   .money{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
   .money div{background:#FFD7DB;border-radius:12px;padding:12px;text-align:center;font-size:.9rem}.money b{display:block;font-family:'Fraunces',serif;font-size:1.35rem}
-  @media(max-width:620px){.paths{grid-template-columns:1fr}.branch{display:none}}
+  @media(max-width:620px){.paths{grid-template-columns:1fr;padding-top:0}.paths:before,.paths .node:before{display:none}.paths .node{margin-top:0}.node .tag{position:static;display:inline-block;margin-top:6px}.node b{padding-right:0}}
 </style>
 <link rel="stylesheet" href="brand.css?v=2">
 </head>
@@ -172,20 +175,20 @@
       <h3>How Saturday classes work</h3>
       <p>Every student climbs the same tree, one level at a time. Each finished level earns a certificate.</p>
       <div class="tree">
-        <div class="node pink"><div class="ic">&#127881;</div><b>Free class</b><span>Try real AI, meet the class, and build something in one hour.</span></div>
+        <div class="node pink"><div class="num">1</div><div class="tag">Start here</div><b>Free class</b><span>Try real AI, meet the class, and build something in one hour.</span></div>
         <div class="arrow"></div>
-        <div class="node"><div class="ic">&#129517;</div><b>December: find your level</b><span>Mrs. Brown learns what each student already knows. Everyone takes on one hands-on AI challenge all month.</span><div class="tag">Placement</div></div>
+        <div class="node"><div class="num">2</div><div class="tag">Placement</div><b>December: find your level</b><span>Mrs. Brown learns what each student already knows. Everyone takes on one hands-on AI challenge all month.</span></div>
         <div class="arrow"></div>
-        <div class="node"><div class="ic">&#129504;</div><b>Level 1: AI Foundations</b><span>What AI is, what it can do, which tools exist, and how to stay safe and check its answers.</span><div class="tag">Certificate</div></div>
+        <div class="node"><div class="num">3</div><div class="tag">Certificate</div><b>Level 1: AI Foundations</b><span>What AI is, what it can do, which tools exist, and how to stay safe and check its answers.</span></div>
         <div class="arrow"></div>
-        <div class="node"><div class="ic">&#128736;&#65039;</div><b>Level 2: AI Projects</b><span>Stop learning about AI and start building with it. Every project ends with something real to show.</span><div class="tag">Certificate</div></div>
+        <div class="node"><div class="num">4</div><div class="tag">Certificate</div><b>Level 2: AI Projects</b><span>Stop learning about AI and start building with it. Every project ends with something real to show.</span></div>
         <div class="arrow"></div>
-        <div class="node dark"><div class="ic">&#11088;</div><b>Level 3: Choose your pathway</b><span>Pick the path that fits who you are becoming.</span></div>
+        <div class="node dark"><div class="num">5</div><div class="tag">Certificate</div><b>Level 3: Choose your pathway</b><span>Pick the path that fits who you are becoming.</span></div>
         <div class="branch"></div>
         <div class="paths">
-          <div class="node"><div class="ic">&#128188;</div><b>AI Business</b><span>Build it, launch it, grow it.</span></div>
-          <div class="node"><div class="ic">&#128300;</div><b>AI Scholar</b><span>Research AI and go deeper.</span></div>
-          <div class="node"><div class="ic">&#127912;</div><b>AI Creator</b><span>Make projects that teach others.</span></div>
+          <div class="node"><b>AI Business</b><span>Build it, launch it, grow it.</span></div>
+          <div class="node"><b>AI Scholar</b><span>Research AI and go deeper.</span></div>
+          <div class="node"><b>AI Creator</b><span>Make projects that teach others.</span></div>
         </div>
       </div>
       <p style="margin:16px 0 0;font-size:.92rem"><b>January&ndash;March</b> are the main classes. Join any time until the 20 seats are filled; your semester starts the day you join.</p>
