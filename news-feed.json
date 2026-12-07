@@ -1,8 +1,19 @@
 {
   "version": 2,
   "generated": "2026-12-06",
-  "note": "Checked Dec 6: searched Georgia district AI policy, GaDOE, grants and funding risks; nothing new and verifiable from the last 14 days, so kept earlier items still in date (Walton EMC and Dobbs close Dec 11).",
+  "note": "Rechecked Dec 6: added one grant (NASA, due Feb 1); no new verifiable Georgia district AI news or client leads. Walton EMC and Dobbs close Dec 11.",
   "items": [
+    {
+      "cat": "Grants",
+      "title": "NASA TEAM II STEM Innovator grants: libraries and youth nonprofits can lead, grades 5-8, due February 1",
+      "why": "Send to a library director or youth-serving nonprofit that could lead a grades 5-8 STEM project, and offer your classes as the hands-on AI piece. It is a large federal application, so raise it now only with a partner who has grant-writing capacity.",
+      "url": "https://grantedai.com/news/nasa-team-ii-stem-innovator-nnh27zha002c-4-million-16-awards-250000-ceiling-february-1-2027",
+      "source": "GrantedAI (summary of NASA funding notice)",
+      "deadline": "2027-02-01",
+      "amount": "Up to $250,000 per award; about $4 million across 16 awards",
+      "who": "U.S. nonprofit informal education institutions such as science centers, libraries and youth-serving organizations; primary audience grades 5-8",
+      "verify": "Confirm on the official grants.gov notice (NASA TEAM II STEM Innovator), including whether an outside instructor can be paid. This summary says awards depend on federal appropriations."
+    },
     {
       "cat": "AI in education",
       "title": "Virginia survey: most responding school divisions let students use AI, but few feel fully ready",
