@@ -75,6 +75,25 @@ footer button{font:inherit;background:none;border:0;color:var(--soft);text-decor
 .zone{font-weight:800;font-size:14px;text-align:right;color:var(--soft);margin:-2px 0 4px}
 .pop{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.pop{animation:none}}
+/* comic Learn pages */
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.pan{position:relative;border:3px solid #402E2A;border-radius:6px;padding:10px 10px 12px;color:#402E2A;min-height:200px;display:flex;flex-direction:column;gap:8px;overflow:hidden;
+  background-image:radial-gradient(rgba(64,46,42,.16) 1.3px,transparent 1.8px);background-size:9px 9px;box-shadow:4px 4px 0 #402E2A}
+.pan .cap{align-self:flex-start;background:#fff3a8;border:2px solid #402E2A;padding:3px 8px;font:700 13px/1.25 Fredoka,Nunito,sans-serif;text-transform:uppercase;letter-spacing:.02em;max-width:85%}
+.pan .stage{display:flex;gap:8px;align-items:flex-end;margin-top:auto}
+.pan .stage svg{width:62px;height:auto;flex:none}
+.pan .sb{position:relative;background:#fff;border:2.5px solid #402E2A;border-radius:16px;padding:8px 10px;font-weight:800;font-size:15px;line-height:1.3;margin-bottom:26px}
+.pan .sb:after{content:'';position:absolute;left:-11px;bottom:10px;border:9px solid transparent;border-right-color:#402E2A}
+.pan .prop{font-size:30px;line-height:1;text-align:center}
+.pan .burst{position:absolute;top:4px;right:2px;width:96px;height:62px;transform:rotate(-8deg)}
+.pan .num{position:absolute;bottom:4px;right:8px;font:700 12px Fredoka}
+@media(max-width:520px){.comic{grid-template-columns:1fr}}
+/* character designer */
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick .opt{min-width:48px;text-align:center;padding:8px 12px}
+.pick .opt.on{outline:3px solid var(--brown);outline-offset:1px}
+.heroBox{display:flex;justify-content:center;background:linear-gradient(var(--blush),transparent);border-radius:18px;padding:8px}
+.heroBox svg{width:120px;height:auto}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media print{
   @page{size:landscape;margin:12mm}
@@ -95,7 +114,7 @@ footer button{font:inherit;background:none;border:0;color:var(--soft);text-decor
 <main>
   <div class="scene" id="scene" aria-label="Your café"></div>
   <section class="card" id="panel" aria-live="polite"></section>
-  <div class="wk"><span>Saturday, December 12 · Days 1–5</span><span>Saturday, December 19 · Days 6–8</span></div>
+  <div class="wk"><span>Saturday, December 12 · A.1–A.4</span><span>Saturday, December 19 · A.5–A.8</span></div>
   <nav class="days" id="days" aria-label="Café days"></nav>
 </main>
 <footer>The AI Lab · Mrs. Brown · <span id="sync"></span> · <button id="saveBtn">My code</button> · <button id="shopBtn">Upgrade shop</button> · <button id="teachBtn">Teacher</button></footer>
@@ -106,7 +125,7 @@ const SB='https://qlgnstoesdzmkcmyaqyw.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5c
 const rpc=(fn,body)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',keepalive:true,headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
 
 const KEY='aicafe-v2';
-const blank={code:'',first:'',level:'',offline:false,name:'',sells:'',color:'#E18498',coins:0,done:{},owned:{},menu:[],slogan:'',myQs:[],unlocked:false,scores:{},missed:{},smart:{},pos:null,now:null,certAt:null,t:0};
+const blank={code:'',first:'',level:'',offline:false,name:'',sells:'',color:'#E18498',hero:null,built:false,coins:0,done:{},owned:{},menu:[],slogan:'',myQs:[],unlocked:false,scores:{},missed:{},smart:{},pos:null,now:null,certAt:null,t:0};
 let S=load();
 function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&typeof v==='object')return Object.assign({},blank,v)}catch(e){}return Object.assign({},blank)}
 let pushT=null;
@@ -119,26 +138,50 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const $=id=>document.getElementById(id);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const t=new Date(),today=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();
-const locked=n=>n>=6&&!(today>=20261219||S.unlocked);
+const locked=n=>n>=5&&!(today>=20261219||S.unlocked);
 const live=(day,q,of)=>{S.now={day,q,of,at:new Date().toISOString()}};
 
+/* December skill map. Dec 12: A.1–A.4. Dec 19: A.5–A.8 (content for 5–8 is built next week; READY says which days are playable). */
 const DAYS=[
-{n:1,title:'Opening day',learn:'What is AI?',byte:"Customers keep asking: is this thing AI? Tap AI or Not AI. Hint: AI learns from lots of examples and then makes a guess.",
+{n:1,title:'Opening day',learn:'What is AI?',byte:"Customers keep asking: is this thing AI? Tap AI or Not AI. Remember: AI learns from lots of examples, then makes a guess.",
  story:['Story time','In the summer of 1956, a group of scientists met at Dartmouth College to ask a giant question: can a machine learn like a person? They gave the idea a name: <b>artificial intelligence</b>. That name turns 70 years old in 2026!']},
-{n:2,title:'The guessing game',learn:'AI guesses',byte:"Finish each customer's order. Then peek at how AI would guess it!",
- story:['Fun fact','Chatbots like ChatGPT write one tiny piece at a time. They guess the next word (or part of a word), add it, then guess again, super fast. Your phone keyboard uses the same trick, just much smaller.']},
-{n:3,title:'The fib customer',learn:'AI can be wrong',byte:"One fact in each list is a FIB. Catch it before it goes on your menu!",
+{n:2,title:'The word guesser',learn:'How an LLM works',byte:"Finish each customer's order, then peek at how an LLM would guess it!",
+ story:['Fun fact','Chatbots write one tiny piece at a time. They guess the next word (or part of a word), add it, then guess again, super fast. Your phone keyboard uses the same trick, just much smaller.']},
+{n:3,title:'The fib customer',learn:'AI can be wrong',byte:"AI can sound sure and still be wrong. Catch the fibs before they go on your menu!",
  story:['True story','In 2023, two lawyers in New York used a chatbot to help with a court case. The chatbot made up court cases that never happened, and the lawyers didn\'t check. A judge fined them $5,000! AI can sound totally sure and still be wrong.']},
-{n:4,title:'Boss mode',learn:'Talk to AI',byte:"Time to use real AI! Build a great instruction (a prompt), then ask Mrs. Brown to run it.",
+{n:4,title:'Boss mode',learn:'Prompts',byte:"A prompt is your instruction to AI. Which prompts get the best answers?",
  story:['Fun fact','"Prompt" is an old theater word. A <b>prompter</b> hides near the stage and whispers lines to actors who forget what to say. Today YOU are the prompter, telling AI exactly what to do.']},
-{n:5,title:'Grand opening',learn:'Teach it',byte:"You're the game designer now. Write 2 AI questions for the next kid who plays!",
- story:['Did you know?','You may have already helped teach a computer! Those "click every picture with a traffic light" puzzles on websites have helped computers learn to read old books and spot things in photos. Good examples and good questions are how AI learns.']},
-{n:6,title:'New tools',learn:'AI tools',byte:"Welcome back, boss! First, your own questions. Then pick the right AI tool for each job.",
- story:['Fun fact','Every AI tool learned from different examples. An image maker studied millions of pictures. A voice maker listened to hours of people talking. A translator read the same sentences in many languages. That\'s why a smart boss picks the right tool for the job.']},
-{n:7,title:'Real AI wins',learn:'What AI has done',byte:"True or false? Some of these are real things AI has done. Some are silly.",
- story:['True story','Proteins are tiny machines inside your body, and figuring out the shape of just one used to take scientists years. An AI called AlphaFold predicted the shapes of over 200 million proteins. In 2024, two of the people who built it shared a Nobel Prize!']},
-{n:8,title:'Café rules',learn:"Do's and don'ts",byte:"Every great café has rules. Is each one a DO or a DON'T?",
- story:['Did you know?','Many AI chat apps say you must be at least 13 to use them, and kids need a parent\'s OK. That\'s why a grown-up is always nearby in the AI Lab. Rules keep bosses AND customers safe.']}];
+{n:5,title:'Remember me?',learn:'Usage & memory',byte:"",story:['','']},
+{n:6,title:'Real or AI?',learn:'Spotting AI images',byte:"",story:['','']},
+{n:7,title:'Super skills',learn:'AI skills',byte:"",story:['','']},
+{n:8,title:'Café rules',learn:'Safety + finale',byte:"",story:['','']}];
+const READY=n=>n<=4;
+
+/* Learn pages: 4-panel comics. who: 'me' = the student's own character, 'byte' = Byte. {me} = her character's name, {cafe} = café name. */
+const COMIC={
+1:[{c:'Monday morning at {cafe}…',who:'me',s:'Byte, are you a robot? Are you magic?',p:'☕',bg:'#ffd7db'},
+   {who:'byte',s:"Neither! I'm AI: artificial intelligence. I learned from TONS of examples.",p:'📚',b:'WHOA!',bg:'#d9f2ff'},
+   {c:'How Byte learned what a cupcake is…',who:'byte',s:'I studied 10,000 cupcake pictures. Now I can spot a cupcake I\'ve never seen!',p:'🧁🧁🧁',bg:'#fff1c9'},
+   {who:'me',s:"So AI learns from examples, then guesses. A toaster never learns, so it's NOT AI!",p:'🍞',b:'GOT IT!',bg:'#dff7ec'}],
+2:[{c:'Rush hour!',who:'me',s:'Byte, how do you write menus so fast?',p:'⏱️',bg:'#ffd7db'},
+   {who:'byte',s:"I'm an LLM: a Large Language Model. I read a giant pile of books and websites.",p:'📖🌐',bg:'#d9f2ff'},
+   {c:'The secret trick…',who:'byte',s:'I guess the NEXT word. "Peanut butter and…" JELLY! Then I guess again. And again!',p:'🥜➡️🍇',b:'ZOOM!',bg:'#fff1c9'},
+   {who:'me',s:"So you don't KNOW things like a person. You predict which words usually come next!",p:'💡',b:'AHA!',bg:'#dff7ec'}],
+3:[{c:'A customer has a question…',who:'me',s:'Byte, how many hearts does an octopus have?',p:'🐙',bg:'#ffd7db'},
+   {who:'byte',s:"SEVEN! I'm totally, completely sure!",p:'❤️×7',b:'OOPS!',bg:'#d9f2ff'},
+   {c:'{me} checks a trusted book…',who:'me',s:'It says 3 hearts. You sounded sure, but you guessed wrong!',p:'📕',bg:'#fff1c9'},
+   {who:'byte',s:'When AI makes something up, it\'s called a HALLUCINATION. Always check important facts!',p:'🔍',b:'CHECK IT!',bg:'#dff7ec'}],
+4:[{c:'The boss gives an order…',who:'me',s:'Byte, make me a sign.',p:'🪧',bg:'#ffd7db'},
+   {c:'Byte had no idea what kind of sign she wanted…',who:'byte',s:'Here you go! It says… SIGN.',p:'😐',b:'MEH.',bg:'#d9f2ff'},
+   {c:'Try again, with the prompt formula!',who:'me',s:'You are a fun designer. Make a sign for my café, for kids. Make it happy!',p:'📝',bg:'#fff1c9'},
+   {who:'byte',s:'Now I know WHO to be, WHAT to make, WHO it\'s for and HOW it should sound!',p:'✨🪧✨',b:'WOW!',bg:'#dff7ec'}]};
+
+/* "Try it with Mrs. Brown": hands-on between days. */
+const TRY={
+1:'<b>AI scavenger hunt.</b> With Mrs. Brown, find 3 things in this room that use AI and 3 that don\'t. Tell her WHY for each one.',
+2:'<b>Be the LLM.</b> Mrs. Brown starts a sentence and you guess the next word. Then watch real AI finish the same sentence in AI Lab Studio. Did you and the AI guess the same?',
+3:'<b>Catch a real fib.</b> Mrs. Brown asks real AI a tricky question. Check its answer in a book or trusted website. Was the AI right?',
+4:'<b>Your café prompt.</b> Build a prompt for your café with the formula. Mrs. Brown runs it in AI Lab Studio, and you pick your favorite slogan and menu items.'};
 
 const Q={
 1:[['Face unlock on a phone',['AI','Not AI'],0,"AI! It learned what your face looks like from lots of pictures."],
@@ -148,27 +191,65 @@ const Q={
 ['A calculator',['AI','Not AI'],1,"Not AI. It follows exact math rules. It doesn't learn or guess."],
 ['Your phone guessing the next word you type',['AI','Not AI'],0,"AI! It guesses the word you probably want."],
 ['A toaster',['AI','Not AI'],1,"Not AI. It heats bread for the time you set. Yum, but no learning."],
-['A robot vacuum that learns the map of your room',['AI','Not AI'],0,"AI! It learns your room so it can clean smarter."]],
+['A robot vacuum that learns the map of your room',['AI','Not AI'],0,"AI! It learns your room so it can clean smarter."],
+['A car that can drive itself',['AI','Not AI'],0,"AI! It learned from millions of miles of driving examples."],
+['A doorbell that just rings',['AI','Not AI'],1,"Not AI. Press it, it rings. Same thing every time."],
+['Email sending spam to the junk folder',['AI','Not AI'],0,"AI! It learned what junk mail looks like from lots of examples."],
+['A flashlight',['AI','Not AI'],1,"Not AI. On, off, light. No learning."],
+['A music app making a playlist just for you',['AI','Not AI'],0,"AI! It learns your favorite songs and guesses new ones you'll like."],
+['What does AI do BEFORE it makes a guess?',['Learns from lots of examples','Plugs into the wall','Asks a wizard'],0,"AI learns patterns from tons of examples. Then it uses them to guess."],
+['What does AI stand for?',['Artificial intelligence','Awesome internet','Apple ice cream'],0,"Artificial intelligence: a computer that learns from examples and makes guesses."]],
 2:[['Peanut butter and ___',['bananas','jelly','socks'],1,[['jelly',85],['bananas',9],['socks',1]]],
 ['Once upon a ___',['pizza','bus','time'],2,[['time',95],['pizza',2],['bus',1]]],
 ['Happy birthday to ___',['you','Tuesday','the dog'],0,[['you',92],['the dog',3],['Tuesday',1]]],
 ['Twinkle, twinkle, little ___',['car','star','spoon'],1,[['star',97],['car',1],['spoon',1]]],
-['The cat says ___',['hello','moo','meow'],2,[['meow',90],['hello',4],['moo',2]]]],
+['The cat says ___',['hello','moo','meow'],2,[['meow',90],['hello',4],['moo',2]]],
+['Thank ___',['pickles','you','Tuesday'],1,[['you',93],['goodness',4],['pickles',1]]],
+['Ready, set, ___',['go','nap','soup'],0,[['go',96],['nap',1],['soup',1]]],
+['Rise and ___',['shine','sneeze','sink'],0,[['shine',94],['sneeze',1],['sink',1]]],
+['Knock knock. Who\'s ___?',['there','hungry','purple'],0,[['there',97],['hungry',1],['purple',1]]],
+['What does LLM stand for?',['Large Language Model','Little Lemon Muffin','Long Learning Machine'],0,"Large Language Model: large because it read a HUGE amount, language because it works with words."],
+['How does an LLM write a sentence?',['It guesses the next word, again and again','It copies one website','A tiny person types it'],0,"One word at a time! Guess, add, guess again. Super fast."],
+['Where did an LLM learn its words?',['From a huge pile of writing, like books and websites','From watching cartoons','It was born knowing everything'],0,"It read a giant amount of writing and learned which words usually go together."],
+['Does an LLM understand things the way you do?',['Not really. It predicts likely words','Yes, exactly like a person','It reads your mind'],0,"It's a super-powered guesser. It predicts words; it doesn't think or feel like you."],
+['Which one is an LLM chatbot?',['ChatGPT, Gemini or Claude','A calculator','A light switch'],0,"Chatbots like these are built on LLMs."],
+['Why can an LLM\'s guess be wrong?',['It picks what USUALLY comes next, not what is TRUE','It is tired','It wants to trick you'],0,"Usual isn't always true. That's why we check!"]],
 3:[['Bees: which one is the FIB?',['Honey bees make honey from flower nectar.','A bee has 5 eyes.','Bees sleep in tiny beds made of honey.','Bees dance to tell other bees where flowers are.'],2],
 ['Octopus: which one is the FIB?',['An octopus has 8 arms.','An octopus can fly over the ocean.','An octopus has 3 hearts.','An octopus can change color.'],1],
 ['The Moon: which one is the FIB?',['The Moon goes around the Earth.','People first walked on the Moon in 1969.','The Moon has no air to breathe.','The Moon makes its own light.'],3],
-['Food: which one is the FIB?',['Carrots were first grown in outer space.','Chocolate comes from cacao beans.','Strawberries have seeds on the outside.','Bananas grow on big plants.'],0]],
+['Food: which one is the FIB?',['Carrots were first grown in outer space.','Chocolate comes from cacao beans.','Strawberries have seeds on the outside.','Bananas grow on big plants.'],0],
+['Dolphins: which one is the FIB?',['Dolphins breathe air.','Dolphins use clicks to find food.','Dolphins are a kind of fish.','Dolphins live in groups called pods.'],2],
+['The Sun: which one is the FIB?',['The Sun is a star.','The Sun is cold.','Earth goes around the Sun.','The Sun gives plants energy to grow.'],1],
+['Your body: which one is the FIB?',['Your heart pumps blood.','You have bones inside you.','Your hair is made of spaghetti.','Your lungs help you breathe.'],2],
+['AI says something wrong but sounds super sure. What is that called?',['A hallucination','A sneeze','A password'],0,"A hallucination is when AI makes something up and says it like a fact."],
+['AI gives you a fact for your school report. What do you do?',['Check it in a trusted source','Copy it right away','Ask the same AI if it\'s sure'],0,"Check it with a book, a trusted website or a trusted adult."],
+['Why can AI be wrong?',['It guesses from patterns, and guesses can miss','It never makes mistakes','It forgot to charge'],0,"AI is a guesser. Guesses can miss!"],
+['Who is a good fact-checker?',['A trusted adult, a library book or a trusted website','A random comment online','Nobody. AI is always right'],0,"Trusted sources are how bosses check facts."],
+['Lawyers used a chatbot and it made up court cases. What went wrong?',['They didn\'t check the AI\'s answers','The judge was a robot','The court was closed'],0,"The chatbot made things up, and nobody checked. Check important facts!"],
+['AI drew a cat with 6 legs. What does that tell you?',['AI can make mistakes in pictures too','Cats have 6 legs','The picture is perfect'],0,"Pictures can have mistakes too. Look closely!"],
+['When AI sounds really confident, it is…',['Not always right','Always right','Magic'],0,"Sounding sure and being right are not the same thing."],
+['AI says the Eiffel Tower is in London. What do you do?',['Check it: it\'s in Paris, France','Believe it','Pack for London'],0,"Caught a fib! A quick check saves the day."]],
+4:[['What is a prompt?',['The instruction you give AI','A kind of cupcake','AI\'s password'],0,"A prompt is what you tell AI to do."],
+['Which prompt is better?',['Write 3 fun cupcake names for kids','cupcakes'],0,"It says what to make AND who it's for."],
+['Which prompt is better?',['Make a sign','Make a happy sign for my smoothie café, for families'],1,"More details = a better answer."],
+['"You are a friendly chef." Which part of the formula is that?',['Who AI should be','Who it\'s for','How it should sound'],0,"You told AI who to BE."],
+['"…for kids my age." Which part of the formula is that?',['Who it\'s for','What to make','Who AI should be'],0,"That's who it's FOR."],
+['"Make it silly." Which part of the formula is that?',['How it should sound','What to make','Who it\'s for'],0,"That's how it should SOUND."],
+['"Write a slogan." Which part of the formula is that?',['What to make','Who AI should be','How it should sound'],0,"That's WHAT to make."],
+['AI gave you a boring answer. What should you do?',['Add more details and try again','Give up forever','Yell at the computer'],0,"Bosses fix the prompt and try again."],
+['Which should you NEVER put in a prompt?',['Your home address','Your café name','Your favorite color'],0,"Keep private info private, always."],
+['Which prompt is better?',['Tell me about dogs','Tell me 3 fun facts about dogs, for a 10-year-old'],1,"It says how many, what kind, and who it's for."],
+['You want a SHORT answer. What can you add?',['"in 2 sentences"','"please write a lot"','nothing'],0,"Tell AI how long you want it."],
+['Which prompt is better?',['You are a menu designer. Write 3 smoothie names for teens. Make them fancy.','smoothie names'],0,"It uses all 4 parts of the formula!"],
+['Can you ask AI to try again?',['Yes! You\'re the boss and can ask for changes','No, you only get one try'],0,"Ask for changes as many times as you want."],
+['Who decides if AI\'s answer is good enough?',['You, the boss','The AI','Nobody'],0,"You're the boss. You choose what to keep."],
+['"Prompt" comes from the theater. What does a prompter do?',['Whispers lines to actors','Sells popcorn','Turns off the lights'],0,"A prompter tells actors what to say. You tell AI!"]],
+/* Saved for the Dec 19 build (A.7 / A.8): */
 6:[['You want a picture of a pink robot baker.',['Chatbot','Image maker','Translator'],1,"An image maker turns your words into pictures."],
 ['You want help writing a thank-you note.',['Chatbot','Music maker','Image maker'],0,"A chatbot is great with words: notes, ideas, explanations."],
 ['You want your story read out loud in a fun voice.',['Translator','Voice maker','Chatbot'],1,"A voice maker turns writing into speech."],
 ['You want your menu in Spanish.',['Image maker','Music maker','Translator'],2,"A translator changes words from one language to another."],
 ['You want a short song for your café.',['Music maker','Chatbot','Voice maker'],0,"A music maker can make a tune from your idea."]],
-7:[['AI helps weather forecasters predict storms.',['True','False'],0,"True! AI looks at tons of weather data to help."],
-['AI can read your mind.',['True','False'],1,"False! AI only knows what you type, say or show it."],
-['AI helps doctors spot eye disease in photos of the eye.',['True','False'],0,"True! It helps doctors, and the doctor still decides."],
-['AI helped scientists figure out the shapes of proteins, tiny building blocks inside living things.',['True','False'],0,"True! That helps scientists study diseases and make medicines."],
-['AI is always right, so you never need to check it.',['True','False'],1,"False! You're the boss. Always check important things."],
-['AI helps people talk across different languages.',['True','False'],0,"True! Translation is one of AI's big jobs."]],
 8:[['Ask AI to explain a hard idea step by step.',['DO',"DON'T"],0,"DO! That's AI as a study buddy."],
 ['Type your home address into AI.',['DO',"DON'T"],1,"DON'T! Keep private info private."],
 ['Check important facts with a trusted adult.',['DO',"DON'T"],0,"DO! Smart bosses double-check."],
@@ -176,7 +257,7 @@ const Q={
 ['Tell AI clearly what you want and who it is for.',['DO',"DON'T"],0,"DO! Clear prompts get great answers."],
 ['Copy AI\'s answer and say you wrote it.',['DO',"DON'T"],1,"DON'T! Use AI to learn, then do your own work."],
 ['Type your password into AI.',['DO',"DON'T"],1,"DON'T! Passwords are never shared."]]};
-Q[3].forEach(r=>r[3]="AI sometimes mixes up facts and still sounds sure. That's called a fib, or a mistake. Always check with a trusted adult or a good source.");
+Q[3].forEach(r=>{if(r[3]===undefined)r[3]="AI sometimes mixes up facts and still sounds sure. That's called a hallucination. Always check with a trusted adult or a good source."});
 
 const SHOP=[
 {id:'sign',name:'Café sign',cost:30,need:1},{id:'flowers',name:'Flower boxes',cost:20,need:1},
@@ -186,6 +267,54 @@ const SHOP=[
 
 const BYTE=`<svg viewBox="0 0 60 60" aria-hidden="true"><line x1="30" y1="4" x2="30" y2="12" stroke="#402E2A" stroke-width="3"/><circle cx="30" cy="5" r="4" fill="#E18498"/><rect x="10" y="12" width="40" height="32" rx="10" fill="#F5EADC" stroke="#402E2A" stroke-width="3"/><circle cx="23" cy="27" r="5" fill="#402E2A"/><circle cx="37" cy="27" r="5" fill="#402E2A"/><circle cx="24.5" cy="25.5" r="1.6" fill="#fff"/><circle cx="38.5" cy="25.5" r="1.6" fill="#fff"/><path d="M23 36q7 5 14 0" stroke="#E18498" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="18" y="46" width="24" height="10" rx="4" fill="#E18498"/></svg>`;
 const say=txt=>`<div class="byte">${BYTE}<div class="bubble">${txt}</div></div>`;
+
+/* ---------- her own character (quick picks) ---------- */
+const SKIN=['#f6d2b8','#e3b08a','#c68a62','#8d5a3b','#5c3a26'];
+const HAIRC=['#1f1410','#5a3420','#a0522d','#e8c26a','#E18498'];
+const OUTFIT=['#E18498','#3fbf9b','#6aa8f0','#f2b632','#9b7fe0','#402E2A'];
+const HAIRS=['Puffs','Curls','Braids','Ponytail','Bob'];
+const ACCS=['None','Glasses','Bow','Headphones','Star clips'];
+const heroDef=()=>({nm:S.first||'',skin:2,hs:0,hc:0,out:0,acc:0});
+function heroSVG(h){
+  h=h||heroDef();const sk=SKIN[h.skin]||SKIN[2],hc=HAIRC[h.hc]||HAIRC[0],oc=OUTFIT[h.out]||OUTFIT[0];
+  const cap=`<path d="M15 30Q14 11 30 11Q46 11 45 30Q40 19 30 19Q20 19 15 30Z" fill="${hc}"/>`;
+  const back=[`<circle cx="16" cy="13" r="9" fill="${hc}"/><circle cx="44" cy="13" r="9" fill="${hc}"/>`,
+    `<circle cx="30" cy="26" r="22" fill="${hc}"/>`,
+    `<rect x="11" y="22" width="7" height="42" rx="3.5" fill="${hc}"/><rect x="42" y="22" width="7" height="42" rx="3.5" fill="${hc}"/>`,
+    `<ellipse cx="47" cy="22" rx="7" ry="13" fill="${hc}"/>`,
+    `<rect x="12" y="13" width="36" height="32" rx="12" fill="${hc}"/>`][h.hs]||'';
+  const front=h.hs===1?`<path d="M16 26Q18 12 30 13Q42 12 44 26Q38 18 30 19Q22 18 16 26Z" fill="${hc}"/>`:h.hs===4?`<path d="M15 30Q14 11 30 11Q46 11 45 30L45 24Q38 18 30 22Q22 18 15 24Z" fill="${hc}"/>`:cap;
+  const acc=[``,
+    `<g fill="none" stroke="#402E2A" stroke-width="1.8"><circle cx="24" cy="31" r="4.6"/><circle cx="36" cy="31" r="4.6"/><path d="M28.6 31h2.8"/></g>`,
+    `<path d="M33 13l7-5v10zM33 13l-7-5v10z" fill="${oc}" stroke="#402E2A" stroke-width="1.2"/><circle cx="33" cy="13" r="2" fill="#402E2A"/>`,
+    `<path d="M14 30Q14 8 30 8Q46 8 46 30" fill="none" stroke="#402E2A" stroke-width="3"/><rect x="10" y="26" width="7" height="11" rx="3" fill="${oc}" stroke="#402E2A" stroke-width="1.5"/><rect x="43" y="26" width="7" height="11" rx="3" fill="${oc}" stroke="#402E2A" stroke-width="1.5"/>`,
+    `<path d="M20 15l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#f2b632" stroke="#402E2A" stroke-width=".8"/><path d="M40 15l1.4 2.9 3.1.4-2.3 2.2.6 3.1-2.8-1.5-2.8 1.5.6-3.1-2.3-2.2 3.1-.4z" fill="#f2b632" stroke="#402E2A" stroke-width=".8"/>`][h.acc]||'';
+  return `<svg viewBox="0 0 60 80" aria-hidden="true">${back}<rect x="26" y="42" width="8" height="7" fill="${sk}"/><path d="M14 80V62Q14 48 30 48Q46 48 46 62V80Z" fill="${oc}" stroke="#402E2A" stroke-width="2"/><path d="M25 48l5 6 5-6" fill="none" stroke="#fff" stroke-width="2"/>
+  <circle cx="30" cy="30" r="14" fill="${sk}" stroke="#402E2A" stroke-width="2"/><circle cx="24" cy="31" r="2.2" fill="#402E2A"/><circle cx="36" cy="31" r="2.2" fill="#402E2A"/><circle cx="21" cy="36" r="2.2" fill="#E18498" opacity=".45"/><circle cx="39" cy="36" r="2.2" fill="#E18498" opacity=".45"/><path d="M25 37q5 4 10 0" stroke="#402E2A" stroke-width="2" fill="none" stroke-linecap="round"/>${front}${acc}</svg>`;
+}
+function heroSetup(){
+  live(0,0,0);if(!S.hero)S.hero=heroDef();const h=S.hero;save();
+  const row=(key,list,lab,sw)=>`<label>${lab}</label><div class="pick" data-key="${key}">${list.map((x,i)=>sw?`<button class="opt ${h[key]===i?'on':''}" data-i="${i}" style="background:${x}" aria-label="${lab} ${i+1}">${h[key]===i?'✓':''}</button>`:`<button class="opt ${h[key]===i?'on':''}" data-i="${i}">${x}</button>`).join('')}</div>`;
+  $('panel').innerHTML=say("Every boss needs a look! Design YOU. You'll star in the comics with me.")+
+  `${S.code?'<div class="tag">Step 3 of 3</div>':''}<h2>Design your character</h2><div class="heroBox" id="hp">${heroSVG(h)}</div>
+  <label for="hn">Character name</label><input id="hn" maxlength="16" value="${esc(h.nm)}" placeholder="Your name or a fun one">
+  ${row('skin',SKIN,'Skin tone',1)}${row('hs',HAIRS,'Hair')}${row('hc',HAIRC,'Hair color',1)}${row('out',OUTFIT,'Outfit color',1)}${row('acc',ACCS,'Extra')}
+  <div class="row" style="margin-top:16px"><button class="btn" id="hgo">That's me!</button></div>`;
+  $('panel').querySelectorAll('.pick').forEach(p=>p.onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;h.nm=$('hn').value.trim();h[p.dataset.key]=+b.dataset.i;save();heroSetup()});
+  $('hgo').onclick=()=>{h.nm=$('hn').value.trim()||S.first||'Boss';render();play(1)};
+}
+
+/* ---------- comic Learn pages ---------- */
+function burst(txt){let pts='';for(let i=0;i<24;i++){const r=i%2?20:31,a=i*Math.PI/12;pts+=`${(48+Math.cos(a)*r*1.5).toFixed(1)},${(31+Math.sin(a)*r).toFixed(1)} `}
+  return `<svg class="burst" viewBox="0 0 96 62" aria-hidden="true"><polygon points="${pts}" fill="#f2b632" stroke="#402E2A" stroke-width="2.5"/><text x="48" y="37" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${txt.length>7?12:15}" fill="#402E2A">${esc(txt)}</text></svg>`}
+function comic(n){
+  const me=(S.hero&&S.hero.nm)||S.first||'Boss',fill=t=>esc(t).replace(/\{me\}/g,esc(me)).replace(/\{cafe\}/g,esc(S.name||'the café'));
+  return `<div class="comic" role="list">${COMIC[n].map((p,i)=>`<div class="pan" role="listitem" style="background-color:${p.bg}">
+    ${p.c?`<div class="cap">${fill(p.c)}</div>`:''}${p.b?burst(p.b):''}
+    <div class="prop" aria-hidden="true">${p.p||''}</div>
+    <div class="stage">${p.who==='me'?heroSVG(S.hero):BYTE}<div class="sb"><span class="sr-only" style="position:absolute;left:-9999px">${p.who==='me'?esc(me):'Byte'}: </span>${fill(p.s)}</div></div>
+    <span class="num">${i+1}/4</span></div>`).join('')}</div>`;
+}
 
 function scene(){
   const o=S.owned,c=/^#[0-9a-f]{6}$/i.test(S.color)?S.color:'#E18498',nm=esc(S.name||'My Café');
@@ -208,6 +337,7 @@ function scene(){
   <rect x="330" y="205" width="80" height="95" fill="#402E2A"/><circle cx="398" cy="255" r="4" fill="#f2b632"/><rect x="340" y="215" width="60" height="30" fill="#bfe3f0"/>
   ${o.neon?`<text x="370" y="236" font-size="15" text-anchor="middle" font-family="Fredoka" fill="#ff5c8a" filter="url(#glow)">OPEN</text><text x="370" y="236" font-size="15" text-anchor="middle" font-family="Fredoka" fill="#ffd1dc">OPEN</text>`:''}
   ${o.menu?`<g><line x1="485" y1="300" x2="495" y2="270" stroke="#402E2A" stroke-width="4"/><line x1="535" y1="300" x2="525" y2="270" stroke="#402E2A" stroke-width="4"/><rect x="465" y="222" width="90" height="70" rx="6" fill="#2d3b36" stroke="#8a5a44" stroke-width="5"/><text x="510" y="237" font-size="11" text-anchor="middle" fill="#ffd7db" font-family="Fredoka">MENU</text>${menu||'<text x="510" y="262" font-size="10" text-anchor="middle" fill="#F5EADC">coming soon</text>'}</g>`:''}
+  ${S.hero?`<g transform="translate(412 228)"><svg width="54" height="72" viewBox="0 0 60 80">${heroSVG(S.hero).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg></g>`:''}
   ${o.drive?`<g><rect x="572" y="226" width="56" height="74" fill="#fff5ec" stroke="#402E2A" stroke-width="3"/><rect x="580" y="240" width="40" height="26" fill="#bfe3f0" stroke="#402E2A" stroke-width="2"/><rect x="566" y="206" width="68" height="18" rx="4" fill="${c}"/><text x="600" y="219" font-size="10" text-anchor="middle" fill="#fff" font-family="Fredoka">DRIVE-THRU</text></g>`:''}
   ${S.slogan?`<text x="320" y="335" font-size="16" text-anchor="middle" fill="#402E2A" font-family="Fredoka">“${esc(S.slogan.length>48?S.slogan.slice(0,47)+'…':S.slogan)}”</text>`:''}
   </svg>`;
@@ -225,7 +355,7 @@ function render(){top();scene();save()}
 /* ---------- student code ---------- */
 function codeScreen(msg,pre){
   $('panel').innerHTML=say("Hi boss! I'm Byte. Type the student code Mrs. Brown gave you, so your café saves wherever you play.")+
-  `<div class="tag">Step 1 of 2</div><h2>Enter your student code</h2><label for="sc">6 letters and numbers</label><input id="sc" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234" value="${esc(pre||'')}">
+  `<div class="tag">Step 1 of 3</div><h2>Enter your student code</h2><label for="sc">6 letters and numbers</label><input id="sc" class="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABC234" value="${esc(pre||'')}">
   <p class="muted" id="cmsg">${esc(msg||'')}</p>
   <div class="row"><button class="btn" id="cgo">Let's go</button>${pre?'<button class="btn ghost" id="cnew">Not me</button>':''}<button class="btn ghost" id="coff">Play without a code</button></div>
   <p class="muted" style="margin-top:14px">Without a code, your café only saves on this device.</p>`;
@@ -257,6 +387,7 @@ function refresh(){ // pick up level changes and progress from another device
 function home(){
   if(!S.code&&!S.offline)return codeScreen();
   if(!S.name)return setup();
+  if(!S.hero)return heroSetup();
   if(S.pos&&!S.done[S.pos.day]&&!locked(S.pos.day))return play(S.pos.day,true);
   const next=DAYS.find(d=>!S.done[d.n]);
   if(!next)return cert();
@@ -266,19 +397,21 @@ function home(){
 function setup(){
   live(0,0,0);save();
   $('panel').innerHTML=say(`Hi ${S.first?esc(S.first)+', ':''}boss! I'm Byte, your brand-new AI helper. I don't know much yet. Teach me, and we'll grow your café together!`)+
-  `${S.code?'<div class="tag">Step 2 of 2</div>':''}<h2>Create your account</h2><p class="muted">${S.first?'Welcome, <b>'+esc(S.first)+'</b>! ':''}Name your café and pick your colors. This is your café all month.</p><label for="nm">Café name</label><input id="nm" maxlength="28" placeholder="Authentic Girls Café" value="${esc(S.name)}">
+  `${S.code?'<div class="tag">Step 2 of 3</div>':''}<h2>Create your account</h2><p class="muted">${S.first?'Welcome, <b>'+esc(S.first)+'</b>! ':''}Name your café and pick your colors. This is your café all month.</p><label for="nm">Café name</label><input id="nm" maxlength="28" placeholder="Authentic Girls Café" value="${esc(S.name)}">
   <label for="sl">What does it sell?</label><input id="sl" maxlength="40" placeholder="cupcakes, smoothies, bracelets…" value="${esc(S.sells)}">
   <label>Awning color</label><div class="row" id="cols">${['#E18498','#3fbf9b','#6aa8f0','#f2b632','#9b7fe0'].map(x=>`<button class="opt" data-col="${x}" style="background:${x};width:56px" aria-label="color ${x}">${S.color===x?'✓':''}</button>`).join('')}</div>
   <div class="row" style="margin-top:16px"><button class="btn" id="go">Create my account</button></div>`;
   $('cols').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;S.color=b.dataset.col;S.name=$('nm').value.trim();S.sells=$('sl').value.trim();render();setup()};
-  $('go').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();return}S.name=n;S.sells=$('sl').value.trim();render();play(1)};
+  $('go').onclick=()=>{const n=$('nm').value.trim();if(!n){$('nm').focus();return}S.name=n;S.sells=$('sl').value.trim();render();heroSetup()};
 }
 
 function storyCard(d){return `<div class="story"><div class="tag">⭐ ${esc(d.story[0])}</div><p>${d.story[1]}</p></div>`}
 function intro(d,next){
   live(d.n,0,0);save();
-  $('panel').innerHTML=say(S.done[d.n]?`Practice round for Day ${d.n}! No coins this time, just bragging rights.`:`Day ${d.n}: ${esc(d.title)}! Before we open, a quick one from me.`)+storyCard(d)+
-  `<div class="row"><button class="btn" id="go">Open the café!</button></div>`;
+  const sc=(S.smart[d.n]||{}).score||0;
+  $('panel').innerHTML=say(sc>=100?`Practice round for ${SKILL(d.n)}! Read the comic again, then show off.`:sc>0?`Welcome back! Your SmartScore for ${SKILL(d.n)} is ${sc}. Quick comic refresher first.`:`Day ${d.n}: ${esc(d.title)}! Read our comic first. It's the lesson!`)+
+  `<div class="tag">${SKILL(d.n)} · Learn: ${esc(d.learn)}</div>`+comic(d.n)+
+  `<div class="row"><button class="btn" id="go">I read it! Start practice</button></div>`;
   $('go').onclick=next;$('go').focus();
 }
 
@@ -300,8 +433,7 @@ function scoreBox(sm,bump){
 function play(n,resume){
   if(locked(n))return teaser();
   const d=DAYS[n-1];
-  if(n===4)return resume?day4(d):intro(d,()=>day4(d));
-  if(n===5)return resume?day5(d):intro(d,()=>day5(d));
+  if(!READY(n))return soon(d);
   const list=buildList(n),first=!S.done[n];
   const sm=S.smart[n]||(S.smart[n]={score:0,answered:0,correct:0,secs:0});
   const practice=sm.score>=100;
@@ -352,11 +484,12 @@ function play(n,resume){
   if(resume)step();else intro(d,step);
 }
 
-function day4(d){
-  live(4,1,1);S.pos={day:4};save();
+/* A.4 hands-on: build the café prompt with Mrs. Brown (after the A.4 practice). */
+function builder4(){
+  live(4,0,0);save();
   const cafe=`my café called ${S.name}${S.sells?' that sells '+S.sells:''}`;
-  $('panel').innerHTML=say(d.byte)+`<div class="tag">Day 4 · Boss mode</div><h2>Build your prompt</h2>
-  <p class="muted">A prompt is your instruction to AI. The formula: <b>who AI should be + what to make + who it's for + how it should sound</b>.</p>
+  $('panel').innerHTML=say("Boss mode! Use the prompt formula, then ask Mrs. Brown to run it in real AI.")+`<div class="tag">A.4 · Try it with Mrs. Brown</div><h2>Build your café prompt</h2>
+  <p class="muted">The formula: <b>who AI should be + what to make + who it's for + how it should sound</b>.</p>
   <label for="r">Who should AI be?</label><select id="r"><option>a friendly café chef</option><option>a fun marketing helper</option><option>a creative menu designer</option></select>
   <label for="k">What should it make?</label><select id="k"><option>a short, catchy slogan</option><option>3 new menu items with fun names</option><option>a slogan and 3 new menu items</option></select>
   <label for="w">Who is it for?</label><select id="w"><option>kids my age</option><option>families</option><option>teens</option></select>
@@ -365,55 +498,63 @@ function day4(d){
   <h3 style="margin-top:18px">Pick your favorites from what AI wrote</h3><p class="muted">You're the boss: change anything you don't love.</p>
   <label for="sg">Your slogan</label><input id="sg" maxlength="60" value="${esc(S.slogan)}">
   ${[0,1,2].map(i=>`<label for="m${i}">Menu item ${i+1}</label><input id="m${i}" maxlength="30" value="${esc(S.menu[i]||'')}">`).join('')}
-  <div class="row" style="margin-top:14px"><button class="btn" id="ok4">Put it in my café${S.done[4]?'':' (+50)'}</button></div>`;
+  <div class="row" style="margin-top:14px"><button class="btn" id="ok4">Put it in my café${S.built?'':' (+50)'}</button><button class="btn ghost" id="bk">Back</button></div>`;
   const build=()=>{$('pr').textContent=`You are ${$('r').value}. Please write ${$('k').value} for ${cafe}. It's for ${$('w').value}. Make it ${$('s').value}.`;S.prompt=$('pr').textContent};
   ['r','k','w','s'].forEach(x=>$(x).onchange=build);build();
   $('cp').onclick=()=>{try{navigator.clipboard.writeText($('pr').textContent).then(()=>$('cp').textContent='Copied!',()=>$('cp').textContent='Select and copy the text above')}catch(e){$('cp').textContent='Select and copy the text above'}};
+  $('bk').onclick=home;
   $('ok4').onclick=()=>{const sg=$('sg').value.trim(),m=[0,1,2].map(i=>$('m'+i).value.trim()).filter(Boolean);
     if(!sg||m.length<1){$('ok4').textContent='Add a slogan and at least 1 menu item';return}
-    S.slogan=sg;S.menu=m;S.pos=null;S.smart[4]={score:100,answered:1,correct:1,secs:0,mastered:true};if(!S.done[4]){S.coins+=50;S.scores[4]={right:1,total:1}}finish(4)};
+    S.slogan=sg;S.menu=m;if(!S.built){S.coins+=50;S.built=true}render();opening()};
 }
 
-function day5(d){
-  live(5,1,1);S.pos={day:5};save();
+/* Saved for the Dec 19 finale (A.8): she writes questions for the next player. Not wired in yet. */
+function finale(){
+  live(8,1,1);save();
   const f=i=>`<h3 style="margin-top:14px">Question ${i+1}</h3><label for="q${i}">Your question</label><input id="q${i}" maxlength="90" value="${esc(S.myQs[i]?.q)}" placeholder="Is a toaster AI?">
   <label for="a${i}">The right answer</label><input id="a${i}" maxlength="40" value="${esc(S.myQs[i]?.a)}"><label for="b${i}">A wrong answer</label><input id="b${i}" maxlength="40" value="${esc(S.myQs[i]?.b)}">`;
-  $('panel').innerHTML=say(d.byte)+`<div class="tag">Day 5 · Grand opening</div><h2>Design the game</h2><p class="muted">Use anything you learned today. Your questions show up for the next player, and for you next Saturday!</p>${f(0)}${f(1)}
-  <div class="row" style="margin-top:14px"><button class="btn" id="ok5">Grand opening!${S.done[5]?'':' (+50)'}</button></div>`;
+  $('panel').innerHTML=say("You're the game designer now. Write 2 AI questions for the next kid who plays!")+`<div class="tag">Finale</div><h2>Design the game</h2>${f(0)}${f(1)}
+  <div class="row" style="margin-top:14px"><button class="btn" id="ok5">Save my questions</button></div>`;
   $('ok5').onclick=()=>{const qs=[0,1].map(i=>({q:$('q'+i).value.trim(),a:$('a'+i).value.trim(),b:$('b'+i).value.trim()})).filter(x=>x.q&&x.a&&x.b);
-    if(qs.length<2){$('ok5').textContent='Fill in both questions first';return}
-    S.myQs=qs;S.pos=null;S.smart[5]={score:100,answered:2,correct:2,secs:0,mastered:true};if(!S.done[5]){S.coins+=50;S.scores[5]={right:1,total:1}}finish(5)};
+    if(qs.length<2){$('ok5').textContent='Fill in both questions first';return}S.myQs=qs;render();home()};
 }
 
+function tryCard(n){return TRY[n]?`<div class="story"><div class="tag">🙋🏾‍♀️ Try it with Mrs. Brown</div><p>${TRY[n]}</p></div>`:''}
 function finish(n,right,total,first){
   if(first===undefined)first=!S.done[n];
   S.done[n]=true;if(n===8){S.owned.award=true;if(!S.certAt)S.certAt=new Date().toISOString()}live(n,0,0);render();
   const can=SHOP.filter(x=>!S.owned[x.id]&&S.done[x.need]&&S.coins>=x.cost).length;
-  if(n===5)return opening();if(n===8)return cert();
-  $('panel').innerHTML=say(first?`Day ${n} done! ${S.smart[n]?`SmartScore ${S.smart[n].score}.`:''} I'm learning so much from you!`:`Practice round done${total?`: ${right} of ${total}`:''}. Nice!`)+
-  `<h2 class="pop">Day ${n} complete!</h2><p>You have <b>${S.coins} coins</b>.${can?` You can buy ${can} upgrade${can>1?'s':''} right now!`:''}</p>
-  <div class="row"><button class="btn" id="sh">Visit the upgrade shop</button><button class="btn ghost" id="nd">Next day</button></div>`;
-  $('sh').onclick=shop;$('nd').onclick=home;
+  if(n===8)return cert();
+  const sc=S.smart[n]?S.smart[n].score:null,d=DAYS[n-1];
+  $('panel').innerHTML=say(first?`${SKILL(n)} done!${sc!=null?` SmartScore ${sc}.`:''} Raise your hand: Mrs. Brown has a hands-on challenge for you.`:`Practice round done${total?`: ${right} of ${total}`:''}. Nice!`)+
+  `<h2 class="pop">Day ${n} complete!</h2>${tryCard(n)}${d.story[1]?storyCard(d):''}<p>You have <b>${S.coins} coins</b>.${can?` You can buy ${can} upgrade${can>1?'s':''} right now!`:''}</p>
+  <div class="row">${n===4?`<button class="btn" id="b4">Build my café prompt</button>`:''}<button class="btn ${n===4?'ghost':''}" id="sh">Visit the upgrade shop</button><button class="btn ghost" id="nd">${n===4?'Done for today':'Next day'}</button></div>`;
+  $('sh').onclick=shop;$('nd').onclick=n===4&&S.built?opening:home;if($('b4'))$('b4').onclick=builder4;
 }
 function opening(){
-  $('panel').innerHTML=say("WE'RE OPEN! You taught me what AI is, how it guesses, how to catch a fib, how to give it instructions, and you even wrote questions. That's a real AI boss.")+
-  `<h2 class="pop">Grand opening of ${esc(S.name)}!</h2><div class="why"><b>Pitch it to Mom:</b> say your café name, your slogan, your 3 menu items, and one thing you learned about AI.</div>
-  <h3>Coming Saturday, December 19</h3><p>🔒 Day 6: new AI tools · 🔒 Day 7: real things AI has done · 🔒 Day 8: café rules</p>
+  $('panel').innerHTML=say("WE'RE OPEN! You learned what AI is, how an LLM guesses words, how to catch a hallucination, and how to write a great prompt. That's a real AI boss.")+
+  `<h2 class="pop">Grand opening of ${esc(S.name)}!</h2><div class="why"><b>Pitch it to your family:</b> say your café name, your slogan, your menu items, and one thing you learned about AI.</div>
+  <h3>Coming Saturday, December 19</h3><p>🔒 A.5 Usage &amp; memory · 🔒 A.6 Spotting AI-made images · 🔒 A.7 AI skills · 🔒 A.8 Safety + the finale</p>
   <p>Unlock a <b>second location</b>, a <b>drive-thru</b>, and the <b>Café of the Month</b> award!</p>
-  <div class="row"><button class="btn" id="sh">Spend my coins</button></div>`;
-  $('sh').onclick=shop;
+  <div class="row"><button class="btn" id="sh">Spend my coins</button>${S.done[4]?'':'<button class="btn ghost" id="bk">Back to my café</button>'}</div>`;
+  $('sh').onclick=shop;if($('bk'))$('bk').onclick=home;
+}
+function soon(d){
+  $('panel').innerHTML=say(`${SKILL(d.n)}: ${esc(d.learn)} is still in Mrs. Brown's kitchen. It opens Saturday, December 19!`)+
+  `<h2>Coming December 19</h2><p>Replay A.1–A.4 to push your SmartScores to 100 ⭐ while you wait.</p><div class="row"><button class="btn" id="sh">Upgrade shop</button><button class="btn ghost" id="bk">Back</button></div>`;
+  $('sh').onclick=shop;$('bk').onclick=()=>{S.pos=null;opening()};
 }
 function teaser(){
-  $('panel').innerHTML=say("Your café is open, boss! The next 3 days unlock on Saturday, December 19.")+
-  `<h2>See you December 19!</h2><p>Coming next: new AI tools, real things AI has done, and the café rules. Unlock a <b>second location</b>, a <b>drive-thru</b> and the <b>Café of the Month</b> award.</p>
-  <div class="row"><button class="btn" id="sh">Upgrade shop</button><button class="btn ghost" id="rp">Replay a day</button></div>`;
-  $('sh').onclick=shop;$('rp').onclick=()=>$('days').querySelector('.day')?.focus();
+  $('panel').innerHTML=say("Your café is open, boss! The next 4 skills unlock on Saturday, December 19.")+
+  `<h2>See you December 19!</h2><p>Coming next: how AI uses memory, spotting AI-made pictures, AI skills, and staying safe. Unlock a <b>second location</b>, a <b>drive-thru</b> and the <b>Café of the Month</b> award.</p>
+  <div class="row"><button class="btn" id="sh">Upgrade shop</button>${S.done[4]&&!S.built?'<button class="btn" id="b4">Build my café prompt</button>':''}<button class="btn ghost" id="rp">Replay a day</button></div>`;
+  $('sh').onclick=shop;$('rp').onclick=()=>$('days').querySelector('.day')?.focus();if($('b4'))$('b4').onclick=builder4;
 }
 function cert(){
   const d=new Date(S.certAt||Date.now()).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   $('panel').innerHTML=say("Café of the Month! You finished all of December. You're ready for Level 1.")+
   `<div class="cert pop"><div class="tag">The AI Lab · December Mission</div><h2 style="font-size:30px;margin:8px 0">Café of the Month</h2>
-  <p>Awarded to <b>${esc(S.first||'the owner')}</b>${S.first?', owner of':' of'} <b>${esc(S.name)}</b>, for finishing all 8 café days: what AI is, how it guesses, catching fibs, prompting, designing questions, AI tools, real AI wins, and the café rules.</p><p class="muted">${esc(d)} · Mrs. Brown, The AI Lab</p></div>
+  <p>Awarded to <b>${esc(S.first||'the owner')}</b>${S.first?', owner of':' of'} <b>${esc(S.name)}</b>, for mastering all 8 December skills: what AI is, how an LLM works, catching hallucinations, prompts, usage and memory, spotting AI-made images, AI skills, and staying safe.</p><p class="muted">${esc(d)} · Mrs. Brown, The AI Lab</p></div>
   <div class="row noprint" style="margin-top:12px"><button class="btn" id="pr">Print my certificate</button><button class="btn ghost" id="sh">Upgrade shop</button></div>`;
   $('pr').onclick=()=>window.print();$('sh').onclick=shop;
 }
