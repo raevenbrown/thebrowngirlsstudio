@@ -96,6 +96,23 @@
   .bk-go{width:100%;text-align:center;border:0;cursor:pointer;font:inherit;font-weight:700;margin:14px 0 0;background:#402E2A;color:#FFD7DB}
   .receipt .note{color:#402E2A}
   @media(max-width:760px){.bk{grid-template-columns:1fr}.receipt{position:static}}
+
+  /* How Saturday classes work: level tree */
+  .how{background:#fff;border:1px solid #E18498;border-radius:16px;padding:24px 22px;color:#402E2A}
+  .how h3{margin:0 0 4px;font-size:1.4rem}.how>p{margin:0 0 16px}
+  .tree{display:flex;flex-direction:column;align-items:center;gap:0}
+  .node{width:min(440px,100%);border-radius:14px;padding:14px 16px;text-align:center;background:#F5EADC;border:2px solid #E18498}
+  .node .ic{font-size:1.9rem;line-height:1}.node b{display:block;font-family:'Fraunces',serif;font-size:1.12rem;margin:4px 0 2px}
+  .node span{font-size:.9rem}.node .tag{display:table;margin:8px auto 0;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#402E2A;color:#FFD7DB;border-radius:99px;padding:3px 10px}
+  .node.dark{background:#402E2A;color:#F5EADC;border-color:#402E2A}.node.dark .tag{background:#E18498;color:#402E2A}
+  .node.pink{background:#FFD7DB}
+  .arrow{width:2px;height:26px;background:#E18498;position:relative}.arrow:after{content:"";position:absolute;bottom:-2px;left:-6px;border:7px solid transparent;border-top:9px solid #E18498;border-bottom:0}
+  .branch{width:min(680px,100%);height:22px;border:2px solid #E18498;border-bottom:0;border-radius:14px 14px 0 0;margin-top:0}
+  .paths{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(720px,100%)}
+  .paths .node{width:auto}
+  .money{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+  .money div{background:#FFD7DB;border-radius:12px;padding:12px;text-align:center;font-size:.9rem}.money b{display:block;font-family:'Fraunces',serif;font-size:1.35rem}
+  @media(max-width:620px){.paths{grid-template-columns:1fr}.branch{display:none}}
 </style>
 <link rel="stylesheet" href="brand.css?v=2">
 </head>
@@ -147,11 +164,40 @@
     <div class="notice"><h3>Please read everything before you book</h3><p>Seats are <b>first come, first served</b>. Cohorts run in quarters, one every three months, and <b>Cohort 1 (December&ndash;March) has only 20 seats</b> because we are also teaching in partner schools right now. <b>The next cohort won&rsquo;t open until April.</b> Please book your child&rsquo;s seat now.</p></div>
     <div class="grid">
       <div class="card"><h3>Every Saturday, 4&ndash;5 PM</h3><p>Join <b>in person</b>, <b>online</b>, or <b>both</b>, and mix it up week to week. Same teacher, same lesson, same time.</p><p><b>In-person location:</b> coming soon. We&rsquo;ll email it before your first class.</p></div>
-      <div class="card"><h3>Two ways to pay</h3><p><b>Pay in full:</b> seat guaranteed, and the $75 early-bird applies.</p><p><b>Pay monthly:</b> $125 a month (December prorated). Seat not guaranteed.</p></div>
-      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class Dec 26, Jan 2 or Mar 27.</p><p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
+      <div class="card"><h3>Two ways to pay</h3><p><b>Pay monthly:</b> $125 every month, due on the 1st. The deadline is the 15th, and a $15 late fee applies after that.</p><p><b>Pay in full:</b> your seat is guaranteed. Pay January, February and March up front before Dec 25 and save $75.</p></div>
+      <div class="card"><h3>Good to know</h3><p>All payments are <b>final and non-refundable</b>. If we cancel a class, we make it up or credit it.</p><p>No class Dec 26 or Jan 2. The last class is Sat, Mar 27.</p><p><b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</p></div>
     </div>
-    <div class="deadline" id="deadlineBox"><b>Sign-up deadlines:</b> each Saturday closes for sign-ups the <b>Tuesday before at 11:59 PM</b>, so we have time to receive your Family Packet and build your student&rsquo;s learning plan. <b>Last day to join Cohort 1: Tuesday, January 5.</b> After that, the next chance to join is Cohort 2 in April.</div>
-    <div class="early" id="earlyBox"><span><b>Early-bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every open Saturday, choose <b>Pay in full</b>, and enter the code below. <b>Valid until Dec 12.</b> Works with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
+
+    <div class="how" id="how">
+      <h3>How Saturday classes work</h3>
+      <p>Every student climbs the same tree, one level at a time. Each finished level earns a certificate.</p>
+      <div class="tree">
+        <div class="node pink"><div class="ic">&#127881;</div><b>Free class</b><span>Try real AI, meet the class, and build something in one hour.</span></div>
+        <div class="arrow"></div>
+        <div class="node"><div class="ic">&#129517;</div><b>December: find your level</b><span>Mrs. Brown learns what each student already knows. Everyone takes on one hands-on AI challenge all month.</span><div class="tag">Placement</div></div>
+        <div class="arrow"></div>
+        <div class="node"><div class="ic">&#129504;</div><b>Level 1: AI Foundations</b><span>What AI is, what it can do, which tools exist, and how to stay safe and check its answers.</span><div class="tag">Certificate</div></div>
+        <div class="arrow"></div>
+        <div class="node"><div class="ic">&#128736;&#65039;</div><b>Level 2: AI Projects</b><span>Stop learning about AI and start building with it. Every project ends with something real to show.</span><div class="tag">Certificate</div></div>
+        <div class="arrow"></div>
+        <div class="node dark"><div class="ic">&#11088;</div><b>Level 3: Choose your pathway</b><span>Pick the path that fits who you are becoming.</span></div>
+        <div class="branch"></div>
+        <div class="paths">
+          <div class="node"><div class="ic">&#128188;</div><b>AI Business</b><span>Build it, launch it, grow it.</span></div>
+          <div class="node"><div class="ic">&#128300;</div><b>AI Scholar</b><span>Research AI and go deeper.</span></div>
+          <div class="node"><div class="ic">&#127912;</div><b>AI Creator</b><span>Make projects that teach others.</span></div>
+        </div>
+      </div>
+      <p style="margin:16px 0 0;font-size:.92rem"><b>January&ndash;March</b> are the main classes. Join any time until the 20 seats are filled; your semester starts the day you join.</p>
+      <div class="money">
+        <div><b>$125</b>every month</div>
+        <div><b>1st</b>payment due</div>
+        <div><b>15th</b>deadline ($15 late fee after)</div>
+        <div><b>$75 off</b>pay Jan&ndash;Mar before Dec 25</div>
+      </div>
+    </div>
+    <div class="deadline" id="deadlineBox"><b>Sign-up deadlines:</b> each Saturday closes for sign-ups the <b>Tuesday before at 11:59 PM</b>, so we have time to receive your Family Packet and build your student&rsquo;s learning plan. <b>Rolling enrollment:</b> join any time until all 20 seats are filled. Your student&rsquo;s semester starts the day they join.</div>
+    <div class="early" id="earlyBox"><span><b>Early bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every Saturday in January, February and March, choose <b>Pay in full</b>, and enter the code below. <b>Valid until Dec 25.</b> Works with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
     </div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
@@ -175,7 +221,7 @@
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
       <h3 style="margin-top:18px">4. Discount codes</h3>
-      <div class="fields"><label>Free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><label>Early-bird code (valid until Dec 12)<input name="early" maxlength="40" autocapitalize="characters" placeholder="EARLYBIRD12"></label></div>
+      <div class="fields"><label>Free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><label>Early-bird code (valid until Dec 25)<input name="early" maxlength="40" autocapitalize="characters" placeholder="EARLYBIRD12"></label></div>
       <p id="earlyMsg" class="note" aria-live="polite"></p>
       <h3 style="margin-top:18px">5. How do you want to pay?</h3>
       <div class="pick" role="radiogroup">
@@ -281,7 +327,7 @@
   var H={"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"};
   var f=document.getElementById("bookForm"); if(!f) return;
   /* Saturdays offered. Edit OFF to change holiday weekends. */
-  var START="2026-12-12", END="2027-03-27", OFF={"2026-12-26":"Holiday","2027-01-02":"New Year's","2027-03-27":"Easter"};
+  var START="2026-12-12", END="2027-03-27", OFF={"2026-12-26":"Holiday","2027-01-02":"New Year's"};
   var PER=31.25, CAP=125, free=0, t, M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var box=document.getElementById("sats"), d=new Date(START+"T12:00:00"), cur="", html="";
   while(d<=new Date(END+"T12:00:00")){
@@ -296,10 +342,9 @@
     d.setDate(d.getDate()+7);
   }
   box.innerHTML=html+"</div></div>";
-  var JOIN_END=new Date("2027-01-05T23:59:59-05:00");
-  if((Date.now()>JOIN_END.getTime()||!f.querySelectorAll("input[name=sat]").length)&&!/[?&]paid=1/.test(location.search)){
+  if(!f.querySelectorAll("input[name=sat]").length&&!/[?&]paid=1/.test(location.search)){
     var cl=document.createElement("div"); cl.className="deadline";
-    cl.innerHTML='<b>Cohort 1 enrollment is closed.</b> The last day to join was Tuesday, January 5. Cohort 2 starts in April. Check back here for dates.';
+    cl.innerHTML='<b>Cohort 1 enrollment is closed.</b> Every Cohort 1 Saturday has passed. Cohort 2 starts in April. Check back here for dates.';
     f.parentNode.insertBefore(cl,f); f.style.display="none";
     var db=document.getElementById("deadlineBox"); if(db) db.style.display="none";
   }
@@ -317,14 +362,14 @@
       sum+=price;
       lines.push('<div class="r-item"><span>'+nice(x)+'</span><span>'+(isFree?"FREE":money(price))+'</span></div>');
     });
-    var EB_END=new Date("2026-12-12T00:00:00-05:00"), allBoxes=f.querySelectorAll("input[name=sat]").length;
+    var EB_END=new Date("2026-12-25T00:00:00-05:00"), allBoxes=f.querySelectorAll("input[name=sat]").length, q1=f.querySelectorAll("input[name=sat][value^='2027']").length, q1Picked=ds.filter(function(x){return x.slice(0,4)==="2027";}).length;
     var plan=(f.querySelector("input[name=plan]:checked")||{}).value||"full"; if(plan==="trial") plan="full";
-    var early=(plan==="full" && earlyOff>0 && Date.now()<EB_END.getTime() && ds.length===allBoxes);
+    var early=(plan==="full" && earlyOff>0 && Date.now()<EB_END.getTime() && q1>0 && q1Picked===q1);
     var sv=document.getElementById("rSave");
     if(early){ sum=Math.max(0,sum-earlyOff); sv.innerHTML='<div class="r-item r-save"><span>Early-bird EARLYBIRD12</span><span>&minus;'+money(earlyOff)+'</span></div>'; }
     else if(earlyOff>0 && plan!=="full"){ sv.innerHTML='<div class="r-hint">The $75 early-bird is for Pay in full only.</div>'; }
-    else if(earlyOff>0){ sv.innerHTML='<div class="r-hint">Check all '+allBoxes+' Saturdays to use your $75 early-bird code.</div>'; }
-    else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Book all '+allBoxes+' Saturdays + code EARLYBIRD12 to save $75 (until Dec 12).</div>'; }
+    else if(earlyOff>0){ sv.innerHTML='<div class="r-hint">Check every January, February and March Saturday to use your $75 early-bird code.</div>'; }
+    else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Book every Jan&ndash;Mar Saturday + code EARLYBIRD12 to save $75 (until Dec 25).</div>'; }
     else sv.innerHTML="";
     document.getElementById("total").innerHTML=lines.join("");
     var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?Math.min(byM[months[0]]*PER,CAP):0;
@@ -366,14 +411,14 @@
   var earlyOff=0, t2;
   /* Paste the Stripe Payment Link here (Saturday AI Lab class, $31.25, adjustable quantity, promotion codes on). */
   var PAY_LINK="https://buy.stripe.com/aFa8wO0yJ1k19m977idAk00";
-  function earlyOk(){return ((f.querySelector("input[name=plan]:checked")||{}).value!=="monthly") && earlyOff>0 && Date.now()<new Date("2026-12-12T00:00:00-05:00").getTime() && picked().length===f.querySelectorAll("input[name=sat]").length;}
+  function earlyOk(){var q=f.querySelectorAll("input[name=sat][value^='2027']").length;return ((f.querySelector("input[name=plan]:checked")||{}).value!=="monthly") && earlyOff>0 && Date.now()<new Date("2026-12-25T00:00:00-05:00").getTime() && q>0 && picked().filter(function(x){return x.slice(0,4)==="2027";}).length===q;}
   function checkEarly(){
     var c=f.early.value.trim(), m=document.getElementById("earlyMsg");
     if(!c){earlyOff=0;m.textContent="";total();return;}
     fetch(SB+"/rest/v1/rpc/check_early",{method:"POST",headers:H,body:JSON.stringify({p_code:c})})
       .then(function(r){return r.json();}).then(function(n){
         earlyOff=Number(n)||0;
-        m.textContent=earlyOff?"Early-bird applied: $"+earlyOff+" off when all Saturdays are booked.":"That early-bird code isn't valid (it ends at our first class, Dec 12).";
+        m.textContent=earlyOff?"Early-bird applied: $"+earlyOff+" off when all Saturdays are booked.":"That early-bird code isn't valid (it ends Dec 25).";
         total();
       }).catch(function(){m.textContent="We couldn't check the code right now. Book anyway and Mrs. Brown will apply it.";});
   }
@@ -429,7 +474,7 @@
       try{window.scrollTo({top:f.getBoundingClientRect().top+scrollY-20,behavior:"smooth"});}catch(e){}
     }).catch(function(){b.disabled=false;msg.textContent="We couldn't save it. Cohort 1 may have just filled up. Please try again or email Mrs. Brown.";});
   });
-  if(Date.now()>=new Date("2026-12-12T00:00:00-05:00").getTime()){var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}
+  if(Date.now()>=new Date("2026-12-25T00:00:00-05:00").getTime()){var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}
   if(/[?&]paid=1/.test(location.search)){var bk=document.getElementById("book");if(bk){var d=document.createElement("div");d.className="early";d.style.background="#d9f2e1";d.innerHTML='<span><b>Payment received. Thank you!</b> Your Saturday AI Lab seat is confirmed. Mrs. Brown will email your class details and the location or class link. <b>Bring a laptop</b> (Windows or Mac). <b>Chromebooks won&rsquo;t work</b> for our AI projects.</span>';bk.insertBefore(d,bk.children[2]);f.style.display="none";var eb=document.getElementById("earlyBox");if(eb)eb.style.display="none";}}
   total();steps();
 })();

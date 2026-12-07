@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monthly Check-In | The AI Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#402E2A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#F5EADC;color:#402E2A;font-family:'Public Sans',sans-serif;line-height:1.55}
+  header{background:#402E2A;color:#F5EADC;padding:22px 20px;text-align:center}
+  header .k{color:#E18498;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  header h1{font-family:'Fraunces',serif;margin:6px 0 4px;font-size:clamp(1.8rem,5vw,2.6rem)}
+  header p{margin:0;color:#FFD7DB}
+  main{max-width:760px;margin:0 auto;padding:22px 16px 60px}
+  .card{background:#fff;border:1px solid #E18498;border-radius:16px;padding:20px;margin-bottom:18px}
+  .card h2{font-family:'Fraunces',serif;margin:0 0 4px;font-size:1.45rem}
+  .card .sub{margin:0 0 14px;font-size:.92rem}
+  label{display:block;font-weight:600;margin:14px 0 6px}
+  label .em{font-size:1.25rem;margin-right:6px}
+  input[type=text],input[type=email],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1.5px solid #E18498;border-radius:10px;background:#fff;color:#402E2A}
+  textarea{min-height:78px;resize:vertical}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+  .scale{display:flex;gap:8px;flex-wrap:wrap}
+  .scale label{margin:0;font-weight:500}
+  .scale input{position:absolute;opacity:0}
+  .scale span{display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border:1.5px solid #E18498;border-radius:99px;cursor:pointer;background:#F5EADC}
+  .scale input:checked+span{background:#402E2A;color:#FFD7DB;border-color:#402E2A}
+  .scale input:focus-visible+span{outline:3px solid #E18498;outline-offset:2px}
+  .btn{display:inline-block;font:inherit;font-weight:700;font-size:16px;padding:14px 26px;border-radius:10px;border:1px solid #E18498;background:#E18498;color:#402E2A;cursor:pointer}
+  .btn:hover{background:#FFD7DB}
+  .done{text-align:center}.done .big{font-size:3rem}
+  .note{font-size:.88rem}
+  #msg{font-weight:600}
+</style>
+<link rel="stylesheet" href="brand.css?v=2">
+</head>
+<body>
+<header>
+  <div class="k">The AI Lab &middot; Saturday classes</div>
+  <h1>Monthly Check-In</h1>
+  <p>Five minutes. Helps Mrs. Brown plan next month around your student.</p>
+</header>
+<main>
+<form id="ci" novalidate>
+  <div class="card">
+    <h2>Who's checking in?</h2>
+    <div class="row">
+      <label>Student first name<input type="text" name="student" required maxlength="80" autocomplete="off"></label>
+      <label>Parent email (the one you booked with)<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+    </div>
+    <label>Which month is this for?<select name="month" id="month"></select></label>
+  </div>
+
+  <div class="card">
+    <h2>&#128640; Student mission log</h2>
+    <p class="sub">Students, this part is yours. Answer like you're telling a friend.</p>
+    <label><span class="em">&#127775;</span>How was this month in the AI Lab?</label>
+    <div class="scale" role="radiogroup" aria-label="How was this month">
+      <label><input type="radio" name="vibe" value="1"><span>&#128564; Meh</span></label>
+      <label><input type="radio" name="vibe" value="2"><span>&#128578; Okay</span></label>
+      <label><input type="radio" name="vibe" value="3"><span>&#128512; Good</span></label>
+      <label><input type="radio" name="vibe" value="4"><span>&#129321; Awesome</span></label>
+      <label><input type="radio" name="vibe" value="5"><span>&#128293; On fire</span></label>
+    </div>
+    <label for="built"><span class="em">&#128736;&#65039;</span>What's the coolest thing you built or figured out this month?</label>
+    <textarea id="built" name="built" maxlength="800"></textarea>
+    <label for="wow"><span class="em">&#129327;</span>What did AI do that surprised you? (Did it get something wrong? Tell us!)</label>
+    <textarea id="wow" name="wow" maxlength="800"></textarea>
+    <label for="boss"><span class="em">&#127918;</span>What was your "boss level" this month: the hardest part?</label>
+    <textarea id="boss" name="boss" maxlength="800"></textarea>
+    <label for="next"><span class="em">&#127919;</span>Next month's mission: what do you want to build or learn?</label>
+    <textarea id="next" name="next" maxlength="800"></textarea>
+    <label><span class="em">&#128170;</span>Power level: how confident do you feel using AI now?</label>
+    <div class="scale" role="radiogroup" aria-label="Confidence">
+      <label><input type="radio" name="power" value="1"><span>1 &#128267;</span></label>
+      <label><input type="radio" name="power" value="2"><span>2</span></label>
+      <label><input type="radio" name="power" value="3"><span>3</span></label>
+      <label><input type="radio" name="power" value="4"><span>4</span></label>
+      <label><input type="radio" name="power" value="5"><span>5 &#9889;</span></label>
+    </div>
+    <label for="shout"><span class="em">&#128227;</span>Shout-out: one thing you want Mrs. Brown to know</label>
+    <textarea id="shout" name="shout" maxlength="500"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>&#128106; For parents</h2>
+    <p class="sub">Skip anything you'd rather not share.</p>
+    <label for="seen">What changes have you noticed in your student this month?</label>
+    <textarea id="seen" name="seen" maxlength="800"></textarea>
+    <label for="goal">Is there a goal you'd like us to focus on next month?</label>
+    <textarea id="goal" name="goal" maxlength="800"></textarea>
+    <label for="biz">Business update (if your student has one): anything new, sold, launched, or stuck?</label>
+    <textarea id="biz" name="biz" maxlength="800"></textarea>
+    <label>How likely are you to recommend The AI Lab to another family?</label>
+    <div class="scale" role="radiogroup" aria-label="Recommend">
+      <label><input type="radio" name="rec" value="1"><span>1</span></label>
+      <label><input type="radio" name="rec" value="2"><span>2</span></label>
+      <label><input type="radio" name="rec" value="3"><span>3</span></label>
+      <label><input type="radio" name="rec" value="4"><span>4</span></label>
+      <label><input type="radio" name="rec" value="5"><span>5</span></label>
+    </div>
+    <label for="else">Anything else?</label>
+    <textarea id="else" name="else" maxlength="800"></textarea>
+    <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  </div>
+
+  <p class="note">Please don't include passwords, bank details, or tax ID numbers. We never need them.</p>
+  <button class="btn" type="submit">Send our check-in</button>
+  <p id="msg" aria-live="polite"></p>
+</form>
+<div class="card done" id="done" hidden>
+  <div class="big">&#127881;</div>
+  <h2>Mission log received!</h2>
+  <p>Thank you. Mrs. Brown will use this to plan next month. See you Saturday, 4&ndash;5 PM.</p>
+</div>
+</main>
+<script>
+(function(){
+  var SB="https://qlgnstoesdzmkcmyaqyw.supabase.co", K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsZ25zdG9lc2R6bWtjbXlhcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczNjg2NDgsImV4cCI6MjEwMjk0NDY0OH0.7p3zQALq-208_CLcHEsHAEePx0QoA4AN8BxCrzJ9CuQ";
+  var f=document.getElementById("ci"), sel=document.getElementById("month"), msg=document.getElementById("msg");
+  var N=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var now=new Date(), opts=[];
+  for(var i=0;i<3;i++){var d=new Date(now.getFullYear(),now.getMonth()-i,1);opts.push('<option value="'+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+'">'+N[d.getMonth()]+" "+d.getFullYear()+"</option>");}
+  sel.innerHTML=opts.join("");
+  var p=new URLSearchParams(location.search);
+  if(p.get("student")) f.student.value=p.get("student");
+  if(p.get("email")) f.email.value=p.get("email");
+  if(p.get("month")) sel.value=p.get("month");
+  function v(n){var e=f.querySelector('[name="'+n+'"]:checked')||f.elements[n];return e&&e.value?String(e.value).trim():null;}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(f.website.value) return;
+    if(!f.student.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){msg.textContent="Please add the student's first name and a valid email.";return;}
+    var stu={vibe:v("vibe"),built:v("built"),surprise:v("wow"),boss_level:v("boss"),next_mission:v("next"),power_level:v("power"),shout_out:v("shout")};
+    var par={changes_noticed:v("seen"),next_goal:v("goal"),business_update:v("biz"),recommend:v("rec"),anything_else:v("else")};
+    msg.textContent="Sending...";
+    fetch(SB+"/rest/v1/rpc/submit_checkin",{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},
+      body:JSON.stringify({p_student_name:f.student.value,p_parent_email:f.email.value,p_month:sel.value,p_student:stu,p_parent:par})})
+    .then(function(r){if(!r.ok) throw 0; f.hidden=true; document.getElementById("done").hidden=false; window.scrollTo(0,0);})
+    .catch(function(){msg.textContent="That didn't send. Please try again, or reply to Mrs. Brown's email.";});
+  });
+})();
+</script>
+</body>
+</html>
