@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -1955,6 +1955,16 @@
        "sub": "Exploring a collaboration with Black Girls Do Engineer",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
        "tag": "draft"
+      },
+      {
+       "d": "2026-12-07",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "Exploring a partnership with Black Girls Do Engineer: AI programming for girls in Georgia",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310970107438884",
+       "mid": "1a25341f54c85da5"
       }
      ]
     },
