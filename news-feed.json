@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "generated": "2026-12-07",
-  "note": "Rechecked Dec 7: updated the Rockdale item; found no other new district AI policy, grant or client lead I could verify. Walton EMC and Dobbs close Dec 11.",
+  "generated": "2026-12-08",
+  "note": "Checked Dec 8: no new Georgia district AI policy, grant or client lead I could verify. Society for Science applications are now open; Walton EMC and Dobbs close Friday, Dec 11.",
   "items": [
     {
       "cat": "Radar",
@@ -125,14 +125,14 @@
     {
       "cat": "Grants",
       "title": "Society for Science STEM Action Grants: small grants for community STEM nonprofits",
-      "why": "A $5,000 grant could fund a season of your classes if a nonprofit partner applies. Send the link to a youth organization or library you work with and offer to write the program section; applications open in December.",
+      "why": "Applications are open and close at noon Eastern on February 12, 2027. Send the link to a youth organization or library you work with and offer to write the program section: up to $5,000 could help pay for your classes if their application includes them.",
       "url": "https://societyforscience.org/outreach-and-equity/stem-action-grants/",
       "source": "Society for Science",
       "date": "2026-11",
       "deadline": "2027-02-12",
       "amount": "Up to $5,000 per grant, renewable up to 3 years",
       "who": "Nonprofit organizations working to increase public participation in STEM",
-      "verify": "Page lists no detailed eligibility. Check the About & FAQ page, and whether a for-profit studio can apply directly or must partner with a nonprofit."
+      "verify": "Check the eligibility requirements: the page describes support for community nonprofits and does not say whether a for-profit studio can apply or be paid as a partner."
     },
     {
       "cat": "GA schools",
