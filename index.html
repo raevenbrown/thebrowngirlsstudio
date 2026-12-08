@@ -384,6 +384,9 @@ section{ padding:80px 0; }
 .submit-btn.biz:hover{ background:var(--leak-bright); }
 .submit-btn.edu{ background:var(--gold); color:var(--espresso); }
 .submit-btn.edu:hover{ background:var(--gold-bright); }
+.email-btn{ display:block; text-align:center; text-decoration:none; box-sizing:border-box; }
+.intake-note{ font-size:14px; color:var(--cream-dim); line-height:1.6; margin-bottom:6px; }
+.email-plain{ font-size:13.5px; color:var(--cream-dim); margin-top:12px; text-align:center; word-break:break-all; }
 .form-success{ font-size:13.5px; color:var(--good-bright); font-family:'Public Sans'; padding-top:10px; display:none; }
 
 footer{ border-top:1px solid var(--line); padding:36px 0; }
@@ -1339,93 +1342,13 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     <!-- BUSINESS OWNER INTAKE -->
     <div class="intake-panel biz" id="business-intake">
       <h3>For business owners</h3>
-      <p class="intake-sub">Select your target tier or build a custom service scope below.</p>
+      <p class="intake-sub">Tell me about your business and we will map the right tier together.</p>
       
-      <form onsubmit="return handleSubmit(event,'business','bizSuccess','bizError')">
-        <div class="form-row-2">
-          <div class="field">
-            <label>Full name</label>
-            <input type="text" name="name" placeholder="First & Last Name" required>
-          </div>
-          <div class="field">
-            <label>Role / Job Title</label>
-            <input type="text" name="title" placeholder="e.g., Owner, Founder, CEO" required>
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div class="field">
-            <label>Business email</label>
-            <input type="email" name="contact" placeholder="owner@yourbrand.com" required>
-          </div>
-          <div class="field">
-            <label>Business name</label>
-            <input type="text" name="business_name" placeholder="Brand / Company" required>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Website or social profile</label>
-          <input type="text" name="website_social" placeholder="yourdomain.com or @handle" required>
-        </div>
-
-        <div class="field">
-          <label>Target package / service model</label>
-          <select name="biz_package" id="bizPackageSelect" onchange="handlePackageDropdownChange()" required>
-            <option value="" disabled selected>Select a Tier to see investment &amp; options...</option>
-            <option value="Tier 1: Foundations & Systems Training" data-m="$950/mo" data-bw="$475/2wk">Tier 1: Foundations &amp; Systems Training ($950/mo)</option>
-            <option value="Tier 2: Managed Growth Engine" data-m="$1,250/mo" data-bw="$625/2wk">Tier 2: Managed Growth Engine ($1,250/mo)</option>
-            <option value="Tier 3: Full-Scale Operations + Marketing" data-m="$2,500/mo" data-bw="$1,250/2wk">Tier 3: Full-Scale Operations + Marketing ($2,500/mo)</option>
-            <option value="Custom Project / Scope" data-m="Custom Quote" data-bw="Custom Quote">Custom Service Scope / Audit Consultation</option>
-          </select>
-        </div>
-
-        <!-- DYNAMIC COST BADGE -->
-        <div class="package-cost-badge" id="packageCostBadge">
-          <span id="packageBadgeLabel">Investment Rate:</span>
-          <b id="packageCostVal">$950/mo</b>
-        </div>
-
-        <div class="field">
-          <label>Services included / interested in (Check or adjust freely)</label>
-          <div class="checkbox-cluster">
-            <label class="cluster-opt"><input type="checkbox" name="services" class="biz-service-cb" value="CRM & Pipeline Setup" data-cost="300" onchange="handleServiceCheckboxChange()"> CRM &amp; Pipeline Setup</label>
-            <label class="cluster-opt"><input type="checkbox" name="services" class="biz-service-cb" value="Review Automation" data-cost="250" onchange="handleServiceCheckboxChange()"> Review &amp; Trust Automation</label>
-            <label class="cluster-opt"><input type="checkbox" name="services" class="biz-service-cb" value="Attribution & Analytics" data-cost="350" onchange="handleServiceCheckboxChange()"> Attribution &amp; ROI Dashboards</label>
-            <label class="cluster-opt"><input type="checkbox" name="services" class="biz-service-cb" value="Website / Funnel Redesign" data-cost="600" onchange="handleServiceCheckboxChange()"> Website / Funnel Redesign</label>
-            <label class="cluster-opt"><input type="checkbox" name="services" class="biz-service-cb" value="Brand Storytelling / Video" data-cost="450" onchange="handleServiceCheckboxChange()"> Storytelling &amp; Video</label>
-            <label class="cluster-opt"><input type="checkbox" name="services" class="biz-service-cb" value="Multi-Channel Ad Campaigns" data-cost="550" onchange="handleServiceCheckboxChange()"> Conversion Ad Campaigns</label>
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div class="field">
-            <label>Preferred meeting date</label>
-            <input type="date" name="meeting_date" required>
-          </div>
-          <div class="field">
-            <label>Preferred meeting time</label>
-            <select name="meeting_time" required>
-              <option value="" disabled selected>Select a time window...</option>
-              <option value="Morning (9:00 AM – 11:30 AM EST)">Morning (9:00 AM – 11:30 AM EST)</option>
-              <option value="Midday (12:00 PM – 2:30 PM EST)">Midday (12:00 PM – 2:30 PM EST)</option>
-              <option value="Afternoon (3:00 PM – 5:30 PM EST)">Afternoon (3:00 PM – 5:30 PM EST)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Billing cadence preference</label>
-          <div class="radio-row">
-            <label class="radio-opt"><input type="radio" name="bizcadence" value="Monthly retainer" onchange="updateFormDisplay()" checked required>Monthly retainer</label>
-            <label class="radio-opt"><input type="radio" name="bizcadence" value="Bi-weekly billing" onchange="updateFormDisplay()">Bi‑weekly billing</label>
-          </div>
-        </div>
-
-        <button class="submit-btn biz" type="submit">Confirm discovery meeting &amp; roadmap</button>
-        <div class="form-success" id="bizSuccess">✓ Received — we will confirm your meeting date and custom roadmap within one business day.</div>
-        <div class="form-success" id="bizError" style="color:var(--leak-bright);"></div>
-      </form>
+      <div class="email-intake">
+        <p class="intake-note">Email Raeven directly. Include your name, business, website or social handle, what you need help with, and two good times to talk. You'll hear back within one business day.</p>
+        <a class="submit-btn biz email-btn" id="bizEmailBtn" href="mailto:creativemetrixbgcs@gmail.com?subject=Discovery%20meeting%3A%20%5BBusiness%20name%5D&amp;body=Name%3A%0ABusiness%3A%0AWebsite%20or%20social%3A%0AWhat%20I%20need%20help%20with%3A%0ATwo%20good%20times%20to%20talk%3A%0A">Email Raeven to book a discovery meeting</a>
+        <p class="email-plain">Or write to <b>creativemetrixbgcs@gmail.com</b></p>
+      </div>
     </div>
 
     <!-- EDUCATOR & STUDENT INTAKE -->
@@ -1433,67 +1356,11 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       <h3>For educators &amp; students</h3>
       <p class="intake-sub">Bring applied AI labs to your school or youth program, or join our technical apprenticeship. <a href="after-school.html" style="color:var(--gold-bright);">See the After School program →</a></p>
       
-      <form onsubmit="return handleSubmit(event,'school','eduSuccess','eduError')">
-        <div class="form-row-2">
-          <div class="field">
-            <label>Full name</label>
-            <input type="text" name="name" placeholder="First & Last Name" required>
-          </div>
-          <div class="field">
-            <label>Role / Title</label>
-            <input type="text" name="title" placeholder="e.g., Principal, STEM Lead, Instructor" required>
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div class="field">
-            <label>Email address</label>
-            <input type="email" name="contact" placeholder="educator@school.edu" required>
-          </div>
-          <div class="field">
-            <label>School / institution / organization</label>
-            <input type="text" name="institution" placeholder="District, School, or Organization Name" required>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Inquiry type</label>
-          <div class="radio-row">
-            <label class="radio-opt"><input type="radio" name="edutype" value="After School Program" required>After School program</label>
-            <label class="radio-opt"><input type="radio" name="edutype" value="Career Day">Career Day</label>
-            <label class="radio-opt"><input type="radio" name="edutype" value="AI Lab Partnership">AI lab partnership</label>
-            <label class="radio-opt"><input type="radio" name="edutype" value="Club or Youth Program">Club or youth program</label>
-            <label class="radio-opt"><input type="radio" name="edutype" value="Student Internship">Student internship</label>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Target student level</label>
-          <div class="radio-row">
-            <label class="radio-opt"><input type="radio" name="edulevel" value="Elementary (K-5)" required>Elementary (K–5)</label>
-            <label class="radio-opt"><input type="radio" name="edulevel" value="Middle / High School">Middle / High</label>
-            <label class="radio-opt"><input type="radio" name="edulevel" value="College / Grad Intern">College / Intern</label>
-          </div>
-        </div>
-
-        <div class="form-row-2">
-          <div class="field">
-            <label>Preferred connect date</label>
-            <input type="date" name="connect_date">
-          </div>
-          <div class="field">
-            <label>Preferred time</label>
-            <select name="connect_time">
-              <option value="Morning">Morning</option>
-              <option value="Afternoon">Afternoon</option>
-            </select>
-          </div>
-        </div>
-
-        <button class="submit-btn edu" type="submit">Submit partnership / application</button>
-        <div class="form-success" id="eduSuccess">✓ Received — we will follow up within one business day.</div>
-        <div class="form-success" id="eduError" style="color:var(--leak-bright);"></div>
-      </form>
+      <div class="email-intake">
+        <p class="intake-note">Email Raeven directly. Include your name and role, your school or organization, what you're interested in (Career Day, After School, AI lab partnership, club, or internship), student grade levels, and a good day to talk. You'll hear back within one business day.</p>
+        <a class="submit-btn edu email-btn" id="eduEmailBtn" href="mailto:creativemetrixbgcs@gmail.com?subject=AI%20Lab%20inquiry%3A%20%5BSchool%20or%20organization%5D&amp;body=Name%20and%20role%3A%0ASchool%20or%20organization%3A%0AInterested%20in%3A%0AStudent%20grade%20levels%3A%0AGood%20day%20to%20talk%3A%0A">Email Raeven about your school or program</a>
+        <p class="email-plain">Or write to <b>creativemetrixbgcs@gmail.com</b></p>
+      </div>
     </div>
   </div>
 </section>
@@ -1554,6 +1421,9 @@ function handleServiceCheckboxChange() {
 }
 
 function selectTierFromPricing(tierKey) {
+  var names = { tier1:'Tier 1 (Foundations)', tier2:'Tier 2 (Managed Growth)', tier3:'Tier 3 (Full-Scale)' };
+  var a = document.getElementById('bizEmailBtn');
+  if (a && names[tierKey]) a.href = a.href.replace(/subject=[^&]*/, 'subject=' + encodeURIComponent('Discovery meeting: ' + names[tierKey] + ' - [Business name]'));
   var sel = document.getElementById('bizPackageSelect');
   if(!sel) return;
   if(tierKey === 'tier1') sel.value = "Tier 1: Foundations & Systems Training";
@@ -1823,6 +1693,8 @@ document.addEventListener('DOMContentLoaded', function(){
   if (q && map[q]) {
     var r = document.querySelector('input[name="edutype"][value="' + map[q] + '"]');
     if (r) { r.checked = true; }
+    var ea = document.getElementById('eduEmailBtn');
+    if (ea) ea.href = ea.href.replace(/subject=[^&]*/, 'subject=' + encodeURIComponent(map[q] + ' inquiry: [School or organization]'));
     var lvl = document.querySelector('input[name="edulevel"][value="Middle / High School"]');
     if (lvl && q === 'after-school') lvl.checked = true;
     var p = document.getElementById('edu-intake');
