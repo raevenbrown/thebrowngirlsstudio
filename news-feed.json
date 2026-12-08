@@ -1,8 +1,17 @@
 {
   "version": 2,
   "generated": "2026-12-07",
-  "note": "Checked Dec 7: added the Dec 18 school AI seal and the incoming state superintendent's AI comments; no new district AI policy, grant or client lead verified. Walton EMC and Dobbs close Dec 11.",
+  "note": "Rechecked Dec 7: updated the Rockdale item; found no other new district AI policy, grant or client lead I could verify. Walton EMC and Dobbs close Dec 11.",
   "items": [
+    {
+      "cat": "Radar",
+      "title": "Rockdale schools put off December vote on closing five schools",
+      "why": "Lead with grant-funded or low-cost after-school options in Rockdale: the plan under review could save an estimated $9.4 million, and the district cites falling enrollment and financial challenges. Hearings are to be rescheduled and nothing is final, so check a school's status before pitching it. Proposed closures: Sims, Barksdale, Hightower Trail and Shoal Creek elementaries and Memorial Middle.",
+      "url": "https://www.rockdalecitizen.com/news/rcps-delays-proposed-school-consolidations-after-feedback/article_2509ca3b-2f42-424f-bdac-2488817e502b.html",
+      "source": "Rockdale Citizen (school list from Atlanta News First, Nov. 13)",
+      "date": "2026-12-02",
+      "kind": "funding-risk"
+    },
     {
       "cat": "AI in education",
       "title": "White House school AI readiness seal: K-12 schools must register by December 18",
@@ -85,15 +94,6 @@
       "url": "https://news.gallup.com/poll/716915/changing-hiring-human-skills-valued.aspx",
       "source": "Gallup",
       "date": "2026-12-01"
-    },
-    {
-      "cat": "Radar",
-      "title": "Rockdale schools delay vote on closing and consolidating schools",
-      "why": "Expect Rockdale budget and attendance plans to stay unsettled: lead with grant-funded or low-cost after-school options, and check a school's status before pitching it. The district cites falling enrollment; proposed closures are Sims, Barksdale, Hightower Trail and Shoal Creek elementaries and Memorial Middle for 2027-28, not final.",
-      "url": "https://ocgnews.com/rockdale-county-public-schools-to-delay-dec-vote-on-consolidation-rezoning-after-community-outcry/",
-      "source": "On Common Ground News (school list from Atlanta News First, Nov. 13)",
-      "date": "2026-11-30",
-      "kind": "funding-risk"
     },
     {
       "cat": "Grants",
