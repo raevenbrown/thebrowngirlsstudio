@@ -644,7 +644,7 @@
    "gq": "from:sams.deena@newton.k12.ga.us OR to:sams.deena@newton.k12.ga.us"
   },
   "203": {
-   "headline": "Warm. Spring 2027 is the target. Kathy Nealy's own message is not in this Gmail, so the paper trail has a gap.",
+   "headline": "Follow-up sent Dec 8 asking for a call the second week of January to pick a March date; no reply yet.",
    "lastReply": {
     "d": "2026-10-21",
     "who": "Kathy Nealy (per your Oct 21 reply)",
@@ -679,15 +679,16 @@
     {
      "n": 1,
      "title": "Welcome email",
-     "state": "todo",
+     "state": "done",
      "items": [
       {
-       "d": "2026-11-20",
-       "dir": "note",
-       "who": "Draft waiting",
-       "sub": "Re: STEM & AI Badge Workshops for Girl Scouts",
-       "sum": "A follow-up draft is in Gmail Drafts, not sent.",
-       "tag": "draft"
+       "d": "2026-12-08",
+       "dir": "out",
+       "who": "You to Kathy Nealy",
+       "sub": "Re: STEM & AI Badge Workshops for Girl Scouts | The AI Lab x Newton County Troops (Spring 2027)",
+       "sum": "Followed up to save a Q1 spot, noting March works best. Proposed a one-hour session around Girl Scout Week and asked for a 15-minute online call the second week of January to pick a date.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-a:r-6036804104936180597",
+       "mid": "1a255db751f7a5d2"
       }
      ]
     },
@@ -1269,7 +1270,7 @@
    "gq": "from:bunting.audria@newton.k12.ga.us OR to:bunting.audria@newton.k12.ga.us"
   },
   "210": {
-   "headline": "No reply in 6+ weeks. A follow-up draft has been waiting since Nov 20. Ryan Allred was cc'd.",
+   "headline": "No reply to the Oct 8 email, and the follow-up draft is no longer in Gmail; no follow-up has been sent.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1317,8 +1318,7 @@
        "dir": "note",
        "who": "Draft waiting",
        "sub": "Re: 100% Graduation + AI & STEM at NCCA",
-       "sum": "A follow-up draft is in Gmail Drafts, not sent.",
-       "tag": "draft"
+       "sum": "No longer in Gmail Drafts or Scheduled. Not sent."
       }
      ]
     },
@@ -1336,14 +1336,14 @@
     }
    ],
    "todo": [
-    "Send the waiting follow-up draft."
+    "Write a new follow-up to Linsey Shockley."
    ],
    "flags": [],
    "related": [],
    "gq": "from:shockley.linsey@newton.k12.ga.us OR to:shockley.linsey@newton.k12.ga.us"
   },
   "211": {
-   "headline": "No reply in 6+ weeks. A follow-up draft has been waiting since Nov 20.",
+   "headline": "Follow-up sent Dec 8 offering a Wednesday-evening session or family tech night; no reply yet.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1377,12 +1377,13 @@
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-a:r-4244742228526028432"
       },
       {
-       "d": "2026-11-20",
-       "dir": "note",
-       "who": "Draft waiting",
+       "d": "2026-12-08",
+       "dir": "out",
+       "who": "You to Lisa Dawkins",
        "sub": "Re: After-school STEM partnership for Heritage Hills families",
-       "sum": "A follow-up draft is in Gmail Drafts, not sent.",
-       "tag": "draft"
+       "sum": "Followed up on the October note. Offered a Wednesday-evening session or a one-time family tech night and asked for 15 minutes in December or the second week of January.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-a:r-4244742228526028432",
+       "mid": "1a255db790835b1a"
       }
      ]
     },
@@ -1399,9 +1400,7 @@
      "items": []
     }
    ],
-   "todo": [
-    "Send the waiting follow-up draft."
-   ],
+   "todo": [],
    "flags": [],
    "related": [],
    "gq": "from:ldawkins@hhbcga.org OR to:ldawkins@hhbcga.org"
@@ -1506,7 +1505,7 @@
    "gq": "from:progressivestepsinc.org OR to:progressivestepsinc.org"
   },
   "301": {
-   "headline": "Draft rewritten Nov 22 with Newton County 4-H details. Ready to read and send.",
+   "headline": "First email sent Dec 8 asking for 15 minutes before the holidays or in the second week of January; no reply yet.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1520,15 +1519,16 @@
     {
      "n": 1,
      "title": "Welcome email",
-     "state": "todo",
+     "state": "done",
      "items": [
       {
-       "d": "2026-11-17",
-       "dir": "note",
-       "who": "Draft waiting",
-       "sub": "Exploring a STEM and AI workshop with Newton County 4-H",
-       "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "d": "2026-12-08",
+       "dir": "out",
+       "who": "You to Charlene Scott",
+       "sub": "A guest AI session for Newton County 4-H",
+       "sum": "Introduced The AI Lab and asked for 15 minutes, before the holidays or in the second week of January, about grades reached, outside partners and a one-hour workshop.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310999096186197",
+       "mid": "1a255db8b9a490a1"
       }
      ]
     },
@@ -1545,16 +1545,13 @@
      "items": []
     }
    ],
-   "todo": [
-    "Read the rewritten draft, then send or schedule it.",
-    "Ask Ms. Scott which grades Club Night and the Homeschool Council reach, how 4-H brings in outside partners, and whether a one-hour workshop fits a club or family night."
-   ],
+   "todo": [],
    "flags": [],
    "related": [],
    "gq": "from:cscott@uga.edu OR to:cscott@uga.edu"
   },
   "302": {
-   "headline": "Draft waiting since Nov 17. Not sent.",
+   "headline": "First email sent Dec 8 to the district inbox; no reply yet, and a separate draft to Ms. Smith (21st CCLC) is waiting.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1568,15 +1565,26 @@
     {
      "n": 1,
      "title": "Welcome email",
-     "state": "todo",
+     "state": "done",
      "items": [
       {
-       "d": "2026-11-17",
-       "dir": "note",
-       "who": "Draft waiting",
+       "d": "2026-12-08",
+       "dir": "out",
+       "who": "You to Rockdale County Public Schools",
        "sub": "Introduction for the CTAE and Instructional Technology team: The AI Lab",
-       "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "sum": "Asked the district inbox to route the note to CTAE, Instructional Technology or the 21st Century after-school leaders, and offered a 15-minute conversation.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310958291246565",
+       "mid": "1a255db873528584"
+      },
+      {
+       "d": "2026-12-08",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "Hands-on AI enrichment for Rockdale's 21st CCLC students",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884043400038825004",
+       "mid": "1a25777d80bbbc2c"
       }
      ]
     },
@@ -1594,7 +1602,7 @@
     }
    ],
    "todo": [
-    "Read the draft, personalize the first line, send it."
+    "Review the draft to Ms. Smith (21st CCLC), then send or schedule it."
    ],
    "flags": [
     "General inbox. Find a named CTAE contact after they reply."
@@ -1838,7 +1846,7 @@
    "gq": "from:hello@realimpactcenter.org OR to:hello@realimpactcenter.org"
   },
   "308": {
-   "headline": "Draft waiting since Nov 17. Not sent.",
+   "headline": "First email sent Dec 8 offering a free one-hour event; no reply yet.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1852,15 +1860,16 @@
     {
      "n": 1,
      "title": "Welcome email",
-     "state": "todo",
+     "state": "done",
      "items": [
       {
-       "d": "2026-11-17",
-       "dir": "note",
-       "who": "Draft waiting",
-       "sub": "Adding an AI and tech enrichment option at Team3 After School Program",
-       "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "d": "2026-12-08",
+       "dir": "out",
+       "who": "You to Team3 After School Program",
+       "sub": "A free AI hour for your Team3 families",
+       "sum": "Offered one free one-hour event at their program and asked for a 15-minute call in December or the second week of January.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310981274030225",
+       "mid": "1a255db825508665"
       }
      ]
     },
@@ -1877,9 +1886,7 @@
      "items": []
     }
    ],
-   "todo": [
-    "Read the draft, personalize the first line, send it."
-   ],
+   "todo": [],
    "flags": [],
    "related": [],
    "gq": "from:info@team3asp.com OR to:info@team3asp.com"
@@ -1991,7 +1998,7 @@
    "gq": "from:info@blackgirlsdoengineer.org OR to:info@blackgirlsdoengineer.org"
   },
   "311": {
-   "headline": "Draft waiting since Nov 20. Not sent.",
+   "headline": "The Dec 8 email bounced (address not found), so they have not been reached; a working email is still needed.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -2008,12 +2015,23 @@
      "state": "todo",
      "items": [
       {
-       "d": "2026-11-17",
-       "dir": "note",
-       "who": "Draft waiting",
+       "d": "2026-12-08",
+       "dir": "out",
+       "who": "You to Nakita Williams",
        "sub": "Exploring an AI and tech enrichment option for the Newton County Boys & Girls Club",
-       "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "sum": "Asked for a 15-minute call or short visit in January about a guest session or pilot. It bounced: address not found.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310975995119894",
+       "mid": "1a255db7feaa6587"
+      },
+      {
+       "d": "2026-12-08",
+       "dir": "note",
+       "who": "Mail Delivery Subsystem",
+       "sub": "Delivery Status Notification (Failure)",
+       "sum": "Delivery failed: the address nwilliams@bgcncg.com was not found. The Dec 8 email did not arrive.",
+       "tag": "flag",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310975995119894",
+       "mid": "1a255db89560bad4"
       }
      ]
     },
@@ -2031,9 +2049,11 @@
     }
    ],
    "todo": [
-    "Read the draft, personalize the first line, send it."
+    "Find a working email address and resend."
    ],
-   "flags": [],
+   "flags": [
+    "nwilliams@bgcncg.com does not exist per the Dec 8 delivery failure."
+   ],
    "related": [],
    "gq": "from:nwilliams@bgcncg.com OR to:nwilliams@bgcncg.com"
   },

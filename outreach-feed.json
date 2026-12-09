@@ -2402,6 +2402,220 @@
     "nextSteps": "Follow up in 5-7 days if no reply.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-203-20261208-0832",
+   "id": 203,
+   "emailSentDate": "2026-12-08",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-08",
+    "person": "Kathy Nealy",
+    "title": "Emailed: Re: STEM & AI Badge Workshops for Girl Scouts | The AI Lab x Newton County Troops (Spring 2027)",
+    "phone": "",
+    "email": "kathynealy@charter.net",
+    "message": "Followed up to save a Q1 spot, noting March works best. Proposed a one-hour session around Girl Scout Week and asked for a 15-minute online call the second week of January to pick a date.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Follow up with Girl Scouts (Kathy Nealy)",
+    "desc": "No reply yet.",
+    "date": "2026-12-14",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "sent-211-20261208-0832",
+   "id": 211,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-08",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-08",
+    "person": "Lisa Dawkins",
+    "title": "Emailed: Re: After-school STEM partnership for Heritage Hills families",
+    "phone": "",
+    "email": "ldawkins@hhbcga.org",
+    "message": "Followed up on the October note. Offered a Wednesday-evening session or a one-time family tech night and asked for 15 minutes in December or the second week of January.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Follow up with Heritage Hills",
+    "desc": "No reply yet.",
+    "date": "2026-12-14",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Follow up with Lisa"
+   ]
+  },
+  {
+   "key": "sent-301-20261208-0833",
+   "id": 301,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-08",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-08",
+    "person": "Charlene Scott",
+    "title": "Emailed: A guest AI session for Newton County 4-H",
+    "phone": "",
+    "email": "cscott@uga.edu",
+    "message": "Introduced The AI Lab and asked for 15 minutes, before the holidays or in the second week of January, about grades reached, outside partners and a one-hour workshop.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Follow up with Newton County 4-H",
+    "desc": "No reply yet.",
+    "date": "2026-12-14",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "set": {
+    "hold": false,
+    "draftReady": false
+   },
+   "completeTasks": [
+    "Send draft to"
+   ]
+  },
+  {
+   "key": "sent-302-20261208-0832",
+   "id": 302,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-08",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-08",
+    "person": "",
+    "title": "Emailed: Introduction for the CTAE and Instructional Technology team: The AI Lab",
+    "phone": "",
+    "email": "rcpsinfo@rockdale.k12.ga.us",
+    "message": "Asked the district inbox to route the note to CTAE, Instructional Technology or the 21st Century after-school leaders, and offered a 15-minute conversation.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Follow up with Rockdale County Public Schools",
+    "desc": "No reply yet.",
+    "date": "2026-12-14",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "set": {
+    "hold": false,
+    "draftReady": false
+   },
+   "completeTasks": [
+    "Send draft to"
+   ]
+  },
+  {
+   "key": "sent-308-20261208-0832",
+   "id": 308,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-08",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-08",
+    "person": "",
+    "title": "Emailed: A free AI hour for your Team3 families",
+    "phone": "",
+    "email": "info@team3asp.com",
+    "message": "Offered one free one-hour event at their program and asked for a 15-minute call in December or the second week of January.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Follow up with Team3 After School Program",
+    "desc": "No reply yet.",
+    "date": "2026-12-14",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "set": {
+    "hold": false,
+    "draftReady": false
+   },
+   "completeTasks": [
+    "Send draft to"
+   ]
+  },
+  {
+   "key": "sent-311-20261208-0832",
+   "id": 311,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-08",
+    "person": "Nakita Williams",
+    "title": "Emailed: Exploring an AI and tech enrichment option for the Newton County Boys & Girls Club",
+    "phone": "",
+    "email": "nwilliams@bgcncg.com",
+    "message": "Asked for a 15-minute call or short visit in January about a guest session or pilot. It bounced: address not found.",
+    "nextSteps": "Find a working email address.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Find a working email for Newton County Boys & Girls Club",
+    "desc": "The Dec 8 email bounced: address not found.",
+    "date": "2026-12-10",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "set": {
+    "hold": false,
+    "draftReady": false
+   },
+   "completeTasks": [
+    "Send draft to"
+   ]
+  },
+  {
+   "key": "bounce-311-20261208-0833",
+   "id": 311,
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-08",
+    "person": "",
+    "title": "Bounced: email address not found",
+    "phone": "",
+    "email": "nwilliams@bgcncg.com",
+    "message": "Delivery failed: the address nwilliams@bgcncg.com was not found. The Dec 8 email did not arrive.",
+    "nextSteps": "Find a working email address, then resend.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "draft-302-20261208-cclc",
+   "id": 302,
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-08",
+    "person": "Ms. Smith",
+    "title": "Draft: Hands-on AI enrichment for Rockdale's 21st CCLC students",
+    "phone": "",
+    "email": "tsmith@rockdale.k12.ga.us",
+    "message": "Draft waiting. Not sent.",
+    "nextSteps": "Review, then send or schedule it.",
+    "followUpDone": false
+   }
   }
  ]
 }
