@@ -1,8 +1,27 @@
 {
   "version": 2,
-  "generated": "2026-12-08",
-  "note": "Second check Dec 8: added one AI talking point; no new Georgia district AI policy, grant or client lead I could verify. Walton EMC and Dobbs close Friday, Dec 11.",
+  "generated": "2026-12-09",
+  "note": "Dec 9: added the STEM Next AI challenge (due Dec 21) and an SREB column on Georgia AI training. Nothing new found from Georgia districts on AI policy (APS board vote result not confirmed), and no verifiable new client lead or funding cut this run. Walton EMC and Dobbs close Friday, Dec 11.",
   "items": [
+    {
+      "cat": "Grants",
+      "title": "STEM Next AI Innovation Challenge: after-school programs serving grades 9-12 can win up to $5,000, due December 21",
+      "why": "Send this week to a program director running a high school after-school, STEM club or summer program: it is prize money to the program site, and your class could be how their students build the required AI project. Only grades 9-12 qualify, so it does not fit elementary or middle school sites.",
+      "url": "https://stemnext.org/ai-innovation-challenge/",
+      "source": "STEM Next Opportunity Fund",
+      "deadline": "2026-12-21",
+      "amount": "Two $5,000 prizes, three $3,000 and five $1,000, paid to the program site",
+      "who": "Structured out-of-school-time programs in the U.S. serving grades 9-12 (after-school programs, STEM clubs, summer programs); an adult educator or staff member submits",
+      "verify": "Deadline was extended from Nov. 19 to Dec. 21, 11:59 PM ET. Each team needs a slide snapshot and a pitch video of up to 5 minutes, and prizes are competitive, not guaranteed. Confirm the rules on the page before promising a partner anything."
+    },
+    {
+      "cat": "GA schools",
+      "title": "SREB leader: Georgia educators need AI training, and it is uneven across districts",
+      "why": "Quote to a principal: a Nov. 24 AJC guest column by Southern Regional Education Board president Valerie Greenhill says a state audit found most Georgia educators use AI, access to AI training varies widely, and high-poverty districts are less likely to have any. Offer your teacher-guided class as support. It is an opinion column, so attribute it to her.",
+      "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
+      "source": "Atlanta Journal-Constitution (guest opinion)",
+      "date": "2026-11-24"
+    },
     {
       "cat": "AI in education",
       "title": "Bipartisan national task force recommends bringing AI learning into K-12",
