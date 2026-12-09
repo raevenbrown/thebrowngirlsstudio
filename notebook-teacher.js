@@ -1,0 +1,235 @@
+/* Founder Notebook · teacher panel (pipeline.html#view=progress). Dec 9, 2026.
+   Uses the pipeline's owner sign-in (galFetch / sbToken). Every action goes through an owner-only nb_t_* function. */
+(function () {
+'use strict';
+var R = window.NB_ROADMAP;
+var NB_URL = 'https://raevenbrown.github.io/thebrowngirlsstudio/notebook.html';
+var rows = [], openIds = {}, shownCode = {}, flash = {}, openHand = {}, loading = false;
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function el(id) { return document.getElementById(id); }
+function first(r) { return (r.roadmap && r.roadmap.details && r.roadmap.details.founder) || String(r.student_name || '').split(' ')[0]; }
+function biz(r) { return (r.roadmap && r.roadmap.details && r.roadmap.details.name) || 'Business not set'; }
+function ago(s) { if (!s) return ''; var m = Math.round((Date.now() - new Date(s).getTime()) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : new Date(s).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function tm(s) { return new Date(s).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); }
+async function call(fn, body) { return galFetch('rpc/' + fn, { method: 'POST', body: body || {} }); }
+var BTN = 'px-3 py-2 rounded-xl text-xs font-bold';
+var B1 = BTN + ' text-dark-900" style="background:#E18498', B2 = BTN + ' border border-dark-600 text-slate-200';
+var INP = 'bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100 w-full';
+
+window.nbtRender = async function (quiet) {
+  var box = el('nbTeacher'); if (!box || loading) return;
+  loading = true;
+  try { rows = await call('nb_t_overview') || []; }
+  catch (e) {
+    loading = false; if (quiet) return;
+    box.innerHTML = card('<p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in (in the box below) to see Founder Notebooks, then tap ↻ Refresh.' : 'Could not load notebooks: ' + esc(e.message)) + '</p><button class="' + B2 + ' mt-2" onclick="nbtRender()">↻ Refresh</button>');
+    return;
+  }
+  loading = false; nbtDot();
+  var help = rows.filter(function (r) { return r.needs_help; }).length;
+  var h = '<div class="rounded-2xl p-5 space-y-4" style="border:1px solid rgba(225,132,152,0.6);background:rgba(225,132,152,0.06)">' +
+    '<div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Founder Notebooks ' + (help ? '<span class="ml-2 align-middle text-xs font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">✋ ' + help + ' need help</span>' : '') + '</h2>' +
+    '<p class="text-xs text-slate-400 mt-1">Each student opens <a class="underline" target="_blank" rel="noopener" href="' + NB_URL + '">notebook.html</a> with their 6-letter code. Updates every 20 sec. The sample (Jordan) never counts in revenue or seats.</p></div>' +
+    '<div class="flex flex-wrap gap-2"><button class="' + B2 + '" onclick="nbtRender()">↻ Refresh</button><button class="' + B2 + '" onclick="nbtResetDemo()">Reset demo</button></div></div>' +
+    (rows.length ? rows.map(student).join('') : '<p class="text-sm text-slate-400">No students yet.</p>') + '</div>';
+  var keep = box.querySelector(':focus') ? null : 1;
+  if (keep || !quiet) box.innerHTML = h;
+};
+function card(inner) { return '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)">' + inner + '</div>'; }
+
+function student(r) {
+  var rm = r.roadmap || {}, pr = R.progress(rm), cur = R.currentDivider(rm, r.is_demo), open = !!openIds[r.id];
+  var reqs = (r.notes || []).filter(function (n) { return n.kind === 'request' && n.status === 'open'; });
+  var lastAct = [r.last_student_help].concat((r.notes || []).map(function (n) { return n.updated_at; })).concat(Object.keys(r.lessons || {}).map(function (k) { return r.lessons[k].updated_at; })).filter(Boolean).sort().pop();
+  var head = '<button type="button" class="w-full flex flex-wrap items-center justify-between gap-3 text-left" onclick="nbtToggle(' + r.id + ')" aria-expanded="' + open + '">' +
+    '<span class="flex items-center gap-3">' + (r.needs_help ? '<span title="Help waiting" style="width:12px;height:12px;border-radius:50%;background:#C62828;display:inline-block"></span>' : '<span style="width:12px;display:inline-block"></span>') +
+    '<span><span class="text-base font-bold text-slate-100">' + esc(r.student_name) + '</span> ' + (r.is_demo ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#FFD7DB;color:#402E2A">SAMPLE</span>' : '') +
+    '<span class="block text-xs text-slate-400">' + esc(biz(r)) + ' · ' + esc(r.grade || '') + ' · Divider ' + cur + ' · ' + R.dividers[cur - 1].name + (lastAct ? ' · active ' + ago(lastAct) : '') + '</span></span></span>' +
+    '<span class="flex items-center gap-3"><span class="text-xs text-slate-300">' + pr.pct + '%</span><span style="width:110px;height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden;display:inline-block"><span style="display:block;height:100%;width:' + pr.pct + '%;background:#E18498"></span></span>' +
+    (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#ff8a80">✋ help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
+    '<span class="text-slate-400">' + (open ? '▲' : '▼') + '</span></span></button>';
+  if (!open) return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600">' + head + '</div>';
+  return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600 space-y-4">' + head + (flash[r.id] ? '<p class="text-xs font-bold" style="color:#3fbf9b">' + esc(flash[r.id]) + '</p>' : '') +
+    '<div class="grid lg:grid-cols-2 gap-4">' + secCode(r) + secHelp(r) + '</div>' +
+    secHandoff(r) + '<div class="grid lg:grid-cols-2 gap-4">' + secUnlock(r) + secChecklist(r) + '</div>' +
+    '<div class="grid lg:grid-cols-2 gap-4">' + secDetails(r, reqs) + secSops(r) + '</div>' +
+    '<div class="grid lg:grid-cols-2 gap-4">' + secNotes(r) + secTimeline(r) + '</div></div>';
+}
+function sec(title, inner) { return '<div class="rounded-xl p-4 space-y-2" style="background:rgba(245,234,220,0.04);border:1px solid rgba(148,163,184,0.2)"><p class="text-sm font-bold text-slate-100">' + title + '</p>' + inner + '</div>'; }
+
+function secCode(r) {
+  var c = shownCode[r.id] || (r.is_demo && r.roadmap && r.roadmap.demo_code);
+  return sec('Student code', (c ? '<p class="font-mono font-bold text-2xl" style="color:#FFD7DB;letter-spacing:.25em">' + esc(c) + '</p>' + (shownCode[r.id] && !r.is_demo ? '<p class="text-xs text-amber-300">Shown once. Write it on ' + esc(first(r)) + '\'s card now. The old code stopped working.</p>' : '') : '<p class="text-xs text-slate-400">' + (r.has_code ? 'Code is set (stored scrambled, so it can\'t be shown again). Reset it if the card is lost.' : 'No code yet.') + '</p>') +
+    '<div class="flex flex-wrap gap-2"><button class="' + B2 + '" onclick="nbtResetCode(' + r.id + ',' + (r.has_code ? 1 : 0) + ')">' + (r.has_code ? 'Reset code' : 'Make code') + '</button><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open notebook page</a></div>');
+}
+function secHelp(r) {
+  var msgs = (r.help && r.help.messages) || [];
+  var log = msgs.slice(-8).map(function (m) {
+    if (m.sender === 'system') return '<p class="text-xs font-bold" style="color:#3fbf9b">' + esc(m.message) + ' · ' + esc(tm(m.at)) + '</p>';
+    return '<p class="text-xs ' + (m.sender === 'teacher' ? 'text-slate-400' : 'text-slate-100') + '"><b>' + (m.sender === 'teacher' ? 'You' : esc(first(r))) + '</b> · ' + esc(tm(m.at)) + '<br>' + esc(m.message) + '</p>';
+  }).join('') || '<p class="text-xs text-slate-500">No help messages yet.</p>';
+  return sec('Help ' + (r.needs_help ? '<span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:#C62828;color:#fff">hand raised</span>' : ''),
+    '<div class="space-y-2 max-h-48 overflow-auto">' + log + '</div>' +
+    '<div class="flex gap-2"><input id="nbtReply' + r.id + '" class="' + INP + '" maxlength="600" placeholder="Reply to ' + esc(first(r)) + '…" onkeydown="if(event.key===\'Enter\')nbtReply(' + r.id + ')"><button class="' + B1 + '" onclick="nbtReply(' + r.id + ')">Send</button></div>' +
+    (r.needs_help ? '<button class="' + B2 + '" onclick="nbtHelped(' + r.id + ')">✓ Mark helped</button>' : '') +
+    '<p class="text-[11px] text-slate-500">Her button stays red until you tap Mark helped. A reply shows her a badge.</p>');
+}
+function secUnlock(r) {
+  var rm = r.roadmap || {};
+  if (r.is_demo) return sec('Unlock', '<p class="text-xs text-slate-400">Sample account: everything is always unlocked.</p>');
+  var h = R.dividers.map(function (d) {
+    var on = R.isDividerOpen(rm, d.n, false);
+    var pages = d.pages.filter(function (p) { return p.type !== 'lesson'; }).map(function (p) {
+      var po = ((rm.unlocked && rm.unlocked.pages) || []).indexOf(p.id) >= 0;
+      return '<label class="flex items-center gap-2 text-xs text-slate-300 pl-6"><input type="checkbox" class="accent-pink-400" ' + (po ? 'checked' : '') + (on ? '' : ' disabled') + ' onchange="nbtToggleKey(' + r.id + ',\'page\',\'' + p.id + '\',this.checked)"> ' + esc(p.title) + '</label>';
+    }).join('');
+    return '<div class="space-y-1"><label class="flex items-center gap-2 text-sm font-bold text-slate-100"><input type="checkbox" class="accent-pink-400" ' + (on ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'divider\',\'' + d.n + '\',this.checked)"> Divider ' + d.n + ' · ' + esc(d.name) + '</label>' + pages + '</div>';
+  }).join('');
+  return sec('Unlock dividers + pages', '<div class="space-y-3">' + h + '</div><p class="text-[11px] text-slate-500">Lessons open with their divider. Class pages, home missions and SOP pages open when you check them.</p>');
+}
+function secChecklist(r) {
+  var ck = (r.roadmap && r.roadmap.checklist) || {};
+  return sec('Business checklist', R.dividers.map(function (d) {
+    return '<p class="text-[11px] uppercase tracking-wider text-slate-500 mt-2">' + d.n + ' · ' + esc(d.name) + '</p>' + d.checklist.map(function (c) {
+      return '<label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" class="accent-pink-400" ' + (ck[c[0]] ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'' + c[0] + '\',this.checked)"> ' + esc(c[1]) + ' <span class="text-slate-500">· ' + esc(c[2]) + '</span></label>';
+    }).join('');
+  }).join(''));
+}
+function secDetails(r, reqs) {
+  var d = (r.roadmap && r.roadmap.details) || {}, F = R.fields;
+  var f = function (k, type) {
+    var v = k === 'affirmations' ? (d.affirmations || []).join(' | ') : (d[k] || '');
+    return '<label class="block text-xs text-slate-400">' + esc(F[k]) + (k === 'affirmations' ? ' (put | between)' : '') +
+      (type === 'color' ? '<input type="color" id="nbtF' + r.id + k + '" value="' + esc(/^#[0-9A-Fa-f]{6}$/.test(v) ? v : '#E18498') + '" class="block mt-1 h-9 w-20 rounded">' : '<input id="nbtF' + r.id + k + '" class="' + INP + ' mt-1" maxlength="400" value="' + esc(v) + '">') + '</label>';
+  };
+  var rq = reqs.map(function (n) { return '<div class="flex flex-wrap items-center justify-between gap-2 text-xs rounded-lg p-2" style="background:rgba(225,132,152,0.12)"><span class="text-slate-200"><b>' + esc(first(r)) + ' asks:</b> ' + esc(F[n.field] || n.field) + ' → “' + esc(n.body) + '”</span><span class="flex gap-2"><button class="' + B1 + '" onclick="nbtDecide(' + n.id + ',true)">Approve</button><button class="' + B2 + '" onclick="nbtDecide(' + n.id + ',false)">Decline</button></span></div>'; }).join('');
+  return sec('Business details', rq + '<div class="grid sm:grid-cols-2 gap-2">' + f('name') + f('founder') + f('sells') + f('audience') + '</div>' + f('for_who') + f('affirmations') + f('accent', 'color') +
+    '<button class="' + B1 + '" onclick="nbtSaveDetails(' + r.id + ')">Save details</button><p class="text-[11px] text-slate-500">Shows on her notebook right away. Every change is logged on her timeline (old → new). First name only.</p>');
+}
+function secSops(r) {
+  var s = r.sops || [];
+  return sec('SOPs (' + s.filter(function (x) { return x.status === 'final'; }).length + ' finished)', s.map(function (x) {
+    return '<details class="text-xs text-slate-300"><summary class="cursor-pointer"><b class="text-slate-100">' + esc(x.title || x.sop_key) + '</b> · ' + (x.status === 'final' ? 'finished ✓' : 'draft') + ' · ' + esc(ago(x.updated_at)) + '</summary>' +
+      '<div class="mt-2 space-y-1"><p><b>Why:</b> ' + esc(x.why) + '</p><ol class="list-decimal pl-5">' + (x.steps || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol><p><b>Done when:</b> ' + esc(x.done_when) + '</p><p><b>Who:</b> ' + esc(x.owner) + '</p>' +
+      '<div class="flex gap-2 mt-1"><input id="nbtC' + x.id + '" class="' + INP + '" maxlength="1000" placeholder="Comment for her" value="' + esc(x.teacher_comment || '') + '"><button class="' + B2 + '" onclick="nbtComment(' + x.id + ')">Save</button></div></div></details>';
+  }).join('') || '<p class="text-xs text-slate-500">No SOPs yet. The last page of each divider is “Write the SOP.”</p>');
+}
+function secNotes(r) {
+  var n = (r.notes || []).filter(function (x) { return x.kind === 'note' && (x.body || '').trim(); });
+  return sec('Her notes (you can read, parents can\'t)', '<div class="space-y-2 max-h-64 overflow-auto">' + (n.map(function (x) {
+    var p = R.allPages().filter(function (q) { return q.id === x.page; })[0];
+    return '<p class="text-xs text-slate-300"><span class="text-slate-500">' + esc(p ? p.title : x.page) + ' · ' + esc(ago(x.updated_at)) + '</span><br>' + esc(x.body).replace(/\n/g, '<br>') + '</p>';
+  }).join('') || '<p class="text-xs text-slate-500">No notes yet.</p>') + '</div>');
+}
+function secTimeline(r) {
+  var t = (r.timeline || []).slice().reverse().slice(0, 12);
+  return sec('Version timeline', '<div class="space-y-2 max-h-64 overflow-auto">' + (t.map(function (x) {
+    if (x.kind === 'edit') { var f = (x.change && x.change.fields) || {}; return '<p class="text-xs text-slate-400">' + esc(tm(x.created_at)) + ' · details changed: ' + Object.keys(f).map(function (k) { return esc(R.fields[k] || k) + ' “' + esc(String(f[k].old == null ? '' : f[k].old)) + '” → “' + esc(String(f[k].new)) + '”'; }).join(', ') + '</p>'; }
+    if (x.kind === 'lesson') return '<p class="text-xs text-slate-400">' + esc(tm(x.created_at)) + ' · finished lesson ' + esc(x.version) + '</p>';
+    return '<p class="text-xs text-slate-300"><b class="text-slate-100">' + esc(x.version) + '</b> · ' + esc(x.session_date || '') + ' · ' + esc(x.where_at) + '<br>Built: ' + esc(x.built) + '<br>Tested: ' + esc(x.tested) + '<br>Next: ' + esc(x.next_step) + '</p>';
+  }).join('') || '<p class="text-xs text-slate-500">Nothing yet. Use End-of-day hand-off after class.</p>') + '</div>');
+}
+function secHandoff(r) {
+  var n = ((r.timeline || []).filter(function (x) { return x.kind === 'session'; }).length) + 1;
+  var homes = []; R.dividers.forEach(function (d) { d.pages.forEach(function (p) { if (p.type === 'home') homes.push(p); }); });
+  var today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  var i = function (k, ph) { return '<input id="nbtH' + r.id + k + '" class="' + INP + '" maxlength="1000" placeholder="' + esc(ph) + '">'; };
+  return '<details class="rounded-xl p-4" style="background:rgba(225,132,152,0.10);border:1px solid rgba(225,132,152,0.5)" ontoggle="nbtHo(' + r.id + ',this.open)"' + (openHand[r.id] ? ' open' : '') + '><summary class="cursor-pointer text-sm font-bold text-slate-100">End-of-day hand-off · saves as V' + n + '</summary>' +
+    '<div class="space-y-2 mt-3"><div class="grid sm:grid-cols-3 gap-2"><label class="text-xs text-slate-400">Class date<input type="date" id="nbtH' + r.id + 'date" value="' + today + '" class="' + INP + ' mt-1"></label></div>' +
+    '<p class="text-xs text-slate-400">Paste or write the 3-line summary:</p>' + i('built', '1. What she built') + i('tested', '2. What she tested') + i('next', '3. What\'s next') +
+    '<p class="text-xs text-slate-400">Up to 3 teacher notes (for Mom\'s report):</p><div class="grid sm:grid-cols-3 gap-2">' + i('quote', 'Quote (something she said)') + i('strength', 'Strength') + i('grow', 'Grow') + '</div>' +
+    '<div class="grid sm:grid-cols-3 gap-2"><label class="text-xs text-slate-400 sm:col-span-2">Home mission (optional, opens her Home mission page)<textarea id="nbtH' + r.id + 'home" class="' + INP + ' mt-1" rows="2" maxlength="2000" placeholder="e.g. Show your grown-up your brand words…"></textarea></label>' +
+    '<label class="text-xs text-slate-400">Which home page<select id="nbtH' + r.id + 'page" class="' + INP + ' mt-1">' + homes.map(function (p) { return '<option value="' + p.id + '">Divider ' + p.id.charAt(1) + ' · ' + esc(p.title) + '</option>'; }).join('') + '</select></label></div>' +
+    '<div class="flex flex-wrap gap-2"><button class="' + B1 + '" onclick="nbtHandoff(' + r.id + ')">Save V' + n + '</button><button class="' + B2 + '" onclick="nbtCopyHome(' + r.id + ')">Copy for home project</button><button class="' + B2 + '" onclick="nbtCopyReport(' + r.id + ')">Copy Saturday Report (latest)</button>' +
+    (r.parent_email && !r.is_demo ? '<a class="' + B2 + '" href="mailto:' + esc(r.parent_email) + '?subject=' + encodeURIComponent(first(r) + '\'s AI Lab Saturday Report') + '">Start email to parent</a>' : '') + '</div>' +
+    '<p class="text-[11px] text-slate-500">Save adds the version to her notebook timeline. The report copies with “Founder Notebook” as a linked word: paste it into the email draft. Nothing is ever sent for you.</p></div></details>';
+}
+
+/* ---------- actions ---------- */
+async function act(id, fn, body, msg) {
+  try { var r = await call(fn, body); if (msg) flash[id] = msg; setTimeout(function () { delete flash[id]; }, 8000); await nbtRender(); return r; }
+  catch (e) { window.alert('Could not save: ' + (e.signin ? 'please sign in again.' : e.message)); }
+}
+window.nbtHo = function (id, o) { openHand[id] = o; };
+window.nbtToggle = function (id) { openIds[id] = !openIds[id]; nbtRender(); };
+window.nbtResetCode = async function (id, had) {
+  if (had && !window.confirm('Make a new code? The old code stops working right away, on every device.')) return;
+  try { var c = await call('nb_t_reset_code', { p_id: id }); shownCode[id] = c; openIds[id] = true; nbtRender(); }
+  catch (e) { window.alert('Could not make a code: ' + e.message); }
+};
+window.nbtToggleKey = function (id, what, key, on) { act(id, 'nb_t_toggle', { p_id: id, p_what: what, p_key: key, p_on: on }, 'Saved. Her notebook updates within 20 seconds.'); };
+window.nbtReply = function (id) { var i = el('nbtReply' + id), t = i && i.value.trim(); if (!t) return; act(id, 'nb_t_help_reply', { p_id: id, p_message: t }, 'Reply sent.'); };
+window.nbtHelped = function (id) { act(id, 'nb_t_mark_helped', { p_id: id }, '✓ Marked helped.'); };
+window.nbtComment = function (sid) { var i = el('nbtC' + sid); var r = rows.filter(function (x) { return (x.sops || []).some(function (s) { return s.id === sid; }); })[0]; act(r ? r.id : 0, 'nb_t_sop_comment', { p_sop_id: sid, p_comment: i ? i.value : '' }, 'Comment saved.'); };
+window.nbtDecide = function (nid, yes) { var r = rows.filter(function (x) { return (x.notes || []).some(function (n) { return n.id === nid; }); })[0]; act(r ? r.id : 0, 'nb_t_decide_request', { p_note_id: nid, p_approve: yes }, yes ? 'Approved and logged on her timeline.' : 'Declined.'); };
+window.nbtSaveDetails = function (id) {
+  var g = function (k) { var x = el('nbtF' + id + k); return x ? x.value.trim() : ''; };
+  var d = { name: g('name'), founder: g('founder').split(' ')[0], sells: g('sells'), audience: g('audience'), for_who: g('for_who'), accent: g('accent'), affirmations: g('affirmations').split('|').map(function (x) { return x.trim(); }).filter(Boolean) };
+  act(id, 'nb_t_set_details', { p_id: id, p_details: d }, 'Details saved and logged.');
+};
+window.nbtHandoff = async function (id) {
+  var g = function (k) { var x = el('nbtH' + id + k); return x ? x.value.trim() : ''; };
+  if (!g('built') || !g('tested') || !g('next')) { window.alert('Fill in all 3 summary lines first.'); return; }
+  var notes = {}; ['quote', 'strength', 'grow'].forEach(function (k) { if (g(k)) notes[k] = g(k); });
+  var r = await act(id, 'nb_t_handoff', { p_id: id, p_date: g('date') || null, p_built: g('built'), p_tested: g('tested'), p_next: g('next'), p_notes: notes, p_home: g('home'), p_home_page: g('page') }, '');
+  if (r && r.version) { flash[id] = 'Saved ' + r.version + '. Now copy the Saturday Report and the home-project block.'; nbtRender(); }
+};
+window.nbtResetDemo = async function () {
+  if (!window.confirm('Put the sample (Jordan · Sunny Slime Co.) back to its starting point? Its notes, SOP, help and timeline go back to the sample ones. The demo code stays the same.')) return;
+  try { await call('nb_t_reset_demo'); nbtRender(); } catch (e) { window.alert('Could not reset: ' + e.message); }
+};
+
+/* ---------- copy blocks ---------- */
+function latest(r) { return (r.timeline || []).filter(function (x) { return x.kind === 'session'; }).pop(); }
+function brandWords(r) { var l = r.lessons && r.lessons.day1, a = l && l.state && l.state.answers; return a && a.words || ''; }
+window.nbtCopyHome = function (id) {
+  var r = rows.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+  var d = (r.roadmap && r.roadmap.details) || {}, f = first(r), L = latest(r), homeTxt = '';
+  var hm = (r.roadmap && r.roadmap.home) || {}; Object.keys(hm).forEach(function (k) { homeTxt = hm[k].text + ' (' + hm[k].version + ')'; });
+  var log = (r.timeline || []).filter(function (x) { return x.kind === 'session' || x.kind === 'home'; }).map(function (x) { return '- ' + x.version + ' (' + (x.session_date || '') + ', ' + x.where_at + '): built ' + (x.built || '') + '; tested ' + (x.tested || '') + '; next ' + (x.next_step || ''); }).join('\n');
+  var t = 'AI Lab - ' + f + ' (' + (d.name || '') + ') · Progress update ' + new Date().toLocaleDateString('en-US') + '\n\n' +
+    'BUSINESS BASICS\nBusiness: ' + (d.name || '') + '\nSells: ' + (d.sells || '') + '\nWho it\'s for: ' + (d.for_who || '(not written yet)') + '\nBrand words: ' + (brandWords(r) || '(not yet)') + '\n\n' +
+    'VERSION LOG\n' + (log || '(none yet)') + '\n\nLATEST CLASS SUMMARY\n' + (L ? 'Built: ' + L.built + '\nTested: ' + L.tested + '\nNext: ' + L.next_step : '(none yet)') + '\n\n' +
+    'HOME MISSION\n' + (homeTxt || '(none yet)') + '\n\n' +
+    'RULES FOR HOME PRACTICE\n' + f + ' practices with a grown-up on the grown-up\'s Claude account. No private info (full name, school, address, phone, email). ' + f + ' is the boss: Claude gives ideas, she chooses. After practice, write a 3-line home summary (built / tested / next) and send it to Mrs. Brown.';
+  copy(t, null, 'Home-project block copied. Paste it into the parent\'s Claude project doc.');
+};
+window.nbtCopyReport = function (id) {
+  var r = rows.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+  var f = first(r), L = latest(r);
+  if (!L) { window.alert('Save the end-of-day hand-off first.'); return; }
+  var tn = L.teacher_notes || {};
+  var lines = [['Hi! Here\'s ' + f + '\'s AI Lab Saturday Report for ' + (L.session_date || '') + ' (' + L.version + ').'], [''], ['What she built: ' + L.built], ['What she tested: ' + L.tested], ['What\'s next: ' + L.next_step]];
+  if (tn.quote) lines.push(['In her words: “' + tn.quote + '”']);
+  if (tn.strength) lines.push(['Strength: ' + tn.strength]);
+  if (tn.grow) lines.push(['Next skill to grow: ' + tn.grow]);
+  if (L.home_mission) lines.push([''], ['Home mission: ' + L.home_mission]);
+  lines.push([''], ['She can open her ', 'Founder Notebook', ' at home with the code on her card.'], [''], ['Warmly,'], ['Mrs. Brown']);
+  var txt = lines.map(function (l) { return l.length === 3 ? l[0] + l[1] + ' (' + NB_URL + ')' + l[2] : l[0]; }).join('\n');
+  var html = lines.map(function (l) { return l.length === 3 ? esc(l[0]) + '<a href="' + NB_URL + '">' + esc(l[1]) + '</a>' + esc(l[2]) : esc(l[0]); }).join('<br>');
+  copy(txt, html, 'Saturday Report copied with a linked “Founder Notebook”. Paste it into a Gmail draft and send it yourself.');
+};
+function copy(text, html, msg) {
+  var done = function () { window.alert(msg); };
+  if (html && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({ 'text/plain': new Blob([text], { type: 'text/plain' }), 'text/html': new Blob([html], { type: 'text/html' }) })]).then(done, function () { fallback(text, done); });
+  } else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+  else fallback(text, done);
+}
+function fallback(t, done) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); done(); } catch (e) { window.prompt('Copy this:', t); } a.remove(); }
+
+/* ---------- nav dot + live refresh ---------- */
+function nbtDot() {
+  var n = rows.filter(function (r) { return r.needs_help; }).length, a = el('nav-progress'); if (!a) return;
+  var d = el('nbtNavDot'); if (!d) { d = document.createElement('span'); d.id = 'nbtNavDot'; d.className = 'ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full'; d.style.cssText = 'background:#C62828;color:#fff'; a.appendChild(d); }
+  d.textContent = '✋ ' + n; d.style.display = n ? '' : 'none';
+}
+setInterval(function () {
+  if (document.hidden) return;
+  var v = el('mainView-progress'), box = el('nbTeacher');
+  var visible = v && !v.classList.contains('hidden');
+  if (visible && box && box.contains(document.activeElement)) return; // don't wipe what she's typing
+  if (visible) nbtRender(true);
+  else call('nb_t_overview').then(function (x) { rows = x || []; nbtDot(); }).catch(function () {});
+}, 20000);
+})();
