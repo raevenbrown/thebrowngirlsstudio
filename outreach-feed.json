@@ -491,6 +491,76 @@
    ],
    "taxReceipts": [],
    "_u": 1796400000000
+  },
+  {
+   "id": 400,
+   "org": "Queen Academy",
+   "stage": "Email Drafted",
+   "classes": 1,
+   "price": 125.0,
+   "donation": 0,
+   "email": "info@queenacademy.org",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-08",
+     "person": "Ms. Washington",
+     "title": "Intro email drafted in Gmail, not sent",
+     "phone": "",
+     "email": "info@queenacademy.org",
+     "message": "Draft to Ms. Washington offering one free one-hour session for the girls, for example during a Saturday Life Skills Academy.",
+     "nextSteps": "Review, then send or schedule it.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Send draft to Queen Academy",
+     "desc": "Draft is in Gmail Drafts. Read it, then send or schedule it.",
+     "date": "2026-12-10",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1796850000000
+  },
+  {
+   "id": 401,
+   "org": "Henry County Schools B.A.S.E.",
+   "stage": "Email Drafted",
+   "classes": 1,
+   "price": 125.0,
+   "donation": 0,
+   "email": "cgreene@henry.k12.ga.us",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-08",
+     "person": "Ms. Greene",
+     "title": "Intro email drafted in Gmail, not sent",
+     "phone": "",
+     "email": "cgreene@henry.k12.ga.us",
+     "message": "Draft to Ms. Greene, who leads the B.A.S.E. program, about a weekly AI club or a one-day AI event, asking for 15 minutes before winter break or the week of January 4.",
+     "nextSteps": "Review, then send or schedule it.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Send draft to Henry County Schools B.A.S.E.",
+     "desc": "Draft is in Gmail Drafts. Read it, then send or schedule it.",
+     "date": "2026-12-10",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1796850000000
   }
  ],
  "updates": [

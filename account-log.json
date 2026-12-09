@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -1633,7 +1633,9 @@
        "who": "Draft waiting",
        "sub": "Exploring a collaboration with Teen Girls in Technology",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "tag": "draft",
+       "mid": "1a25777ebe9f41e4",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310935108287962"
       }
      ]
     },
@@ -1680,7 +1682,9 @@
        "who": "Draft waiting",
        "sub": "Exploring a collaboration with Inspiredu's Gen AI Labs",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "tag": "draft",
+       "mid": "1a25777e8be06bbd",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310941030132282"
       }
      ]
     },
@@ -1727,7 +1731,9 @@
        "who": "Draft waiting",
        "sub": "Exploring a collaboration in Atlanta (add the local owner's email)",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "tag": "draft",
+       "mid": "1a253424a14c0972",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310946259003163"
       }
      ]
     },
@@ -1774,7 +1780,9 @@
        "who": "Draft waiting",
        "sub": "Exploring a collaboration with Atlanta CARES (add the contact's email)",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "tag": "draft",
+       "mid": "1a2534236efbc150",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310952035203438"
       }
      ]
     },
@@ -1821,7 +1829,9 @@
        "who": "Draft waiting",
        "sub": "Exploring a collaboration with Real IMPACT Center",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "tag": "draft",
+       "mid": "1a25777e7543f029",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310964922483132"
       }
      ]
     },
@@ -1914,7 +1924,9 @@
        "who": "Draft waiting",
        "sub": "Introducing an AI and tech enrichment option for Chroma ELA, McDonough",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "tag": "draft",
+       "mid": "1a25777e11c9e404",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310986393208949"
       }
      ]
     },
@@ -1961,7 +1973,9 @@
        "who": "Draft waiting",
        "sub": "Exploring a collaboration with Black Girls Do Engineer",
        "sum": "Draft is in Gmail Drafts. Nothing sent yet.",
-       "tag": "draft"
+       "tag": "draft",
+       "mid": "1a1ece8f06a32789",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1882168807974446985"
       },
       {
        "d": "2026-12-07",
@@ -1971,7 +1985,7 @@
        "sum": "Draft waiting. Not sent.",
        "tag": "draft",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310970107438884",
-       "mid": "1a25341f54c85da5"
+       "mid": "1a25777e394ddb74"
       }
      ]
     },
@@ -2471,6 +2485,104 @@
     }
    ],
    "gq": "subject:Amazon (from:williams.jennifer@newton.k12.ga.us OR to:williams.jennifer@newton.k12.ga.us)"
+  },
+  "400": {
+   "headline": "Draft waiting since Dec 8. Not sent.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "info@queenacademy.org"
+   },
+   "schedule": [],
+   "contacts": [],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "todo",
+     "items": [
+      {
+       "d": "2026-12-08",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "A free AI session for the girls at Queen Academy",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310992747573439",
+       "mid": "1a25777dfdd0718e"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Review the draft to Ms. Washington, then send or schedule it."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": "from:info@queenacademy.org OR to:info@queenacademy.org"
+  },
+  "401": {
+   "headline": "Draft waiting since Dec 8. Not sent.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "cgreene@henry.k12.ga.us"
+   },
+   "schedule": [],
+   "contacts": [],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "todo",
+     "items": [
+      {
+       "d": "2026-12-08",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "A hands-on AI enrichment option for B.A.S.E. students",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884043400962572883",
+       "mid": "1a25777db7cb0253"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Review the draft to Ms. Greene (Henry County B.A.S.E.), then send or schedule it."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": "from:cgreene@henry.k12.ga.us OR to:cgreene@henry.k12.ga.us"
   }
  }
 }
