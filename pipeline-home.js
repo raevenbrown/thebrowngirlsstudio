@@ -491,7 +491,7 @@
       '<div><div class="co-l"><span>Classes booked</span><b>' + m.slots + ' / ' + m.cap + '</b></div>' + bar(m.slots, m.cap) + '</div></div>' +
       '<p class="hx-mu" style="margin:10px 0 6px;font-size:12px"><b style="color:#F5EADC">The math:</b> to land ' + pm.need + ' more recurring classes by Dec 31 you need about ' + pm.target + ' new first emails a week, a follow-up on every email 5 days old, and 5 calls or DMs. Your own numbers so far: ' + pm.emailed + ' organizations emailed, ' + pm.replied + ' replied, ' + pm.booked + ' booked. That is the pace we are working from. It is an estimate, so we adjust it as real results come in.</p>' +
       '<div class="hx-k" style="margin-top:10px">Your next 3 small moves</div>' + moves +
-      '<div class="hx-btnrow" style="margin-top:10px"><button class="hx-btn pri" onclick="hxTimer()">' + (S.timer ? 'Stop sprint (' + timerFmt() + ')' : 'Start a 10-minute sprint') + '</button><button class="hx-btn" onclick="hxAsk(\'Give me a 3-step plan for the next hour. Use my pipeline, be direct, keep it small.\')">Ask for a plan</button><button class="hx-btn" onclick="hxNudge()">Straight talk</button></div></div>';
+      '<div class="hx-btnrow" style="margin-top:10px"><button class="hx-btn pri" onclick="hxTimer()">' + (S.timer ? 'Stop sprint (' + timerFmt() + ')' : 'Start a 10-minute sprint') + '</button><button class="hx-btn" onclick="hxAsk(\'Give me a 3-step plan for the next hour. Use my pipeline, be direct, keep it small.\')">Ask for a plan</button></div></div>';
   }
 
   /* ---------- upcoming events ---------- */
@@ -579,42 +579,6 @@
 
 
 
-  /* ---------- straight-talk pop-up: stay on the goal ---------- */
-  (function () {
-    var css = '.hx-nd{position:fixed;inset:0;z-index:99999;background:rgba(64,46,42,0.78);display:flex;align-items:center;justify-content:center;padding:18px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}' +
-      '.hx-ndc{max-width:460px;width:100%;border-radius:20px;border:1px solid rgba(225,132,152,0.6);background:linear-gradient(160deg,#402E2A,#402E2A);padding:22px;color:#F5EADC;box-shadow:0 20px 60px rgba(64,46,42,0.6)}' +
-      '.hx-ndc h3{font-family:Fraunces,Georgia,serif;font-size:24px;line-height:1.2;margin:4px 0 10px}.hx-ndc p{font-size:15px;line-height:1.5;color:#F5EADC;margin:0 0 10px}.hx-ndc .nk{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#FFD7DB;font-weight:800}' +
-      '.hx-ndc .nb{display:flex;flex-direction:column;gap:8px;margin-top:14px}.hx-ndc button{border-radius:12px;padding:13px 14px;font-size:15px;font-weight:800;cursor:pointer;border:1px solid rgba(225,132,152,0.5);background:transparent;color:#FFD7DB}.hx-ndc button.p{background:linear-gradient(135deg,#E18498,#E18498);color:#402E2A;border-color:transparent}';
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-  })();
-  function nudgeClose() { var n = document.getElementById('hxNudge'); if (n) n.remove(); }
-  function nudgeCheck(force) {
-    try {
-      if (document.getElementById('hxNudge')) return;
-      var pv = document.getElementById('pipelineView'); if (pv && pv.classList.contains('hidden')) return;
-      var prof = document.getElementById('profileView'); if (prof && !prof.classList.contains('hidden')) return;
-      if (S.edit || S.timer) return;
-      var last = +ls.get('bgcs_nudge_at', '0') || 0;
-      if (!force && Date.now() - last < 3 * 3600 * 1000) return;
-      var m = coModel(), pm = paceModel(m);
-      var behind = pm.sent < pm.expected && (pm.drafts.length > 0 || m.stale.length > 0 || m.overdue.length > 0);
-      if (!force && !behind) return;
-      var mv = movesList(m, pm), first = mv[0];
-      var d = document.createElement('div'); d.id = 'hxNudge'; d.className = 'hx-nd'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-      d.innerHTML = '<div class="hx-ndc"><div class="nk">Straight talk from your coach</div><h3>Is this moving the goal, or is it busywork?</h3>' +
-        '<p>This week: <b>' + pm.sent + ' of ' + pm.target + '</b> first emails sent. <b>' + pm.drafts.length + '</b> drafts are written and still unsent. <b>' + m.stale.length + '</b> follow-ups are due. Booked recurring: <b>$' + Math.round(m.slots * m.c.classVal).toLocaleString() + '</b> of $' + Math.round(m.c.goal).toLocaleString() + '.</p>' +
-        '<p>New tabs, new tools and new ideas do not pay you. A sent email can. Do one small thing right now' + (first ? ': <b>' + E(first.t) + '</b>' : '') + '. Ten minutes, then you can decide what is next.</p>' +
-        '<div class="nb"><button class="p" id="hxNdGo">Okay. Start my 10-minute sprint</button><button id="hxNdLater">Not now. Remind me in 3 hours</button></div></div>';
-      document.body.appendChild(d);
-      ls.set('bgcs_nudge_at', String(Date.now()));
-      document.getElementById('hxNdGo').onclick = function () { nudgeClose(); if (!S.timer) timerStart(); if (first) homeOpen(first.pid, first.tab); };
-      document.getElementById('hxNdLater').onclick = nudgeClose;
-    } catch (e) {}
-  }
-  window.hxNudge = function () { nudgeCheck(true); };
-  setTimeout(function () { nudgeCheck(false); }, 6000);
-  var hiddenAt = 0;
-  document.addEventListener('visibilitychange', function () { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 30 * 60000) setTimeout(function () { nudgeCheck(false); }, 1500); });
 
 
   /* ---------- news, split into separate sections ---------- */
