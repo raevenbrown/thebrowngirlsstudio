@@ -1,8 +1,16 @@
 {
   "version": 2,
   "generated": "2026-12-08",
-  "note": "Checked Dec 8: no new Georgia district AI policy, grant or client lead I could verify. Society for Science applications are now open; Walton EMC and Dobbs close Friday, Dec 11.",
+  "note": "Second check Dec 8: added one AI talking point; no new Georgia district AI policy, grant or client lead I could verify. Walton EMC and Dobbs close Friday, Dec 11.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "Bipartisan national task force recommends bringing AI learning into K-12",
+      "why": "If a principal or district contact doubts AI literacy belongs in school, write: a task force co-chaired by Senators Mike Rounds (R) and Mark Warner (D) recommended on Dec. 2 to 'Bring age-appropriate AI learning into K–12.' Then offer your teacher-guided class as one way to do it. It is a recommendation, not law or funding.",
+      "url": "https://finance.yahoo.com/technology/ai/articles/bipartisan-task-force-releases-final-160800885.html",
+      "source": "PR Newswire via Yahoo Finance (Special Competitive Studies Project release)",
+      "date": "2026-12-02"
+    },
     {
       "cat": "Radar",
       "title": "Rockdale schools put off December vote on closing five schools",
@@ -105,14 +113,6 @@
       "deadline": "2026-12-11",
       "who": "Mission-driven organizations in Georgia strengthening families, communities and the environment",
       "verify": "No amount listed. Confirm eligibility, whether youth education or STEM programs fit, and whether a for-profit studio can be a paid partner on the official page http://www.dobbsfoundation.org/winter-loi/"
-    },
-    {
-      "cat": "AI in education",
-      "title": "Op-ed: Georgia educators' access to AI training varies widely, least in high-poverty districts",
-      "why": "Gives you a point to raise with principals in lower-income districts such as Clayton: teachers there are less likely to get any AI training, so offer a class that also shows the teacher how to run it. It is an opinion piece by the head of the Southern Regional Education Board, so say 'one education leader argues' and do not present it as policy.",
-      "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
-      "source": "Atlanta Journal-Constitution (opinion)",
-      "date": "2026-11-24"
     },
     {
       "cat": "GA schools",
