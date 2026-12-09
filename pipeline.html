@@ -244,10 +244,10 @@ Meeting Outline
 <i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
 </a>
 <a href="#view=cohort1" onclick="switchMainView('cohort1')" id="nav-cohort1" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Saturday Classes
+<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Group Enrollment
 </a>
 <a href="#view=progress" onclick="switchMainView('progress')" id="nav-progress" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="trending-up" class="w-4 h-4 mr-3 text-pink-300"></i> Student Progress
+<i data-lucide="trending-up" class="w-4 h-4 mr-3 text-pink-300"></i> Saturday Session
 </a>
 <a href="#view=grants" onclick="switchMainView('grants')" id="nav-grants" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="landmark" class="w-4 h-4 mr-3 text-amber-300"></i> Grants
@@ -5522,12 +5522,12 @@ document.getElementById('pageTitle').innerText = "Calendar";
 try { calRender(); } catch (e) {}
 }
 if (viewName === 'progress') {
-document.getElementById('pageTitle').innerText = "Student Progress · live";
+document.getElementById('pageTitle').innerText = "Saturday Session · live";
 try { c1LiveRender(); } catch (e) {}
 try { nbtRender(); } catch (e) {}
 }
 if (viewName === 'cohort1') {
-document.getElementById('pageTitle').innerText = "AI Lab Saturday Classes · Cohort 1";
+document.getElementById('pageTitle').innerText = "Group Enrollment · Cohort 1";
 try { c1Render(); } catch (e) {}
 }
 if (viewName === 'grants') {
@@ -7032,7 +7032,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.09-1"></script>
+<script src="pipeline-home.js?b=2026.12.09-2"></script>
 <script src="notebook-roadmap.js?b=2026.12.09-1"></script>
 <script src="notebook-teacher.js?b=2026.12.09-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
@@ -7353,7 +7353,7 @@ async function c1Render() {
     '<p class="text-sm text-slate-100">' + grEsc(info.location || 'Not set') + '</p>' +
     '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1EditLocation()">Edit location</button>' +
     '<p class="text-xs text-slate-400">Saturdays 2:30–3:30 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>';
-  h += '<p class="text-sm"><a class="underline" style="color:#FFD7DB" href="#view=progress" onclick="switchMainView(\'progress\')">Live game progress, SmartScores and levels → Student Progress tab</a></p>';
+  h += '<p class="text-sm"><a class="underline" style="color:#FFD7DB" href="#view=progress" onclick="switchMainView(\'progress\')">Live game progress, SmartScores and levels → Saturday Session tab</a></p>';
   if (next) {
     h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 2:30–3:30 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p>' +
       nextKids.map(function (r) { return '<p class="text-sm text-slate-300">• ' + grEsc(r.student_name) + ' <span class="text-slate-500">(' + grEsc(r.student_grade || '') + ', ' + (C1_FMT[r.format] || r.format) + ')</span></p>'; }).join('') + '</div>';
