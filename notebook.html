@@ -60,29 +60,33 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .top .who{font-size:13px;color:var(--muted)}
 .folder{max-width:1240px;margin:0 auto;display:flex;align-items:flex-start}
 .page{flex:1 1 auto;min-width:0;position:relative;border-radius:20px 6px 20px 20px;padding:32px 30px 40px 92px;
-  box-shadow:inset 16px 0 18px -14px rgba(64,46,42,.30),
-    1px 1px 0 #FFFDF8,2px 2px 0 #E6DACB,3px 3px 0 #FFFDF8,4px 4px 0 #E0D2C1,5px 5px 0 #FFFDF8,6px 6px 0 #D9C9B6,7px 7px 0 #FFFDF8,8px 8px 0 #D2C0AB,
-    9px 9px 0 #4E3832,16px 16px 0 #402E2A,24px 30px 34px rgba(64,46,42,.30);min-height:70vh;z-index:2}
+  box-shadow:inset 16px 0 18px -14px rgba(64,46,42,.22),3px 3px 0 #FFFDF8,5px 5px 0 var(--blush),8px 8px 0 #FFFDF8,10px 10px 0 var(--blush),13px 13px 0 var(--pink),20px 24px 30px rgba(64,46,42,.20);min-height:70vh;z-index:2}
 .paper{background-color:#FFFDF8;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px;background-position:0 25px}
 .page .margin{position:absolute;top:0;bottom:0;left:64px;width:2px;background:var(--accent);opacity:.6}
 .page .rings{position:absolute;top:24px;bottom:24px;left:18px;display:flex;flex-direction:column;justify-content:space-around}
 .page .rings i{display:block;width:16px;height:16px;border-radius:50%;background:var(--cream);border:2px solid #C9B7A6}
-.tabs{flex:0 0 204px;display:flex;flex-direction:column;gap:6px;padding-top:26px;position:sticky;top:calc(18px + env(safe-area-inset-top));margin-left:-24px;z-index:1}
-.tab{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;border:0;text-align:left;font-weight:700;font-size:15px;
-  padding:10px 14px 10px 50px;border-radius:0 12px 12px 0;transition:transform .18s;
-  background-image:linear-gradient(90deg,rgba(64,46,42,.38) 0,rgba(64,46,42,.12) 30px,rgba(64,46,42,0) 44px),linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%);
-  box-shadow:3px 3px 0 rgba(64,46,42,.22),inset 0 -3px 0 rgba(64,46,42,.10),inset -1px 0 0 rgba(255,255,255,.5)}
-.tab:hover{transform:translateX(5px)}
-.tab.on{transform:translateX(12px);box-shadow:5px 4px 0 rgba(64,46,42,.28),inset 0 -3px 0 rgba(64,46,42,.10)}
-.tabs .tab:nth-child(odd):not(.util){margin-right:6px}
-.tab.locked{opacity:.75}
-.tab .lk{flex:0 0 auto}
-.tab.wig .lk{animation:wiggle .5s ease 2}
-.tab.util{background-color:#FFFDF8;color:var(--brown);border:1px solid var(--edge);border-left:0;font-weight:600;min-height:44px}
-.tab.util.on{background-color:#fff}
-.tabgap{height:10px}
+.book{max-width:1240px;margin:0 auto}
+/* top tabs (sections), sitting on the top edge of the page */
+.toptabs{display:flex;gap:4px;justify-content:flex-end;padding:0 78px 0 70px;position:relative;z-index:3;overflow-x:auto;scrollbar-width:none}
+.toptabs::-webkit-scrollbar{display:none}
+.ttab{flex:0 0 auto;border:0;min-height:42px;padding:8px 18px;border-radius:12px 12px 0 0;font-weight:700;font-size:14px;background:#EFE2D4;color:var(--muted);margin-bottom:-3px;
+  box-shadow:inset 0 -8px 8px -7px rgba(64,46,42,.30),1px -1px 0 var(--edge);transition:transform .15s}
+.ttab:hover{transform:translateY(-2px)}
+.ttab.on{background:#FFFDF8;color:var(--brown);box-shadow:0 -3px 0 var(--accent) inset,1px -1px 0 var(--edge);transform:translateY(-4px);padding-bottom:12px}
+/* divider tabs: planner strips running down the page edge, stacked in layers */
+.tabs{flex:0 0 60px;display:flex;flex-direction:column;padding-top:34px;position:sticky;top:calc(18px + env(safe-area-inset-top));margin-left:-3px;z-index:3}
+.tab{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;gap:10px;width:50px;min-height:150px;padding:18px 0;margin-top:-12px;border:0;border-radius:0 14px 14px 0;
+  font-weight:800;font-size:15px;letter-spacing:.02em;position:relative;transition:width .18s;
+  background-image:linear-gradient(90deg,rgba(64,46,42,.20) 0,rgba(64,46,42,0) 12px),linear-gradient(90deg,rgba(255,255,255,0) 60%,rgba(255,255,255,.25));
+  box-shadow:3px 3px 0 rgba(64,46,42,.16),inset 0 14px 12px -10px rgba(64,46,42,.30)}
+.tab:first-child{margin-top:0;box-shadow:3px 3px 0 rgba(64,46,42,.16)}
+.tab:hover{width:56px}
+.tab.on{width:62px;z-index:20!important;box-shadow:4px 4px 0 rgba(64,46,42,.24)}
+.tab .cnt{font-size:12px;opacity:.85}.tabgap{height:10px}
 .hello{font-size:56px;line-height:64px}
 .hl{background:linear-gradient(transparent 55%,var(--blush) 55%);padding:0 6px}
+.sect{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:'Caveat',cursive;font-weight:700;font-size:30px;line-height:32px;margin:0;border-bottom:2px dashed var(--edge);padding-bottom:4px}
+.sect small{font-family:'Public Sans',sans-serif;font-size:13px;font-weight:600;color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
 .sticky{border-radius:6px;padding:16px 18px;box-shadow:0 3px 8px rgba(64,46,42,.12)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
@@ -152,19 +156,19 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .msg small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 
 /* ---------- phone / tablet ---------- */
-@media (max-width:1024px){.page{padding:28px 22px 36px 72px}.page .margin{left:50px}.page .rings{left:13px}.hello{font-size:46px;line-height:56px}.tabs{flex-basis:186px}.tab{font-size:14px;padding-left:46px}}
+@media (max-width:1024px){.page{padding:28px 22px 36px 72px}.page .margin{left:50px}.page .rings{left:13px}.hello{font-size:46px;line-height:56px}.tab{font-size:14px;min-height:136px}}
 @media (max-width:760px){
   #app{padding:calc(10px + env(safe-area-inset-top)) 10px calc(96px + env(safe-area-inset-bottom))}
   .folder{flex-direction:column-reverse;align-items:stretch}
-  .tabs{position:static;flex:none;width:100%;flex-direction:row;overflow-x:auto;gap:6px;padding:0 4px;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .toptabs{justify-content:flex-start;padding:0 4px 4px}
+  .tabs{position:static;flex:none;width:100%;flex-direction:row;overflow-x:auto;gap:4px;padding:0 4px;margin:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;border-radius:14px 14px 0 0;white-space:nowrap;padding:10px 14px}
-  .tab:hover{transform:none}.tab.on{transform:translateY(4px);padding-left:14px}
-  .tab{background-image:linear-gradient(0deg,rgba(64,46,42,.32) 0,rgba(64,46,42,0) 14px),linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%);box-shadow:2px -1px 0 rgba(64,46,42,.18)}
-  .tabs .tab:nth-child(odd):not(.util){margin-right:0}
-  .tab.util{border:1px solid var(--edge);border-bottom:0}
+  .tab{writing-mode:horizontal-tb;flex:0 0 auto;width:auto;min-height:44px;margin:0;border-radius:14px 14px 0 0;white-space:nowrap;padding:10px 14px;
+    background-image:linear-gradient(0deg,rgba(64,46,42,.22) 0,rgba(64,46,42,0) 10px);box-shadow:2px -1px 0 rgba(64,46,42,.16)}
+  .tab:first-child{box-shadow:2px -1px 0 rgba(64,46,42,.16)}
+  .tab:hover{width:auto}.tab.on{width:auto;transform:translateY(4px)}
   .tabgap{display:none}
-  .page{padding:28px 14px 32px 30px;border-radius:16px;box-shadow:1px 1px 0 #FFFDF8,2px 2px 0 #E0D2C1,3px 3px 0 #FFFDF8,4px 4px 0 #D2C0AB,8px 8px 0 #402E2A,12px 16px 20px rgba(64,46,42,.25)}
+  .page{padding:28px 14px 32px 30px;border-radius:16px;box-shadow:3px 3px 0 #FFFDF8,5px 5px 0 var(--blush),8px 8px 0 var(--pink),12px 16px 20px rgba(64,46,42,.18)}
   .page .rings{display:none}.page .margin{left:18px}
   .hello{font-size:38px;line-height:48px}
   #helpBtn{right:12px;bottom:12px}#helpPanel{right:12px;bottom:78px}
@@ -199,11 +203,14 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
   <header class="top">
     <div><div class="brand" id="topBrand">Founder Notebook</div><div class="who" id="topWho"></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="btn light" id="adminBtn" href="pipeline.html#view=progress" style="display:none;min-height:44px;padding:8px 16px;text-decoration:none;align-items:center">⚙ My pipeline</a>
       <button class="btn" type="button" id="homeBtn" style="min-height:44px;padding:8px 18px">🏠 Home</button>
       <button class="btn light" type="button" onclick="nbHardRefresh()" aria-label="Refresh the notebook" style="min-height:44px;padding:8px 16px">↻ Refresh</button>
       <button class="btn light" type="button" id="signOut" style="min-height:44px;padding:8px 16px">Close notebook</button>
     </div>
   </header>
+  <div class="book">
+  <nav class="toptabs" id="topTabs" aria-label="Notebook sections"></nav>
   <div class="folder">
     <main class="page paper" id="page" tabindex="-1" aria-live="polite">
       <div class="margin" aria-hidden="true"></div>
@@ -211,6 +218,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
       <div id="view"></div>
     </main>
     <nav class="tabs" id="tabs" aria-label="Notebook dividers"></nav>
+  </div>
   </div>
 </div>
 
@@ -354,30 +362,32 @@ function applyTheme() {
   $('topBrand').textContent = bizName() + ' · Founder Notebook';
   $('topWho').textContent = 'Founder: ' + data.student.first_name + ' · Level 1' + (demo() ? ' · SAMPLE (everything unlocked)' : '');
   document.title = bizName() + ' · Founder Notebook';
+  $('adminBtn').style.display = demo() ? 'inline-flex' : 'none'; /* only on the sample: Mrs. Brown's way back to her pipeline */
 }
 
 /* ---------- tabs ---------- */
 function renderTabs() {
   var h = '', v = view;
-  var util = function (id, label) { var on = v.name === id; return '<button type="button" class="tab util' + (on ? ' on' : '') + '" data-go="' + id + '"' + (on ? ' aria-current="page"' : '') + '><span>' + label + '</span></button>'; };
-  h += util('overview', 'Overview');
+  var util = function (id, label) { var on = v.name === id; return '<button type="button" class="ttab' + (on ? ' on' : '') + '" data-go="' + id + '"' + (on ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
+  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + util('sops', 'My SOPs') + util('progress', 'My Progress');
   R.dividers.forEach(function (d) {
     var open = R.isDividerOpen(rm(), d.n, demo()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
     var ck = rm().checklist || {}, cnt = d.checklist.filter(function (c) { return ck[c[0]]; }).length + '/' + d.checklist.length;
-    h += '<button type="button" class="tab' + (on ? ' on' : '') + (open ? '' : ' locked') + '" data-div="' + d.n + '" style="background-color:' + d.color + ';color:' + d.ink + '"' + (on ? ' aria-current="page"' : '') +
+    h += '<button type="button" class="tab' + (on ? ' on' : '') + (open ? '' : ' locked') + '" data-div="' + d.n + '" style="background-color:' + d.color + ';color:' + d.ink + ';z-index:' + (10 - d.n) + '"' + (on ? ' aria-current="page"' : '') +
       ' aria-label="Divider ' + d.n + ', ' + esc(d.name) + (open ? ', ' + cnt + ' done' : ', locked') + '"><span>' + d.n + ' · ' + esc(d.name) + '</span>' +
-      (open ? '<span style="font-size:12px;opacity:.8">' + cnt + '</span>' : '<svg class="lk" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>') + '</button>';
+      (open ? '<span class="cnt">' + cnt + '</span>' : '<svg class="lk" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>') + '</button>';
   });
-  h += '<div class="tabgap"></div>' + util('notes', 'My Notes') + util('sops', 'My SOPs') + util('progress', 'My Progress');
   $('tabs').innerHTML = h;
 }
-$('tabs').addEventListener('click', function (e) {
+function tabClick(e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) return go({ name: b.dataset.go });
-  var n = +b.dataset.div;
+  var n = +b.dataset.div; if (!n) return;
   if (R.isDividerOpen(rm(), n, demo())) go({ name: 'divider', n: n });
   else { b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); go({ name: 'locked', n: n }); }
-});
+}
+$('topTabs').addEventListener('click', tabClick);
+$('tabs').addEventListener('click', tabClick);
 function go(v) {
   flushAll(); if (lesson && !(v.name === 'page' && pageById(v.id) && pageById(v.id).type === 'lesson')) lesson = null;
   view = v; renderTabs(); render(); $('page').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -409,31 +419,34 @@ function vOverview() {
   var wod = WORDS[(new Date().getDate()) % WORDS.length];
   var aff = (d.affirmations && d.affirmations.length ? d.affirmations : ['I am a founder.', 'I build with AI.', 'My ideas matter.']).map(function (a) { return esc(a); }).join(' ♥ ') + ' ♥ ';
   var ck = rm().checklist || {};
-  var h = '<div style="display:flex;flex-direction:column;gap:32px">' +
-    '<div class="row"><div style="flex:999 1 320px;min-width:0">' +
+  var ckHtml = curD.checklist.map(function (c) { var dn = !!ck[c[0]]; return '<div class="check"><div class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : '') + '</div><div><div style="font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:12px" class="muted">' + esc(c[2]) + '</div></div></div>'; }).join('');
+  var h = '<div style="display:flex;flex-direction:column;gap:28px">' +
+    /* 1. hello + one next move */
+    '<div class="row"><div style="flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:6px">' +
       '<div class="hand" style="font-size:26px;line-height:32px">' + esc(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</div>' +
       '<h1 class="hello">Hey, <span class="hl">' + esc(first) + '</span></h1>' +
-      '<div style="font-size:17px;line-height:32px">' + (next ? 'Your next move: <strong>' + esc(next.title) + '</strong><br><span class="muted">Everything else can wait.</span>' : 'You\'re all caught up. <span class="muted">Mrs. Brown opens the next page in class.</span>') + '</div>' +
-    '</div><div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:14px">' +
+      (next ? '<div style="font-size:17px;line-height:1.5">Your next move: <strong>' + esc(next.title) + '</strong></div><div><button type="button" class="btn pulse" data-open="' + next.id + '" style="min-height:52px;font-size:17px;margin-top:8px">' + (pageStatus(next) === 'Up next' ? 'Start' : 'Keep going') + ' →</button></div>'
+        : '<div style="font-size:17px;line-height:1.5">You\'re all caught up. <span class="muted">Mrs. Brown opens the next page in class.</span></div>') +
+    '</div><div style="flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:14px">' +
       '<div class="sticky" style="background:#FFF1C9;transform:rotate(-1deg)"><div class="hand" style="font-size:24px">AI word of the day</div><div style="font-weight:700;margin-top:4px">' + esc(wod[0]) + '</div><div style="font-size:15px;line-height:1.45">' + esc(wod[1]) + '</div></div>' +
-      '<div class="sticky" style="background:var(--blush);transform:rotate(1deg)"><div class="hand" style="font-size:24px">Today\'s reminder</div><div style="font-weight:700;margin-top:4px">You are the boss</div><div style="font-size:15px;line-height:1.45">AI gives ideas. You check them and choose what to use.</div></div>' +
+      '<div class="sticky" style="background:var(--blush);transform:rotate(1deg)"><div class="hand" style="font-size:24px">Remember</div><div style="font-weight:700;margin-top:4px">You are the boss</div><div style="font-size:15px;line-height:1.45">AI gives ideas. You check them and choose.</div></div>' +
     '</div></div>' +
-    trackerHtml() +
+    /* 2. today */
+    '<h2 class="sect">Today <small>this Saturday\'s steps</small></h2>' +
+    '<div class="row"><div style="flex:3 1 340px;min-width:0">' + trackerHtml() + '</div>' +
+      '<div class="card" style="flex:2 1 240px;min-width:0;display:flex;flex-direction:column;gap:12px;border-radius:16px"><div class="hand" style="font-size:24px">My pages</div>' +
+        (next ? pageLink(next, false) : '') + (nextLocked ? pageLink(nextLocked, false) : '') + '</div></div>' +
+    /* 3. my business */
+    '<h2 class="sect">My business <small>' + esc(bizName()) + ' · Level 1</small></h2>' +
+    '<div class="row"><div class="card" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px;border-radius:16px">' +
+        '<div class="hand" style="font-size:24px">Level 1 progress</div>' +
+        '<div style="display:flex;align-items:baseline;gap:10px"><span style="font-family:Fraunces,serif;font-weight:800;font-size:44px;line-height:1">' + pr.pct + '%</span><span class="muted" style="font-size:14px">' + pr.done + ' of ' + pr.total + ' steps done</span></div>' +
+        '<div class="bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Level 1 progress"><div style="width:' + pr.pct + '%"></div></div>' +
+        '<div style="font-size:14px">Now in <b>Divider ' + cur + ' of 4 · ' + esc(curD.name) + '</b></div>' +
+        '<div class="muted" style="font-size:13px">' + esc(curD.goal) + '</div></div>' +
+      '<div class="card" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px;border-radius:16px"><div class="hand" style="font-size:24px">Business checklist</div><div class="kicker">Divider ' + cur + ' · ' + esc(curD.name) + '</div>' + ckHtml + '</div></div>' +
     '<div class="marq" aria-label="' + esc((d.affirmations || []).join(' ')) + '"><div aria-hidden="true">' + aff + aff + '&nbsp;</div></div>' +
-    '<div class="stats">' +
-      stat('On your list', pr.total - pr.done, 'steps still open') + stat('Done', pr.done, pr.done === 1 ? 'step checked off' : 'steps checked off') +
-      stat('Divider', cur, 'of 4 · ' + curD.name) + stat('Overall', pr.pct + '%', 'of Level 1') +
-    '</div>' +
-    '<div class="card" style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px"><span>Level 1 progress</span><span>' + pr.pct + '%</span></div><div class="bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Level 1 progress"><div style="width:' + pr.pct + '%"></div></div></div>' +
-    '<div class="row">' +
-      '<div class="card" style="flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px;border-radius:16px"><div class="hand" style="font-size:26px">Your pages</div>' +
-        (next ? pageLink(next, true) : '') + (nextLocked ? pageLink(nextLocked, false) : '') +
-      '</div>' +
-      '<div class="card" style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:12px;border-radius:16px"><div class="hand" style="font-size:26px">Business checklist</div>' +
-        '<div class="kicker">Divider ' + cur + ' · ' + esc(curD.name) + '</div>' +
-        curD.checklist.map(function (c) { var dn = !!ck[c[0]]; return '<div class="check"><div class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : '') + '</div><div><div style="font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:12px" class="muted">' + esc(c[2]) + '</div></div></div>'; }).join('') +
-      '</div>' +
-    '</div></div>';
+  '</div>';
   return h;
 }
 function stat(l, v, s) { return '<div class="card stat"><div class="hand" style="font-size:22px">' + esc(l) + '</div><div class="v">' + esc(v) + '</div><div style="font-size:13px" class="muted">' + esc(s) + '</div></div>'; }
