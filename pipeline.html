@@ -244,10 +244,7 @@ Meeting Outline
 <i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
 </a>
 <a href="#view=cohort1" onclick="switchMainView('cohort1')" id="nav-cohort1" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Saturday Classes
-</a>
-<a href="#view=progress" onclick="switchMainView('progress')" id="nav-progress" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="trending-up" class="w-4 h-4 mr-3 text-pink-300"></i> Student Progress
+<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Saturday AI Lab
 </a>
 <a href="#view=grants" onclick="switchMainView('grants')" id="nav-grants" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="landmark" class="w-4 h-4 mr-3 text-amber-300"></i> Grants
@@ -548,8 +545,8 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"></div>
 <div id="mainView-clipping" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="clipPage"></div></div>
 <div id="mainView-calendar" class="p-4 sm:p-8 space-y-6 max-w-6xl mx-auto w-full hidden"><div id="calPage" class="space-y-4"></div></div>
-<div id="mainView-cohort1" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="cohortPage" class="space-y-4"></div></div>
-<div id="mainView-progress" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="nbTeacher" class="space-y-3"></div><div id="c1Live" class="space-y-3"></div></div>
+<div id="mainView-cohort1" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div class="flex gap-2 border-b border-dark-600 pb-3"><a href="#view=cohort1" onclick="switchMainView('cohort1')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-dark-700 text-white border border-dark-600">Enrollment</a><a href="#view=progress" onclick="switchMainView('progress')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-dark-700">Session</a></div><div id="cohortPage" class="space-y-4"></div></div>
+<div id="mainView-progress" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div class="flex gap-2 border-b border-dark-600 pb-3"><a href="#view=cohort1" onclick="switchMainView('cohort1')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-dark-700">Enrollment</a><a href="#view=progress" onclick="switchMainView('progress')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-dark-700 text-white border border-dark-600">Session</a></div><div id="nbTeacher" class="space-y-3"></div><div id="c1Live" class="space-y-3"></div></div>
 <div id="mainView-grants" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="grantsPage" class="space-y-4"></div></div>
 <div id="mainView-events" class="p-4 sm:p-8 space-y-4 max-w-5xl mx-auto w-full hidden">
 <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Classes &amp; Events</h2>
@@ -2993,7 +2990,7 @@ sbSave(await r.json()); renderDashboard(true);
 } catch (e) { er.textContent = 'Could not reach Supabase. Check your connection.'; }
 }
 function sbLoginForm(msg) {
-return '<div class="text-xs text-slate-300 space-y-2"><p class="font-semibold text-amber-300">' + escHtml(msg) + '</p><div class="grid sm:grid-cols-2 gap-2"><input id="sbEmail" type="email" placeholder="Your Supabase owner email" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"><input id="sbPass" type="password" placeholder="Password" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"></div><p id="sbErr" class="text-rose-500"></p><button onclick="sbLogin()" class="px-4 py-2.5 rounded-xl bg-amber-700 text-dark-900 font-semibold">Sign in to see visitors</button><p class="text-slate-500">One-time setup: run <b>supabase-visits.sql</b> in Supabase, then add yourself under Authentication &gt; Users.</p></div>';
+return '<div class="text-xs text-slate-300 space-y-2"><p class="font-semibold text-amber-300">' + escHtml(msg) + '</p><div class="grid sm:grid-cols-2 gap-2"><input id="sbEmail" type="email" placeholder="Your Supabase owner email" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"><input id="sbPass" type="password" placeholder="Password" class="rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-slate-200"></div><p id="sbErr" class="text-rose-500"></p><button onclick="sbLogin()" class="px-4 py-2.5 rounded-xl bg-amber-700 text-dark-900 font-semibold">Sign in to see visitors</button>' + sbGhBtn() + '<p class="text-slate-500">One-time setup: run <b>supabase-visits.sql</b> in Supabase, then add yourself under Authentication &gt; Users.</p></div>';
 }
 async function renderDashboard(reload) {
 try { localStorage.setItem('bgcs_notrack', '1'); } catch (e) {}
@@ -4197,7 +4194,9 @@ return true;
 }
 /* Sign in with GitHub (Supabase OAuth). Only the owner account may open the pipeline. */
 var SB_OWNER_ID = '0963ed31-f130-4994-a18f-cd8d6e6a2529';
+function sbGhBtn() { return '<button type="button" onclick="sbGithubStart()" class="mt-2 px-4 py-2 rounded-xl border border-dark-600 bg-dark-700 hover:bg-dark-600 text-slate-200 font-semibold text-sm">Sign in with GitHub</button>'; }
 function sbGithubStart() {
+try { var vh = (location.hash || '').substring(1); if (vh.indexOf('view=') === 0 || vh.indexOf('profile=') === 0) sessionStorage.setItem('bgcs_after_gh', vh); } catch (e) {}
 var back = location.origin + location.pathname;
 location.href = SB_URL + '/auth/v1/authorize?provider=github&redirect_to=' + encodeURIComponent(back);
 }
@@ -4220,6 +4219,7 @@ localStorage.setItem('bgcs_auth', 'true');
 markUnlocked();
 document.documentElement.classList.add('is-authenticated');
 if (err) err.classList.add('hidden');
+try { var vh = sessionStorage.getItem('bgcs_after_gh'); sessionStorage.removeItem('bgcs_after_gh'); if (vh) history.replaceState(null, '', location.pathname + location.search + '#' + vh); } catch (e) {}
 return true;
 } catch (e) { fail('Could not reach the sign-in service. Check your internet and try again.'); return true; }
 }
@@ -5522,12 +5522,13 @@ document.getElementById('pageTitle').innerText = "Calendar";
 try { calRender(); } catch (e) {}
 }
 if (viewName === 'progress') {
-document.getElementById('pageTitle').innerText = "Student Progress · live";
+document.getElementById('pageTitle').innerText = "Saturday AI Lab · Session (live)";
+try { document.getElementById('nav-cohort1').className = "flex items-center px-3.5 py-2.5 rounded-xl text-white bg-dark-700 border border-dark-600 shadow-sm transition"; } catch (e) {}
 try { c1LiveRender(); } catch (e) {}
 try { nbtRender(); } catch (e) {}
 }
 if (viewName === 'cohort1') {
-document.getElementById('pageTitle').innerText = "AI Lab Saturday Classes · Cohort 1";
+document.getElementById('pageTitle').innerText = "Saturday AI Lab · Enrollment (Cohort 1)";
 try { c1Render(); } catch (e) {}
 }
 if (viewName === 'grants') {
@@ -7032,7 +7033,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.09-1"></script>
+<script src="pipeline-home.js?b=2026.12.09-4"></script>
 <script src="notebook-roadmap.js?b=2026.12.09-1"></script>
 <script src="notebook-teacher.js?b=2026.12.09-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
@@ -7263,7 +7264,7 @@ async function grRender() {
   var rows;
   try { rows = await galFetch('grants?select=*&order=created_at.desc') || []; }
   catch (e) {
-    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your grants.' : 'Could not load grants: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn()">Sign in</button></div><p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
+    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your grants.' : 'Could not load grants: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn()">Sign in</button></div>' + sbGhBtn() + '<p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
     return;
   }
   var sum = function (st) { return rows.filter(function (r) { return st.indexOf(r.status) >= 0; }).reduce(function (a, r) { return a + (+r.amount || 0); }, 0); };
@@ -7339,7 +7340,7 @@ async function c1Render() {
     rows = await galFetch('class_bookings?cohort=eq.Cohort%201&select=*&order=created_at.asc') || [];
     info = (await galFetch('cohort_info?cohort=eq.Cohort%201&select=*') || [])[0] || {};
   } catch (e) {
-    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your Cohort 1 roster.' : 'Could not load Cohort 1: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(c1Render)">Sign in</button></div><p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
+    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your Cohort 1 roster.' : 'Could not load Cohort 1: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(c1Render)">Sign in</button></div>' + sbGhBtn() + '<p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
     return;
   }
   var active = rows.filter(function (r) { return r.status !== 'cancelled'; });
@@ -7353,7 +7354,7 @@ async function c1Render() {
     '<p class="text-sm text-slate-100">' + grEsc(info.location || 'Not set') + '</p>' +
     '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1EditLocation()">Edit location</button>' +
     '<p class="text-xs text-slate-400">Saturdays 2:30–3:30 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>';
-  h += '<p class="text-sm"><a class="underline" style="color:#FFD7DB" href="#view=progress" onclick="switchMainView(\'progress\')">Live game progress, SmartScores and levels → Student Progress tab</a></p>';
+  h += '<p class="text-sm"><a class="underline" style="color:#FFD7DB" href="#view=progress" onclick="switchMainView(\'progress\')">Live game progress, SmartScores and levels → Saturday AI Lab, Session tab</a></p>';
   if (next) {
     h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 2:30–3:30 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p>' +
       nextKids.map(function (r) { return '<p class="text-sm text-slate-300">• ' + grEsc(r.student_name) + ' <span class="text-slate-500">(' + grEsc(r.student_grade || '') + ', ' + (C1_FMT[r.format] || r.format) + ')</span></p>'; }).join('') + '</div>';
@@ -7401,7 +7402,7 @@ async function c1LiveRender(quiet) {
   var el = document.getElementById('c1Live'); if (!el) return;
   var rows;
   try { rows = await galFetch('student_profiles?select=id,student_name,student_grade,level,pathway,game_code,game_progress,game_updated_at&order=id.asc') || []; }
-  catch (e) { if (quiet) return; el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to see student progress.' : 'Could not load student progress: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(function(){c1LiveRender();if(window.nbtRender)nbtRender()})">Sign in</button></div><p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>'; return; }
+  catch (e) { if (quiet) return; el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to see student progress.' : 'Could not load student progress: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(function(){c1LiveRender();if(window.nbtRender)nbtRender()})">Sign in</button></div>' + sbGhBtn() + '<p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>'; return; }
   var box = 'rounded-2xl p-5 space-y-3" style="border:1px solid rgba(225,132,152,0.45)';
   var counts = C1_LEVELS.map(function (l) { return rows.filter(function (r) { return (r.level || 'Placement') === l; }).length; });
   var playing = rows.filter(function (r) { return r.game_updated_at && Date.now() - new Date(r.game_updated_at).getTime() < 180000; }).length;
@@ -7577,7 +7578,7 @@ async function calRender() {
     CAL.items = calItems(data, from, to);
     calDraw();
   } catch (e) {
-    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your calendar.' : 'Could not load the calendar: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(calRender)">Sign in</button></div><p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
+    el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your calendar.' : 'Could not load the calendar: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(calRender)">Sign in</button></div>' + sbGhBtn() + '<p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
   }
 }
 try { var _cal = document.getElementById('mainView-calendar'); if (_cal && !_cal.classList.contains('hidden')) calRender(); } catch (e) {}
