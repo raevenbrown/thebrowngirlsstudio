@@ -7,6 +7,7 @@ window.NB_ROADMAP = {
       skill: 'AI skill: how AI learns from words and predicts what comes next.',
       goal: 'Business goal: know who you are, who you serve, and why.',
       peek: 'Brand words · who it\'s for · your mission · your first SOP',
+      sessions: [{"date": "Sat Dec 12", "opens": "Match it! AI or not?", "learn": "What AI is, how it guesses, and why it can be wrong", "claude": "Start your business's Claude project and ask it real business questions", "build": "Blueprint V1"}, {"date": "Sat Dec 19", "opens": "Recipe race", "learn": "Your mission, and how to write an SOP (a recipe for your business)", "claude": "Make your mission stronger, then let Claude ask you questions about your SOP", "build": "Mission + your first SOP"}],
       pages: [
         { id: 'd1-day1', type: 'lesson', lesson: 'day1', tag: 'SAT DEC 12 · CLASS · BLUEPRINT V1', title: 'Day 1: What is AI + my brand', blurb: '8 hands-on cards + quiz' },
         { id: 'd1-home1', type: 'home', tag: 'HOME · WITH YOUR GROWN-UP', title: 'Home mission', blurb: 'Opens after class' },
@@ -22,6 +23,7 @@ window.NB_ROADMAP = {
       skill: 'AI skill: writing prompts and making images with AI.',
       goal: 'Business goal: a look people remember.',
       peek: 'Slogan · colors + fonts · your first product design · a photo shoot (Mrs. Brown brings 3 options, your grown-up picks)',
+      sessions: [{"date": "Sat Jan 9", "opens": "Comic: the worst slogan ever", "learn": "What a prompt is and how to write a great one", "claude": "Get 10 slogan ideas, keep the best one, and make it yours", "build": "Slogan"}, {"date": "Sat Jan 16", "opens": "Sort it: colors and feelings", "learn": "How to describe a look so AI can help", "claude": "Color and font ideas from your brand words", "build": "Colors + fonts"}, {"date": "Sat Jan 23", "opens": "Choose your path: someone copies your design", "learn": "Being original and fair", "claude": "Write your product description and design plan", "build": "First product design"}, {"date": "Sat Jan 30", "opens": "Detective: real photo or AI-edited?", "learn": "Real vs. fake photos", "claude": "Plan your photo shoot shot list", "build": "Photo shoot look + SOPs"}],
       pages: [
         { id: 'd2-day1', type: 'class', tag: 'CLASS', title: 'Colors, fonts + first product design', blurb: 'Mrs. Brown opens this in class' },
         { id: 'd2-slogan', type: 'class', tag: 'CLASS', title: 'Write my slogan with AI', blurb: 'Mrs. Brown opens this in class' },
@@ -38,6 +40,7 @@ window.NB_ROADMAP = {
       skill: 'AI skill: using AI to plan and check a website.',
       goal: 'Business goal: people can find you and buy.',
       peek: 'Social handles · your website + hosting (3 options) · product photos · watch your site go LIVE',
+      sessions: [{"date": "Sat Feb 6", "opens": "Sort it: safe or share?", "learn": "What never goes online or into AI", "claude": "Write your About page and product descriptions", "build": "Social handles"}, {"date": "Sat Feb 13", "opens": "Comic: lost on a messy website", "learn": "How to plan a website people can use", "claude": "Words for your home page", "build": "Website + hosting"}, {"date": "Sat Feb 20", "opens": "Detective: spot the scam", "learn": "Checking AI's work and staying safe online", "claude": "Ask Claude to find mistakes on your site", "build": "Product photos on your site"}, {"date": "Sat Feb 27", "opens": "Show me: give a tour of your site", "learn": "Testing before you go live", "claude": "Make a launch checklist", "build": "Your site goes LIVE + SOPs"}],
       pages: [
         { id: 'd3-handles', type: 'class', tag: 'CLASS', title: 'Pick my social handles', blurb: 'Your grown-up says OK first' },
         { id: 'd3-site', type: 'class', tag: 'CLASS', title: 'Build my website (3 hosting options)', blurb: 'Mrs. Brown opens this in class' },
@@ -54,6 +57,7 @@ window.NB_ROADMAP = {
       skill: 'AI skill: planning content and checking AI\'s ideas.',
       goal: 'Business goal: your first product drop.',
       peek: 'Content calendar · first posts · your product drop · your book plan (3 publishing options)',
+      sessions: [{"date": "Sat Mar 6", "opens": "Simulator: plan a month of posts", "learn": "Planning content with AI", "claude": "A 4-week content calendar", "build": "Content calendar"}, {"date": "Sat Mar 13", "opens": "Caption clash", "learn": "Checking AI's ideas and sounding like YOU", "claude": "3 post captions you rewrite in your voice", "build": "Your first posts"}, {"date": "Sat Mar 20", "opens": "Simulator: drop day", "learn": "AI and money: prices and sales", "claude": "Your drop plan and book outline", "build": "Product drop + book plan + certificate"}],
       pages: [
         { id: 'd4-calendar', type: 'class', tag: 'CLASS', title: 'Make my content calendar', blurb: 'Mrs. Brown opens this in class' },
         { id: 'd4-posts', type: 'class', tag: 'CLASS', title: 'My first posts', blurb: 'Mrs. Brown opens this in class' },
