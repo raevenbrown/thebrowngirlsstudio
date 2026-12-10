@@ -29,12 +29,13 @@ window.nbtRender = async function (quiet) {
   var help = rows.filter(function (r) { return r.needs_help; }).length;
   var h = '<div class="rounded-2xl p-5 space-y-4" style="border:1px solid rgba(225,132,152,0.6);background:rgba(225,132,152,0.06)">' +
     '<div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Founder Notebooks ' + (help ? '<span class="ml-2 align-middle text-xs font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">✋ ' + help + ' need help</span>' : '') + '</h2>' +
-    '<p class="text-xs text-slate-400 mt-1">Each student opens <a class="underline" target="_blank" rel="noopener" href="' + NB_URL + '">notebook.html</a> with their 6-letter code. Updates every 20 sec. The sample (Jordan) never counts in revenue or seats.</p></div>' +
-    '<div class="flex flex-wrap gap-2"><button class="' + B2 + '" onclick="nbtRender()">↻ Refresh</button><button class="' + B2 + '" onclick="nbtResetDemo()">Reset demo</button></div></div>' +
+    '<p class="text-xs text-slate-400 mt-1">Students sign in with their 6-letter code. Updates every 20 sec. The sample (Jordan) never counts in revenue or seats.</p></div>' +
+    '<div class="flex flex-wrap gap-2"><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open student notebook page</a><button class="' + B2 + '" onclick="nbtRender()">↻ Refresh</button><button class="' + B2 + '" onclick="nbtResetDemo()">Reset demo</button></div></div>' +
     (rows.length ? rows.map(student).join('') : '<p class="text-sm text-slate-400">No students yet.</p>') + '</div>';
   var keep = box.querySelector(':focus') ? null : 1;
   if (keep || !quiet) box.innerHTML = h;
 };
+window.nbtOpenId = function (id) { openIds[id] = true; setTimeout(function () { var b = document.querySelector('[onclick="nbtToggle(' + id + ')"]'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1500); };
 function card(inner) { return '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)">' + inner + '</div>'; }
 
 function student(r) {
