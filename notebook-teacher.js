@@ -30,7 +30,7 @@ window.nbtRender = async function (quiet) {
   var help = cur.filter(function (r) { return r.needs_help; }).length;
   var h = '<div class="rounded-2xl p-5 space-y-4" style="border:1px solid rgba(225,132,152,0.6);background:rgba(225,132,152,0.06)">' +
     '<div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Founder Notebooks ' + (help ? '<span class="ml-2 align-middle text-xs font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">✋ ' + help + ' need help</span>' : '') + '</h2>' +
-    '<p class="text-xs text-slate-400 mt-1">Students sign in with their 6-letter code. Updates every 20 sec. The sample (Jordan) never counts in revenue or seats.</p></div>' +
+    '<p class="text-xs text-slate-400 mt-1">Students sign in with their 6-letter code. Updates every 10 sec. The sample (Jordan) never counts in revenue or seats.</p></div>' +
     '<div class="flex flex-wrap gap-2"><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open student notebook page</a><button class="' + B2 + '" onclick="nbtRender()">↻ Refresh</button><button class="' + B2 + '" onclick="nbtResetDemo()">↺ Reset Jordan to blank</button></div></div>' +
     (cur.length ? cur.map(student).join('') : '<p class="text-sm text-slate-400">No current students.</p>') +
     (past.length ? '<details class="rounded-xl p-4 border border-dark-600"' + (past.some(function (r) { return openIds[r.id]; }) ? ' open' : '') + '><summary class="cursor-pointer text-sm font-bold text-slate-200">Past students (' + past.length + ') · their work stays here</summary><div class="mt-3 space-y-3">' + past.map(student).join('') + '</div></details>' : '') + '</div>';
@@ -234,5 +234,5 @@ setInterval(function () {
   if (visible && box && box.contains(document.activeElement)) return; // don't wipe what she's typing
   if (visible) nbtRender(true);
   else call('nb_t_overview').then(function (x) { rows = x || []; nbtDot(); }).catch(function () {});
-}, 20000);
+}, 10000);
 })();
