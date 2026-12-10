@@ -459,13 +459,19 @@ function pageLink(p, isNext) {
 function vDivider(n) {
   var d = R.dividers[n - 1], ck = rm().checklist || {};
   var pages = d.pages.map(function (p) { return Object.assign({ divider: n }, p); });
-  return '<div class="hand" style="font-size:26px;line-height:32px">Divider ' + n + '</div>' +
+  return '<div class="hand" style="font-size:26px;line-height:32px">' + esc(topLine(d)) + '</div>' +
     '<h2 style="font-size:38px;line-height:64px">' + esc(d.name) + ': <span class="hl">' + esc(d.sub) + '</span></h2>' +
     '<div style="font-size:16px;line-height:32px;margin-bottom:32px">' + esc(d.skill) + '<br>' + esc(d.goal) + '</div>' +
     sessionsHtml(d) +
     '<div style="display:flex;flex-direction:column;gap:14px">' + pages.map(function (p) { return pageLink(p, false); }).join('') + '</div>' +
     '<div class="card" style="margin-top:32px;display:flex;flex-direction:column;gap:12px"><div class="hand" style="font-size:24px">Checklist for this divider</div>' +
     d.checklist.map(function (c) { var dn = !!ck[c[0]]; return '<div class="check"><div class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : '') + '</div><div><div style="font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:12px" class="muted">' + esc(c[2]) + '</div></div></div>'; }).join('') + '</div>';
+}
+/* Top of the paper: the next class date in this section + the section, e.g. "Sat Dec 12 · Section 1" */
+function topLine(d) {
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var nx = (d.sessions || []).filter(function (x) { return new Date(x.date.replace(/^Sat /, '') + ', ' + (/Dec/.test(x.date) ? '2026' : '2027')) >= today; })[0];
+  return (nx ? nx.date + ' · ' : '') + 'Section ' + d.n;
 }
 function sessionsHtml(d) {
   if (!d.sessions || !d.sessions.length) return '';
@@ -485,7 +491,7 @@ function vLocked(n) {
   var d = R.dividers[n - 1];
   return '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 12px">' +
     '<div class="wig" style="width:64px;height:64px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center"><svg role="img" aria-label="Locked" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#402E2A" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>' +
-    '<div class="hand" style="font-size:26px;line-height:32px;margin-top:32px">Divider ' + n + '</div><h2 style="font-size:38px;line-height:64px">' + esc(d.name) + '</h2>' +
+    '<div class="hand" style="font-size:26px;line-height:32px;margin-top:32px">' + esc(topLine(d)) + '</div><h2 style="font-size:38px;line-height:64px">' + esc(d.name) + '</h2>' +
     '<div style="font-size:16px;max-width:480px;line-height:32px;margin-bottom:32px">Mrs. Brown unlocks this divider when you\'re ready. A peek at what\'s coming:</div>' +
     '<div class="sticky" style="background:#FFF1C9;max-width:520px;font-size:15px;font-weight:600;line-height:1.5;transform:rotate(-1deg)">' + esc(d.peek) + '</div>' +
     (d.sessions ? '<div style="margin-top:24px;font-size:15px;line-height:1.6">' + d.sessions.map(function (x) { return '<div><b>' + esc(x.date) + ':</b> ' + esc(x.opens) + '</div>'; }).join('') + '</div>' : '') + '</div>';
