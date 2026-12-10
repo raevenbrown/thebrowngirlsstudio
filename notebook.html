@@ -213,7 +213,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 /* Refresh button: reloads the newest version of the page (skips the saved copy). The student's code stays for this visit. */
 function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now() + location.hash; location.replace(u); }
 </script>
-<script src="notebook-roadmap.js?b=2026.12.09-10"></script>
+<script src="notebook-roadmap.js?b=2026.12.09-11"></script>
 <script>
 (function () {
 'use strict';
@@ -455,11 +455,28 @@ function vLocked(n) {
     '<div class="sticky" style="background:#FFF1C9;max-width:520px;font-size:15px;font-weight:600;line-height:1.5;transform:rotate(-1deg)">' + esc(d.peek) + '</div>' +
     (d.sessions ? '<div style="margin-top:24px;font-size:15px;line-height:1.6">' + d.sessions.map(function (x) { return '<div><b>' + esc(x.date) + ':</b> ' + esc(x.opens) + '</div>'; }).join('') + '</div>' : '') + '</div>';
 }
+function founderNotesHtml() {
+  var qs = R.noteQ || {}, rv = (rm().reviews) || {}, out = '';
+  Object.keys(qs).forEach(function (lid) {
+    var l = data.lessons && data.lessons[lid], ns = (l && l.state && l.state.notes) || {}, keys = Object.keys(qs[lid]).filter(function (k) { return (ns[k] || '').trim(); });
+    if (!keys.length) return;
+    var pg = R.allPages().filter(function (p) { return p.lesson === lid; })[0];
+    out += '<div class="card" style="margin-top:24px;display:flex;flex-direction:column;gap:12px;background:#FFF1C9"><div class="hand" style="font-size:24px">📝 Founder notes · ' + esc(pg ? pg.title : lid) + '</div>' +
+      keys.map(function (k) {
+        var r = rv[lid] && rv[lid][k], badge = !r ? '<span class="muted" style="font-size:13px">⏳ Mrs. Brown will check this</span>'
+          : r.ok ? '<span style="font-size:13px;font-weight:700;color:var(--ok)">✓ Mrs. Brown says: you got it!</span>'
+          : '<span style="font-size:13px;font-weight:700;color:var(--bad)">✎ Fix it: ' + esc(r.tip || 'Look again and try once more.') + '</span>';
+        return '<div style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><div style="font-weight:700;font-size:14px">' + esc(qs[lid][k]) + '</div><div style="margin:6px 0;line-height:1.5">' + esc(ns[k]) + '</div>' + badge + '</div>';
+      }).join('') + (pg ? '<button type="button" class="btn light" data-open="' + esc(pg.id) + '" style="align-self:flex-start">Open the lesson to fix a note</button>' : '') + '</div>';
+  });
+  return out;
+}
 function vNotes() {
   var notes = (data.notes || []).filter(function (n) { return n.kind === 'note' && (n.body || '').trim(); });
   var reqs = (data.notes || []).filter(function (n) { return n.kind === 'request'; });
   var h = '<div class="hand" style="font-size:26px;line-height:32px">Everything I wrote down</div><h2 style="font-size:38px;line-height:64px">My Notes</h2>';
-  if (!notes.length) h += '<p style="line-height:32px">No notes yet. Every page has a notes space at the bottom. Type what you learn and it saves by itself.</p>';
+  var fnh = founderNotesHtml(); h += fnh;
+  if (!notes.length && !fnh) h += '<p style="line-height:32px">No notes yet. Every page has a notes space at the bottom. Type what you learn and it saves by itself.</p>';
   R.dividers.forEach(function (d) {
     var mine = notes.filter(function (n) { return +n.divider === d.n; }).sort(function (a, b) { return a.updated_at < b.updated_at ? 1 : -1; });
     if (!mine.length) return;
@@ -611,13 +628,7 @@ var CARDS = {
 };
 var NCARDS = 8;
 /* Founder notes: after the learning cards, students write what they want to remember (needed to continue). */
-var NOTE_Q = {
-  1: 'In your own words: what is AI? How can you tell if something is AI?',
-  2: 'What is a corpus? Say it your way.',
-  3: 'How does AI pick the next word?',
-  4: 'Why should a founder check what AI says?',
-  5: 'One thing you learned about how Claude works.'
-};
+var NOTE_Q = (window.NB_ROADMAP.noteQ && window.NB_ROADMAP.noteQ.day1) || {};
 var SORT_WHY = [
   'AI. It learned from millions of messages which word usually comes next.',
   'Not AI. It follows exact math rules, so it gives the same answer every time.',
@@ -743,7 +754,7 @@ function drawLesson() {
   }
   if (s.fb) h += '<div class="fb ' + (s.fb.ok ? 'ok pop' : 'no shake') + '" role="status"><div style="font-weight:700;font-size:17px">' + esc(s.fb.t) + '</div>' +
     (s.fb.ok && k[3] ? '<div class="rise" style="line-height:1.55;color:var(--brown)"><b>Remember this:</b> ' + esc(k[3]) + '</div>' : '') + '</div>';
-  if (s.fb && s.fb.ok && NOTE_Q[s.step]) h += '<label class="lbl" style="background:#FFF1C9;border-radius:12px;padding:12px 14px;transform:rotate(-.4deg)"><span class="hand" style="font-size:22px">📝 Founder note</span>' + esc(NOTE_Q[s.step]) + '<textarea class="field" id="lNote" maxlength="400" rows="2" placeholder="Write it in your own words…" style="min-height:64px"></textarea></label>';
+  if (s.fb && s.fb.ok && NOTE_Q[s.step]) h += '<label class="lbl" style="background:#FFF1C9;border-radius:12px;padding:12px 14px;transform:rotate(-.4deg)"><span class="hand" style="font-size:22px">📝 Founder note</span>' + esc(NOTE_Q[s.step]) + '<textarea class="field" id="lNote" maxlength="400" rows="2" placeholder="Write it in your own words…" style="min-height:64px"></textarea>' + (function () { var rv = (rm().reviews || {})[lesson.id], x = rv && rv[s.step]; return !x ? '' : x.ok ? '<span style="font-size:13px;font-weight:700;color:var(--ok)">✓ Mrs. Brown says: you got it!</span>' : '<span style="font-size:13px;font-weight:700;color:var(--bad)">✎ Fix it: ' + esc(x.tip || 'Look again and try once more.') + '</span>'; })() + '</label>';
   var answered = s.fb && s.fb.ok, label = 'Continue', enabled = true;
   if (answered && NOTE_Q[s.step] && (s.notes[s.step] || '').trim().length < 5) { label = 'Write your note to continue'; enabled = false; }
   if (answered && s.step === 8) label = 'Finish Day 1';

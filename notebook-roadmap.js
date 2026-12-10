@@ -71,6 +71,13 @@ window.NB_ROADMAP = {
         ['book_plan', 'Book plan', 'Grown-up picks 1 of 3'], ['sop_d4-drop', 'SOP: How we do a product drop', 'You'], ['sop_d4-pack', 'SOP: How we pack an order', 'You']
       ] }
   ],
+  noteQ: { day1: {
+    1: 'In your own words: what is AI? How can you tell if something is AI?',
+    2: 'What is a corpus? Say it your way.',
+    3: 'How does AI pick the next word?',
+    4: 'Why should a founder check what AI says?',
+    5: 'One thing you learned about how Claude works.'
+  } },
   fields: { name: 'Business name', founder: 'Founder first name', sells: 'What you sell', audience: 'Who buys (one word, like girls or kids)', for_who: 'Who it\'s for (one sentence)', accent: 'Notebook color', affirmations: 'Affirmations' }
 };
 (function (R) {
