@@ -4,8 +4,8 @@
  "start_url": "pipeline.html#view=pipeline",
  "scope": "./",
  "display": "standalone",
- "background_color": "#2A160E",
- "theme_color": "#2A160E",
+ "background_color": "#F5EADC",
+ "theme_color": "#F5EADC",
  "icons": [
   {
    "src": "pipeline-icon-192.png",

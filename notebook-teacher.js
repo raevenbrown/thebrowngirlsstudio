@@ -29,7 +29,7 @@ window.nbtRender = async function (quiet) {
   var cur = rows.filter(function (r) { return !r.past; }), past = rows.filter(function (r) { return r.past; });
   var help = cur.filter(function (r) { return r.needs_help; }).length;
   var h = '<div class="rounded-2xl p-5 space-y-4" style="border:1px solid rgba(225,132,152,0.6);background:rgba(225,132,152,0.06)">' +
-    '<div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Founder Notebooks ' + (help ? '<span class="ml-2 align-middle text-xs font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">✋ ' + help + ' need help</span>' : '') + '</h2>' +
+    '<div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Founder Notebooks ' + (help ? '<span class="ml-2 align-middle text-xs font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">' + help + ' need help</span>' : '') + '</h2>' +
     '<p class="text-xs text-slate-400 mt-1">Students sign in with their 6-letter code. Updates every 10 sec. The sample (Jordan) never counts in revenue or seats.</p></div>' +
     '<div class="flex flex-wrap gap-2"><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open student notebook page</a><button class="' + B2 + '" onclick="nbtRender()">↻ Refresh</button><button class="' + B2 + '" onclick="nbtResetDemo()">↺ Reset Jordan to blank</button></div></div>' +
     (cur.length ? cur.map(student).join('') : '<p class="text-sm text-slate-400">No current students.</p>') +
@@ -49,7 +49,7 @@ function student(r) {
     '<span><span class="text-base font-bold text-slate-100">' + esc(r.student_name) + '</span> ' + (r.is_demo ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#FFD7DB;color:#402E2A">SAMPLE</span>' : '') +
     '<span class="block text-xs text-slate-400">' + esc(biz(r)) + ' · ' + esc(r.grade || '') + ' · Divider ' + cur + ' · ' + R.dividers[cur - 1].name + (lastAct ? ' · active ' + ago(lastAct) : '') + '</span></span></span>' +
     '<span class="flex items-center gap-3"><span class="text-xs text-slate-300">' + pr.pct + '%</span><span style="width:110px;height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden;display:inline-block"><span style="display:block;height:100%;width:' + pr.pct + '%;background:#E18498"></span></span>' +
-    dayBadge(r) + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#ff8a80">✋ help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
+    dayBadge(r) + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#C62828">needs help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
     '<span class="text-slate-400">' + (open ? '▲' : '▼') + '</span></span></button>';
   if (!open) return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600">' + head + '</div>';
   return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600 space-y-4">' + head + (flash[r.id] ? '<p class="text-xs font-bold" style="color:#3fbf9b">' + esc(flash[r.id]) + '</p>' : '') +
@@ -258,7 +258,7 @@ function fallback(t, done) { var a = document.createElement('textarea'); a.value
 function nbtDot() {
   var n = rows.filter(function (r) { return r.needs_help && !r.past; }).length, a = el('nav-cohort1'); if (!a) return;
   var d = el('nbtNavDot'); if (!d) { d = document.createElement('span'); d.id = 'nbtNavDot'; d.className = 'ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full'; d.style.cssText = 'background:#C62828;color:#fff'; a.appendChild(d); }
-  d.textContent = '✋ ' + n; d.style.display = n ? '' : 'none';
+  d.textContent = n + ' help'; d.style.display = n ? '' : 'none';
 }
 setInterval(function () {
   if (document.hidden) return;

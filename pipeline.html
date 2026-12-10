@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="pipeline.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#402E2A">
+<meta name="theme-color" content="#F5EADC">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pipeline">
 <title>The Brown Girls Creative Studio | Pipeline & Lead Profiles</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,16 +22,17 @@ theme: {
 extend: {
 fontFamily: { sans: ['"Public Sans"', 'system-ui', 'sans-serif'], serif: ['Fraunces', 'Georgia', 'serif'] },
 colors: (function () {
-/* Brand palette (Nov 29, 2026): ONLY cream #F5EADC, blush #FFD7DB, rose #E18498, brown #402E2A.
-   Every Tailwind scale maps onto these four (lighter shades = cream/blush, accents = rose, darks = brown).
-   Alpha versions of the four are used for muted text and lines. */
-var C = '#F5EADC', B = '#FFD7DB', R = '#E18498', D = '#402E2A';
-var ACC = { 50: B, 100: B, 200: B, 300: B, 400: B, 500: R, 600: R, 700: R, 800: R, 900: R, 950: D };
-var TXT = { 50: C, 100: C, 200: C, 300: C, 400: '#F5EADCD9', 500: '#F5EADCB3', 600: '#F5EADC40', 700: '#F5EADC1F', 800: D, 900: D, 950: D };
-var CRM = { 50: C, 100: C, 200: C, 300: C, 400: C, 500: '#F5EADCB3', 600: '#F5EADCB3', 700: R, 800: D, 900: D, 950: D };
+/* Brand palette, LIGHT "school vibe" look (Dec 10, 2026), matching the website refresh.
+   Same four colors: cream #F5EADC, blush #FFD7DB, rose #E18498, brown #402E2A, plus paper #FFFDF8 and deep rose #9C4A5B
+   (readable rose for small text on light paper). Page = cream, cards = paper, text = brown, accents = rose.
+   dark-900 stays brown because it is mostly used as TEXT on rose buttons; the page background is set in pipeline-vibe.css. */
+var C = '#F5EADC', B = '#FFD7DB', R = '#E18498', D = '#402E2A', P = '#FFFDF8', DR = '#9C4A5B';
+var ACC = { 50: B, 100: B, 200: DR, 300: DR, 400: DR, 500: R, 600: R, 700: R, 800: DR, 900: DR, 950: D };
+var TXT = { 50: D, 100: D, 200: D, 300: D, 400: '#402E2AD9', 500: '#402E2AB3', 600: '#402E2A73', 700: '#402E2A26', 800: P, 900: P, 950: P };
+var CRM = { 50: D, 100: D, 200: D, 300: D, 400: D, 500: '#402E2AB3', 600: '#402E2AB3', 700: R, 800: P, 900: P, 950: P };
 return {
-dark: { 900: D, 800: D, 700: '#F5EADC14', 600: '#E1849840', 500: '#E1849866' },
-white: C, black: D,
+dark: { 900: D, 800: P, 700: '#402E2A0D', 600: '#402E2A33', 500: '#402E2A59' },
+white: D, black: D,
 slate: TXT, gray: TXT, zinc: TXT, neutral: TXT, stone: TXT,
 amber: ACC, yellow: ACC, orange: ACC, rose: ACC, red: ACC, purple: ACC, violet: ACC, indigo: ACC,
 fuchsia: ACC, pink: ACC, blue: ACC, sky: ACC, emerald: ACC, green: ACC, lime: ACC,
@@ -101,10 +102,11 @@ main { min-width: 0; }
   .no-print { display: none !important; }
 }
 /* Nov 29, 2026: crisp cards. Tailwind's opacity suffix turned the faint cream card fill into a milky 30-60% cream (the faded look). */
-.bg-dark-700\/30,.bg-dark-700\/40,.bg-dark-700\/50,.bg-dark-700\/60{background-color:rgba(245,234,220,0.06)!important}
-.bg-dark-800\/50,.bg-dark-800\/70,.bg-dark-800\/80{background-color:rgba(64,46,42,0.92)!important}
-#funnelPage .rounded-2xl.border,#mainView-goals .rounded-2xl.border,#mainView-goals .rounded-xl.border{border-color:rgba(225,132,152,0.45)!important}
+.bg-dark-700\/30,.bg-dark-700\/40,.bg-dark-700\/50,.bg-dark-700\/60{background-color:rgba(64,46,42,0.04)!important}
+.bg-dark-800\/50,.bg-dark-800\/70,.bg-dark-800\/80{background-color:rgba(255,253,248,0.94)!important}
+#funnelPage .rounded-2xl.border,#mainView-goals .rounded-2xl.border,#mainView-goals .rounded-xl.border{border-color:rgba(64,46,42,0.35)!important}
 </style>
+<link rel="stylesheet" href="pipeline-vibe.css?v=2">
 </head>
 <body class="bg-dark-900 text-slate-100 min-h-screen font-sans flex antialiased">
 <!-- Password Gate Overlay -->
@@ -183,15 +185,10 @@ justify-between fixed lg:sticky top-0 h-screen z-50 -translate-x-full lg:transla
 transition-transform duration-300">
 <div>
 <div class="p-6 border-b border-dark-600 flex items-center justify-between">
-<div class="flex items-center space-x-3">
-<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-600 to-purple-600 flex
-items-center justify-center font-bold text-dark-900 shadow-lg">
-BG
-</div>
+<div class="flex flex-col items-start gap-1">
+<img src="assets/logo-brown.png" alt="The Brown Girls Creative Studio" class="pv-logo">
 <div>
-<h1 class="font-bold text-sm tracking-wide text-slate-100">Creative
-Studio</h1>
-<p class="text-xs text-slate-400">Backend Operations</p>
+<p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Backend Operations</p>
 <p id="syncStatus" class="text-[10px] text-slate-500 mt-0.5"></p>
 </div>
 </div>
@@ -7033,9 +7030,9 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.09-11"></script>
+<script src="pipeline-home.js?b=2026.12.10-3"></script>
 <script src="notebook-roadmap.js?b=2026.12.10-2"></script>
-<script src="notebook-teacher.js?b=2026.12.10-1"></script>
+<script src="notebook-teacher.js?b=2026.12.10-2"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
@@ -7219,7 +7216,7 @@ function galOpen(id) {
 function galClose() { GAL.open = null; var m = sxEl('galModal'); m.classList.add('hidden'); m.classList.remove('flex'); sxEl('galFrame').srcdoc = ''; }
 async function galRefreshOpen(reloadFrame) {
   var r = galRow(GAL.open); if (!r) return galClose();
-  sxEl('galMTitle').textContent = 'Lab ' + (r.lab_no || '?') + ' · ' + (r.title || 'Untitled site') + (r.needs_help ? '  🙋' : '');
+  sxEl('galMTitle').textContent = 'Lab ' + (r.lab_no || '?') + ' · ' + (r.title || 'Untitled site') + (r.needs_help ? ' · needs help' : '');
   sxEl('galMSub').textContent = r.group_name + ' · ' + (r.grade || '') + ' · class ' + r.class_code + ' · code ' + r.site_code + ' · ' + galAgo(r.updated_at);
   var b = sxEl('galMApprove'); b.textContent = r.approved ? 'Unapprove' : 'Approve'; b.className = 'px-3 py-2 rounded-xl font-semibold ' + (r.approved ? 'border border-dark-500 text-slate-300' : 'bg-emerald-600 text-dark-900'); b.onclick = function () { galApprove(r.id); };
   if (reloadFrame) sxEl('galFrame').srcdoc = GAL.html[r.id] || '';
@@ -7421,12 +7418,9 @@ async function c1EditLocation() {
   try { await galFetch('cohort_info?cohort=eq.Cohort%201', { method: 'PATCH', body: JSON.stringify({ location: t.slice(0, 500), updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }); c1Render(); }
   catch (e) { window.alert('Could not update: ' + e.message); }
 }
-/* ===== Live class + levels (Dec 7, 2026). Reads public.student_profiles (owner-only). Students' Founder Notebook (notebook.html; was cafe.html, retired Dec 9)
-   writes progress through game_save with their 6-letter code; this panel refreshes every 15 seconds while open. ===== */
+/* ===== Levels + pathways (Dec 10, 2026). Reads public.student_profiles (owner-only). Notebook progress + codes live in notebook-teacher.js. ===== */
 var C1_LEVELS = ['Placement', 'Level 1', 'Level 2', 'Level 3'];
 var C1_PATHS = ['AI Business', 'AI Scholar', 'AI Creator'];
-var C1_DAYS = ['What is AI?', 'How an LLM works', 'AI can be wrong', 'Prompts', 'Usage & memory', 'Spotting AI images', 'AI skills', 'Safety + finale'];
-var C1_GAME = 'https://raevenbrown.github.io/thebrowngirlsstudio/notebook.html';
 function c1Ago(iso) {
   if (!iso) return null; var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago';
@@ -7435,58 +7429,29 @@ function c1Ago(iso) {
 async function c1LiveRender(quiet) {
   var el = document.getElementById('c1Live'); if (!el) return;
   var rows;
-  try { rows = await (await galFetch('student_profiles?select=id,student_name,student_grade,level,pathway,game_code,game_progress,game_updated_at,class_bookings(archived_at)&order=id.asc') || []).filter(function (r) { return !(r.class_bookings && r.class_bookings.archived_at); }); }
+  try { rows = await (await galFetch('student_profiles?select=id,student_name,student_grade,level,pathway,class_bookings(archived_at)&order=id.asc') || []).filter(function (r) { return !(r.class_bookings && r.class_bookings.archived_at); }); }
   catch (e) { if (quiet) return; el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to see student progress.' : 'Could not load student progress: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(function(){c1LiveRender();if(window.nbtRender)nbtRender()})">Sign in</button></div>' + sbGhBtn() + '<p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>'; return; }
   var box = 'rounded-2xl p-5 space-y-3" style="border:1px solid rgba(225,132,152,0.45)';
   var counts = C1_LEVELS.map(function (l) { return rows.filter(function (r) { return (r.level || 'Placement') === l; }).length; });
-  var playing = rows.filter(function (r) { return r.game_updated_at && Date.now() - new Date(r.game_updated_at).getTime() < 180000; }).length;
-  var h = '<div class="' + box + '"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-bold text-slate-100">All students · AI Café Tycoon (live)</p>' +
-    '<p class="text-xs text-slate-400">' + (playing ? '<span style="color:#3fbf9b">● ' + playing + ' playing now</span> · ' : '') + 'updates every 15 sec · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '">open the Founder Notebook</a></p></div>' +
+    var h = '<div class="' + box + '"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-bold text-slate-100">Levels and pathways</p>' +
+    '<p class="text-xs text-slate-400">Student codes and notebook progress are in the Founder Notebook panel above.</p></div>' +
     '<div class="flex flex-wrap items-center gap-2">' + C1_LEVELS.map(function (l, i) {
-      return (i ? '<span class="text-slate-500">→</span>' : '') + '<span class="rounded-xl px-3 py-2 text-xs font-bold" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35);color:#FFD7DB">' + l + ' <span class="text-slate-300">· ' + counts[i] + '</span></span>';
-    }).join('') + '</div></div>';
+      return (i ? '<span class="text-slate-500">&rarr;</span>' : '') + '<span class="rounded-xl px-3 py-2 text-xs font-bold" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35);color:#FFD7DB">' + l + ' <span class="text-slate-300">· ' + counts[i] + '</span></span>';
+    }).join('') + '</div>';
   h += rows.map(function (r) {
-    var p = r.game_progress || {}, done = p.done || {}, sc = p.scores || {}, nd = Object.keys(done).length, now = p.now || {};
-    var live = r.game_updated_at && Date.now() - new Date(r.game_updated_at).getTime() < 180000;
-    var status = live ? '<span style="color:#3fbf9b" class="font-bold">● Playing now</span>' : (r.game_updated_at ? 'Last played ' + c1Ago(r.game_updated_at) : 'Has not played yet');
-    var sm = p.smart || {}, cs = now.day ? sm[now.day] : null;
-    var where = !p.name ? 'Not started' : now.day ? (now.q ? 'A.' + now.day + ' ' + C1_DAYS[now.day - 1] + (cs ? ' · SmartScore ' + cs.score + ' · ' + cs.answered + ' answered' : ' · question ' + now.q) : (done[now.day] ? 'Finished Day ' + now.day : 'Starting Day ' + now.day + ' (story)')) : (nd ? nd + ' of 8 days done' : 'Opening the café');
-    if (p.certAt) where = 'All 8 days done 🏆';
-    var chips = C1_DAYS.map(function (t, i) {
-      var n = i + 1, s = sc[n], m = sm[n], d = done[n], cur = now.day === n && !d, gold = m && m.score >= 100;
-      var col = gold ? '#f2b632' : d ? '#3fbf9b' : cur ? '#E18498' : 'rgba(148,163,184,0.3)';
-      var tip = t + (m ? ' · SmartScore ' + m.score + ' · ' + m.answered + ' answered · ' + Math.round((m.secs || 0) / 60) + ' min' : '') + (s && s.total > 1 ? ' · first try ' + s.right + '/' + s.total : '');
-      return '<span title="' + grEsc(tip) + '" class="rounded-lg px-2 py-1 text-[11px] font-bold" style="border:1px solid ' + col + ';color:' + (gold || d || cur ? col === '#E18498' ? '#FFD7DB' : col : '#94a3b8') + '">A.' + n + (m ? ' · ' + (+m.score || 0) + (gold ? ' ★' : '') : '') + '</span>';
-    }).join('');
     var lv = C1_LEVELS.map(function (l) { return '<option' + ((r.level || 'Placement') === l ? ' selected' : '') + '>' + l + '</option>'; }).join('');
     var pw = '<option value="">Pathway: not set</option>' + C1_PATHS.map(function (l) { return '<option' + (r.pathway === l ? ' selected' : '') + '>' + l + '</option>'; }).join('');
-    var missed = Object.keys(p.missed || {}).map(function (n) { return (p.missed[n] || []).map(function (q) { return '<li>Day ' + grEsc(n) + ': ' + grEsc(q) + '</li>'; }).join(''); }).join('');
-    var mine = (p.myQs || []).map(function (q) { return '<li>' + grEsc(q.q) + ' <span class="text-slate-500">(answer: ' + grEsc(q.a) + ')</span></li>'; }).join('');
-    return '<div class="' + box + '">' +
-      '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-base font-bold text-slate-100">' + grEsc(r.student_name) + ' <span class="text-sm font-normal text-slate-400">' + grEsc(r.student_grade || '') + '</span></p>' +
-      '<p class="text-xs text-slate-400">' + status + ' · ' + grEsc(where) + '</p></div>' +
+    return '<div class="flex flex-wrap items-center justify-between gap-3 pt-3" style="border-top:1px solid rgba(148,163,184,0.18)"><p class="text-sm font-bold text-slate-100">' + grEsc(r.student_name) + ' <span class="text-sm font-normal text-slate-400">' + grEsc(r.student_grade || '') + '</span></p>' +
       '<div class="flex flex-wrap gap-2"><select aria-label="Level" class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="c1Profile(' + r.id + ', {level: this.value})">' + lv + '</select>' +
-      '<select aria-label="Pathway" class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="c1Profile(' + r.id + ', {pathway: this.value || null})">' + pw + '</select></div></div>' +
-      '<div class="flex flex-wrap gap-1.5">' + chips + '</div><p class="text-[11px] text-slate-500">SmartScore per skill (like IXL): 80 = proficient (green), 100 = mastered (gold ★). Hover a skill for time and first-try score.</p>' +
-      '<div style="height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden"><div style="height:100%;width:' + Math.round(nd / 8 * 100) + '%;background:#3fbf9b"></div></div>' +
-      (p.name ? '<p class="text-xs text-slate-400"><b class="text-slate-300">Café:</b> ' + grEsc(p.name) + (p.sells ? ' (sells ' + grEsc(p.sells) + ')' : '') + ' · ' + (+p.coins || 0) + ' coins' +
-        (p.slogan ? ' · <b class="text-slate-300">Slogan:</b> “' + grEsc(p.slogan) + '”' : '') + ((p.menu || []).length ? ' · <b class="text-slate-300">Menu:</b> ' + p.menu.map(grEsc).join(', ') : '') + '</p>' : '') +
-      '<p class="text-xs text-slate-400"><b class="text-slate-300">Certificate:</b> ' + (p.certAt ? 'Café of the Month, earned ' + new Date(p.certAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Not yet (unlocks after Day 8)') + '</p>' +
-      (mine ? '<details class="text-xs text-slate-400"><summary class="cursor-pointer text-slate-300">Questions she wrote</summary><ul class="list-disc pl-5 mt-1 space-y-0.5">' + mine + '</ul></details>' : '') +
-      (missed ? '<details class="text-xs text-slate-400"><summary class="cursor-pointer text-slate-300">Missed on first try (reteach these)</summary><ul class="list-disc pl-5 mt-1 space-y-0.5">' + missed + '</ul></details>' : '') +
-      '<p class="text-xs text-slate-400"><b class="text-slate-300">Student code:</b> ' + (r.game_code ? '<span class="font-mono font-bold" style="color:#FFD7DB;letter-spacing:.15em">' + grEsc(r.game_code) + '</span> · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '">Founder Notebook</a>' : '<button class="underline" onclick="c1NewCode(' + r.id + ')">Make a code</button>') + '</p>' +
-      '</div>';
+      '<select aria-label="Pathway" class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="c1Profile(' + r.id + ', {pathway: this.value || null})">' + pw + '</select></div></div>';
   }).join('') || '<p class="text-sm text-slate-400">No student profiles yet. A profile is made when a family returns their packet.</p>';
+  h += '</div>';
   el.innerHTML = h;
 }
 async function c1Profile(id, patch) {
   patch.updated_at = new Date().toISOString();
   try { await galFetch('student_profiles?id=eq.' + id, { method: 'PATCH', body: patch, headers: { Prefer: 'return=minimal' } }); c1LiveRender(); }
   catch (e) { window.alert('Could not update: ' + e.message); }
-}
-async function c1NewCode(id) {
-  try { var code = await galFetch('rpc/new_game_code', { method: 'POST', body: {} }); await c1Profile(id, { game_code: code }); }
-  catch (e) { window.alert('Could not make a code: ' + e.message); }
 }
 setInterval(function () {
   var v = document.getElementById('mainView-progress'), el = document.getElementById('c1Live');

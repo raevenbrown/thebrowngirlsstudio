@@ -1,0 +1,89 @@
+/* pipeline-vibe.css (Dec 10, 2026): the pipeline in the website's light "school vibe" look.
+   Tailwind colors are flipped in pipeline.html (cream page, paper cards, brown text, rose accents).
+   This file covers what Tailwind can't: page background, card borders, inputs, the home command center
+   (pipeline-home.js styles) and inline colors written for the old dark look.
+   Presenter / projector screens that set background:#402E2A on purpose stay dark. */
+:root{--pv-cream:#F5EADC;--pv-paper:#FFFDF8;--pv-blush:#FFD7DB;--pv-rose:#E18498;--pv-deep:#9C4A5B;--pv-ink:#402E2A;--pv-line:rgba(64,46,42,.14)}
+
+/* Page: cream with faint notebook lines, like the site */
+html,body.bg-dark-900{background-color:var(--pv-cream) !important}
+body.bg-dark-900{background-image:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(64,46,42,.06) 35px 36px);background-attachment:fixed;color:var(--pv-ink)}
+#passwordModal.bg-dark-900{background-color:var(--pv-cream) !important}
+
+/* Sidebar + top bar: paper with an ink rule */
+#sidebarNav{background:var(--pv-paper) !important;border-right:2px solid var(--pv-ink) !important}
+#sidebarNav>div>div:first-child{border-bottom:2px solid var(--pv-ink) !important}
+.pv-logo{height:72px;width:auto;display:block}
+main>header{background:rgba(245,234,220,.94) !important;border-bottom:2px solid var(--pv-ink) !important;backdrop-filter:blur(6px)}
+#sidebarNav nav a,#sidebarNav nav button{font-size:13px}
+#sidebarNav nav .bg-dark-700{background:var(--pv-blush) !important;border-color:var(--pv-ink) !important;color:var(--pv-ink) !important;font-weight:700}
+
+/* Headings in the serif, like the site */
+main h1,main h2,main h3{font-family:Fraunces,Georgia,serif;color:var(--pv-ink)}
+
+/* Cards: paper, ink border, small pink offset shadow */
+main .rounded-2xl.bg-dark-800,main .rounded-3xl.bg-dark-800,
+main .rounded-2xl[style*="border:1px solid rgba(225,132,152"]{background:var(--pv-paper) !important;border:2px solid var(--pv-ink) !important;box-shadow:4px 4px 0 var(--pv-rose)}
+main .rounded-xl.bg-dark-800,main .rounded-lg.bg-dark-800{background:var(--pv-paper) !important;border-color:rgba(64,46,42,.35) !important}
+main .bg-dark-700{background-color:rgba(64,46,42,.05) !important}
+main .border-dark-600{border-color:var(--pv-line) !important}
+
+/* Inputs: paper with an ink border (same as the check-in page) */
+main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),main select,main textarea,
+#passwordModal input,.fixed input:not([type=checkbox]):not([type=radio]),.fixed select,.fixed textarea{
+  background:var(--pv-paper) !important;border:1.5px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
+main input::placeholder,main textarea::placeholder,.fixed input::placeholder{color:rgba(64,46,42,.5) !important}
+main input:focus,main select:focus,main textarea:focus{outline:3px solid var(--pv-blush);outline-offset:1px}
+input[type=checkbox],input[type=radio]{accent-color:var(--pv-rose)}
+
+/* Buttons: rose buttons get brown text and an ink edge */
+.bg-amber-500,.bg-rose-500,.bg-pink-500{border:1.5px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
+
+/* Pop-ups (modals) on paper */
+.fixed.inset-0>.bg-dark-800,.fixed.inset-0 .bg-dark-800.rounded-2xl,.fixed.inset-0 .bg-dark-800.rounded-3xl{background:var(--pv-paper) !important;border:2px solid var(--pv-ink) !important;box-shadow:6px 6px 0 var(--pv-rose)}
+.bg-black\/70,.bg-black\/60,.bg-black\/50{background-color:rgba(64,46,42,.45) !important}
+
+/* Inline colors written for the dark look (skip the dark presenter screens) */
+[style*="color:#FFD7DB"]:not([style*="background:#402E2A"] *,[style*="background:#402E2A"],[style*="background:#FFD7DB"],[style*="background:#E18498"]){color:var(--pv-deep) !important}
+[style*="color:#F5EADC"]:not([style*="background:#402E2A"] *,[style*="background:#402E2A"],[style*="background:#E18498"]){color:var(--pv-ink) !important}
+[style*="color:#E8DCD0"]{color:var(--pv-ink) !important}
+[style*="background:rgba(245,234,220,0.0"]:not([style*="background:#402E2A"] *){background:rgba(64,46,42,.04) !important}
+[style*="color:#3fbf9b"]{color:#2f7d63 !important}
+
+/* ===== Home command center (pipeline-home.js) ===== */
+#homeCmd{--tx:#402E2A !important;--mu:rgba(64,46,42,.78) !important;--gl:#9C4A5B !important;--g:#E18498 !important}
+#homeCmd:before,#homeCmd:after{opacity:.12 !important}
+.hx-card,.hx-next,.hx-stage{background:var(--pv-paper) !important;border:2px solid var(--pv-ink) !important;box-shadow:4px 4px 0 var(--pv-rose) !important;color:var(--pv-ink)}
+.hx-card:hover{border-color:var(--pv-ink) !important;box-shadow:6px 6px 0 var(--pv-rose) !important}
+.hx-btn{color:var(--pv-ink) !important;border:1.5px solid var(--pv-ink) !important;background:var(--pv-paper)}
+.hx-btn.pri{background:var(--pv-rose) !important;color:var(--pv-ink) !important;border-color:var(--pv-ink) !important;box-shadow:3px 3px 0 var(--pv-ink) !important}
+.hx-chip{background:var(--pv-paper) !important;color:var(--pv-ink) !important;border-color:rgba(64,46,42,.35) !important}
+.hx-chip.on,.hx-tag{background:var(--pv-blush) !important;color:var(--pv-ink) !important;border-color:var(--pv-ink) !important}
+.hx-q{background:var(--pv-paper) !important;border:1.5px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
+.hx-q i{color:rgba(64,46,42,.75) !important}
+.hx-q span{color:var(--pv-deep)}
+.hx-input{background:var(--pv-paper) !important;border:1.5px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
+.hx-flame{color:var(--pv-ink) !important;background:var(--pv-blush) !important;border-color:var(--pv-ink) !important}
+.hx-pip{background:rgba(64,46,42,.15) !important}
+.hx-grab{background:rgba(64,46,42,.25) !important}
+.hx-swipe-fg{background:var(--pv-paper) !important}
+#hxPanel,#hxSheet{background:var(--pv-paper) !important;color:var(--pv-ink) !important;border:2px solid var(--pv-ink) !important}
+.hxm.a{background:rgba(64,46,42,.05) !important;border-color:var(--pv-line) !important;color:var(--pv-ink)}
+#hxFab{border:2px solid var(--pv-ink) !important;box-shadow:3px 3px 0 var(--pv-ink) !important}
+#hxBar{background:rgba(255,253,248,.96) !important;border-top:2px solid var(--pv-ink) !important}
+.hx-tab{color:rgba(64,46,42,.78) !important}
+.hx-tab.on,.hx-tab[aria-current]{color:var(--pv-deep) !important}
+.hx-rf{color:var(--pv-ink) !important;border-color:var(--pv-ink) !important;background:var(--pv-paper) !important}
+#hxToast{background:var(--pv-ink) !important;color:var(--pv-cream) !important}
+.hx-quote{background:var(--pv-blush) !important;border:2px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
+.hx-quote *{color:var(--pv-ink)}
+.hx-panel{background:var(--pv-paper) !important;border:1.5px solid var(--pv-ink) !important;color:var(--pv-ink)}
+.hx-ndc{background:var(--pv-paper) !important;border:2px solid var(--pv-ink) !important;color:var(--pv-ink) !important;box-shadow:6px 6px 0 var(--pv-rose)}
+.hx-nd{background:rgba(64,46,42,.45) !important}
+.hx-ghost{background:var(--pv-paper) !important}
+/* inline dark input fills written by pipeline-home.js */
+[style*="background:rgba(64,46,42,0.28)"],[style*="background:rgba(64,46,42,0.35)"]{background:var(--pv-paper) !important;border:1.5px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
+.hx-k{color:var(--pv-deep) !important}
+.hx-quote *{color:var(--pv-ink) !important}
+#hxUpd .hx-btn{background:var(--pv-ink) !important;color:var(--pv-cream) !important;border-color:var(--pv-ink) !important;box-shadow:none !important}
+#hxUpd{border:2px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
