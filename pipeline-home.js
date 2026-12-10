@@ -496,7 +496,9 @@
 
   /* ---------- upcoming events ---------- */
   /* Cohort 1 launch prep replaced the finished InspiHER list, Dec 4, 2026 (new storage key so old ticks don't carry over). */
-  var PREP = ['Call Porter Memorial Library Mon Dec 7 at 10 AM: room, Saturday closing time, fee, Wi-Fi (770) 787-3231', 'Put the class address on the booking page and in the 3 parent drafts', 'Send the Ariel, Isabell and Mackenzie emails', 'Test "Free class first" on the laptop with code INSPIHER, then delete the test booking', 'Follow up with the other InspiHER families so they book Dec 12', 'Set the Dec 12 lesson plan and the class code', 'Make a Google Meet link as the online backup for Dec 12', 'Pack laptop, adapters, hotspot and printed class code'];
+  var PREP = ['Call Porter Memorial Library Mon Dec 7 at 10 AM: room, Saturday closing time, fee, Wi-Fi (770) 787-3231', 'Put the class address on the booking page and in the 3 parent drafts', 'Send the Ariel, Isabell and Mackenzie emails', 'Test "Free class first" on the laptop with code INSPIHER, then delete the test booking', 'Follow up with the other InspiHER families so they book Dec 12', 'Set the Dec 12 lesson plan and the class code', 'Make a Google Meet link as the online backup for Dec 12', 'Pack laptop, adapters, hotspot and printed class code',
+    /* Ariel's mom: free class -> monthly, added Dec 10, 2026 (appended so existing ticks keep their spots) */
+    'Stripe: make the December link, $31.25 (Dec 19 class), due Dec 15', 'Stripe: confirm the Jan-Mar pay-in-full link, $375 with EARLYBIRD12 = $300, before Dec 25', 'Stripe: confirm the $125 monthly link, billing starts Jan 1', 'Write the 3:20 ask to Ms. Parker: lead with locking in January', 'Saturday evening: send Ariel\'s recap email with the 3 links and matching prices'];
   var PREP_KEY = 'bgcs_home_prep_c1';
   /* Cohort 1 dates that always show in Coming up */
   var C1_MILESTONES = [
