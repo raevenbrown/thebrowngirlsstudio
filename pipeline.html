@@ -7421,12 +7421,12 @@ async function c1EditLocation() {
   try { await galFetch('cohort_info?cohort=eq.Cohort%201', { method: 'PATCH', body: JSON.stringify({ location: t.slice(0, 500), updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }); c1Render(); }
   catch (e) { window.alert('Could not update: ' + e.message); }
 }
-/* ===== Live class + levels (Dec 7, 2026). Reads public.student_profiles (owner-only). Students' game (cafe.html)
+/* ===== Live class + levels (Dec 7, 2026). Reads public.student_profiles (owner-only). Students' Founder Notebook (notebook.html; was cafe.html, retired Dec 9)
    writes progress through game_save with their 6-letter code; this panel refreshes every 15 seconds while open. ===== */
 var C1_LEVELS = ['Placement', 'Level 1', 'Level 2', 'Level 3'];
 var C1_PATHS = ['AI Business', 'AI Scholar', 'AI Creator'];
 var C1_DAYS = ['What is AI?', 'How an LLM works', 'AI can be wrong', 'Prompts', 'Usage & memory', 'Spotting AI images', 'AI skills', 'Safety + finale'];
-var C1_GAME = 'https://raevenbrown.github.io/thebrowngirlsstudio/cafe.html';
+var C1_GAME = 'https://raevenbrown.github.io/thebrowngirlsstudio/notebook.html';
 function c1Ago(iso) {
   if (!iso) return null; var m = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
   if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; var h = Math.round(m / 60); if (h < 24) return h + ' hr ago';
@@ -7441,7 +7441,7 @@ async function c1LiveRender(quiet) {
   var counts = C1_LEVELS.map(function (l) { return rows.filter(function (r) { return (r.level || 'Placement') === l; }).length; });
   var playing = rows.filter(function (r) { return r.game_updated_at && Date.now() - new Date(r.game_updated_at).getTime() < 180000; }).length;
   var h = '<div class="' + box + '"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-bold text-slate-100">All students · AI Café Tycoon (live)</p>' +
-    '<p class="text-xs text-slate-400">' + (playing ? '<span style="color:#3fbf9b">● ' + playing + ' playing now</span> · ' : '') + 'updates every 15 sec · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '">open the game</a></p></div>' +
+    '<p class="text-xs text-slate-400">' + (playing ? '<span style="color:#3fbf9b">● ' + playing + ' playing now</span> · ' : '') + 'updates every 15 sec · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '">open the Founder Notebook</a></p></div>' +
     '<div class="flex flex-wrap items-center gap-2">' + C1_LEVELS.map(function (l, i) {
       return (i ? '<span class="text-slate-500">→</span>' : '') + '<span class="rounded-xl px-3 py-2 text-xs font-bold" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35);color:#FFD7DB">' + l + ' <span class="text-slate-300">· ' + counts[i] + '</span></span>';
     }).join('') + '</div></div>';
@@ -7474,7 +7474,7 @@ async function c1LiveRender(quiet) {
       '<p class="text-xs text-slate-400"><b class="text-slate-300">Certificate:</b> ' + (p.certAt ? 'Café of the Month, earned ' + new Date(p.certAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Not yet (unlocks after Day 8)') + '</p>' +
       (mine ? '<details class="text-xs text-slate-400"><summary class="cursor-pointer text-slate-300">Questions she wrote</summary><ul class="list-disc pl-5 mt-1 space-y-0.5">' + mine + '</ul></details>' : '') +
       (missed ? '<details class="text-xs text-slate-400"><summary class="cursor-pointer text-slate-300">Missed on first try (reteach these)</summary><ul class="list-disc pl-5 mt-1 space-y-0.5">' + missed + '</ul></details>' : '') +
-      '<p class="text-xs text-slate-400"><b class="text-slate-300">Student code:</b> ' + (r.game_code ? '<span class="font-mono font-bold" style="color:#FFD7DB;letter-spacing:.15em">' + grEsc(r.game_code) + '</span> · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '?code=' + encodeURIComponent(r.game_code) + '">game link with code</a>' : '<button class="underline" onclick="c1NewCode(' + r.id + ')">Make a code</button>') + '</p>' +
+      '<p class="text-xs text-slate-400"><b class="text-slate-300">Student code:</b> ' + (r.game_code ? '<span class="font-mono font-bold" style="color:#FFD7DB;letter-spacing:.15em">' + grEsc(r.game_code) + '</span> · <a class="underline" target="_blank" rel="noopener" href="' + C1_GAME + '">Founder Notebook</a>' : '<button class="underline" onclick="c1NewCode(' + r.id + ')">Make a code</button>') + '</p>' +
       '</div>';
   }).join('') || '<p class="text-sm text-slate-400">No student profiles yet. A profile is made when a family returns their packet.</p>';
   el.innerHTML = h;

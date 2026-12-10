@@ -678,7 +678,7 @@
     { g: 'site', n: 'Pipeline (this app)', u: SITE + 'pipeline.html', w: 'Your pipeline, coach and email trail.', top: 1 },
     { g: 'site', n: 'Main website', u: SITE, w: 'The Brown Girls Creative Studio home page.', top: 1 },
     { g: 'lab', n: 'The AI Lab page', u: SITE + 'labs.html', w: 'Program page: classes and the waitlist button.', top: 1 },
-    { g: 'lab', n: 'AI Café Tycoon (student game)', u: SITE + 'cafe.html', w: 'December game for Saturday students. They type their 6-letter code, then create their account. Each student\'s code is on Saturday AI Lab, Session tab.', top: 1 },
+    { g: 'lab', n: 'Founder Notebook (student notebook)', u: SITE + 'notebook.html', w: 'Saturday students type the 6-letter code on their card to sign in. Each student\'s code is on Saturday AI Lab, Session tab.', top: 1 },
     { g: 'lab', n: 'Saturday AI Lab · Session (live)', u: SITE + 'pipeline.html#view=progress', w: 'Watch students play: SmartScores, levels, missed questions, certificates and student codes.', top: 1 },
     { g: 'lab', n: 'After school program page', u: SITE + 'after-school.html', w: 'For schools: how it works, FAQ and Book a free class.' },
     { g: 'lab', n: 'Student Studio', u: SITE + 'portal.html', w: 'Student page. Its button goes to the waitlist.' },
