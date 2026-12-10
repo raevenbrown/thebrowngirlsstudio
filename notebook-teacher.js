@@ -49,7 +49,7 @@ function student(r) {
     '<span><span class="text-base font-bold text-slate-100">' + esc(r.student_name) + '</span> ' + (r.is_demo ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#FFD7DB;color:#402E2A">SAMPLE</span>' : '') +
     '<span class="block text-xs text-slate-400">' + esc(biz(r)) + ' · ' + esc(r.grade || '') + ' · Divider ' + cur + ' · ' + R.dividers[cur - 1].name + (lastAct ? ' · active ' + ago(lastAct) : '') + '</span></span></span>' +
     '<span class="flex items-center gap-3"><span class="text-xs text-slate-300">' + pr.pct + '%</span><span style="width:110px;height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden;display:inline-block"><span style="display:block;height:100%;width:' + pr.pct + '%;background:#E18498"></span></span>' +
-    (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#ff8a80">✋ help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
+    dayBadge(r) + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#ff8a80">✋ help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
     '<span class="text-slate-400">' + (open ? '▲' : '▼') + '</span></span></button>';
   if (!open) return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600">' + head + '</div>';
   return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600 space-y-4">' + head + (flash[r.id] ? '<p class="text-xs font-bold" style="color:#3fbf9b">' + esc(flash[r.id]) + '</p>' : '') +
@@ -58,6 +58,14 @@ function student(r) {
     '<div class="grid lg:grid-cols-2 gap-4">' + secDetails(r, reqs) + secSops(r) + '</div>' +
     secFounder(r) +
     '<div class="grid lg:grid-cols-2 gap-4">' + secNotes(r) + secTimeline(r) + '</div></div>';
+}
+/* Day 1 status (gate B): complete = she finished (quiz all right) + you marked every founder note right. */
+function dayBadge(r) {
+  if (!r.lessons || !r.lessons.day1) return '';
+  var s = R.sessionStatus(r.roadmap || {}, r.lessons, 'day1');
+  var col = s.key === 'complete' ? '#3fbf9b' : s.key === 'waiting' ? '#fbbf24' : '#94a3b8';
+  var txt = 'Day 1: ' + (s.key === 'complete' ? 'complete ✓' : s.key === 'waiting' ? s.waiting + ' note' + (s.waiting === 1 ? '' : 's') + ' to ✓' : 'in progress') + (s.quizFirst != null ? ' · quiz ' + s.quizFirst + '/5 first try' : '');
+  return '<span class="text-xs font-bold" style="color:' + col + '">' + esc(txt) + '</span>';
 }
 function sec(title, inner) { return '<div class="rounded-xl p-4 space-y-2" style="background:rgba(245,234,220,0.04);border:1px solid rgba(148,163,184,0.2)"><p class="text-sm font-bold text-slate-100">' + title + '</p>' + inner + '</div>'; }
 
@@ -121,7 +129,7 @@ function secSops(r) {
 function secFounder(r) {
   var qs = R.noteQ || {}, rv = (r.roadmap && r.roadmap.reviews) || {}, out = '', waiting = 0;
   Object.keys(qs).forEach(function (lid) {
-    var l = r.lessons && r.lessons[lid], ns = (l && l.state && l.state.notes) || {};
+    var l = r.lessons && r.lessons[lid], ns = (l && l.state && l.state.notes) || {}; if (l && l.state && l.state.helper) out += '<p class="text-xs text-slate-400">' + esc(lid.toUpperCase()) + ' · her AI helper is named <b class="text-slate-100">' + esc(l.state.helper) + '</b></p>';
     Object.keys(qs[lid]).forEach(function (k) {
       if (!(ns[k] || '').trim()) return;
       var rr = rv[lid] && rv[lid][k]; if (!rr) waiting++;
