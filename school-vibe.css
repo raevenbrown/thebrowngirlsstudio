@@ -117,8 +117,8 @@
 .svs header:not(.bgx-nav) nav a{color:var(--sv-ink) !important;font-weight:700}
 .svs header:not(.bgx-nav) nav a:hover{color:var(--sv-pinkink) !important;text-decoration:underline;text-decoration-color:var(--sv-pink);text-underline-offset:5px}
 .svs .brand{line-height:0}
-.svs .brand img{height:54px;width:auto;display:block}
-@media (max-width:480px){.svs .brand img{height:44px}}
+.svs .brand img{height:96px;width:auto;display:block}
+@media (max-width:480px){.svs .brand img{height:72px}}
 .svs h1{color:var(--sv-ink) !important}
 .svs h2,.svs h3{color:var(--sv-ink)}
 .svs h1 span[style*="gold-light"]{color:var(--sv-pinkink) !important}
@@ -147,7 +147,7 @@
 .svs footer:not(.bgx-footer){background:var(--sv-ink) !important;color:var(--sv-cream) !important;border-top:0 !important;margin-top:40px}
 .svs footer:not(.bgx-footer) *{color:var(--sv-cream) !important}
 .svs footer:not(.bgx-footer) a{text-decoration:underline;text-decoration-color:var(--sv-pink);text-underline-offset:3px}
-.svs .sv-foot-logo{display:block;height:56px;width:auto;margin:6px 0 12px}
+.svs .sv-foot-logo{display:block;height:130px;width:auto;margin:6px 0 12px}
 /* hero with a cut-out beside the words */
 .svs .sv-hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center}
 .svs .sv-hero-grid .sv-cutout{width:min(300px,100%);margin-top:46px}
@@ -205,3 +205,24 @@
 .sv-biz .submit-btn{background:var(--sv-ink) !important;color:var(--sv-cream) !important;border-radius:999px !important;border:2px solid var(--sv-ink) !important;box-shadow:3px 3px 0 var(--sv-pink)}
 .sv-biz .intake-wrap{max-width:1180px;margin-left:auto;margin-right:auto}
 @media (max-width:480px){.sv .sv-tag{font-size:21px;max-width:calc(100vw - 40px);white-space:normal}}
+
+/* ===== Dec 10 PM feedback ===== */
+/* photo stays INSIDE the rounded arch and fills it (no head popping out the top) */
+.sv .sv-cutout{overflow:visible}
+.sv .sv-cutout img,.sv .sv-cutout:has(img) img{position:absolute;inset:0 !important;width:100% !important;height:100% !important;
+  object-fit:cover !important;object-position:50% 12% !important;border-radius:999px 999px 20px 20px !important;filter:none !important;transform:none}
+/* stacked buttons on phones stretch to full width, same size */
+@media (max-width:560px){
+  .sv .btn,.svs .btn{display:flex !important;width:100%;justify-content:center;text-align:center;margin-left:0 !important;margin-right:0 !important;box-sizing:border-box}
+  .sv .hero-buttons,.sv .btn-row{flex-direction:column;align-items:stretch}
+}
+/* button pairs: same width whether side by side or stacked */
+.sv .sv-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;max-width:620px}
+.sv .sv-btns .btn{flex:1 1 230px;display:flex !important;justify-content:center;align-items:center;text-align:center;margin:0 !important;box-sizing:border-box}
+.sv-biz .btn-row{display:flex;flex-wrap:wrap;gap:14px;max-width:620px}
+.sv-biz .btn-row .btn{flex:1 1 230px;display:flex !important;justify-content:center;margin:0 !important}
+/* studio home number boxes: even columns, stack cleanly on phones */
+.sv-biz .ledger-tape{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+@media (max-width:560px){.sv-biz .ledger-tape{grid-template-columns:1fr}.sv-biz .ledger-tape .tape-item{border-left:0 !important;border-bottom:1px solid var(--line)}}
+.svs select{background:#FFFDF8 !important;color:var(--sv-ink) !important;border:2px solid var(--sv-ink) !important;border-radius:10px !important}
+@media (max-width:560px){.sv .sv-btns,.sv-biz .btn-row{flex-direction:column}.sv .sv-btns .btn,.sv-biz .btn-row .btn{flex:0 0 auto;width:100%}}
