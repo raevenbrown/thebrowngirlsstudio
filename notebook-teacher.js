@@ -56,6 +56,7 @@ function student(r) {
     '<div class="grid lg:grid-cols-2 gap-4">' + secCode(r) + secHelp(r) + '</div>' +
     secHandoff(r) + '<div class="grid lg:grid-cols-2 gap-4">' + secUnlock(r) + secChecklist(r) + '</div>' +
     '<div class="grid lg:grid-cols-2 gap-4">' + secDetails(r, reqs) + secSops(r) + '</div>' +
+    secFounder(r) +
     '<div class="grid lg:grid-cols-2 gap-4">' + secNotes(r) + secTimeline(r) + '</div></div>';
 }
 function sec(title, inner) { return '<div class="rounded-xl p-4 space-y-2" style="background:rgba(245,234,220,0.04);border:1px solid rgba(148,163,184,0.2)"><p class="text-sm font-bold text-slate-100">' + title + '</p>' + inner + '</div>'; }
@@ -117,6 +118,30 @@ function secSops(r) {
       '<div class="flex gap-2 mt-1"><input id="nbtC' + x.id + '" class="' + INP + '" maxlength="1000" placeholder="Comment for her" value="' + esc(x.teacher_comment || '') + '"><button class="' + B2 + '" onclick="nbtComment(' + x.id + ')">Save</button></div></div></details>';
   }).join('') || '<p class="text-xs text-slate-500">No SOPs yet. The last page of each divider is “Write the SOP.”</p>');
 }
+function secFounder(r) {
+  var qs = R.noteQ || {}, rv = (r.roadmap && r.roadmap.reviews) || {}, out = '', waiting = 0;
+  Object.keys(qs).forEach(function (lid) {
+    var l = r.lessons && r.lessons[lid], ns = (l && l.state && l.state.notes) || {};
+    Object.keys(qs[lid]).forEach(function (k) {
+      if (!(ns[k] || '').trim()) return;
+      var rr = rv[lid] && rv[lid][k]; if (!rr) waiting++;
+      out += '<div class="rounded-lg p-3 bg-dark-800 border border-dark-600 space-y-1"><p class="text-xs text-slate-400">' + esc(lid.toUpperCase()) + ' · card ' + k + ' · ' + esc(qs[lid][k]) + '</p>' +
+        '<p class="text-sm text-slate-100">' + esc(ns[k]) + '</p>' +
+        '<div class="flex flex-wrap items-center gap-2 pt-1">' +
+        (rr ? '<span class="text-xs font-bold" style="color:' + (rr.ok ? '#3fbf9b' : '#ff8a80') + '">' + (rr.ok ? '✓ Marked right' : '✎ Fix it: ' + esc(rr.tip || '')) + '</span>' : '<span class="text-xs text-amber-300">Waiting for you</span>') +
+        '<button class="' + B2 + '" onclick="nbtReviewNote(' + r.id + ',\'' + lid + '\',\'' + k + '\',true)">✓ Right</button>' +
+        '<button class="' + B2 + '" onclick="nbtReviewNote(' + r.id + ',\'' + lid + '\',\'' + k + '\',false)">✎ Fix it</button></div></div>';
+    });
+  });
+  if (!out) return '';
+  return sec('Founder notes to check' + (waiting ? ' <span class="text-xs font-bold px-2 py-0.5 rounded-full" style="background:#C62828;color:#fff">' + waiting + ' waiting</span>' : ''), '<div class="space-y-2">' + out + '</div>');
+}
+window.nbtReviewNote = async function (id, lid, k, ok) {
+  var tip = '';
+  if (!ok) { tip = window.prompt('Tip for her (she sees this in My Notes):', 'Close! Add one more detail.'); if (tip == null) return; }
+  try { await call('nb_t_review_note', { p_id: id, p_lesson: lid, p_card: k, p_ok: ok, p_tip: tip }); flash[id] = ok ? 'Marked right ✓' : 'Sent "fix it" tip'; nbtRender(); }
+  catch (e) { window.alert('Could not save: ' + (e.signin ? 'please sign in again.' : e.message)); }
+};
 function secNotes(r) {
   var n = (r.notes || []).filter(function (x) { return x.kind === 'note' && (x.body || '').trim(); });
   return sec('Her notes (you can read, parents can\'t)', '<div class="space-y-2 max-h-64 overflow-auto">' + (n.map(function (x) {
