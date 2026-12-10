@@ -1,0 +1,102 @@
+/* The AI Lab school-vibe kit (Dec 2026).
+   Brand colors ONLY: cream #F5EADC, blush #FFD7DB, pink #E18498, espresso #402E2A.
+   Fonts: Fraunces (headlines), Public Sans (body), Caveat (handwritten notes only).
+   Opt in per page with <body class="sv">. Load AFTER the page's own <style>. */
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap");
+
+.sv{
+  --sv-cream:#F5EADC; --sv-paper:#FFFDF8; --sv-blush:#FFD7DB; --sv-pink:#E18498; --sv-ink:#402E2A;
+  --sv-pinkink:#9C4A5B; /* pink-family text that passes 4.5:1 on cream */
+  /* flip the old dark theme variables so existing rules follow */
+  --bg:#F5EADC; --bg-soft:#FFFDF8; --card-bg:#FFFDF8; --text:#402E2A; --text-muted:rgba(64,46,42,.8);
+  --gold:#E18498; --gold-light:#FFD7DB; --gold-soft:rgba(225,132,152,.14);
+  --border:#402E2A; --border-hover:#E18498;
+  background:#F5EADC repeating-linear-gradient(180deg,transparent 0 35px,rgba(64,46,42,.06) 35px 36px) !important;
+  color:#402E2A !important;
+}
+/* inline cream text left over from the dark theme */
+.sv [style*="color:#F5EADC"],.sv [style*="color: #F5EADC"]{color:#402E2A !important}
+
+/* ---------- kit pieces ---------- */
+.sv .sv-hand{font-family:'Caveat',cursive;font-weight:700;color:var(--sv-pinkink);line-height:1.1}
+.sv .sv-sticker{display:inline-block;padding:6px 14px;background:var(--sv-blush);border:2px solid var(--sv-ink);border-radius:8px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-2deg);color:var(--sv-ink)}
+.sv .sv-squig{display:block;width:180px;height:18px;margin-top:8px}
+.sv .sv-cutout{position:relative;margin:0 auto;width:min(330px,80%);aspect-ratio:3/4;border-radius:999px 999px 28px 28px;
+  background:var(--sv-blush) radial-gradient(circle at 50% 42%,#FFFDF8 0 22%,transparent 23%);
+  border:8px solid #FFFDF8;box-shadow:0 0 0 4px var(--sv-pink),10px 12px 0 4px rgba(64,46,42,.15);overflow:visible}
+.sv .sv-cutout img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:999px 999px 20px 20px;filter:grayscale(1) contrast(1.05)}
+.sv .sv-cutout .sv-mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:800;font-size:64px;color:var(--sv-ink);padding-bottom:12%}
+.sv .sv-tag{position:absolute;left:-26px;bottom:-18px;background:#FFFDF8;border:2px solid var(--sv-ink);border-radius:10px;padding:4px 14px;
+  font-family:'Caveat',cursive;font-weight:700;font-size:26px;color:var(--sv-ink);transform:rotate(-4deg);box-shadow:2px 2px 0 var(--sv-pink);white-space:nowrap}
+.sv .sv-star{position:absolute;width:40px;height:40px}
+.sv .sv-promise{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--sv-ink);max-width:600px;margin:14px 0 26px}
+.sv .sv-promise mark{background:var(--sv-blush);color:inherit;padding:0 6px;border-radius:6px}
+
+/* ---------- shared top menu, ribbon, explore strip, footer ---------- */
+.sv .bgx-ribbon{background:var(--sv-ink) !important;color:var(--sv-cream) !important}
+.sv .bgx-ribbon *{color:var(--sv-cream) !important}
+.sv .bgx-nav{background:rgba(245,234,220,.94) !important;border-bottom:2px solid var(--sv-ink) !important;color:var(--sv-ink) !important}
+.sv .bgx-nav a,.sv .bgx-logo,.sv .bgx-sub{color:var(--sv-ink) !important}
+.sv .bgx-logo *{color:var(--sv-pinkink) !important}
+.sv .bgx-nav a.bgx-cta *,.sv .bgx-nav a.bgx-links-cta *{color:var(--sv-cream) !important}
+.sv .bgx-links a.is-current{color:var(--sv-pinkink) !important;text-decoration:underline;text-decoration-color:var(--sv-pink);text-underline-offset:6px;text-decoration-thickness:3px}
+.sv .bgx-nav a.bgx-cta,.sv .bgx-nav a.bgx-links-cta,.sv .bgx-nav .bgx-cta,.sv .bgx-cta,.sv .bgx-links-cta{background:var(--sv-ink) !important;color:var(--sv-cream) !important;border:2px solid var(--sv-ink) !important;border-radius:999px !important;box-shadow:3px 3px 0 var(--sv-pink)}
+.sv .bgx-burger{color:var(--sv-ink) !important;border-color:var(--sv-ink) !important}
+.sv .bgx-burger span,.sv .bgx-burger i{background:var(--sv-ink) !important}
+.sv .bgx-explore{background:var(--sv-blush) !important;border-top:2px solid var(--sv-ink) !important;color:var(--sv-ink) !important}
+.sv .bgx-card{background:#FFFDF8 !important;border:2px solid var(--sv-ink) !important;border-radius:18px !important;box-shadow:5px 6px 0 var(--sv-pink) !important;color:var(--sv-ink) !important}
+.sv .bgx-card *{color:var(--sv-ink) !important}
+.sv .bgx-eyebrow{color:var(--sv-pinkink) !important}
+.sv .bgx-footer{background:var(--sv-ink) !important;color:var(--sv-cream) !important}
+.sv .bgx-footer *{color:var(--sv-cream) !important}
+
+/* ---------- common page pieces (labs, lab-projects, class-projects share these names) ---------- */
+.sv h1,.sv h2,.sv h3{color:var(--sv-ink)}
+.sv .eyebrow,.sv .lab-tag{color:var(--sv-pinkink) !important;font-weight:800}
+.sv .section-dark{background:var(--sv-blush) !important;border-top:2px solid var(--sv-ink);border-bottom:2px solid var(--sv-ink)}
+.sv .section h2:not(.metric-card h2)::after{content:"";display:block;width:180px;height:14px;margin-top:10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 18'%3E%3Cpath d='M3 12 Q 30 2 58 11 T 112 10 T 166 9 T 217 8' fill='none' stroke='%23E18498' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left/contain no-repeat}
+.sv p{color:inherit}
+.sv .btn{border-radius:999px !important;font-weight:800 !important;border:2px solid var(--sv-ink) !important;box-shadow:3px 3px 0 var(--sv-pink) !important;transition:transform .15s}
+.sv .btn:hover{transform:translate(-1px,-1px)}
+.sv .btn-primary{background:var(--sv-ink) !important;color:var(--sv-cream) !important}
+.sv .btn-secondary{background:#FFFDF8 !important;color:var(--sv-ink) !important}
+/* paper cards with folder-tab look */
+.sv .info-card,.sv .skill,.sv .process-card,.sv .lab-path,.sv .access-card,.sv .project-preview-card,.sv .metric-card,.sv .cohort-box,.sv .pilot-results-banner,.sv .parent-note{
+  background:#FFFDF8 !important;border:2px solid var(--sv-ink) !important;border-radius:18px !important;box-shadow:5px 6px 0 var(--sv-pink) !important;color:var(--sv-ink) !important}
+.sv .info-card *,.sv .skill *,.sv .process-card *,.sv .lab-path *,.sv .access-card *,.sv .project-preview-card *,.sv .cohort-box *,.sv .pilot-results-banner *,.sv .parent-note *{color:var(--sv-ink) !important;-webkit-text-fill-color:currentColor;opacity:1}
+.sv .pilot-results-banner .btn-primary,.sv .cohort-box .btn-primary,.sv .access-card .btn-primary{color:var(--sv-cream) !important}
+.sv .lab-path small,.sv .lab-path em,.sv .info-card .eyebrow,.sv .metric-sub{color:var(--sv-pinkink) !important}
+.sv .metric-card{background:var(--sv-blush) !important}
+.sv .metric-card h2{font-family:'Fraunces',serif;color:var(--sv-ink) !important;-webkit-text-fill-color:var(--sv-ink) !important;background:none !important}
+.sv .metric-card p{color:var(--sv-ink) !important;font-weight:800}
+.sv .skill-no,.sv .step{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--sv-blush) !important;border:2px solid var(--sv-ink);color:var(--sv-ink) !important;font-family:'Fraunces',serif;font-weight:800;-webkit-text-fill-color:var(--sv-ink) !important}
+.sv .process-card,.sv .lab-path,.sv .cohort-box,.sv .access-card{position:relative;margin-top:12px}
+/* spiral binding on the notebook-style boxes */
+.sv .cohort-box::before,.sv .pilot-results-banner::before{content:"";position:absolute;top:-12px;left:24px;right:24px;height:22px;
+  background:radial-gradient(ellipse 7px 11px at 50% 50%,var(--sv-ink) 98%,transparent) 0 0/42px 22px repeat-x}
+.sv .cohort-box,.sv .pilot-results-banner{position:relative}
+.sv .cohort-list li::marker{color:var(--sv-pink)}
+.sv .pilot-cta-bar{background:var(--sv-blush) !important;border:2px dashed var(--sv-ink) !important;border-radius:14px !important}
+.sv .lab-subnav{background:#FFFDF8 !important;border-top:2px solid var(--sv-ink);border-bottom:2px solid var(--sv-ink)}
+.sv .lab-subnav a,.sv .lab-subnav strong{color:var(--sv-ink) !important}
+.sv .final-cta{background:var(--sv-ink) !important;color:var(--sv-cream) !important}
+.sv .final-cta *{color:var(--sv-cream) !important}
+.sv .final-cta .btn-primary{background:var(--sv-pink) !important;color:var(--sv-ink) !important;border-color:var(--sv-cream) !important}
+.sv .final-cta .btn-secondary{background:transparent !important;color:var(--sv-cream) !important;border-color:var(--sv-cream) !important}
+
+/* ---------- AI Lab home hero ---------- */
+.sv .lab-hero{background:transparent !important}
+.sv .lab-wordmark,.sv .lab-wordmark *{color:var(--sv-ink) !important;-webkit-text-fill-color:var(--sv-ink) !important}
+.sv .lab-ai{background:var(--sv-blush) !important;padding:0 10px;border-radius:10px;border:2px solid var(--sv-ink)}
+.sv .hero-subtitle{color:var(--sv-ink) !important}
+.sv .sv-hero-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:40px;padding:10px 20px 30px}
+/* the old "lab readout" becomes an ID badge on a lanyard */
+.sv .lab-readout{position:relative;background:#FFFDF8 !important;border:2px solid var(--sv-ink) !important;border-radius:18px !important;box-shadow:5px 6px 0 var(--sv-pink) !important;color:var(--sv-ink) !important;width:min(320px,100%);overflow:hidden}
+.sv .lab-readout-head{background:var(--sv-ink) !important;color:var(--sv-cream) !important;letter-spacing:.12em}
+.sv .lab-readout-head *{color:var(--sv-cream) !important}
+.sv .lab-readout dt{color:var(--sv-pinkink) !important}
+.sv .lab-readout dd{color:var(--sv-ink) !important;font-family:'Fraunces',serif}
+@media (max-width:760px){.sv .sv-tag{left:0}.sv .sv-cutout{width:min(260px,75%)}}
+.sv .step{width:auto;min-width:46px;padding:0 12px;border-radius:999px;font-size:13px;letter-spacing:.06em}
+.sv .lab-tag{background:var(--sv-blush) !important;color:var(--sv-ink) !important;border:2px solid var(--sv-ink);border-radius:8px;transform:rotate(-2deg);display:inline-block}
