@@ -7033,7 +7033,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.09-5"></script>
+<script src="pipeline-home.js?b=2026.12.09-6"></script>
 <script src="notebook-roadmap.js?b=2026.12.09-1"></script>
 <script src="notebook-teacher.js?b=2026.12.09-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
@@ -7343,6 +7343,8 @@ async function c1Render() {
     el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your Cohort 1 roster.' : 'Could not load Cohort 1: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn().then(c1Render)">Sign in</button></div>' + sbGhBtn() + '<p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
     return;
   }
+  var past = rows.filter(function (r) { return r.archived_at; });
+  rows = rows.filter(function (r) { return !r.archived_at; });
   var active = rows.filter(function (r) { return r.status !== 'cancelled'; });
   var cnt = function (st) { return active.filter(function (r) { return r.status === st; }).length; };
   var today = new Date().toISOString().slice(0, 10);
@@ -7386,11 +7388,25 @@ async function c1Render() {
       (r.parent_phone ? '<a class="' + C1B + '" href="tel:' + grEsc(r.parent_phone) + '"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Call</a>' : '') +
       (prof[r.id] ? '<button class="' + C1B + '" onclick="c1OpenNotebook(' + prof[r.id] + ')"><i data-lucide="notebook" class="w-3.5 h-3.5"></i> Open notebook</button>' : '') +
       '<button class="' + C1B + '" onclick="c1Notes(' + r.id + ')"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit notes</button>' +
-      '<button class="' + C1B + '" onclick="c1Format(' + r.id + ')"><i data-lucide="repeat" class="w-3.5 h-3.5"></i> Change format</button></div></div>';
-  }).join('') || '<p class="text-sm text-slate-400">No bookings yet.</p>';
+      '<button class="' + C1B + '" onclick="c1Format(' + r.id + ')"><i data-lucide="repeat" class="w-3.5 h-3.5"></i> Change format</button>' +
+      '<button class="' + C1B + ' ml-auto" onclick="c1Archive(' + r.id + ', true)"><i data-lucide="archive" class="w-3.5 h-3.5"></i> Move to past students</button></div></div>';
+  }).join('') || '<p class="text-sm text-slate-400">No current students.</p>';
+  if (past.length) {
+    h += '<details class="rounded-2xl p-5" style="border:1px solid rgba(148,163,184,0.3)"><summary class="cursor-pointer text-sm font-bold text-slate-200">Past students (' + past.length + ')</summary><div class="mt-3 space-y-2">' +
+      past.map(function (r) {
+        return '<div class="flex flex-wrap items-center gap-3 rounded-xl px-4 py-3 bg-dark-800 border border-dark-600"><div class="flex-1 min-w-0"><p class="text-sm font-semibold text-slate-200 truncate">' + grEsc(r.student_name) + ' <span class="font-normal text-slate-400">' + grEsc(r.student_grade || '') + '</span></p>' +
+          '<p class="text-xs text-slate-400">' + (C1_LABEL[r.status] || r.status) + ' · moved ' + new Date(r.archived_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + (r.parent_name ? ' · parent ' + grEsc(r.parent_name) : '') + '</p></div>' +
+          (r.parent_email ? '<a class="' + C1B + '" href="mailto:' + grEsc(r.parent_email) + '"><i data-lucide="mail" class="w-3.5 h-3.5"></i> Email</a>' : '') +
+          '<button class="' + C1B + '" onclick="c1Archive(' + r.id + ', false)"><i data-lucide="undo-2" class="w-3.5 h-3.5"></i> Restore</button></div>';
+      }).join('') + '</div><p class="text-xs text-slate-400 mt-3">Past students keep their records and no longer take a seat.</p></details>';
+  }
   h += '<p class="text-xs text-slate-400">New bookings from the family page land here automatically. Status "Paid" is set by hand for now, until Stripe syncs payments.</p>';
   el.innerHTML = h;
   try { lucide.createIcons(); } catch (e) {}
+}
+function c1Archive(id, on) {
+  if (on && !window.confirm('Move this student to Past students? Their record stays, and their seat opens up. You can restore them anytime.')) return;
+  c1Set(id, { archived_at: on ? new Date().toISOString() : null });
 }
 function c1OpenNotebook(pid) { try { if (window.nbtOpenId) window.nbtOpenId(pid); } catch (e) {} switchMainView('progress'); }
 async function c1Set(id, patch) {
