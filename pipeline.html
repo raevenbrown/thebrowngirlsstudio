@@ -7033,7 +7033,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.09-4"></script>
+<script src="pipeline-home.js?b=2026.12.09-5"></script>
 <script src="notebook-roadmap.js?b=2026.12.09-1"></script>
 <script src="notebook-teacher.js?b=2026.12.09-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
@@ -7350,32 +7350,49 @@ async function c1Render() {
   var nextKids = next ? active.filter(function (r) { return (r.class_dates || []).indexOf(next) >= 0; }) : [];
   var stat = function (l, v) { return '<div class="rounded-xl px-4 py-3" style="background:rgba(245,234,220,0.06);border:1px solid rgba(225,132,152,0.35)"><p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">' + l + '</p><p class="text-xl font-extrabold" style="color:#FFD7DB">' + v + '</p></div>'; };
   var h = '<div class="grid grid-cols-2 md:grid-cols-4 gap-3">' + stat('Seats taken', active.length + ' / ' + C1_SEATS) + stat('Paid', cnt('paid')) + stat('Free class booked', cnt('free_booked')) + stat('Payment pending', cnt('new')) + '</div>';
-  h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-xs uppercase tracking-wider text-slate-400 font-bold">In-person location</p>' +
+  var C1B = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-dark-600 bg-dark-700 hover:bg-dark-600 text-slate-200 text-xs font-semibold';
+  var chip = function (t) { return '<span class="px-2 py-0.5 rounded-md text-xs" style="background:rgba(245,234,220,0.08);color:#E8DCD0">' + t + '</span>'; };
+  var row = function (l, v) { return '<span class="text-slate-400">' + l + '</span><span class="text-slate-200 min-w-0">' + v + '</span>'; };
+  var stCol = { new: ['rgba(242,183,96,0.18)', '#F2C98A'], free_booked: ['rgba(225,132,152,0.2)', '#FFD7DB'], paid: ['rgba(63,191,155,0.18)', '#8FE0C6'], cancelled: ['rgba(148,163,184,0.15)', '#B8C0CC'] };
+  var prof = {};
+  try { (await galFetch('student_profiles?select=id,booking_id&booking_id=not.is.null') || []).forEach(function (p) { prof[p.booking_id] = p.id; }); } catch (e) {}
+  h += '<div class="rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3" style="border:1px solid rgba(225,132,152,0.45)"><div><p class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">In-person location</p>' +
     '<p class="text-sm text-slate-100">' + grEsc(info.location || 'Not set') + '</p>' +
-    '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1EditLocation()">Edit location</button>' +
-    '<p class="text-xs text-slate-400">Saturdays 2:30–3:30 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>';
-  h += '<p class="text-sm"><a class="underline" style="color:#FFD7DB" href="#view=progress" onclick="switchMainView(\'progress\')">Live game progress, SmartScores and levels → Saturday AI Lab, Session tab</a></p>';
+    '<p class="text-xs text-slate-400">Saturdays 2:30–3:30 PM · Dec 12 to Mar 20 · off Dec 26, Jan 2, Mar 27</p></div>' +
+    '<button class="' + C1B + '" onclick="c1EditLocation()"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Edit location</button></div>';
   if (next) {
-    h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 2:30–3:30 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p>' +
-      nextKids.map(function (r) { return '<p class="text-sm text-slate-300">• ' + grEsc(r.student_name) + ' <span class="text-slate-500">(' + grEsc(r.student_grade || '') + ', ' + (C1_FMT[r.format] || r.format) + ')</span></p>'; }).join('') + '</div>';
+    h += '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm font-bold text-slate-100">Next class: ' + c1Date(next) + ', 2:30–3:30 PM · ' + nextKids.length + ' student' + (nextKids.length === 1 ? '' : 's') + '</p><div class="flex flex-wrap gap-2">' +
+      nextKids.map(function (r) { return chip(grEsc(r.student_name) + ' · ' + grEsc(r.student_grade || '') + ' · ' + (C1_FMT[r.format] || r.format)); }).join('') + '</div></div>';
   }
   h += rows.map(function (r) {
     var opts = C1_STATUS.map(function (s) { return '<option value="' + s + '"' + (s === r.status ? ' selected' : '') + '>' + C1_LABEL[s] + '</option>'; }).join('');
+    var col = stCol[r.status] || stCol.new;
     var dates = (r.class_dates || []).slice().sort();
-    return '<div class="rounded-2xl p-5 space-y-2" style="border:1px solid rgba(225,132,152,0.45)' + (r.status === 'cancelled' ? ';opacity:.5' : '') + '">' +
-      '<div class="flex flex-wrap items-start justify-between gap-3"><div><p class="text-base font-bold text-slate-100">' + grEsc(r.student_name) + ' <span class="text-sm font-normal text-slate-400">' + grEsc(r.student_grade || '') + '</span></p>' +
-      '<p class="text-xs text-slate-400">' + (C1_FMT[r.format] || grEsc(r.format)) + ' · ' + (r.pay_plan === 'monthly' ? 'Monthly' : 'Pay in full') + (r.promo_code ? ' · code ' + grEsc(r.promo_code) + ' (' + r.free_classes + ' free)' : '') + (r.early_bird ? ' · early-bird' : '') + '</p></div>' +
-      '<select class="bg-dark-700 border border-dark-600 rounded-lg text-sm text-slate-100 px-2 py-1" onchange="c1Set(' + r.id + ', {status: this.value})">' + opts + '</select></div>' +
-      '<p class="text-xs text-slate-400"><b class="text-slate-300">Parent:</b> ' + grEsc(r.parent_name) + ' · <a class="underline" href="mailto:' + grEsc(r.parent_email) + '">' + grEsc(r.parent_email) + '</a>' + (r.parent_phone ? ' · <a class="underline" href="tel:' + grEsc(r.parent_phone) + '">' + grEsc(r.parent_phone) + '</a>' : '') + '</p>' +
-      '<p class="text-xs text-slate-400"><b class="text-slate-300">Saturdays (' + dates.length + '):</b> ' + dates.map(c1Date).join(', ') + '</p>' +
-      (r.amount_due_cents != null ? '<p class="text-xs text-slate-400"><b class="text-slate-300">Last amount due:</b> $' + (r.amount_due_cents / 100).toFixed(2) + '</p>' : '') +
-      (r.notes ? '<p class="text-xs text-slate-400 whitespace-pre-line"><b class="text-slate-300">Notes:</b> ' + grEsc(r.notes) + '</p>' : '') +
-      '<div class="flex gap-3 pt-1"><button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1Notes(' + r.id + ')">Edit notes</button>' +
-      '<button class="text-xs text-slate-400 hover:text-slate-200 underline" onclick="c1Format(' + r.id + ')">Change format</button></div></div>';
+    var upc = dates.filter(function (d) { return d >= today; }), shown = (upc.length ? upc : dates).slice(0, 3), rest = dates.filter(function (d) { return shown.indexOf(d) < 0; });
+    var dateHtml = '<span class="flex flex-wrap items-center gap-1.5">' + shown.map(function (d) { return chip(c1Date(d)); }).join('') +
+      (rest.length ? '<details class="inline"><summary class="text-xs text-slate-400 cursor-pointer hover:text-slate-200 list-none">+' + rest.length + ' more</summary><span class="flex flex-wrap gap-1.5 mt-1.5">' + rest.map(function (d) { return chip(c1Date(d)); }).join('') + '</span></details>' : '') + '</span>';
+    var plan = (r.pay_plan === 'monthly' ? 'Monthly' : 'Pay in full') + (r.promo_code ? ' · code ' + grEsc(r.promo_code) + ' (' + r.free_classes + ' free)' : '') + (r.early_bird ? ' · early bird' : '');
+    var ini = grEsc(String(r.student_name || '?').trim().charAt(0).toUpperCase());
+    return '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)' + (r.status === 'cancelled' ? ';opacity:.55' : '') + '">' +
+      '<div class="flex items-center gap-3"><div class="flex items-center justify-center rounded-full font-bold text-sm shrink-0" style="width:40px;height:40px;background:rgba(225,132,152,0.2);color:#FFD7DB">' + ini + '</div>' +
+      '<div class="flex-1 min-w-0"><p class="text-base font-bold text-slate-100 truncate">' + grEsc(r.student_name) + '</p><p class="text-xs text-slate-400">' + grEsc(r.student_grade || '') + (r.student_grade ? ' · ' : '') + (C1_FMT[r.format] || grEsc(r.format)) + '</p></div>' +
+      '<select aria-label="Status" class="rounded-full text-xs font-semibold px-3 py-1.5 border-0 cursor-pointer" style="background:' + col[0] + ';color:' + col[1] + '" onchange="c1Set(' + r.id + ', {status: this.value})">' + opts + '</select></div>' +
+      '<div class="grid gap-x-4 gap-y-2 text-sm mt-4 pt-3 border-t border-dark-600" style="grid-template-columns:92px minmax(0,1fr)">' +
+      row('Parent', grEsc(r.parent_name || '')) + row('Plan', plan) + row('Saturdays', dateHtml) +
+      (r.amount_due_cents != null ? row('Amount due', '$' + (r.amount_due_cents / 100).toFixed(2)) : '') +
+      (r.notes ? row('Notes', '<span class="whitespace-pre-line">' + grEsc(r.notes) + '</span>') : '') + '</div>' +
+      '<div class="flex flex-wrap gap-2 mt-4">' +
+      (r.parent_email ? '<a class="' + C1B + '" href="mailto:' + grEsc(r.parent_email) + '"><i data-lucide="mail" class="w-3.5 h-3.5"></i> Email</a>' : '') +
+      (r.parent_phone ? '<a class="' + C1B + '" href="tel:' + grEsc(r.parent_phone) + '"><i data-lucide="phone" class="w-3.5 h-3.5"></i> Call</a>' : '') +
+      (prof[r.id] ? '<button class="' + C1B + '" onclick="c1OpenNotebook(' + prof[r.id] + ')"><i data-lucide="notebook" class="w-3.5 h-3.5"></i> Open notebook</button>' : '') +
+      '<button class="' + C1B + '" onclick="c1Notes(' + r.id + ')"><i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit notes</button>' +
+      '<button class="' + C1B + '" onclick="c1Format(' + r.id + ')"><i data-lucide="repeat" class="w-3.5 h-3.5"></i> Change format</button></div></div>';
   }).join('') || '<p class="text-sm text-slate-400">No bookings yet.</p>';
   h += '<p class="text-xs text-slate-400">New bookings from the family page land here automatically. Status "Paid" is set by hand for now, until Stripe syncs payments.</p>';
   el.innerHTML = h;
+  try { lucide.createIcons(); } catch (e) {}
 }
+function c1OpenNotebook(pid) { try { if (window.nbtOpenId) window.nbtOpenId(pid); } catch (e) {} switchMainView('progress'); }
 async function c1Set(id, patch) {
   try { await galFetch('class_bookings?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(patch), headers: { Prefer: 'return=minimal' } }); c1Render(); }
   catch (e) { window.alert('Could not update: ' + e.message); }
