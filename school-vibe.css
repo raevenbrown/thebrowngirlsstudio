@@ -163,3 +163,44 @@
 .svs header.sv-pagehead{position:static !important;text-align:center;padding:26px 16px 22px !important;backdrop-filter:none}
 .svs header.sv-pagehead p{color:var(--sv-ink) !important}
 .svs header.sv-pagehead .k{color:var(--sv-pinkink) !important}
+
+/* ================= lab-projects + class-projects (Dec 10) ================= */
+.sv.bgx-sub .header-section,.sv.bgx-sub .header{background:transparent !important}
+.sv.bgx-sub .header-section::before,.sv.bgx-sub .header::before,.sv.bgx-sub .header-section::after,.sv.bgx-sub .header::after{display:none !important}
+.sv.bgx-sub .header-section h1,.sv.bgx-sub .header h1{color:var(--sv-ink) !important;-webkit-text-fill-color:var(--sv-ink) !important}
+.sv.bgx-sub .header-section h1 span,.sv.bgx-sub .header h1 span{color:var(--sv-pinkink) !important;-webkit-text-fill-color:var(--sv-pinkink) !important;background:var(--sv-blush);padding:0 10px;border-radius:10px}
+.sv.bgx-sub .subtitle{color:var(--sv-ink) !important}
+.sv.bgx-sub .badge,.sv.bgx-sub .back-link{color:var(--sv-pinkink) !important;border-color:var(--sv-ink) !important;background:#FFFDF8 !important}
+/* paper cards */
+.sv .project-card{background:#FFFDF8 !important;border:2px solid var(--sv-ink) !important;border-radius:18px !important;box-shadow:5px 6px 0 var(--sv-pink) !important;backdrop-filter:none !important}
+.sv .project-card:hover{box-shadow:7px 9px 0 var(--sv-pink) !important}
+.sv .project-card .project-title,.sv .project-card h3{color:var(--sv-ink) !important}
+.sv .project-card .project-desc,.sv .project-card .team-badge{color:rgba(64,46,42,.85) !important}
+.sv .project-card .category-tag,.sv .project-card .vibe-tag{color:var(--sv-pinkink) !important}
+.sv .project-card .tech-pill,.sv .project-card .feature-chip{background:var(--sv-blush) !important;border:1.5px solid var(--sv-ink) !important;color:var(--sv-ink) !important}
+.sv .project-card .project-preview{border-bottom:2px solid var(--sv-ink) !important}
+.sv .project-card .btn-launch{background:var(--sv-ink) !important;color:var(--sv-cream) !important;border-radius:999px !important;box-shadow:3px 3px 0 var(--sv-pink)}
+/* the impact report stays a dark feature panel: give it back its dark-theme colors */
+.sv .infographic-card{--text:#F5EADC;--text-muted:rgba(245,234,220,.82);--card-bg:rgba(245,234,220,.05);--border:rgba(225,132,152,.3);--gold-light:#FFD7DB;color:#F5EADC;
+  border:2px solid var(--sv-ink) !important;border-radius:22px !important;box-shadow:6px 7px 0 var(--sv-pink) !important}
+.sv .infographic-card h2,.sv .infographic-card h3,.sv .infographic-card p{color:inherit}
+
+/* ================= studio home (index) — lighter touch, no stars/doodles ================= */
+.sv-biz{--espresso:#F5EADC;--espresso-2:#FFFDF8;--espresso-3:#FFD7DB;--cream:#402E2A;--cream-dim:rgba(64,46,42,.86);
+  --gold:#E18498;--gold-bright:#9C4A5B;--ink:#402E2A;--ink-bright:#9C4A5B;--leak:#9C4A5B;--leak-bright:#9C4A5B;--good:#9C4A5B;--good-bright:rgba(64,46,42,.8);
+  --line:rgba(64,46,42,.22)}
+.sv-biz .section h2:not(.metric-card h2)::after{display:none}
+.sv-biz .hero{background:transparent !important}
+.sv-biz .hero::after,.sv-biz .hero::before{display:none !important}
+.sv-biz .hero-inner{max-width:1180px !important;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;align-items:center}
+.sv-biz .sv-biz-cut{width:300px;margin-top:40px !important}
+@media (max-width:900px){.sv-biz .hero-inner{grid-template-columns:1fr}.sv-biz .sv-biz-cut{width:min(240px,70%);margin:50px auto 10px !important}}
+.sv-biz .btn-ghost{background:#FFFDF8 !important;color:var(--sv-ink) !important;border:2px solid var(--sv-ink) !important}
+.sv-biz .btn-ghost:hover{background:var(--sv-blush) !important}
+.sv-biz .bgx-path,.sv-biz .tier,.sv-biz .tier-card{background:#FFFDF8 !important;border:2px solid var(--sv-ink) !important;border-radius:18px !important;box-shadow:5px 6px 0 var(--sv-pink) !important}
+.sv-biz .bgx-path *{color:var(--sv-ink)}
+.sv-biz .bgx-path a{color:var(--sv-pinkink) !important;font-weight:700}
+.sv-biz .intake-wrap{background:var(--sv-ink) !important;border:2px solid var(--sv-ink) !important;gap:2px !important;border-radius:18px;overflow:hidden;box-shadow:5px 6px 0 var(--sv-pink)}
+.sv-biz .intake-panel{background:#FFFDF8 !important}
+.sv-biz .submit-btn{background:var(--sv-ink) !important;color:var(--sv-cream) !important;border-radius:999px !important;border:2px solid var(--sv-ink) !important;box-shadow:3px 3px 0 var(--sv-pink)}
+.sv-biz .intake-wrap{max-width:1180px;margin-left:auto;margin-right:auto}
