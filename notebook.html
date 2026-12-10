@@ -213,7 +213,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 /* Refresh button: reloads the newest version of the page (skips the saved copy). The student's code stays for this visit. */
 function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now() + location.hash; location.replace(u); }
 </script>
-<script src="notebook-roadmap.js?b=2026.12.09-9"></script>
+<script src="notebook-roadmap.js?b=2026.12.09-10"></script>
 <script>
 (function () {
 'use strict';
@@ -427,9 +427,24 @@ function vDivider(n) {
   return '<div class="hand" style="font-size:26px;line-height:32px">Divider ' + n + '</div>' +
     '<h2 style="font-size:38px;line-height:64px">' + esc(d.name) + ': <span class="hl">' + esc(d.sub) + '</span></h2>' +
     '<div style="font-size:16px;line-height:32px;margin-bottom:32px">' + esc(d.skill) + '<br>' + esc(d.goal) + '</div>' +
+    sessionsHtml(d) +
     '<div style="display:flex;flex-direction:column;gap:14px">' + pages.map(function (p) { return pageLink(p, false); }).join('') + '</div>' +
     '<div class="card" style="margin-top:32px;display:flex;flex-direction:column;gap:12px"><div class="hand" style="font-size:24px">Checklist for this divider</div>' +
     d.checklist.map(function (c) { var dn = !!ck[c[0]]; return '<div class="check"><div class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : '') + '</div><div><div style="font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:12px" class="muted">' + esc(c[2]) + '</div></div></div>'; }).join('') + '</div>';
+}
+function sessionsHtml(d) {
+  if (!d.sessions || !d.sessions.length) return '';
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  return '<div style="margin-bottom:32px"><div class="hand" style="font-size:26px;line-height:32px">My Saturdays</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px">' +
+    d.sessions.map(function (x) {
+      var dt = new Date(x.date.replace(/^Sat /, '') + ', ' + (/Dec/.test(x.date) ? '2026' : '2027')), past = dt < today;
+      return '<div class="card" style="display:flex;flex-direction:column;gap:6px;' + (past ? 'opacity:.7' : '') + '">' +
+        '<div class="kicker">' + esc(x.date) + (past ? ' · done' : '') + '</div>' +
+        '<div style="font-weight:700;font-size:16px">🎲 ' + esc(x.opens) + '</div>' +
+        '<div style="font-size:14px;line-height:1.45"><b>Learn:</b> ' + esc(x.learn) + '</div>' +
+        '<div style="font-size:14px;line-height:1.45"><b>With Claude:</b> ' + esc(x.claude) + '</div>' +
+        '<div style="font-size:14px;line-height:1.45"><b>You build:</b> ' + esc(x.build) + '</div></div>';
+    }).join('') + '</div></div>';
 }
 function vLocked(n) {
   var d = R.dividers[n - 1];
@@ -437,7 +452,8 @@ function vLocked(n) {
     '<div class="wig" style="width:64px;height:64px;border-radius:50%;background:var(--blush);display:flex;align-items:center;justify-content:center"><svg role="img" aria-label="Locked" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#402E2A" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>' +
     '<div class="hand" style="font-size:26px;line-height:32px;margin-top:32px">Divider ' + n + '</div><h2 style="font-size:38px;line-height:64px">' + esc(d.name) + '</h2>' +
     '<div style="font-size:16px;max-width:480px;line-height:32px;margin-bottom:32px">Mrs. Brown unlocks this divider when you\'re ready. A peek at what\'s coming:</div>' +
-    '<div class="sticky" style="background:#FFF1C9;max-width:520px;font-size:15px;font-weight:600;line-height:1.5;transform:rotate(-1deg)">' + esc(d.peek) + '</div></div>';
+    '<div class="sticky" style="background:#FFF1C9;max-width:520px;font-size:15px;font-weight:600;line-height:1.5;transform:rotate(-1deg)">' + esc(d.peek) + '</div>' +
+    (d.sessions ? '<div style="margin-top:24px;font-size:15px;line-height:1.6">' + d.sessions.map(function (x) { return '<div><b>' + esc(x.date) + ':</b> ' + esc(x.opens) + '</div>'; }).join('') + '</div>' : '') + '</div>';
 }
 function vNotes() {
   var notes = (data.notes || []).filter(function (n) { return n.kind === 'note' && (n.body || '').trim(); });
