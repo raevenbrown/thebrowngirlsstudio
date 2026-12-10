@@ -7,9 +7,9 @@ window.NB_ROADMAP = {
       skill: 'AI skill: how AI learns from words and predicts what comes next.',
       goal: 'Business goal: know who you are, who you serve, and why.',
       peek: 'Brand words · who it\'s for · your mission · your first SOP',
-      sessions: [{"date": "Sat Dec 12", "opens": "Match it! AI or not?", "learn": "What AI is, how it guesses, and why it can be wrong", "claude": "Start your business's Claude project and ask it real business questions", "build": "Blueprint V1"}, {"date": "Sat Dec 19", "opens": "Recipe race", "learn": "Your mission, and how to write an SOP (a recipe for your business)", "claude": "Make your mission stronger, then let Claude ask you questions about your SOP", "build": "Mission + your first SOP"}],
+      sessions: [{"date": "Sat Dec 12", "opens": "Comic: meet my AI helper", "learn": "What AI is, where it started, training, language models, and why it can be wrong", "claude": "Start your business's Claude project and ask it real business questions", "build": "Blueprint V1"}, {"date": "Sat Dec 19", "opens": "Recipe race", "learn": "Your mission, and how to write an SOP (a recipe for your business)", "claude": "Make your mission stronger, then let Claude ask you questions about your SOP", "build": "Mission + your first SOP"}],
       pages: [
-        { id: 'd1-day1', type: 'lesson', lesson: 'day1', tag: 'SAT DEC 12 · CLASS · BLUEPRINT V1', title: 'Day 1: What is AI + my brand', blurb: '8 hands-on cards + quiz' },
+        { id: 'd1-day1', type: 'lesson', lesson: 'day1', tag: 'SAT DEC 12 · CLASS · BLUEPRINT V1', title: 'Day 1: What is AI + my brand', blurb: 'Comic + 8 hands-on cards + quiz' },
         { id: 'd1-home1', type: 'home', tag: 'HOME · WITH YOUR GROWN-UP', title: 'Home mission', blurb: 'Opens after class' },
         { id: 'd1-day2', type: 'class', tag: 'SAT DEC 19 · CLASS', title: 'Day 2: Mission + my first SOP', blurb: 'Mrs. Brown opens this in class' },
         { id: 'd1-sop', type: 'sop', sop: 'd1-brand', tag: 'LAST PAGE · SOP', title: 'Write the SOP: How we describe our brand', hint: 'Use your brand words, who it\'s for, and your mission.' }
@@ -98,6 +98,16 @@ window.NB_ROADMAP = {
     var ck = (rm && rm.checklist) || {};
     for (var i = 0; i < R.dividers.length; i++) { var d = R.dividers[i]; if (d.checklist.some(function (c) { return !ck[c[0]]; })) return Math.max(1, Math.min(d.n, R.lastOpen(rm, demo))); }
     return R.lastOpen(rm, demo);
+  };
+  /* A session is COMPLETE only after the student finishes it (quiz all right) AND Mrs. Brown marks every founder note right (gate B, Dec 10). */
+  R.sessionStatus = function (rm, lessons, lid) {
+    var l = lessons && lessons[lid], st = (l && l.state) || {}, qs = (R.noteQ && R.noteQ[lid]) || {}, rv = ((rm && rm.reviews) || {})[lid] || {};
+    var keys = Object.keys(qs), ok = keys.filter(function (k) { return rv[k] && rv[k].ok; }).length, fix = keys.filter(function (k) { return rv[k] && !rv[k].ok; }).length;
+    var base = { notes: keys.length, ok: ok, fix: fix, waiting: keys.length - ok, quizFirst: st.quizFirst, quizScore: st.quizScore };
+    if (!l) return Object.assign(base, { key: 'new', label: 'Not started' });
+    if (!l.completed_at) return Object.assign(base, { key: 'started', label: 'In progress' });
+    if (ok < keys.length) return Object.assign(base, { key: 'waiting', label: 'Waiting for Mrs. Brown ✓' });
+    return Object.assign(base, { key: 'complete', label: 'Complete ✓' });
   };
   R.lastOpen = function (rm, demo) { var n = 1; R.dividers.forEach(function (d) { if (R.isDividerOpen(rm, d.n, demo)) n = d.n; }); return n; };
 })(window.NB_ROADMAP);
