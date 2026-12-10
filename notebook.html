@@ -60,21 +60,26 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .top .who{font-size:13px;color:var(--muted)}
 .folder{max-width:1240px;margin:0 auto;display:flex;align-items:flex-start}
 .page{flex:1 1 auto;min-width:0;position:relative;border-radius:20px 6px 20px 20px;padding:32px 30px 40px 92px;
-  box-shadow:6px 6px 0 var(--blush),12px 12px 0 var(--pink),0 2px 0 var(--edge);min-height:70vh;z-index:2}
+  box-shadow:inset 16px 0 18px -14px rgba(64,46,42,.30),
+    1px 1px 0 #FFFDF8,2px 2px 0 #E6DACB,3px 3px 0 #FFFDF8,4px 4px 0 #E0D2C1,5px 5px 0 #FFFDF8,6px 6px 0 #D9C9B6,7px 7px 0 #FFFDF8,8px 8px 0 #D2C0AB,
+    9px 9px 0 #4E3832,16px 16px 0 #402E2A,24px 30px 34px rgba(64,46,42,.30);min-height:70vh;z-index:2}
 .paper{background-color:#FFFDF8;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px;background-position:0 25px}
 .page .margin{position:absolute;top:0;bottom:0;left:64px;width:2px;background:var(--accent);opacity:.6}
 .page .rings{position:absolute;top:24px;bottom:24px;left:18px;display:flex;flex-direction:column;justify-content:space-around}
 .page .rings i{display:block;width:16px;height:16px;border-radius:50%;background:var(--cream);border:2px solid #C9B7A6}
-.tabs{flex:0 0 178px;display:flex;flex-direction:column;gap:6px;padding-top:26px;position:sticky;top:calc(18px + env(safe-area-inset-top));margin-left:-4px;z-index:3}
+.tabs{flex:0 0 204px;display:flex;flex-direction:column;gap:6px;padding-top:26px;position:sticky;top:calc(18px + env(safe-area-inset-top));margin-left:-24px;z-index:1}
 .tab{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;border:0;text-align:left;font-weight:700;font-size:15px;
-  padding:10px 14px 10px 16px;border-radius:0 14px 14px 0;box-shadow:2px 2px 0 rgba(64,46,42,.12);transition:transform .15s}
-.tab:hover{transform:translateX(3px)}
-.tab.on{transform:translateX(-6px);padding-left:22px;box-shadow:3px 3px 0 rgba(64,46,42,.2)}
+  padding:10px 14px 10px 50px;border-radius:0 12px 12px 0;transition:transform .18s;
+  background-image:linear-gradient(90deg,rgba(64,46,42,.38) 0,rgba(64,46,42,.12) 30px,rgba(64,46,42,0) 44px),linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%);
+  box-shadow:3px 3px 0 rgba(64,46,42,.22),inset 0 -3px 0 rgba(64,46,42,.10),inset -1px 0 0 rgba(255,255,255,.5)}
+.tab:hover{transform:translateX(5px)}
+.tab.on{transform:translateX(12px);box-shadow:5px 4px 0 rgba(64,46,42,.28),inset 0 -3px 0 rgba(64,46,42,.10)}
+.tabs .tab:nth-child(odd):not(.util){margin-right:6px}
 .tab.locked{opacity:.75}
 .tab .lk{flex:0 0 auto}
 .tab.wig .lk{animation:wiggle .5s ease 2}
-.tab.util{background:#FFFDF8;color:var(--brown);border:1px solid var(--edge);border-left:0;font-weight:600}
-.tab.util.on{background:#fff}
+.tab.util{background-color:#FFFDF8;color:var(--brown);border:1px solid var(--edge);border-left:0;font-weight:600;min-height:44px}
+.tab.util.on{background-color:#fff}
 .tabgap{height:10px}
 .hello{font-size:56px;line-height:64px}
 .hl{background:linear-gradient(transparent 55%,var(--blush) 55%);padding:0 6px}
@@ -147,7 +152,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .msg small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 
 /* ---------- phone / tablet ---------- */
-@media (max-width:1024px){.page{padding:28px 22px 36px 72px}.page .margin{left:50px}.page .rings{left:13px}.hello{font-size:46px;line-height:56px}.tabs{flex-basis:150px}.tab{font-size:14px}}
+@media (max-width:1024px){.page{padding:28px 22px 36px 72px}.page .margin{left:50px}.page .rings{left:13px}.hello{font-size:46px;line-height:56px}.tabs{flex-basis:186px}.tab{font-size:14px;padding-left:46px}}
 @media (max-width:760px){
   #app{padding:calc(10px + env(safe-area-inset-top)) 10px calc(96px + env(safe-area-inset-bottom))}
   .folder{flex-direction:column-reverse;align-items:stretch}
@@ -155,9 +160,11 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
   .tabs::-webkit-scrollbar{display:none}
   .tab{flex:0 0 auto;border-radius:14px 14px 0 0;white-space:nowrap;padding:10px 14px}
   .tab:hover{transform:none}.tab.on{transform:translateY(4px);padding-left:14px}
+  .tab{background-image:linear-gradient(0deg,rgba(64,46,42,.32) 0,rgba(64,46,42,0) 14px),linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,0) 55%);box-shadow:2px -1px 0 rgba(64,46,42,.18)}
+  .tabs .tab:nth-child(odd):not(.util){margin-right:0}
   .tab.util{border:1px solid var(--edge);border-bottom:0}
   .tabgap{display:none}
-  .page{padding:28px 14px 32px 30px;border-radius:16px;box-shadow:4px 4px 0 var(--blush),8px 8px 0 var(--pink)}
+  .page{padding:28px 14px 32px 30px;border-radius:16px;box-shadow:1px 1px 0 #FFFDF8,2px 2px 0 #E0D2C1,3px 3px 0 #FFFDF8,4px 4px 0 #D2C0AB,8px 8px 0 #402E2A,12px 16px 20px rgba(64,46,42,.25)}
   .page .rings{display:none}.page .margin{left:18px}
   .hello{font-size:38px;line-height:48px}
   #helpBtn{right:12px;bottom:12px}#helpPanel{right:12px;bottom:78px}
@@ -357,7 +364,7 @@ function renderTabs() {
   R.dividers.forEach(function (d) {
     var open = R.isDividerOpen(rm(), d.n, demo()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
     var ck = rm().checklist || {}, cnt = d.checklist.filter(function (c) { return ck[c[0]]; }).length + '/' + d.checklist.length;
-    h += '<button type="button" class="tab' + (on ? ' on' : '') + (open ? '' : ' locked') + '" data-div="' + d.n + '" style="background:' + d.color + ';color:' + d.ink + '"' + (on ? ' aria-current="page"' : '') +
+    h += '<button type="button" class="tab' + (on ? ' on' : '') + (open ? '' : ' locked') + '" data-div="' + d.n + '" style="background-color:' + d.color + ';color:' + d.ink + '"' + (on ? ' aria-current="page"' : '') +
       ' aria-label="Divider ' + d.n + ', ' + esc(d.name) + (open ? ', ' + cnt + ' done' : ', locked') + '"><span>' + d.n + ' · ' + esc(d.name) + '</span>' +
       (open ? '<span style="font-size:12px;opacity:.8">' + cnt + '</span>' : '<svg class="lk" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>') + '</button>';
   });
