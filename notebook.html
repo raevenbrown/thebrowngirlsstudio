@@ -289,7 +289,7 @@ async function openNotebook(c, keep) {
   try { sessionStorage.setItem('nb_code', c); if (keep) localStorage.setItem('nb_code', c); } catch (e) {}
   $('gate').style.display = 'none'; $('app').style.display = 'block'; $('helpBtn').style.display = 'flex';
   applyTheme(); renderTabs(); render(); renderHelp();
-  clearInterval(polling); polling = setInterval(poll, 20000);
+  clearInterval(polling); polling = setInterval(poll, 20000); helpPollLoop();
   return true;
 }
 function forget() { try { sessionStorage.removeItem('nb_code'); localStorage.removeItem('nb_code'); } catch (e) {} }
@@ -309,6 +309,18 @@ async function poll() {
     var typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
     if ((rmChanged || timelineChanged) && !typing && !lesson) render();
   } catch (e) {}
+}
+/* Fast help check: Mrs. Brown's replies show up within ~4 seconds while the Help box is open or a hand is raised (light request, help only). */
+var helpTimer = null;
+function helpPollLoop() {
+  clearTimeout(helpTimer);
+  var fast = data && data.help && (data.help.needs_help || $('helpPanel').classList.contains('open'));
+  helpTimer = setTimeout(async function () {
+    if (code && !document.hidden) {
+      try { var d = await rpc('nb_help_status', { p_code: code }); if (d && d.ok && data) { data.help = d.help; renderHelp(); } } catch (e) {}
+    }
+    if (code) helpPollLoop();
+  }, fast ? 4000 : 12000);
 }
 function mergeLocal(local, remote) { /* keep notes she is still typing that haven't saved yet */
   var pend = Object.keys(noteQueue);
@@ -915,6 +927,7 @@ function renderHelp() {
 }
 $('helpBtn').addEventListener('click', function () {
   var p = $('helpPanel'), open = !p.classList.contains('open');
+  setTimeout(helpPollLoop, 0);
   p.classList.toggle('open', open); $('helpBtn').setAttribute('aria-expanded', open);
   if (open) { $('helpIn').focus(); if (data && data.help && data.help.unread) { data.help.unread = 0; rpc('nb_help_seen', { p_code: code }).catch(function () {}); } renderHelp(); }
 });
