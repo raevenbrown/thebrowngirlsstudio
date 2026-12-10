@@ -1027,10 +1027,11 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
 .bgx-path-links a:hover{ color:var(--bgx-cream); }
 .bgx-path-links a::after{ content:' \2192'; }
 </style>
-<link rel="stylesheet" href="brand.css?v=2">
+<link rel="stylesheet" href="brand.css?v=6">
+<link rel="stylesheet" href="school-vibe.css?v=7">
 </head>
 
-<body class="bgx-sub lab-page">
+<body class="bgx-sub lab-page sv">
 <script>/* The Brown Girls Creative Studio - shared navigation, "keep exploring" strip and footer.
    Edit the PAGES list once and every page updates. Load this as the first thing inside <body>. */
 (function () {
@@ -1059,7 +1060,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     }).join('');
     return '<a class="bgx-ribbon" href="season2.html#book"><b>Saturday AI Lab &middot; Cohort 1 (Dec&ndash;Mar)</b><span> Only 20 seats. Code EARLYBIRD12 saves $75 until Dec 25.</span><u>Book Saturday Classes &rarr;</u></a>' +
       '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
-      '<a class="bgx-logo" href="index.html">the brown girls <span>creative studio</span></a>' +
+      '<a class="bgx-logo bgx-logo-img" href="index.html" aria-label="The Brown Girls Creative Studio home"><img class="lg-c" src="assets/logo-cream.png" alt="The Brown Girls Creative Studio"><img class="lg-b" src="assets/logo-brown.png" alt=""></a>' +
       '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta bgx-links-book" href="season2.html#book">Book Saturday Classes</a><a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
       '<a class="bgx-cta bgx-book" href="season2.html#book"><span class="bk-full">Book Saturday Classes</span><span class="bk-short">Book Classes</span></a>' +
       '<a class="bgx-cta" href="index.html#audit">Run Free Audit</a>' +
@@ -1079,7 +1080,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
   function footer() {
     var links = ['studio', 'clients', 'lab', 'work'].map(function (k) { return '<a href="' + PAGES[k].href + '">' + PAGES[k].label + '</a>'; }).join('') + '<a href="index.html#apprenticeship">Apprenticeships</a>';
     return '<footer class="bgx-footer"><div class="bgx-wrap">' +
-      '<a class="bgx-logo" href="index.html">the brown girls <span>creative studio</span></a>' +
+      '<a class="bgx-logo bgx-logo-img" href="index.html" aria-label="The Brown Girls Creative Studio home"><img class="lg-c" src="assets/logo-cream.png" alt="The Brown Girls Creative Studio"><img class="lg-b" src="assets/logo-brown.png" alt=""></a>' +
       '<p>Data architecture, AI innovation, workforce impact — built in-house, monthly.</p>' +
       '<div class="bgx-foot-links">' + links + '</div>' +
       '<div class="bgx-foot-base"><span>© The Brown Girls Creative Studio · The AI Lab</span><a href="pipeline.html">Staff Portal</a></div>' +
@@ -1105,17 +1106,26 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     <div class="container">
       <div class="lab-hero-grid">
         <div>
-          <div class="eyebrow">The Brown Girls Creative Studio presents</div>
+          <span class="sv-sticker">Saturdays &middot; Conyers-Rockdale Library &middot; online</span>
+          <div class="eyebrow" style="margin-top:14px">The Brown Girls Creative Studio presents</div>
           <h1 class="lab-wordmark"><span class="lab-the">The</span><span class="lab-ai">AI</span> Lab</h1>
           <p class="hero-subtitle">
             A hands-on studio where students stop scrolling apps and start building them: working AI web apps,
             trained models and launched digital products.
           </p>
+          <p class="sv-promise">Your child builds something <mark>real</mark> with AI, then turns it into a college story, a paycheck, or a business.</p>
           <div class="hero-buttons">
             <a href="after-school.html" class="btn btn-primary">For schools: After School program</a>
             <a href="season2.html#book" class="btn btn-secondary">For families: Book Saturday classes</a>
           </div>
         </div>
+        <div class="sv-hero-side">
+        <svg class="sv-star" aria-hidden="true" viewBox="0 0 24 24" style="top:0;left:0"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z" fill="#E18498" stroke="#402E2A" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <figure class="sv-cutout" style="margin:0">
+          <span class="sv-mono" aria-hidden="true">AI</span>
+          <img src="assets/mrs-brown-wave.png" alt="Mrs. Brown waving" onerror="this.remove()">
+          <figcaption class="sv-tag">hi, I&rsquo;m Mrs. Brown!</figcaption>
+        </figure>
         <aside class="lab-readout" aria-label="Lab readout">
           <div class="lab-readout-head"><span>Lab readout</span><span class="lab-live"><i></i> Open</span></div>
           <dl>
@@ -1126,6 +1136,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
             <div><dt>School programs</dt><dd>Booking partners</dd></div>
           </dl>
         </aside>
+        </div>
       </div>
     </div>
   </header>

@@ -117,11 +117,12 @@
   .money div{background:#FFD7DB;border-radius:12px;padding:12px;text-align:center;font-size:.9rem}.money b{display:block;font-family:'Fraunces',serif;font-size:1.35rem}
   @media(max-width:620px){.paths{grid-template-columns:1fr;padding-top:0}.paths:before,.paths .node:before{display:none}.paths .node{margin-top:0}.node .tag{position:static;display:inline-block;margin-top:6px}.node b{padding-right:0}}
 </style>
-<link rel="stylesheet" href="brand.css?v=2">
+<link rel="stylesheet" href="brand.css?v=6">
+<link rel="stylesheet" href="school-vibe.css?v=7">
 </head>
-<body>
+<body class="sv svs on-light">
 <header><div class="wrap">
-  <a class="brand" href="index.html">The Brown Girls Creative Studio</a>
+  <a class="brand" href="index.html" aria-label="The Brown Girls Creative Studio home"><img src="assets/logo-brown.png" alt="The Brown Girls Creative Studio"></a>
   <nav><a href="showcase.html">Student work</a></nav>
 </div></header>
 
@@ -275,13 +276,18 @@
   </section>
 
   <section class="hero">
+<div class="sv-hero-grid"><div>
     <div class="kicker">For InspiHER families</div>
     <h1>Her idea. Her brand. <span style="color:var(--gold-light);font-style:italic">Her website.</span></h1>
     <p class="lead">She invented a business, wrote the prompts, and built her own website. Ask her to show you. Then book her Saturday AI Lab classes. Cohort 1 has only 20 seats.</p>
+<div class="sv-btns">
     <a class="btn" href="#book" id="join">Book Saturday Classes</a>
     <a class="btn alt" href="#her-site">See what she built</a>
-    <p class="note">No payment is taken when you book.</p>
-  </section>
+</div>
+<p class="note">No payment is taken when you book.</p>
+  </div>
+<figure class="sv-cutout" style="margin-left:auto;margin-right:auto"><span class="sv-mono" aria-hidden="true">AI</span><img src="assets/cutouts/web/mrs-brown-yellow-glasses.webp" alt="Mrs. Brown smiling" onerror="this.remove()"><figcaption class="sv-tag">hi, families!</figcaption></figure></div>
+</section>
 
   <section id="her-site">
     <h2>See what she built</h2>
@@ -321,6 +327,7 @@
 </main>
 
 <footer><div class="wrap">
+  <img class="sv-foot-logo" src="assets/logo-cream.png" alt="The Brown Girls Creative Studio">
   Mrs. Brown, Founder &middot; <a href="index.html">The Brown Girls Creative Studio</a> | <a href="labs.html">The AI Lab</a> &middot; <a href="showcase.html">Student showcase</a>
 </div></footer>
 <script>function s1Pick(w){document.getElementById('s1a').hidden=w!=='a';document.getElementById('s1b').hidden=w!=='b';}</script>
