@@ -8,7 +8,7 @@ window.NB_ROADMAP = {
       goal: 'Business goal: know who you are, who you serve, and why.',
       peek: 'Brand words · who it\'s for · your mission · your first SOP',
       pages: [
-        { id: 'd1-day1', type: 'lesson', lesson: 'day1', tag: 'SAT DEC 12 · CLASS · BLUEPRINT V1', title: 'Day 1: What is AI + my brand', blurb: '7 hands-on cards' },
+        { id: 'd1-day1', type: 'lesson', lesson: 'day1', tag: 'SAT DEC 12 · CLASS · BLUEPRINT V1', title: 'Day 1: What is AI + my brand', blurb: '8 hands-on cards + quiz' },
         { id: 'd1-home1', type: 'home', tag: 'HOME · WITH YOUR GROWN-UP', title: 'Home mission', blurb: 'Opens after class' },
         { id: 'd1-day2', type: 'class', tag: 'SAT DEC 19 · CLASS', title: 'Day 2: Mission + my first SOP', blurb: 'Mrs. Brown opens this in class' },
         { id: 'd1-sop', type: 'sop', sop: 'd1-brand', tag: 'LAST PAGE · SOP', title: 'Write the SOP: How we describe our brand', hint: 'Use your brand words, who it\'s for, and your mission.' }

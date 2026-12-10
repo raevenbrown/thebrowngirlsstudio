@@ -572,19 +572,49 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 
 /* ---------- Day 1 lesson (Brilliant-style cards), saved to Supabase ---------- */
 var CARDS = {
-  1: ['Card 1 · AI or Not?', 'Spot the AI', 'AI is already all around you. Sort each one: does it use AI to guess or create, or does it just follow fixed rules?', 'Predictive text and chatbots use language models that guess the next word. Spell check and calculators only compare to a list or follow math rules, so they are not AI.'],
-  2: ['Card 2 · My Brand Words', 'Words that sound like you', 'AI learns from words. The words you give it shape what it says back.', 'AI learns from a pile of words called a corpus. Your brand words are your business\'s tiny corpus, and the next cards use them.'],
-  3: ['Card 3 · Guess the Next Word', 'Think like an AI', 'This tiny AI only learned these 4 sentences. What word will it guess next?', 'AI counts which word came next most often in its corpus. "Confident" came after "feel" 2 out of 4 times, so it\'s the most likely. "Pizza" never showed up, so the AI can\'t pick it.'],
-  4: ['Card 4 · Catch the Fib', 'AI can be wrong', 'AI sounds sure even when it\'s wrong. A founder always checks.', 'AI predicts words that sound right, not facts it knows. That\'s why you check anything important, like prices and what your products are made of.'],
-  5: ['Card 5 · Meet Claude', 'Ask a real AI', 'Claude is a real AI tool. Ask it the question you wrote in your packet.', 'Claude answers by predicting words, just like the tiny AI, but it learned from a giant corpus. Bigger corpus, better guesses, but it can still be wrong.'],
-  6: ['Card 6 · Who It\'s For', 'You\'re the boss', '', 'AI gives ideas, but it doesn\'t know your business like you do. The best founders use AI as a helper and make the final choice themselves.'],
-  7: ['Card 7 · My Goal', 'Say it out loud', 'Here\'s what you built today. Say your goal out loud to your grown-up, then tap I commit.', 'Saying a goal out loud makes you more likely to do it. It\'s like a streak, but for founders.']
+  1: ['Card 1 · AI or Not?', 'Spot the AI', 'AI (artificial intelligence) is a computer program that learned from TONS of examples. Because of that, it can guess and make new things. If a tool just follows the same rules every time, it is not AI. Sort each one.', 'AI tools learned from tons of examples, so they can guess and make new things. Tools that follow the same rules every time are not AI.'],
+  2: ['Card 2 · My Brand Words', 'Words that sound like you', 'AI learns by reading lots and lots of words. Pick 5 words that describe your business. Think: how should people feel when they see it?', 'All the words an AI learns from are called its corpus (say it: KOR-pus). Think of it as the AI\'s library. Your 5 words are a tiny library for your business, and the next cards use them.'],
+  3: ['Card 3 · Guess the Next Word', 'Think like an AI', 'This tiny AI has only read these 4 sentences. That\'s its whole library! What word will it guess next?', 'AI counts which word came next the most times. "Confident" came after "feel" 2 out of 4 times, so that\'s its best guess. It never read "pizza," so it can\'t pick it.'],
+  4: ['Card 4 · Catch the Fib', 'AI can be wrong', 'AI can sound super sure even when it\'s wrong. A founder always checks.', 'AI guesses words that SOUND right. It doesn\'t always know what\'s true. That\'s why you check important things, like prices and what your products are made of.'],
+  5: ['Card 5 · Meet Claude', 'Ask a real AI', 'Claude is a real AI tool. Ask it the question you wrote in your packet.', 'Claude guesses words the same way the tiny AI did, but it read a giant library. More reading means better guesses, but it can still be wrong.'],
+  6: ['Card 6 · Who It\'s For', 'You\'re the boss', '', 'AI gives ideas, but YOU know your business best. Use AI as a helper, and you make the final choice.'],
+  7: ['Card 7 · My Goal', 'Say it out loud', 'Here\'s what you built today. Say your goal out loud to your grown-up, then tap I commit.', 'Saying a goal out loud makes you more likely to do it. It\'s like a streak, but for founders.'],
+  8: ['Card 8 · Quick Quiz', 'Show what you know', 'Answer all 5. Look back at your notes if you need to!', '']
 };
-function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false }; }
+var NCARDS = 8;
+/* Founder notes: after the learning cards, students write what they want to remember (needed to continue). */
+var NOTE_Q = {
+  1: 'In your own words: what is AI? How can you tell if something is AI?',
+  2: 'What is a corpus? Say it your way.',
+  3: 'How does AI pick the next word?',
+  4: 'Why should a founder check what AI says?',
+  5: 'One thing you learned about how Claude works.'
+};
+var SORT_WHY = [
+  'AI. It learned from millions of messages which word usually comes next.',
+  'Not AI. It follows exact math rules, so it gives the same answer every time.',
+  'AI. It learned from huge piles of writing, so it can make brand-new sentences.',
+  'Not AI. It just checks your word against a list of correct spellings.'
+];
+var QUIZ = [
+  ['Which one is AI?', ['A calculator', 'A chatbot', 'A light switch'], 1, 'A chatbot learned from examples and creates new sentences. A calculator only follows math rules.'],
+  ['All the words an AI learns from are called its…', ['corpus', 'cookbook', 'calendar'], 0, 'Corpus (KOR-pus) = the AI\'s library of words.'],
+  ['How does AI choose the next word?', ['It knows every fact', 'It picks the word that came next most often', 'It picks at random'], 1, 'AI predicts. It picks the word that showed up next most often in what it learned.'],
+  ['AI says your product is made of gold and costs $1. What do you do?', ['Post it right away', 'Check it and fix it', 'Ask AI again and trust it'], 1, 'AI can sound sure and still be wrong. Founders check.'],
+  ['Who makes the final choice for your business?', ['The AI', 'You, the founder', 'Whoever types fastest'], 1, 'AI gives ideas. You are the boss.']
+];
+var TAKEAWAYS = [
+  'AI learned from tons of examples, so it can guess and make new things. Tools that follow the same rules every time are not AI.',
+  'All the words an AI learns from are called its corpus, like its library.',
+  'AI predicts the next word: the one that came next most often.',
+  'AI can sound sure and still be wrong, so founders check.',
+  'AI gives ideas. I am the boss and make the final choice.'
+];
+function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false, notes: {}, quiz: {}, quizScore: null, quizFirst: null }; }
 function startLesson(p) {
   var saved = data.lessons && data.lessons[p.lesson];
   lesson = { id: p.lesson, page: p, s: Object.assign(lessonFresh(), saved && saved.state ? saved.state : {}) };
-  lesson.s.fb = null; lesson.s.why = false;
+  lesson.s.fb = null; lesson.s.why = false; lesson.s.notes = lesson.s.notes || {}; lesson.s.quiz = lesson.s.quiz || {};
   drawLesson();
 }
 function lessonCtx() {
@@ -593,25 +623,50 @@ function lessonCtx() {
   while (prods.length < 3) prods.push(['products', 'designs', 'gifts'][prods.length]);
   return { name: name, aud: aud, prods: prods, sells: d.sells || 'cool things' };
 }
+/* Read to me: reads the card out loud with the device's built-in voice (no outside service, nothing recorded). */
+function speakText() {
+  var s = lesson.s, c = lessonCtx(), k = CARDS[Math.min(s.step, NCARDS)], parts = [k[1] + '.'];
+  parts.push(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]);
+  if (s.step === 1) parts.push('Predictive text on a phone. A calculator. A chatbot. Spell check. For each one, tap AI or Not AI.');
+  if (s.step === 3) parts.push('With our ' + c.prods[0] + ', ' + c.aud + ' feel confident. With our ' + c.prods[1] + ', ' + c.aud + ' feel bold. With our ' + c.prods[2] + ', ' + c.aud + ' feel beautiful. With ' + c.name + ', ' + c.aud + ' feel confident. Now finish this: ' + c.aud + ' feel, blank.');
+  if (s.step === 4) parts.push('Tap the sentence that is not true. ' + fibList(c).map(function (f) { return f[0]; }).join(' '));
+  if (s.step === 8) QUIZ.forEach(function (q, i) { parts.push('Question ' + (i + 1) + '. ' + q[0] + ' ' + q[1].join('? Or ') + '?'); });
+  if (s.fb && s.fb.ok && k[3]) parts.push('Remember this. ' + k[3]);
+  if (s.fb && s.fb.ok && NOTE_Q[s.step]) parts.push('Founder note. ' + NOTE_Q[s.step]);
+  return parts.join(' ').replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
+}
+function speakCard() {
+  var syn = window.speechSynthesis, btn = $('lSpeak'); if (!syn) return;
+  if (syn.speaking) { syn.cancel(); if (btn) { btn.textContent = '🔊 Read to me'; btn.setAttribute('aria-pressed', 'false'); } return; }
+  var u = new SpeechSynthesisUtterance(speakText()); u.lang = 'en-US'; u.rate = 0.9;
+  var v = syn.getVoices().filter(function (x) { return /^en-US/.test(x.lang); }), pref = v.filter(function (x) { return /Samantha|Ava|Allison|Google US English/.test(x.name); })[0] || v[0]; if (pref) u.voice = pref;
+  u.onend = u.onerror = function () { var b2 = $('lSpeak'); if (b2) { b2.textContent = '🔊 Read to me'; b2.setAttribute('aria-pressed', 'false'); } };
+  if (btn) { btn.textContent = '⏹ Stop reading'; btn.setAttribute('aria-pressed', 'true'); }
+  syn.speak(u);
+}
 function drawLesson() {
+  try { if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); } catch (e) {}
+
   var box = $('lessonBox'); if (!box || !lesson) return;
-  var s = lesson.s, c = lessonCtx(), k = CARDS[Math.min(s.step, 7)];
-  var pct = Math.round(((s.done ? 7 : s.step - 1) / 7) * 100);
-  var h = '<div class="lesson"><div class="lbar"><span style="font-weight:700;font-size:14px;white-space:nowrap">' + (s.done ? 'Done!' : 'Card ' + Math.min(s.step, 7) + ' of 7') + '</span><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div><span class="coins">' + s.coins + ' coins</span></div>';
+  var s = lesson.s, c = lessonCtx(), k = CARDS[Math.min(s.step, NCARDS)];
+  var pct = Math.round(((s.done ? NCARDS : s.step - 1) / NCARDS) * 100);
+  var h = '<div class="lesson"><div class="lbar"><span style="font-weight:700;font-size:14px;white-space:nowrap">' + (s.done ? 'Done!' : 'Card ' + Math.min(s.step, NCARDS) + ' of ' + NCARDS) + '</span><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div><span class="coins">' + s.coins + ' coins</span></div>';
   if (s.done) {
     var a = s;
     h += '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 0">' +
       '<div class="pop" aria-hidden="true" style="width:84px;height:84px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff">★</div>' +
       '<div class="hand" style="font-size:28px">Day 1 complete!</div><h1 style="font-size:36px">Founder Card unlocked</h1>' +
       '<p style="line-height:1.6;max-width:460px;margin:0">You earned ' + s.coins + ' coins and the <strong>Founder</strong> badge. Now pitch Blueprint V1 to your grown-up!</p>' +
-      blueprint(a, c) + '<p class="muted" style="margin:0">Next up Sat Dec 19: <b>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</b></p>' +
+      blueprint(a, c) + homeReview(a, c) + '<p class="muted" style="margin:0">Next up Sat Dec 19: <b>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</b></p>' +
       '<button type="button" class="btn light" id="lReview">Look at my cards again</button>' + (demo() ? '<button type="button" class="btn light" id="lReset">Start this lesson over (sample)</button>' : '') + '</div></div>';
     box.innerHTML = h;
     $('lReview').onclick = function () { s.done = false; s.step = 1; s.fb = null; drawLesson(); };
+    if ($('lShare')) $('lShare').onclick = function () { shareHome(a, c); };
     if ($('lReset')) $('lReset').onclick = function () { lesson.s = lessonFresh(); saveLesson(false, true); drawLesson(); };
     return;
   }
   h += '<div class="rise" style="display:flex;flex-direction:column;gap:16px"><div class="kicker">' + esc(k[0]) + '</div><h1 style="font-size:36px;line-height:1.1">' + esc(k[1]) + '</h1>' +
+    ('speechSynthesis' in window ? '<button type="button" class="btn light" id="lSpeak" aria-pressed="false" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">🔊 Read to me</button>' : '') +
     '<div style="font-size:17px;line-height:1.55">' + esc(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]) + '</div>';
   var cls = function (cond, base) { return base + (cond ? ' sel' : ''); };
   if (s.step === 1) {
@@ -619,7 +674,7 @@ function drawLesson() {
     h += items.map(function (it, i) {
       var mark = checked ? (s.sort[i] === it[1] ? '✓ ' : '✗ ') : '';
       return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--edge);border-radius:14px;padding:10px 12px">' +
-        '<div style="font-weight:600">' + mark + esc(it[0]) + '</div><div style="display:flex;gap:8px" role="group" aria-label="' + esc(it[0]) + '">' +
+        '<div style="font-weight:600;flex:1 1 220px">' + mark + esc(it[0]) + (s.fb && s.fb.ok && s.fb.step === 1 ? '<div style="font-weight:400;font-size:15px;line-height:1.45;margin-top:4px;color:var(--brown)">' + esc(SORT_WHY[i]) + '</div>' : '') + '</div><div style="display:flex;gap:8px" role="group" aria-label="' + esc(it[0]) + '">' +
         '<button type="button" class="' + cls(s.sort[i] === true, 'opt') + '" data-sort="' + i + ':1" aria-pressed="' + (s.sort[i] === true) + '">AI</button>' +
         '<button type="button" class="' + cls(s.sort[i] === false, 'opt') + '" data-sort="' + i + ':0" aria-pressed="' + (s.sort[i] === false) + '">Not AI</button></div></div>';
     }).join('');
@@ -645,22 +700,66 @@ function drawLesson() {
     [['Mine', 'mine'], ['Claude\'s', 'theirs'], ['A mix of both', 'mix']].map(function (o) { return '<button type="button" class="' + cls(s.pick === o[1], 'opt') + '" data-pick="' + o[1] + '" aria-pressed="' + (s.pick === o[1]) + '">' + o[0] + '</button>'; }).join('') + '</div>' +
     (s.pick === 'mix' ? '<label class="lbl">Write your mix<input class="field" id="lMix" maxlength="300"></label>' : '');
   if (s.step === 7) h += blueprint(s, c) + '<div style="line-height:1.6">Next up Sat Dec 19: <strong>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</strong><br>By March: <strong>your Operations Manual.</strong></div>';
+  if (s.step === 8) {
+    var nts = Object.keys(NOTE_Q).filter(function (n) { return (s.notes[n] || '').trim(); });
+    if (nts.length) h += '<details class="corpus"><summary style="cursor:pointer;font-weight:700">My notes from today</summary>' + nts.map(function (n) { return '<div style="margin-top:8px"><b>' + esc(NOTE_Q[n]) + '</b><br>' + esc(s.notes[n]) + '</div>'; }).join('') + '</details>';
+    var qd = s.fb && s.fb.step === 8;
+    h += QUIZ.map(function (q, qi) {
+      var pick = s.quiz[qi], ok = pick === q[2];
+      return '<div style="background:#fff;border:1px solid var(--edge);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><div style="font-weight:700">' + (qi + 1) + '. ' + esc(q[0]) + '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">' + q[1].map(function (o, oi) {
+          var c2 = 'opt' + (pick === oi ? (qd ? (ok ? ' right' : ' wrong') : ' sel') : '');
+          return '<button type="button" class="' + c2 + '" data-quiz="' + qi + ':' + oi + '" aria-pressed="' + (pick === oi) + '">' + esc(o) + '</button>'; }).join('') + '</div>' +
+        (qd && pick != null ? '<div style="font-size:15px;line-height:1.45;color:var(--brown)">' + (ok ? '✓ ' : '✗ The answer: <b>' + esc(q[1][q[2]]) + '</b>. ') + esc(q[3]) + '</div>' : '') + '</div>';
+    }).join('');
+  }
   if (s.fb) h += '<div class="fb ' + (s.fb.ok ? 'ok pop' : 'no shake') + '" role="status"><div style="font-weight:700;font-size:17px">' + esc(s.fb.t) + '</div>' +
-    (s.fb.ok ? '<div><button type="button" class="btn light" id="lWhy" aria-expanded="' + !!s.why + '" style="min-height:40px;padding:6px 16px">Why?</button></div>' + (s.why ? '<div class="rise" style="line-height:1.55;color:var(--brown)">' + esc(k[3]) + '</div>' : '') : '') + '</div>';
+    (s.fb.ok && k[3] ? '<div class="rise" style="line-height:1.55;color:var(--brown)"><b>Remember this:</b> ' + esc(k[3]) + '</div>' : '') + '</div>';
+  if (s.fb && s.fb.ok && NOTE_Q[s.step]) h += '<label class="lbl" style="background:#FFF1C9;border-radius:12px;padding:12px 14px;transform:rotate(-.4deg)"><span class="hand" style="font-size:22px">📝 Founder note</span>' + esc(NOTE_Q[s.step]) + '<textarea class="field" id="lNote" maxlength="400" rows="2" placeholder="Write it in your own words…" style="min-height:64px"></textarea></label>';
   var answered = s.fb && s.fb.ok, label = 'Continue', enabled = true;
+  if (answered && NOTE_Q[s.step] && (s.notes[s.step] || '').trim().length < 5) { label = 'Write your note to continue'; enabled = false; }
+  if (answered && s.step === 8) label = 'Finish Day 1';
   if (!answered) {
     if (s.step === 1) label = 'Check';
     else if (s.step === 2) label = 'Save my words';
     else if (s.step === 5) label = 'We asked Claude!';
     else if (s.step === 7) label = 'I commit!';
+    else if (s.step === 8) label = 'Check my quiz';
     else { label = 'Choose an answer above'; enabled = false; }
   }
   h += '<button type="button" class="btn" id="lNext" style="min-height:52px;font-size:17px"' + (enabled ? '' : ' disabled') + '>' + label + '</button>' +
     (s.step > 1 ? '<button type="button" class="btn light" id="lBack" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:14px">← Back a card</button>' : '') + '</div></div>';
   box.innerHTML = h;
   var bindIn = function (id, key) { var el = $(id); if (!el) return; el.value = s[key] || ''; el.addEventListener('input', function () { s[key] = el.value; if (s.fb && !s.fb.ok) { s.fb = null; } saveLesson(false); }); };
+  var nEl = $('lNote'); if (nEl) { nEl.value = s.notes[s.step] || ''; nEl.addEventListener('input', function () { s.notes[s.step] = nEl.value; var nb = $('lNext'), okN = nEl.value.trim().length >= 5; if (nb) { nb.disabled = !okN; nb.textContent = okN ? 'Continue' : 'Write your note to continue'; } saveLesson(false); }); }
   bindIn('lWords', 'words'); bindIn('lClaude', 'claude_said'); bindIn('lMine', 'mine'); bindIn('lTheirs', 'theirs'); bindIn('lMix', 'mix');
   box.onclick = lessonClick;
+}
+function reviewText(s, c) {
+  var who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine;
+  var t = data.student.first_name + "'s Founder Notebook · Day 1 review\n\nWhat I learned:\n" + TAKEAWAYS.map(function (x) { return '• ' + x; }).join('\n');
+  var nts = Object.keys(NOTE_Q).filter(function (n) { return (s.notes && s.notes[n] || '').trim(); });
+  if (nts.length) t += '\n\nMy notes:\n' + nts.map(function (n) { return '• ' + s.notes[n].trim(); }).join('\n');
+  if (s.quizFirst != null) t += '\n\nQuiz: ' + s.quizFirst + ' of ' + QUIZ.length + ' on the first try';
+  t += '\n\nMy Blueprint V1\nBusiness: ' + c.name + '\nBrand words: ' + (s.words || '') + '\nWho it\'s for: ' + (who || '');
+  t += '\n\nAsk me at home: What is AI? How can you tell? Why do founders check what AI says?\n— The AI Lab with Mrs. Brown';
+  return t;
+}
+function homeReview(s, c) {
+  var nts = Object.keys(NOTE_Q).filter(function (n) { return (s.notes && s.notes[n] || '').trim(); });
+  return '<div style="background:#FFF7F2;border:2px dashed var(--accent);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%">' +
+    '<div class="hand" style="font-size:26px">Share with home</div>' +
+    '<div><strong>What I learned today</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + TAKEAWAYS.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+    (nts.length ? '<div><strong>My notes</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + nts.map(function (n) { return '<li>' + esc(s.notes[n]) + '</li>'; }).join('') + '</ul></div>' : '') +
+    (s.quizFirst != null ? '<div><strong>Quiz:</strong> ' + s.quizFirst + ' of ' + QUIZ.length + ' on the first try</div>' : '') +
+    '<div><strong>Ask me at home:</strong> What is AI? How can you tell? Why do founders check what AI says?</div>' +
+    '<button type="button" class="btn" id="lShare" style="align-self:flex-start">Share with my grown-up</button><span class="muted" id="lShareMsg" style="font-size:14px"></span></div>';
+}
+async function shareHome(s, c) {
+  var t = reviewText(s, c), msg = $('lShareMsg');
+  try { if (navigator.share) { await navigator.share({ title: 'My Founder Notebook · Day 1', text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(t); if (msg) msg.textContent = 'Copied! Paste it in a text to your grown-up.'; }
+  catch (e) { if (msg) msg.textContent = 'Show this screen to your grown-up.'; }
 }
 function fibList(c) { return [[c.name + ' sells ' + c.sells + '.', false], ['Everything ' + c.name + ' sells is made of real gold and costs $1.', true], [c.name + ' wants ' + c.aud + ' to feel confident.', false]]; }
 function blueprint(s, c) {
@@ -673,14 +772,23 @@ function lessonClick(e) {
   var replay = lessonDone(lesson.id);
   var good = function (t, c) { s.fb = { ok: true, t: replay ? t.replace(/ ?\+\d+ coins/, '') : t, step: s.step }; if (!replay) s.coins += (c || 10); s.why = false; };
   var bad = function (t) { s.fb = { ok: false, t: t, step: s.step }; s.why = false; };
-  if (b.dataset.sort) { var p = b.dataset.sort.split(':'); s.sort[p[0]] = p[1] === '1'; s.fb = null; }
+  if (b.dataset.quiz) { if (s.fb && s.fb.ok) return; var qp = b.dataset.quiz.split(':'); s.quiz[qp[0]] = +qp[1]; s.fb = null; }
+  else if (b.dataset.sort) { var p = b.dataset.sort.split(':'); s.sort[p[0]] = p[1] === '1'; s.fb = null; }
   else if (b.dataset.guess) { if (s.fb && s.fb.ok) return; s.guess = b.dataset.guess; if (s.guess === 'confident') good('That\'s it! +10 coins'); else bad('Not quite. Count which word comes after "feel" the most.'); }
   else if (b.dataset.fib) { if (s.fb && s.fb.ok) return; var i = +b.dataset.fib, f = fibList(lessonCtx())[i]; s.fib = i; if (f[1]) good('Caught it! +10 coins. Real gold for $1? No way.'); else bad('That one\'s true. Look for something that can\'t be right.'); }
   else if (b.dataset.pick) { var first = !s.pick; s.pick = b.dataset.pick; s.fb = { ok: true, t: 'You made the call. That\'s what a founder does!' + (first ? ' +10 coins' : ''), step: 6 }; if (first && !replay) s.coins += 10; }
+  else if (b.id === 'lSpeak') { speakCard(); return; }
   else if (b.id === 'lWhy') { s.why = !s.why; }
   else if (b.id === 'lBack') { s.step = Math.max(1, s.step - 1); s.fb = null; }
   else if (b.id === 'lNext') {
-    if (s.fb && s.fb.ok) { if (s.step === 7) return finishLesson(); s.step += 1; s.fb = null; s.why = false; }
+    if (s.fb && s.fb.ok) {
+      if (NOTE_Q[s.step]) { var pn = priv(s.notes[s.step]); if (pn) { window.alert('Take out ' + pn + ' from your note first.'); return; } }
+      if (s.step === NCARDS) return finishLesson(); s.step += 1; s.fb = null; s.why = false; }
+    else if (s.step === 8) {
+      if (Object.keys(s.quiz).length < QUIZ.length) bad('Answer all ' + QUIZ.length + ' questions first.');
+      else { var sc = QUIZ.filter(function (q, qi) { return s.quiz[qi] === q[2]; }).length; var firstTry = s.quizFirst == null; if (firstTry) s.quizFirst = sc; s.quizScore = sc;
+        if (sc === QUIZ.length) { if (firstTry) good('Perfect! ' + sc + ' of ' + QUIZ.length + ' +25 coins', 25); else s.fb = { ok: true, t: 'Fixed! ' + sc + ' of ' + QUIZ.length + '. Great job going back.', step: 8 }; }
+        else { s.fb = { ok: false, t: sc + ' of ' + QUIZ.length + '. Read the ✗ ones, fix them, and check again.', step: 8 }; } } }
     else if (s.step === 1) { var items = [true, false, true, false]; if (Object.keys(s.sort).length < 4) bad('Sort all 4 first.'); else if (items.every(function (v, i) { return s.sort[i] === v; })) good('That\'s it! +10 coins'); else bad('Almost! Fix the ones with ✗.'); }
     else if (s.step === 2) { var pw = priv(s.words); if (pw) bad('Take out ' + pw + '. Just describing words!'); else if (s.words.split(',').filter(function (w) { return w.trim(); }).length >= 3) good('Those words sound like YOU. +10 coins'); else bad('Add at least 3 words, with commas between.'); }
     else if (s.step === 5) { var pc = priv(s.claude_said); if (pc) bad('Take out ' + pc + ' first.'); else good('You just used a real AI! +10 coins'); }
@@ -695,7 +803,8 @@ async function finishLesson() {
 function lessonPayload() {
   var s = lesson.s, who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine;
   var st = { step: s.step, coins: s.coins, sort: s.sort, words: s.words, guess: s.guess, fib: s.fib, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, mix: s.mix || '', pick: s.pick, done: s.done };
-  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins };
+  st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst;
+  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst };
   return st;
 }
 function saveLesson(completed, now) {
