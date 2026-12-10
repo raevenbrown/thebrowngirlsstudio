@@ -100,3 +100,8 @@
 @media (max-width:760px){.sv .sv-tag{left:0}.sv .sv-cutout{width:min(260px,75%)}}
 .sv .step{width:auto;min-width:46px;padding:0 12px;border-radius:999px;font-size:13px;letter-spacing:.06em}
 .sv .lab-tag{background:var(--sv-blush) !important;color:var(--sv-ink) !important;border:2px solid var(--sv-ink);border-radius:8px;transform:rotate(-2deg);display:inline-block}
+/* real photo: pops out of the top of the arch (head breaks the frame) */
+.sv .sv-cutout:has(img){overflow:visible}
+.sv .sv-cutout img{inset:auto -6% 4% -6%;width:112%;height:118%;object-fit:contain;object-position:50% 100%;border-radius:0;filter:drop-shadow(5px 7px 0 rgba(225,132,152,.55))}
+.sv .sv-cutout:has(img) .sv-mono{display:none}
+.sv .sv-cutout .sv-tag{z-index:2}
