@@ -220,7 +220,7 @@ function fallback(t, done) { var a = document.createElement('textarea'); a.value
 
 /* ---------- nav dot + live refresh ---------- */
 function nbtDot() {
-  var n = rows.filter(function (r) { return r.needs_help; }).length, a = el('nav-progress'); if (!a) return;
+  var n = rows.filter(function (r) { return r.needs_help; }).length, a = el('nav-cohort1'); if (!a) return;
   var d = el('nbtNavDot'); if (!d) { d = document.createElement('span'); d.id = 'nbtNavDot'; d.className = 'ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full'; d.style.cssText = 'background:#C62828;color:#fff'; a.appendChild(d); }
   d.textContent = '✋ ' + n; d.style.display = n ? '' : 'none';
 }
