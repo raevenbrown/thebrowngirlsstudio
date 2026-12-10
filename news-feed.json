@@ -1,8 +1,16 @@
 {
   "version": 2,
-  "generated": "2026-12-09",
-  "note": "Dec 9: added the STEM Next AI challenge (due Dec 21) and an SREB column on Georgia AI training. Nothing new found from Georgia districts on AI policy (APS board vote result not confirmed), and no verifiable new client lead or funding cut this run. Walton EMC and Dobbs close Friday, Dec 11.",
+  "generated": "2026-12-10",
+  "note": "Dec 10: added a NYC parent survey on AI and thinking skills. Nothing new from Georgia districts on AI policy, no new open grant worth adding, and no verifiable new client lead or funding cut this run. Walton EMC and Dobbs grants close tomorrow, Dec 11.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "NYC survey of 6,500 parents and teachers: top AI worry is kids letting AI do their thinking",
+      "why": "Open with the worry parents already have: in New York's survey, more than three-quarters of parents named students' thinking skills as their top AI concern, and the city's final policy leaned on AI literacy training. Tell a principal your classes teach kids to think with AI, not hand their thinking to it.",
+      "url": "https://yahoo.com/news/us/articles/nyc-parents-teachers-worried-students-202800725.html",
+      "source": "New York Daily News via Yahoo News",
+      "date": "2026-12-09"
+    },
     {
       "cat": "Grants",
       "title": "STEM Next AI Innovation Challenge: after-school programs serving grades 9-12 can win up to $5,000, due December 21",
@@ -97,14 +105,6 @@
       "date": "2026-12-03"
     },
     {
-      "cat": "AI in education",
-      "title": "Stanford review: using AI to offload schoolwork can reduce learning",
-      "why": "Tell a principal: Stanford's November 2026 review says AI appears better when students use it for learning support than to produce work, though neither consistently improves learning, and 'Using AI to offload academic tasks can reduce student learning.' Pitch your class as teacher-guided practice in using and checking AI, without promising higher scores.",
-      "url": "https://scale.stanford.edu/sites/default/files/The%20Evidence%20Base%20on%20AI%20in%20K-12%20November%202026%20Review.pdf",
-      "source": "Stanford SCALE Initiative",
-      "date": "2026-11"
-    },
-    {
       "cat": "Grants",
       "title": "Walton EMC School EmPOWERment Grants close December 11",
       "why": "Message a teacher or principal at a school served by Walton EMC before December 11: schools and classroom teachers can apply for uses that further instructional programs, so ask whether they would put a short AI class in an application.",
@@ -134,14 +134,6 @@
       "verify": "No amount listed. Confirm eligibility, whether youth education or STEM programs fit, and whether a for-profit studio can be a paid partner on the official page http://www.dobbsfoundation.org/winter-loi/"
     },
     {
-      "cat": "GA schools",
-      "title": "Rockdale school board asks about timeline for student AI-ethics training",
-      "why": "At its Nov. 12 work session the Rockdale board asked when students will get AI-ethics training, so the district is looking for it. Email the Rockdale curriculum or technology director offering a short, teacher-guided AI literacy and ethics class, and cite the board's own question.",
-      "url": "https://www.rockdalecitizen.com/news/former-student-urges-rcps-to-prioritize-human-talent-over-ai/article_90a4d24f-e8ec-4aa6-ad70-0c8ee7101812.html",
-      "source": "Rockdale Citizen",
-      "date": "2026-11-19"
-    },
-    {
       "cat": "Grants",
       "title": "Society for Science STEM Action Grants: small grants for community STEM nonprofits",
       "why": "Applications are open and close at noon Eastern on February 12, 2027. Send the link to a youth organization or library you work with and offer to write the program section: up to $5,000 could help pay for your classes if their application includes them.",
@@ -152,14 +144,6 @@
       "amount": "Up to $5,000 per grant, renewable up to 3 years",
       "who": "Nonprofit organizations working to increase public participation in STEM",
       "verify": "Check the eligibility requirements: the page describes support for community nonprofits and does not say whether a for-profit studio can apply or be paid as a partner."
-    },
-    {
-      "cat": "GA schools",
-      "title": "Atlanta Public Schools holds community conversation on AI policy for students and parents",
-      "why": "A metro district is publicly debating student AI rules. Districts nearby will likely follow, so frame your classes as teacher-guided, objective-based AI literacy with no sensitive student data entered, and offer that language to Newton, Rockdale and Clayton decision makers.",
-      "url": "https://www.atlantanewsfirst.com/video/2026/11/19/students-parents-react-school-systems-ai-policy/",
-      "source": "Atlanta News First",
-      "date": "2026-11-19"
     }
   ]
 }
