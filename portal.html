@@ -772,7 +772,7 @@ body[data-grade="5th Grade"] .pt-panel p{ font-size:1.08rem; }
 .tr-row{ display:flex; align-items:center; gap:10px; margin:6px 0; padding:8px 12px; border-radius:12px; background:rgba(64,46,42,0.6); border:2px solid #E18498; } .tr-row span{ font-size:1.6rem; } .tr-row.bad{ border-style:dashed; opacity:.8; }
 @media(max-width:820px){ .ar-tiles{ grid-template-columns:1fr; } .tr-grid{ grid-template-columns:repeat(2,1fr); } }
 </style>
-<link rel="stylesheet" href="brand.css?v=2">
+<link rel="stylesheet" href="brand.css?v=3">
 </head>
 <body>
 <script>/* The Brown Girls Creative Studio - shared navigation, "keep exploring" strip and footer.
@@ -803,7 +803,7 @@ body[data-grade="5th Grade"] .pt-panel p{ font-size:1.08rem; }
     }).join('');
     return '<a class="bgx-ribbon" href="season2.html#book"><b>Saturday AI Lab &middot; Cohort 1 (Dec&ndash;Mar)</b><span> Only 20 seats. Code EARLYBIRD12 saves $75 until Dec 25.</span><u>Book Saturday Classes &rarr;</u></a>' +
       '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
-      '<a class="bgx-logo" href="index.html">the brown girls <span>creative studio</span></a>' +
+      '<a class="bgx-logo bgx-logo-img" href="index.html" aria-label="The Brown Girls Creative Studio home"><img class="lg-c" src="assets/logo-cream.png" alt="The Brown Girls Creative Studio"><img class="lg-b" src="assets/logo-brown.png" alt=""></a>' +
       '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta bgx-links-book" href="season2.html#book">Book Saturday Classes</a><a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
       '<a class="bgx-cta bgx-book" href="season2.html#book"><span class="bk-full">Book Saturday Classes</span><span class="bk-short">Book Classes</span></a>' +
       '<a class="bgx-cta" href="index.html#audit">Run Free Audit</a>' +
@@ -823,7 +823,7 @@ body[data-grade="5th Grade"] .pt-panel p{ font-size:1.08rem; }
   function footer() {
     var links = ['studio', 'clients', 'lab', 'work'].map(function (k) { return '<a href="' + PAGES[k].href + '">' + PAGES[k].label + '</a>'; }).join('') + '<a href="index.html#apprenticeship">Apprenticeships</a>';
     return '<footer class="bgx-footer"><div class="bgx-wrap">' +
-      '<a class="bgx-logo" href="index.html">the brown girls <span>creative studio</span></a>' +
+      '<a class="bgx-logo bgx-logo-img" href="index.html" aria-label="The Brown Girls Creative Studio home"><img class="lg-c" src="assets/logo-cream.png" alt="The Brown Girls Creative Studio"><img class="lg-b" src="assets/logo-brown.png" alt=""></a>' +
       '<p>Data architecture, AI innovation, workforce impact — built in-house, monthly.</p>' +
       '<div class="bgx-foot-links">' + links + '</div>' +
       '<div class="bgx-foot-base"><span>© The Brown Girls Creative Studio · The AI Lab</span><a href="pipeline.html">Staff Portal</a></div>' +

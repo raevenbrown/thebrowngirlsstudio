@@ -49,3 +49,14 @@ h1,h2,h3,.brand,.bgx-logo{font-family:'Fraunces',serif}
 /* Phones and tablets: the shared nav shows only logo + menu button (the audit link is inside the menu).
    Needed because the button rule above sets display on .bgx-cta and beat the page's own media query. */
 @media (max-width:1060px){ .bgx-cta{display:none !important} .bgx-logo{min-width:0} }
+
+/* Real logo (Dec 10): cream on dark, espresso on the light school-vibe pages. Footer is always dark. */
+.bgx-logo-img{display:inline-flex !important;align-items:center;line-height:0;min-width:0 !important;max-width:none !important}
+.bgx-logo-img img{height:54px;width:auto;display:block}
+.bgx-logo-img .lg-b{display:none}
+.sv .bgx-nav .bgx-logo-img .lg-c{display:none}
+.sv .bgx-nav .bgx-logo-img .lg-b{display:block}
+.bgx-footer .bgx-logo-img img{height:64px}
+@media (max-width:480px){ .bgx-logo-img img{height:44px} }
+.bg-logo{display:block;margin:0 auto 18px;width:min(220px,60vw);height:auto}
+.bg-logo-sm{width:min(150px,44vw)}
