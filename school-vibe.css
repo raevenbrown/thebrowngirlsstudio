@@ -204,3 +204,4 @@
 .sv-biz .intake-panel{background:#FFFDF8 !important}
 .sv-biz .submit-btn{background:var(--sv-ink) !important;color:var(--sv-cream) !important;border-radius:999px !important;border:2px solid var(--sv-ink) !important;box-shadow:3px 3px 0 var(--sv-pink)}
 .sv-biz .intake-wrap{max-width:1180px;margin-left:auto;margin-right:auto}
+@media (max-width:480px){.sv .sv-tag{font-size:21px;max-width:calc(100vw - 40px);white-space:normal}}
