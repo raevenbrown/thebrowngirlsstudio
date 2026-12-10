@@ -2686,6 +2686,21 @@
     "nextSteps": "Review, then send or schedule it.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "draft-308-20261209-addon",
+   "id": 308,
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-09",
+    "person": "Ms. Threets",
+    "title": "Draft: An AI Lab add-on for Team 3 After School Program",
+    "phone": "",
+    "email": "",
+    "message": "Draft waiting. Not sent. No recipient address on the draft yet.",
+    "nextSteps": "Add Ms. Threets' address, then send or schedule it.",
+    "followUpDone": false
+   }
   }
  ]
 }

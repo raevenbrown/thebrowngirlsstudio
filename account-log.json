@@ -1856,7 +1856,7 @@
    "gq": "from:hello@realimpactcenter.org OR to:hello@realimpactcenter.org"
   },
   "308": {
-   "headline": "First email sent Dec 8 offering a free one-hour event; no reply yet.",
+   "headline": "First email sent Dec 8 offering a free one-hour event; no reply yet. A second draft to Ms. Threets is in Drafts with no recipient address yet.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1880,6 +1880,16 @@
        "sum": "Offered one free one-hour event at their program and asked for a 15-minute call in December or the second week of January.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883310981274030225",
        "mid": "1a255db825508665"
+      },
+      {
+       "d": "2026-12-09",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "An AI Lab add-on for Team 3 After School Program",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884110593041215537",
+       "mid": "1a25b49a17c5b031"
       }
      ]
     },
