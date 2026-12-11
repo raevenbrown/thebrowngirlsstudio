@@ -483,3 +483,20 @@ where id = 2;
 -- Migration "founder_notebook_v1_search_path": pin search_path on the two helper functions (Supabase advisor).
 alter function public.nb__err(bigint) set search_path = public;
 alter function public.nb__private(text) set search_path = public;
+
+-- ---------- Dec 11, 2026 fix: privacy check looks at typed text only ----------
+-- The check used to scan the whole saved JSON, so counters (coins, panel, quiz answers) added up to 7+ digits
+-- and were flagged as "a phone number", silently blocking every lesson and SOP save. Each text value is now
+-- checked on its own.
+create or replace function public.nb__private_json(j jsonb) returns text language sql immutable as $$
+  select public.nb__private(v #>> '{}') from jsonb_path_query(j, 'strict $.**') v
+  where jsonb_typeof(v) = 'string' and public.nb__private(v #>> '{}') is not null limit 1 $$;
+
+do $$
+declare d text;
+begin
+  d := pg_get_functiondef('public.nb_save_lesson'::regproc);
+  if position('nb__private(p_state::text)' in d) > 0 then execute replace(d, 'nb__private(p_state::text)', 'nb__private_json(p_state)'); end if;
+  d := pg_get_functiondef('public.nb_save_sop'::regproc);
+  if position('nb__private(p_sop::text)' in d) > 0 then execute replace(d, 'nb__private(p_sop::text)', 'nb__private_json(p_sop)'); end if;
+end $$;
