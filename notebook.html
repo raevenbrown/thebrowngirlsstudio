@@ -281,6 +281,15 @@ function priv(t) {
   if (/\b(my name is|i am called|my full name|i live (at|on|in)|my address|my phone|my number|call me at|my school is|i go to)\b/i.test(t)) return 'private info';
   return '';
 }
+/* Dec 11: check each typed text on its own. Checking the whole saved object counted coins/panel/quiz numbers
+   as "a phone number" and silently blocked every lesson save. */
+function privAny(o) {
+  if (o == null) return '';
+  if (typeof o === 'string') return priv(o);
+  if (typeof o !== 'object') return '';
+  var ks = Object.keys(o); for (var i = 0; i < ks.length; i++) { var r = privAny(o[ks[i]]); if (r) return r; }
+  return '';
+}
 async function rpc(fn, args) {
   var r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
   if (!r.ok) throw new Error('net ' + r.status);
@@ -1224,7 +1233,7 @@ function saveLesson(completed, now) {
   var run = async function () {
     if (!lesson) return;
     var st = lessonPayload(), id = lesson.id;
-    if (priv(JSON.stringify(st.answers))) return;
+    if (privAny(st)) return;
     try {
       var r = await rpc('nb_save_lesson', { p_code: code, p_lesson: id, p_state: st, p_completed: !!completed });
       if (r.ok) {
@@ -1294,7 +1303,7 @@ function dirtySop() { sopDirty = true; setSopState('Saving…'); clearTimeout(so
 async function saveSop(final, loud) {
   if (!sop) return; clearTimeout(sopTimer);
   var v = sop.v, body = { title: v.title, why: v.why, steps: v.steps.filter(function (x) { return x.trim(); }), done_when: v.done_when, owner: v.owner };
-  var p = priv(JSON.stringify(body)); if (p) { setSopState('Not saved: take out ' + p + '.', true); return; }
+  var p = privAny(body); if (p) { setSopState('Not saved: take out ' + p + '.', true); return; }
   try {
     var r = await rpc('nb_save_sop', { p_code: code, p_key: sop.key, p_divider: sop.divider, p_sop: body, p_final: !!final });
     if (!r.ok) { setSopState(errText(r), true); return; }
