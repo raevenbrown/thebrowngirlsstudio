@@ -740,7 +740,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 /* ---------- Day 1 lesson (Brilliant-style cards), saved to Supabase ---------- */
 var CARDS = {
   1: ['Card 1 · AI or Not?', 'Spot the AI', 'AI (artificial intelligence) is a computer program that learned from TONS of examples. Because of that, it can guess and make new things. If a tool just follows the same rules every time, it is not AI. Sort each one.', 'AI tools learned from tons of examples, so they can guess and make new things. Tools that follow the same rules every time are not AI.'],
-  2: ['Card 2 · My Brand Words', 'Words that sound like you', 'AI learns by reading lots and lots of words. Pick 5 words that describe your business. Think: how should people feel when they see it?', 'All the words an AI learns from are called its corpus (say it: KOR-pus). Think of it as the AI\'s library. Your 5 words are a tiny library for your business, and the next cards use them.'],
+  2: ['Card 2 · My Brand Words', 'Words that sound like you', 'AI learns by reading lots and lots of words. Pick 3 to 8 words that describe your business. Think: how should people feel when they see it?', 'All the words an AI learns from are called its corpus (say it: KOR-pus). Think of it as the AI\'s library. Your words are a tiny library for your business, and the next cards use them.'],
   3: ['Card 3 · Guess the Next Word', 'Think like an AI', 'This tiny AI has only read these 4 sentences. That\'s its whole library! What word will it guess next?', 'AI counts which word came next the most times. "Confident" came after "feel" 2 out of 4 times, so that\'s its best guess. It never read "pizza," so it can\'t pick it.'],
   4: ['Card 4 · Catch the Fib', 'AI can be wrong', 'AI can sound super sure even when it\'s wrong. A founder always checks.', 'AI guesses words that SOUND right. It doesn\'t always know what\'s true. That\'s why you check important things, like prices and what your products are made of.'],
   5: ['Card 5 · Meet Claude', 'Ask a real AI', 'Claude is a real AI tool. Ask it the question you wrote in your packet.', 'Claude guesses words the same way the tiny AI did, but it read a giant library. More reading means better guesses, but it can still be wrong.'],
@@ -1075,8 +1075,8 @@ function drawLesson() {
     /* Dec 11, 2026: teach CORPUS before she picks words (the founder note asks about it). */
     h += '<div class="corpus" style="display:flex;flex-direction:column;gap:6px"><span class="hand" style="font-size:22px">📚 New word: CORPUS (say it: KOR-pus)</span>' +
       '<div>Remember Pip\'s tall stack of books in Panel 4? All the writing an AI learns from is called its <b>corpus</b>. Think of it as the AI\'s library.</div>' +
-      '<div>Big AI tools have a HUGE corpus. Today you start a tiny one: the 5 words you pick are a mini library for <b>' + esc(c.name) + '</b>. The next cards use them!</div></div>' +
-      '<div class="gamebox"><span class="hand" style="font-size:22px">💬 Word bank for ' + esc(c.name) + '</span><div style="font-size:15px">Tap the words that sound like YOUR business. Try to pick from different groups. Tap again to take one off. <b>' + mw.length + ' of 5</b> picked.</div>' +
+      '<div>Big AI tools have a HUGE corpus. Today you start a tiny one: the words you pick are a mini library for <b>' + esc(c.name) + '</b>. The next cards use them!</div></div>' +
+      '<div class="gamebox"><span class="hand" style="font-size:22px">💬 Word bank for ' + esc(c.name) + '</span><div style="font-size:15px">Tap the words that sound like YOUR business. Try to pick from different groups. Tap again to take one off. Pick 3 to 8. <b>' + mw.length + ' picked</b>.</div>' +
       (function () { var gs = wordGroups(c); return WORD_GROUPS.map(function (g) { return gs[g[0]].length ? '<div><div class="kicker" style="margin:2px 0 6px">' + esc(g[1]) + '</div><div class="wordbank">' + gs[g[0]].map(function (w) { var on = mwl.indexOf(w) >= 0; return '<button type="button" class="wbub' + (on ? ' on' : '') + '" data-word="' + esc(w) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(w) + '</button>'; }).join('') + '</div></div>' : ''; }).join(''); })() +
       (s.lastWord && WORD_MEAN[s.lastWord] ? '<div class="wmean" role="status">📖 <b>' + esc(s.lastWord) + '</b> means ' + esc(WORD_MEAN[s.lastWord]) + '.</div>' : '') + '</div>' +
       '<label class="lbl">My words (tap bubbles above, or type your own with commas)<input class="field" id="lWords" maxlength="200" placeholder="confident, real, bold…"></label>'; }
@@ -1303,9 +1303,9 @@ function lessonClick(e) {
   var bad = function (t) { s.fb = { ok: false, t: t, step: s.step }; s.why = false; };
   if (b.dataset.quiz) { if (s.fb && s.fb.ok) return; var qp = b.dataset.quiz.split(':'); s.quiz[qp[0]] = +qp[1]; s.fb = null; }
   else if (b.dataset.sort) { var p = b.dataset.sort.split(':'); s.sort[p[0]] = p[1] === '1'; s.fb = null; }
-  else if (b.dataset.word) { if (s.fb && s.fb.ok) return; var ws = myWords(s), wi = ws.map(function (w) { return w.toLowerCase(); }).indexOf(b.dataset.word);
-    if (wi >= 0) ws.splice(wi, 1); else { if (ws.length >= 5) { toast('You have 5! Tap one to take it off first.'); return; } ws.push(b.dataset.word); }
-    s.words = ws.join(', '); s.lastWord = wi >= 0 ? null : b.dataset.word; s.fb = null; }
+  else if (b.dataset.word) { var ws = myWords(s), wi = ws.map(function (w) { return w.toLowerCase(); }).indexOf(b.dataset.word);
+    if (wi >= 0) ws.splice(wi, 1); else { if (ws.length >= 8) { toast('You have 8! Tap one to take it off first.'); return; } ws.push(b.dataset.word); }
+    s.words = ws.join(', '); s.lastWord = wi >= 0 ? null : b.dataset.word; if (!(s.fb && s.fb.ok)) s.fb = null; }
   else if (b.dataset.guess) { if (s.fb && s.fb.ok) return; s.guess = b.dataset.guess; if (s.guess === 'confident') good('That\'s it! +10 coins'); else bad('Not quite. Count which word comes after "feel" the most.'); }
   else if (b.dataset.fib) { if (s.fb && s.fb.ok) return; var i = +b.dataset.fib, f = fibList(lessonCtx())[i]; s.fib = i; if (f[1]) good('Caught it! +10 coins. Real gold for $1? No way.'); else bad('That one\'s true. Look for something that can\'t be right.'); }
   else if (b.dataset.pick) { var first = !s.pick; s.pick = b.dataset.pick; s.fb = { ok: true, t: 'You made the call. That\'s what a founder does!' + (first ? ' +10 coins' : ''), step: 6 }; if (first && !replay) s.coins += 10; }
