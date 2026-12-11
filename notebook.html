@@ -140,6 +140,13 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .panelvid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:3px solid var(--brown);background:#EAF4E4;object-fit:cover}
 .funfact{background:#FFF1C9;border:2px dashed var(--brown);border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.5;transform:rotate(-.6deg)}
 .funfact b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.brainbox{background:#FFF7F2;border:2px dashed var(--accent);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chkfb{border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.45;border:2px solid var(--brown)}
+.chkfb.yes{background:#E3F4EC}
+.chkfb.more{background:#FFF1C9}
+.chkfb.mrs{background:var(--blush)}
+.hintchips{display:flex;flex-wrap:wrap;gap:8px}
+.hintchips span{background:#FFF1C9;border:2px solid var(--brown);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600}
 .teachit{font-size:14px;line-height:1.45;background:#F7F1EA;border-radius:10px;padding:8px 12px;color:var(--muted)}
 .comicart{display:block;width:100%;height:auto;border:3px solid var(--brown);border-radius:12px;background:#FFFDF8}
 .dots{display:flex;gap:6px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--edge)}.dots i.on{background:var(--accent)}
@@ -742,32 +749,32 @@ function comicPanels(c, me, hp) {
         'Calc still kept every rule in its exact place, steady as clockwork, while Pip kept exploring, imagining, and making smart guesses. Proving that both steady rules and creative guesses have a special kind of magic.'],
       factLabel: 'Remember this',
       fact: 'Calc is like a calculator: same rules, same answer, every time. Pip is like AI: he learned from TONS of examples, so he makes smart guesses and creates new things.',
-      ask: 'Ask: What else follows the same rules every time? (a microwave timer, a light switch)' },
+      brain: { q: 'Calc follows the exact same rules every time. What else in your life works like Calc?', hints: ['A microwave timer', 'A light switch', 'A traffic light', 'An alarm clock', 'A vending machine'] } },
     { scene: 'Panel 2 · Where did AI start?',
       read: ['In the summer of 1956, a group of scientists met at Dartmouth College in New Hampshire. They had one giant question: could a machine learn the way people do?',
         'They named their idea "artificial intelligence," and that summer AI became its own field of science. That was 70 years ago, long before smartphones or the internet existed.'],
       fact: 'The scientists hoped to make big progress in just one summer. Seventy years later, people are still working on it.',
-      ask: 'Ask: How long ago was 1956? Who do you think was there: kids, scientists, or robots?' },
+      brain: { q: '1956 was 70 years ago! If you could meet those scientists, what would you ask them?', hints: ['Did you think AI would ever talk?', 'What did computers look like?', 'Did you think kids would use AI?', 'What was the hardest part?'] } },
     { scene: 'Panel 3 · How does AI learn?',
       read: ['AI learns by studying examples, thousands and even millions of them. This is called TRAINING.',
         'Think about practicing free throws. The first shots miss. After hundreds of tries, your aim gets better. AI learns the same way, just with far more practice than one person could fit in a lifetime.'],
       fact: 'To learn what a cat looks like, an AI may study millions of cat photos. You learned it from a few cats and a picture book.',
-      ask: 'Ask: What\'s something YOU got better at by practicing?' },
+      brain: { q: 'AI gets better by practicing with tons of examples. What is something YOU got better at by practicing?', hints: ['A sport', 'Drawing or writing', 'A video game', 'Doing hair', 'Reading faster'] } },
     { scene: 'Panel 4 · What\'s a language model?',
       read: ['A LANGUAGE MODEL is a kind of AI trained on huge amounts of writing, like books, articles and websites. That is how it learned to read and write. Claude is a language model.',
         'At ' + c.name + ', an AI helper like ' + hp + ' could brainstorm product names, write a slogan or draft a post. The founder still picks the winner.'],
       fact: 'A language model has read more words than one person could read in thousands of lifetimes.',
-      ask: 'Ask: What could a language model help ' + c.name + ' write?' },
+      brain: { q: 'What could a language model help ' + c.name + ' write?', hints: ['Product descriptions', 'A catchy slogan', 'Social media captions', 'A thank-you note to customers'] } },
     { scene: 'Panel 5 · How does AI write?',
       read: ['Here is the secret: AI writes one word at a time. It looks at the words so far and predicts which word most likely comes NEXT.',
         'Try it: "With ' + c.name + ', ' + c.aud + ' feel ____." If you thought "confident," you just did what AI does. It guesses the next word from patterns it has seen before. Guessing, not knowing.'],
       fact: 'Your phone keyboard does a tiny version of this every time it suggests your next word.',
-      ask: 'Ask: What word would YOU guess next? Why that one?' },
+      brain: { q: 'Be the AI! Finish this: "Peanut butter and ___." What word would YOU guess next, and why that one?', hints: ['Think about what you hear most', 'What would most people say?', 'Is there more than one good guess?'] } },
     { scene: 'Panel 6 · Can AI be wrong?',
       read: ['Yes! AI can sound super sure and still be totally wrong. It can make up a fact, a price, or even a book that does not exist. People call this a hallucination.',
         'That is why the founder is always the boss. At ' + c.name + ', the founder checks what AI says, fixes what is wrong and makes the final call.'],
       fact: 'AI does not know when it is wrong. It is guessing, so the checking job belongs to a person.',
-      ask: 'Ask: What should a founder always check before posting? (prices, what products are made of)' }
+      brain: { q: 'AI can make mistakes. What should a founder always check before posting what AI wrote?', hints: ['Prices', 'What products are made of', 'How the business name is spelled', 'Facts and dates'] } }
   ];
 }
 /* Drawn comic art (original character, crayon style). The helper wears the student's notebook color and her helper's first letter.
@@ -826,7 +833,7 @@ function helperArt(pose, name) {
     flowers + props + '<g transform="translate(' + (pose === 0 ? 300 : 220) + ' 104) scale(.78)">' + bot + '</g></svg>';
 }
 function helperName(s) { return (s.helper || '').trim() || 'my AI helper'; }
-function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false, notes: {}, quiz: {}, quizScore: null, quizFirst: null, comicDone: false, panel: 0, helper: '' }; }
+function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false, notes: {}, quiz: {}, quizScore: null, quizFirst: null, comicDone: false, panel: 0, helper: '', brain: {}, hint: {}, chk: {}, chkOk: {} }; }
 function startLesson(p) {
   var saved = data.lessons && data.lessons[p.lesson];
   lesson = { id: p.lesson, page: p, s: Object.assign(lessonFresh(), saved && saved.state ? saved.state : {}) };
@@ -905,7 +912,7 @@ function drawLesson() {
     if ($('lReset')) $('lReset').onclick = function () { lesson.s = lessonFresh(); saveLesson(false, true); drawLesson(); };
     return;
   }
-  if (inComic(s)) { box.innerHTML = h + comicHtml(s, c) + '</div>'; var hIn = $('lHelper'); if (hIn) { hIn.value = s.helper || ''; hIn.addEventListener('input', function () { s.helper = hIn.value.slice(0, 24); var nb = $('lNext'); if (nb) nb.disabled = s.helper.trim().length < 2; var ha = $('lHelperArt'); if (ha) ha.innerHTML = helperArt(0, s.helper.trim() || '?'); saveLesson(false); }); } box.onclick = lessonClick; return; }
+  if (inComic(s)) { box.innerHTML = h + comicHtml(s, c) + '</div>'; var hIn = $('lHelper'); if (hIn) { hIn.value = s.helper || ''; hIn.addEventListener('input', function () { s.helper = hIn.value.slice(0, 24); var nb = $('lNext'); if (nb) nb.disabled = s.helper.trim().length < 2; var ha = $('lHelperArt'); if (ha) ha.innerHTML = helperArt(0, s.helper.trim() || '?'); saveLesson(false); }); } var bIn = $('lBrain'); if (bIn) { s.brain = s.brain || {}; bIn.value = s.brain[s.panel] || ''; bIn.addEventListener('input', function () { s.brain = s.brain || {}; s.brain[s.panel] = bIn.value.slice(0, 400); if (s.chk && s.chk[s.panel]) { s.chk[s.panel] = null; var f = $('lChk'); if (f) f.remove(); } saveLesson(false); }); } box.onclick = lessonClick; return; }
   h += '<div class="rise" style="display:flex;flex-direction:column;gap:16px"><div class="kicker">' + esc(k[0]) + '</div><h1 style="font-size:36px;line-height:1.1">' + esc(k[1]) + '</h1>' +
     ('speechSynthesis' in window ? '<button type="button" class="btn light" id="lSpeak" aria-pressed="false" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">🔊 Read to me</button>' : '') +
     '<div style="font-size:17px;line-height:1.55">' + esc(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]) + '</div>';
@@ -977,6 +984,73 @@ function drawLesson() {
   box.onclick = lessonClick;
 }
 function inComic(s) { return !s.done && !s.comicDone && s.step === 1; }
+/* Dec 11: helper check (rule-based, NOT AI; the label says so). Never says "wrong": agrees, or nudges her to add more. */
+var BRAIN_RULES = {
+  1: { yes: ['microwave', 'timer', 'switch', 'traffic', 'alarm', 'clock', 'vending', 'calculator', 'elevator', 'doorbell', 'remote', 'oven', 'washing', 'thermostat', 'stopwatch', 'lock', 'toaster', 'fan', 'escalator'],
+       pip: ['chatgpt', 'siri', 'alexa', 'claude', 'youtube', 'tiktok', 'netflix', 'face id', 'google', 'gemini', 'instagram'],
+       ok: 'Yes! That follows the exact same rules every time, just like Calc.',
+       pipT: 'Hmm, that one makes smart guesses, so it is more like Pip! Can you think of something that does the exact same thing every time?',
+       nudge: 'Interesting! Does it do the exact same thing every single time? If yes, it works like Calc. Tap Need ideas? if you are stuck.' },
+  2: { q: true, ok: 'Great question! A scientist would love to answer that.',
+       nudge: 'Try writing it as a question. Start with What, How, Why or Did, and end with a ?' },
+  3: { yes: ['practic', 'better', 'sport', 'volleyball', 'basketball', 'soccer', 'football', 'dance', 'draw', 'read', 'writ', 'game', 'swim', 'piano', 'sing', 'math', 'hair', 'cook', 'bake', 'bike', 'cheer', 'gymnast', 'spell', 'skat', 'jump', 'run', 'paint', 'braid', 'type'],
+       ok: 'Yes! Practice made you better, just like AI got better by studying tons of examples.',
+       nudge: 'Cool! What did you do over and over to get better? Add that part.' },
+  4: { yes: ['descri', 'slogan', 'caption', 'post', 'email', 'thank', 'name', 'story', ' ad', 'ads', 'website', 'bio', 'tagline', 'label', 'flyer', 'poem', 'script', 'blog', 'review', 'newsletter', 'message', 'card', 'word', 'title', 'menu', 'letter'],
+       ok: 'Yes! A language model is great at writing that. You still check it and choose.',
+       nudge: 'Could AI WRITE that? Think about words a business needs: captions, slogans, product descriptions.' },
+  5: { yes: ['jelly', 'jam', 'banana', 'honey', 'cracker', 'bread', 'chocolate', 'apple', 'marshmallow', 'fluff', 'celery', 'pretzel', 'nutella'],
+       why: ['because', 'since', 'cause', 'most', 'always', 'usually', 'hear', 'heard', 'everyone', 'common', 'popular'],
+       ok: 'That is exactly how AI guesses: it picks the word it has seen the most!',
+       noWhy: 'Good guess! Now add WHY you picked it. Start with "because".',
+       nudge: 'Fun guess! AI picks the word it has seen the MOST. What do most people say after "peanut butter and"? Add why.' },
+  6: { yes: ['price', 'cost', '$', 'spell', 'name', 'fact', 'date', 'true', 'made of', 'material', 'ingredient', 'size', 'link', 'private', 'grammar', 'mistake', 'wrong', 'color', 'picture', 'photo', 'address', 'time', 'number', 'right'],
+       ok: 'Yes! Founders always check that before posting. You are the boss, not the AI.',
+       nudge: 'Think: what could AI get wrong? A price? The spelling of your business name? Add one thing to check.' }
+};
+function brainCheck(k, text) {
+  var r = BRAIN_RULES[k], raw = String(text || ''), t = ' ' + raw.toLowerCase() + ' ', words = t.trim().split(/\s+/).filter(Boolean).length;
+  var hasIn = function (str, list) { return (list || []).filter(function (w) { return str.indexOf(w) >= 0; })[0]; };
+  if (!r) return null;
+  if (!t.trim()) return { ok: false, t: 'Write an idea first. No wrong answers!' };
+  /* Big mistakes about AI, anywhere in her notes */
+  if (/(ai|it)('s| is) always (right|correct|true)|never (makes?|has) (a |any )?mistakes?|ai knows everything|ai is never wrong/.test(t))
+    return { ok: false, t: 'Hmm, is that true? AI makes smart guesses, and guesses can be wrong. That is why founders check. Read the story again.' };
+  if (k === 6 && /(don'?t|do not|never|not) (need to )?check|no need|nothing to check/.test(t))
+    return { ok: false, t: 'Hmm, AI can make mistakes, so founders always check. What is one thing you would check?' };
+  /* Long answers: rules can't judge a whole paragraph, so Mrs. Brown does */
+  if (words > 40) return { ok: false, mrs: true, t: 'Wow, lots of ideas! Read this one to Mrs. Brown so she can check it with you.' };
+  var short = { ok: false, t: 'Nice start! Can you add a little more? Tell me more about it.' };
+  if (r.q) { if (words < 2) return short; return /\?/.test(t) || /^\s*(what|how|why|did|do|does|could|would|who|when|where|was|were|is|are|can)\b/.test(t) ? { ok: true, t: r.ok } : { ok: false, t: r.nudge }; }
+  if (k === 5) { if (!hasIn(t, r.yes)) return { ok: false, t: r.nudge }; return hasIn(t, r.why) ? { ok: true, t: r.ok } : { ok: false, t: r.noWhy }; }
+  /* Check each idea on its own (split at commas, periods, "and", "or") */
+  var ideas = raw.split(/[,.;!\n]|\band\b|\bor\b/i).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 2; });
+  var LBL = { alarm: 'an alarm clock', oven: 'an oven', elevator: 'an elevator', escalator: 'an escalator', traffic: 'a traffic light', 'switch': 'a light switch', washing: 'a washing machine', vending: 'a vending machine', chatgpt: 'ChatGPT', tiktok: 'TikTok', youtube: 'YouTube', 'face id': 'Face ID', siri: 'Siri', alexa: 'Alexa', claude: 'Claude', netflix: 'Netflix', google: 'Google', gemini: 'Gemini', instagram: 'Instagram' };
+  var name = function (w) { return LBL[w] || ('a ' + w); }, cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+  var goods = [], pips = [], wrongAi = [];
+  ideas.forEach(function (x) {
+    var lx = ' ' + x.toLowerCase() + ' ', y = hasIn(lx, r.yes), pp = hasIn(lx, r.pip);
+    if (k === 1 && y && /\b(is|are) (an? )?ai\b|\bguess|\bsmart\b|\blearn/.test(lx)) wrongAi.push(name(y));
+    else if (y) goods.push(name(y)); if (pp && !y) pips.push(name(pp));
+  });
+  if (wrongAi.length) return { ok: false, t: cap(wrongAi[0]) + ' follows the exact same rules every time, so it is like Calc, not AI. Can you fix that part?' };
+  if (pips.length && goods.length) return { ok: false, t: cap(goods.join(' and ')) + ': yes, like Calc! But ' + pips.join(' and ') + ' makes smart guesses, so it is more like Pip. Swap that one out?' };
+  if (pips.length) return { ok: false, t: r.pipT };
+  if (goods.length) return { ok: true, t: r.ok + (goods.length < 2 && (k === 1 || k === 4 || k === 6) ? ' Can you add one more idea?' : '') };
+  return words < 2 ? short : { ok: false, t: r.nudge };
+}
+/* Dec 11: "Get your brain rolling" replaces the Mrs. Brown ask line. Student answers in her own notes; hints only if she wants them. */
+function brainBox(s, b) {
+  var k = s.panel, open = !!(s.hint && s.hint[k]), mine = (s.brain && s.brain[k]) || '';
+  return '<div class="brainbox"><div class="hand" style="font-size:26px">🧠 Get your brain rolling</div>' +
+    '<p style="margin:0;font-size:17px;line-height:1.5;font-weight:600">' + esc(b.q) + '</p>' +
+    '<button type="button" class="btn light" id="lHint" aria-expanded="' + open + '" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">' + (open ? 'Hide ideas' : '💡 Need ideas?') + '</button>' +
+    (open ? '<div class="hintchips">' + b.hints.map(function (h) { return '<span>' + esc(h) + '</span>'; }).join('') + '</div><p class="muted" style="margin:0;font-size:14px">Use one of these, or think of your own!</p>' : '') +
+    '<label class="lbl">My notes<textarea class="field" id="lBrain" rows="3" maxlength="400" placeholder="Write 2 or 3 ideas. No wrong answers!"></textarea></label>' +
+    '<button type="button" class="btn" id="lCheck" style="align-self:flex-start;min-height:44px;padding:8px 18px;font-size:16px">✓ Check my idea</button>' +
+    (s.chk && s.chk[k] ? '<div class="chkfb ' + (s.chk[k].ok ? 'yes' : s.chk[k].mrs ? 'mrs' : 'more') + '" id="lChk" role="status"><b>' + esc(helperName(s)) + ' says:</b> ' + esc(s.chk[k].t) +
+      '<div class="muted" style="font-size:13px;margin-top:6px">This check uses rules, like Calc. It is not AI. 🤔</div></div>' : '') + '</div>';
+}
 function comicHtml(s, c) {
   var me = data.student.first_name, hp = helperName(s), sp = 'speechSynthesis' in window ? '<button type="button" class="btn light" id="lSpeak" aria-pressed="false" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">🔊 Read to me</button>' : '';
   var h = '<div class="rise" style="display:flex;flex-direction:column;gap:16px"><div class="kicker">Learn first · Comic</div>';
@@ -996,7 +1070,7 @@ function comicHtml(s, c) {
     (pn.media ? '<video class="panelvid" src="' + pn.media + '" poster="' + (pn.poster || '') + '" autoplay muted loop playsinline aria-label="Animated picture: Pip the green robot and Calc the calculator in a sunny meadow"></video>' : helperArt(s.panel, hp)) +
     '<div class="readpg">' + pn.read.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
     '<div class="funfact"><b>' + esc(pn.factLabel || 'Wild but true') + '</b>' + esc(pn.fact) + '</div></div>' +
-    '<div class="teachit"><b>Mrs. Brown:</b> ' + esc(pn.ask) + '</div>' +
+    (pn.brain ? brainBox(s, pn.brain) : '') +
     '<div class="dots" aria-hidden="true">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<i' + (i === s.panel ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
     '<button type="button" class="btn" id="lNext" style="min-height:52px;font-size:17px">' + (s.panel < 6 ? 'Next panel' : 'Start the games!') + '</button>' +
     '<button type="button" class="btn light" id="lBack" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:14px">← Back</button></div>';
@@ -1007,6 +1081,8 @@ function reviewText(s, c) {
   var t = data.student.first_name + "'s Founder Notebook · Day 1 review\n\nWhat I learned:\n" + TAKEAWAYS.map(function (x) { return '• ' + x; }).join('\n');
   var nts = Object.keys(NOTE_Q).filter(function (n) { return (s.notes && s.notes[n] || '').trim(); });
   if (nts.length) t += '\n\nMy notes:\n' + nts.map(function (n) { return '• ' + s.notes[n].trim(); }).join('\n');
+  var bn = Object.keys(s.brain || {}).filter(function (k) { return (s.brain[k] || '').trim(); });
+  if (bn.length) t += '\n\nMy brain-rolling ideas:\n' + bn.map(function (k) { return '• ' + s.brain[k].trim(); }).join('\n');
   if (s.quizFirst != null) t += '\n\nQuiz: ' + s.quizFirst + ' of ' + QUIZ.length + ' on the first try';
   t += '\n\nMy Blueprint V1\nBusiness: ' + c.name + '\nBrand words: ' + (s.words || '') + '\nWho it\'s for: ' + (who || '');
   t += '\n\nAsk me at home: What is AI? How can you tell? Why do founders check what AI says?\n— The AI Lab with Mrs. Brown';
@@ -1039,10 +1115,18 @@ function lessonClick(e) {
   var replay = lessonDone(lesson.id);
   if (inComic(s)) {
     if (b.id === 'lSpeak') { speakCard(); return; }
+    if (b.id === 'lCheck') { s.brain = s.brain || {}; s.chk = s.chk || {}; var bt = s.brain[s.panel] || '', pb = priv(bt);
+      if (pb) { window.alert('Take out ' + pb + ' from your notes first.'); return; }
+      var r = brainCheck(s.panel, bt); s.chk[s.panel] = r;
+      if (r && r.ok) { s.chkOk = s.chkOk || {}; if (!s.chkOk[s.panel] && !replay) { s.coins += 5; r.t += ' +5 coins'; } s.chkOk[s.panel] = true; }
+      drawLesson(); saveLesson(false); var f = $('lChk'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (b.id === 'lHint') { s.hint = s.hint || {}; s.hint[s.panel] = !s.hint[s.panel]; drawLesson(); saveLesson(false); return; }
     if (b.id === 'lBack') { s.panel = Math.max(0, s.panel - 1); }
     else if (b.id === 'lNext') {
       if (!s.panel) { var ph = priv(s.helper) || (/\s{2,}|\d{3,}/.test(s.helper) ? 'numbers' : ''); if ((s.helper || '').trim().length < 2) return; if (ph) { window.alert('Take out ' + ph + ' from the name.'); return; } if (/^(pip|calc)$/i.test(s.helper.trim())) { window.alert(s.helper.trim() + ' is already a character in our story. Pick a different name for YOUR helper!'); return; } s.helper = s.helper.trim(); s.panel = 1; }
+      else if (s.brain && priv(s.brain[s.panel])) { window.alert('Take out ' + priv(s.brain[s.panel]) + ' from your notes first.'); return; }
       else if (s.panel < 6) s.panel += 1;
+      else if (s.brain && priv(s.brain[6])) { window.alert('Take out ' + priv(s.brain[6]) + ' from your notes first.'); return; }
       else { s.comicDone = true; if (!replay) s.coins += 10; toast(helperName(s) + ' says: now let\'s practice! +10 coins'); }
     } else return;
     drawLesson(); saveLesson(false); return;
@@ -1080,8 +1164,8 @@ async function finishLesson() {
 function lessonPayload() {
   var s = lesson.s, who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine;
   var st = { step: s.step, coins: s.coins, sort: s.sort, words: s.words, guess: s.guess, fib: s.fib, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, mix: s.mix || '', pick: s.pick, done: s.done };
-  st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst; st.comicDone = !!s.comicDone; st.panel = s.panel || 0; st.helper = s.helper || '';
-  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst, helper: s.helper || '' };
+  st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst; st.comicDone = !!s.comicDone; st.panel = s.panel || 0; st.helper = s.helper || ''; st.brain = s.brain || {}; st.hint = s.hint || {}; st.chk = s.chk || {}; st.chkOk = s.chkOk || {};
+  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst, helper: s.helper || '', comic_notes: s.brain || {} };
   return st;
 }
 function saveLesson(completed, now) {
