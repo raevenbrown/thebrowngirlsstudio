@@ -141,6 +141,9 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .funfact{background:#FFF1C9;border:2px dashed var(--brown);border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.5;transform:rotate(-.6deg)}
 .funfact b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 .brainbox{background:#FFF7F2;border:2px dashed var(--accent);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.chkfb{border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.45;border:2px solid var(--brown)}
+.chkfb.yes{background:#E3F4EC}
+.chkfb.more{background:#FFF1C9}
 .hintchips{display:flex;flex-wrap:wrap;gap:8px}
 .hintchips span{background:#FFF1C9;border:2px solid var(--brown);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600}
 .teachit{font-size:14px;line-height:1.45;background:#F7F1EA;border-radius:10px;padding:8px 12px;color:var(--muted)}
@@ -829,7 +832,7 @@ function helperArt(pose, name) {
     flowers + props + '<g transform="translate(' + (pose === 0 ? 300 : 220) + ' 104) scale(.78)">' + bot + '</g></svg>';
 }
 function helperName(s) { return (s.helper || '').trim() || 'my AI helper'; }
-function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false, notes: {}, quiz: {}, quizScore: null, quizFirst: null, comicDone: false, panel: 0, helper: '', brain: {}, hint: {} }; }
+function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false, notes: {}, quiz: {}, quizScore: null, quizFirst: null, comicDone: false, panel: 0, helper: '', brain: {}, hint: {}, chk: {}, chkOk: {} }; }
 function startLesson(p) {
   var saved = data.lessons && data.lessons[p.lesson];
   lesson = { id: p.lesson, page: p, s: Object.assign(lessonFresh(), saved && saved.state ? saved.state : {}) };
@@ -908,7 +911,7 @@ function drawLesson() {
     if ($('lReset')) $('lReset').onclick = function () { lesson.s = lessonFresh(); saveLesson(false, true); drawLesson(); };
     return;
   }
-  if (inComic(s)) { box.innerHTML = h + comicHtml(s, c) + '</div>'; var hIn = $('lHelper'); if (hIn) { hIn.value = s.helper || ''; hIn.addEventListener('input', function () { s.helper = hIn.value.slice(0, 24); var nb = $('lNext'); if (nb) nb.disabled = s.helper.trim().length < 2; var ha = $('lHelperArt'); if (ha) ha.innerHTML = helperArt(0, s.helper.trim() || '?'); saveLesson(false); }); } var bIn = $('lBrain'); if (bIn) { s.brain = s.brain || {}; bIn.value = s.brain[s.panel] || ''; bIn.addEventListener('input', function () { s.brain = s.brain || {}; s.brain[s.panel] = bIn.value.slice(0, 400); saveLesson(false); }); } box.onclick = lessonClick; return; }
+  if (inComic(s)) { box.innerHTML = h + comicHtml(s, c) + '</div>'; var hIn = $('lHelper'); if (hIn) { hIn.value = s.helper || ''; hIn.addEventListener('input', function () { s.helper = hIn.value.slice(0, 24); var nb = $('lNext'); if (nb) nb.disabled = s.helper.trim().length < 2; var ha = $('lHelperArt'); if (ha) ha.innerHTML = helperArt(0, s.helper.trim() || '?'); saveLesson(false); }); } var bIn = $('lBrain'); if (bIn) { s.brain = s.brain || {}; bIn.value = s.brain[s.panel] || ''; bIn.addEventListener('input', function () { s.brain = s.brain || {}; s.brain[s.panel] = bIn.value.slice(0, 400); if (s.chk && s.chk[s.panel]) { s.chk[s.panel] = null; var f = $('lChk'); if (f) f.remove(); } saveLesson(false); }); } box.onclick = lessonClick; return; }
   h += '<div class="rise" style="display:flex;flex-direction:column;gap:16px"><div class="kicker">' + esc(k[0]) + '</div><h1 style="font-size:36px;line-height:1.1">' + esc(k[1]) + '</h1>' +
     ('speechSynthesis' in window ? '<button type="button" class="btn light" id="lSpeak" aria-pressed="false" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">🔊 Read to me</button>' : '') +
     '<div style="font-size:17px;line-height:1.55">' + esc(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]) + '</div>';
@@ -980,6 +983,45 @@ function drawLesson() {
   box.onclick = lessonClick;
 }
 function inComic(s) { return !s.done && !s.comicDone && s.step === 1; }
+/* Dec 11: helper check (rule-based, NOT AI; the label says so). Never says "wrong": agrees, or nudges her to add more. */
+var BRAIN_RULES = {
+  1: { yes: ['microwave', 'timer', 'switch', 'traffic', 'alarm', 'clock', 'vending', 'calculator', 'elevator', 'doorbell', 'remote', 'oven', 'washing', 'thermostat', 'stopwatch', 'lock', 'toaster', 'fan', 'escalator'],
+       pip: ['chatgpt', 'siri', 'alexa', 'claude', 'youtube', 'tiktok', 'netflix', 'face id', 'google', 'gemini', 'instagram'],
+       ok: 'Yes! That follows the exact same rules every time, just like Calc.',
+       pipT: 'Hmm, that one makes smart guesses, so it is more like Pip! Can you think of something that does the exact same thing every time?',
+       nudge: 'Interesting! Does it do the exact same thing every single time? If yes, it works like Calc. Tap Need ideas? if you are stuck.' },
+  2: { q: true, ok: 'Great question! A scientist would love to answer that.',
+       nudge: 'Try writing it as a question. Start with What, How, Why or Did, and end with a ?' },
+  3: { yes: ['practic', 'better', 'sport', 'volleyball', 'basketball', 'soccer', 'football', 'dance', 'draw', 'read', 'writ', 'game', 'swim', 'piano', 'sing', 'math', 'hair', 'cook', 'bake', 'bike', 'cheer', 'gymnast', 'spell', 'skat', 'jump', 'run', 'paint', 'braid', 'type'],
+       ok: 'Yes! Practice made you better, just like AI got better by studying tons of examples.',
+       nudge: 'Cool! What did you do over and over to get better? Add that part.' },
+  4: { yes: ['descri', 'slogan', 'caption', 'post', 'email', 'thank', 'name', 'story', ' ad', 'ads', 'website', 'bio', 'tagline', 'label', 'flyer', 'poem', 'script', 'blog', 'review', 'newsletter', 'message', 'card', 'word', 'title', 'menu', 'letter'],
+       ok: 'Yes! A language model is great at writing that. You still check it and choose.',
+       nudge: 'Could AI WRITE that? Think about words a business needs: captions, slogans, product descriptions.' },
+  5: { yes: ['jelly', 'jam', 'banana', 'honey', 'cracker', 'bread', 'chocolate', 'apple', 'marshmallow', 'fluff', 'celery', 'pretzel', 'nutella'],
+       why: ['because', 'since', 'cause', 'most', 'always', 'usually', 'hear', 'heard', 'everyone', 'common', 'popular'],
+       ok: 'That is exactly how AI guesses: it picks the word it has seen the most!',
+       noWhy: 'Good guess! Now add WHY you picked it. Start with "because".',
+       nudge: 'Fun guess! AI picks the word it has seen the MOST. What do most people say after "peanut butter and"? Add why.' },
+  6: { yes: ['price', 'cost', '$', 'spell', 'name', 'fact', 'date', 'true', 'made of', 'material', 'ingredient', 'size', 'link', 'private', 'grammar', 'mistake', 'wrong', 'color', 'picture', 'photo', 'address', 'time', 'number', 'right'],
+       ok: 'Yes! Founders always check that before posting. You are the boss, not the AI.',
+       nudge: 'Think: what could AI get wrong? A price? The spelling of your business name? Add one thing to check.' }
+};
+function brainCheck(k, text) {
+  var r = BRAIN_RULES[k], t = ' ' + String(text || '').toLowerCase() + ' ', words = t.trim().split(/\s+/).filter(Boolean).length;
+  var has = function (list) { return (list || []).filter(function (w) { return t.indexOf(w) >= 0; })[0]; };
+  var ideas = String(text || '').split(/,|\n|\band\b|;/).filter(function (x) { return x.trim().length > 2; }).length;
+  if (!r) return null;
+  if (!t.trim()) return { ok: false, t: 'Write an idea first. No wrong answers!' };
+  var more = ideas < 2 && (k === 1 || k === 4 || k === 6) ? ' Can you add one more idea?' : '';
+  var short = { ok: false, t: 'Nice start! Can you add a little more? Tell me more about it.' };
+  if (r.q && words < 2) return short;
+  if (r.q) return /\?/.test(t) || /^\s*(what|how|why|did|do|does|could|would|who|when|where|was|were|is|are|can)\b/.test(t) ? { ok: true, t: r.ok } : { ok: false, t: r.nudge };
+  if (r.pip && has(r.pip) && !has(r.yes)) return { ok: false, t: r.pipT };
+  if (k === 5) { if (!has(r.yes)) return { ok: false, t: r.nudge }; return has(r.why) ? { ok: true, t: r.ok } : { ok: false, t: r.noWhy }; }
+  if (has(r.yes)) return { ok: true, t: r.ok + more };
+  return words < 2 ? short : { ok: false, t: r.nudge };
+}
 /* Dec 11: "Get your brain rolling" replaces the Mrs. Brown ask line. Student answers in her own notes; hints only if she wants them. */
 function brainBox(s, b) {
   var k = s.panel, open = !!(s.hint && s.hint[k]), mine = (s.brain && s.brain[k]) || '';
@@ -987,7 +1029,10 @@ function brainBox(s, b) {
     '<p style="margin:0;font-size:17px;line-height:1.5;font-weight:600">' + esc(b.q) + '</p>' +
     '<button type="button" class="btn light" id="lHint" aria-expanded="' + open + '" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">' + (open ? 'Hide ideas' : '💡 Need ideas?') + '</button>' +
     (open ? '<div class="hintchips">' + b.hints.map(function (h) { return '<span>' + esc(h) + '</span>'; }).join('') + '</div><p class="muted" style="margin:0;font-size:14px">Use one of these, or think of your own!</p>' : '') +
-    '<label class="lbl">My notes<textarea class="field" id="lBrain" rows="3" maxlength="400" placeholder="Write 2 or 3 ideas. No wrong answers!"></textarea></label></div>';
+    '<label class="lbl">My notes<textarea class="field" id="lBrain" rows="3" maxlength="400" placeholder="Write 2 or 3 ideas. No wrong answers!"></textarea></label>' +
+    '<button type="button" class="btn" id="lCheck" style="align-self:flex-start;min-height:44px;padding:8px 18px;font-size:16px">✓ Check my idea</button>' +
+    (s.chk && s.chk[k] ? '<div class="chkfb ' + (s.chk[k].ok ? 'yes' : 'more') + '" id="lChk" role="status"><b>' + esc(helperName(s)) + ' says:</b> ' + esc(s.chk[k].t) +
+      '<div class="muted" style="font-size:13px;margin-top:6px">This check uses rules, like Calc. It is not AI. 🤔</div></div>' : '') + '</div>';
 }
 function comicHtml(s, c) {
   var me = data.student.first_name, hp = helperName(s), sp = 'speechSynthesis' in window ? '<button type="button" class="btn light" id="lSpeak" aria-pressed="false" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">🔊 Read to me</button>' : '';
@@ -1053,6 +1098,11 @@ function lessonClick(e) {
   var replay = lessonDone(lesson.id);
   if (inComic(s)) {
     if (b.id === 'lSpeak') { speakCard(); return; }
+    if (b.id === 'lCheck') { s.brain = s.brain || {}; s.chk = s.chk || {}; var bt = s.brain[s.panel] || '', pb = priv(bt);
+      if (pb) { window.alert('Take out ' + pb + ' from your notes first.'); return; }
+      var r = brainCheck(s.panel, bt); s.chk[s.panel] = r;
+      if (r && r.ok) { s.chkOk = s.chkOk || {}; if (!s.chkOk[s.panel] && !replay) { s.coins += 5; r.t += ' +5 coins'; } s.chkOk[s.panel] = true; }
+      drawLesson(); saveLesson(false); var f = $('lChk'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     if (b.id === 'lHint') { s.hint = s.hint || {}; s.hint[s.panel] = !s.hint[s.panel]; drawLesson(); saveLesson(false); return; }
     if (b.id === 'lBack') { s.panel = Math.max(0, s.panel - 1); }
     else if (b.id === 'lNext') {
@@ -1097,7 +1147,7 @@ async function finishLesson() {
 function lessonPayload() {
   var s = lesson.s, who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine;
   var st = { step: s.step, coins: s.coins, sort: s.sort, words: s.words, guess: s.guess, fib: s.fib, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, mix: s.mix || '', pick: s.pick, done: s.done };
-  st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst; st.comicDone = !!s.comicDone; st.panel = s.panel || 0; st.helper = s.helper || ''; st.brain = s.brain || {}; st.hint = s.hint || {};
+  st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst; st.comicDone = !!s.comicDone; st.panel = s.panel || 0; st.helper = s.helper || ''; st.brain = s.brain || {}; st.hint = s.hint || {}; st.chk = s.chk || {}; st.chkOk = s.chkOk || {};
   st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst, helper: s.helper || '', comic_notes: s.brain || {} };
   return st;
 }
