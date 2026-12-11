@@ -500,3 +500,19 @@ begin
   d := pg_get_functiondef('public.nb_save_sop'::regproc);
   if position('nb__private(p_sop::text)' in d) > 0 then execute replace(d, 'nb__private(p_sop::text)', 'nb__private_json(p_sop)'); end if;
 end $$;
+
+-- Dec 11, 2026: students pick their notebook color on Day 1, plus ONE change later (sample student: unlimited).
+create or replace function public.nb_set_color(p_code text, p_accent text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare v_id bigint := nb__student(p_code); n int; demo boolean;
+begin
+  if v_id is null or v_id < 0 then return nb__err(v_id); end if;
+  if coalesce(p_accent, '') !~ '^#[0-9A-Fa-f]{6}$' then return jsonb_build_object('ok', false, 'error', 'bad_color'); end if;
+  select coalesce((roadmap->>'color_picks')::int, 0), coalesce(is_demo, false) into n, demo from student_profiles where id = v_id;
+  if n >= 2 and not demo then return jsonb_build_object('ok', false, 'error', 'no_changes_left', 'picks', n); end if;
+  perform nb__apply_details(v_id, jsonb_build_object('accent', upper(p_accent)), 'Student (color pick)');
+  update student_profiles set roadmap = jsonb_set(coalesce(roadmap, '{}'::jsonb), '{color_picks}', to_jsonb(n + 1)), updated_at = now() where id = v_id;
+  return jsonb_build_object('ok', true, 'picks', n + 1);
+end $$;
+revoke all on function public.nb_set_color(text, text) from public;
+grant execute on function public.nb_set_color(text, text) to anon, authenticated;
