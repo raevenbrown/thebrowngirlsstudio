@@ -4920,6 +4920,42 @@ var DEFAULTS_JSON = JSON.stringify(defaultFinancialProspects);
     });
     save('bgcs_miles', mi);
   });
+  /* Dec 11, 2026: printing from her receipts. Copy Central = Sept quote before tax (update to the card-statement total). */
+  once('printing_2026', function () {
+    var a = ex();
+    if (!a.some(function (x) { return x.id === 'ex_seed_copycentral_0923'; })) a.push({ id: 'ex_seed_copycentral_0923', date: '2026-09-23', vendor: 'Copy Central (Conyers)', cat: 'Events & supplies', amt: 214.41, note: 'Career Day printing: 8.5x11 prints $86.73, 4 posters 18x25 $55.80, lamination $71.88. Quote BEFORE tax: change to the total on your card statement.', recur: false });
+    if (!a.some(function (x) { return x.id === 'ex_seed_printcharming_1201'; })) a.push({ id: 'ex_seed_printcharming_1201', date: '2026-12-01', vendor: 'Print Charming (McDonough)', cat: 'Events & supplies', amt: 20.10, note: 'Order #25897, credit card.', recur: false });
+    save('bgcs_expenses', a);
+  });
+  /* Dec 11, 2026: print shop pickups (Raeven fills in the miles). */
+  once('miles_print', function () {
+    var mi = JSON.parse(localStorage.getItem('bgcs_miles') || '[]') || [];
+    [['mi_seed_copycentral', '2026-09-24', 'Copy Central, Conyers', 'Picked up Career Day printing'],
+     ['mi_seed_printcharming', '2026-12-01', 'Print Charming, McDonough', 'Picked up business printing (order #25897)']].forEach(function (t) {
+      if (!mi.some(function (x) { return x.id === t[0]; })) mi.push({ id: t[0], date: t[1], where: t[2], why: t[3], miles: null });
+    });
+    save('bgcs_miles', mi);
+  });
+  /* Dec 11, 2026: InspiHER was at Georgia Piedmont Technical College (per Molly Bowden, Dec 1), not a school building. */
+  once('miles_inspiher_gptc', function () {
+    var mi = JSON.parse(localStorage.getItem('bgcs_miles') || '[]') || [];
+    mi.forEach(function (x) { if (x.id === 'mi_seed_inspiher_1' || x.id === 'mi_seed_inspiher_2') x.where = 'Georgia Piedmont Technical College, 8100 Bob Williams Pkwy, Covington (InspiHER)'; });
+    save('bgcs_miles', mi);
+  });
+  /* Dec 11, 2026: Career Day trip from September (Raeven fills in the miles). */
+  once('miles_careerday', function () {
+    var mi = JSON.parse(localStorage.getItem('bgcs_miles') || '[]') || [];
+    if (!mi.some(function (x) { return x.id === 'mi_seed_careerday_0925'; })) mi.push({ id: 'mi_seed_careerday_0925', date: '2026-09-25', where: 'Newton County STEAM Academy', why: 'Career Day: The AI Lab (5 sessions, 8th grade)', miles: null });
+    save('bgcs_miles', mi);
+  });
+  /* Dec 11, 2026: ESTIMATED round-trip miles from Belmont Cir, Covington 30016 (map coordinates x 1.3 road factor;
+     no routing tool was available). Fills only trips whose miles are still blank. Replace with Google Maps miles when checked. */
+  once('miles_estimates_1211', function () {
+    var est = { mi_seed_careerday_0925: 21, mi_seed_inspiher_1: 19, mi_seed_inspiher_2: 19, mi_seed_copycentral: 21, mi_seed_printcharming: 27 };
+    var mi = JSON.parse(localStorage.getItem('bgcs_miles') || '[]') || [];
+    mi.forEach(function (x) { if (est[x.id] && (x.miles == null || x.miles === '')) { x.miles = est[x.id]; if (!/estimate/i.test(x.why || '')) x.why = (x.why || '') + ' (round trip from home, estimate: check in Google Maps)'; } });
+    save('bgcs_miles', mi);
+  });
 })();
 (function () {
   var FLAG = 'bgcs_stage_20261115';
