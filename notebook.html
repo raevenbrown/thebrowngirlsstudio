@@ -558,6 +558,14 @@ function founderNotesHtml() {
         return '<div style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><div style="font-weight:700;font-size:14px">' + esc(qs[lid][k]) + '</div><div style="margin:6px 0;line-height:1.5">' + esc(ns[k]) + '</div>' + badge + '</div>';
       }).join('') + (pg ? '<button type="button" class="btn light" data-open="' + esc(pg.id) + '" style="align-self:flex-start">Open the lesson to fix a note</button>' : '') + '</div>';
   });
+  /* Dec 11, 2026: comic "Get your brain rolling" notes show here too (they were only inside the lesson). */
+  var bl = data.lessons && data.lessons.day1, bs = bl && bl.state, bn = (bs && bs.brain) || {}, bk = Object.keys(bn).filter(function (k) { return (bn[k] || '').trim(); }).sort();
+  if (bk.length) {
+    var pans = []; try { pans = comicPanels(lessonCtx(), data.student.first_name, helperName(bs)); } catch (e) {}
+    var bpg = R.allPages().filter(function (p) { return p.lesson === 'day1'; })[0];
+    out += '<div class="card" style="margin-top:24px;display:flex;flex-direction:column;gap:12px;background:#F3FAEF"><div class="hand" style="font-size:24px">🧠 My brain-rolling ideas · ' + esc(bpg ? bpg.title : 'Day 1') + '</div>' +
+      bk.map(function (k) { var pn = pans[k - 1]; return '<div style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><div style="font-weight:700;font-size:14px">Panel ' + esc(k) + (pn && pn.brain ? ' · ' + esc(pn.brain.q) : '') + '</div><div style="margin:6px 0 0;line-height:1.5;white-space:pre-wrap">' + esc(bn[k]) + '</div></div>'; }).join('') + '</div>';
+  }
   return out;
 }
 function vNotes() {
@@ -1198,6 +1206,7 @@ function homeReview(s, c) {
     '<div class="hand" style="font-size:26px">Share with home</div>' +
     '<div><strong>What I learned today</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + TAKEAWAYS.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
     (nts.length ? '<div><strong>My notes</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + nts.map(function (n) { return '<li>' + esc(s.notes[n]) + '</li>'; }).join('') + '</ul></div>' : '') +
+    (Object.keys(s.brain || {}).filter(function (k) { return (s.brain[k] || '').trim(); }).length ? '<div><strong>My brain-rolling ideas</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + Object.keys(s.brain).filter(function (k) { return (s.brain[k] || '').trim(); }).sort().map(function (k) { return '<li>' + esc(s.brain[k]) + '</li>'; }).join('') + '</ul></div>' : '') +
     (s.quizFirst != null ? '<div><strong>Quiz:</strong> ' + s.quizFirst + ' of ' + QUIZ.length + ' on the first try</div>' : '') +
     '<div><strong>Ask me at home:</strong> What is AI? How can you tell? Why do founders check what AI says?</div>' +
     '<button type="button" class="btn" id="lShare" style="align-self:flex-start">Share with my grown-up</button><span class="muted" id="lShareMsg" style="font-size:14px"></span></div>';

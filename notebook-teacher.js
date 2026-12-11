@@ -56,7 +56,7 @@ function student(r) {
     '<div class="grid lg:grid-cols-2 gap-4">' + secCode(r) + secHelp(r) + '</div>' +
     secHandoff(r) + '<div class="grid lg:grid-cols-2 gap-4">' + secUnlock(r) + secChecklist(r) + '</div>' +
     '<div class="grid lg:grid-cols-2 gap-4">' + secDetails(r, reqs) + secSops(r) + '</div>' +
-    secFounder(r) +
+    secFounder(r) + secBrain(r) +
     '<div class="grid lg:grid-cols-2 gap-4">' + secNotes(r) + secTimeline(r) + '</div></div>';
 }
 /* Day 1 status (gate B): complete = she finished (quiz all right) + you marked every founder note right. */
@@ -125,6 +125,12 @@ function secSops(r) {
       '<div class="mt-2 space-y-1"><p><b>Why:</b> ' + esc(x.why) + '</p><ol class="list-decimal pl-5">' + (x.steps || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol><p><b>Done when:</b> ' + esc(x.done_when) + '</p><p><b>Who:</b> ' + esc(x.owner) + '</p>' +
       '<div class="flex gap-2 mt-1"><input id="nbtC' + x.id + '" class="' + INP + '" maxlength="1000" placeholder="Comment for her" value="' + esc(x.teacher_comment || '') + '"><button class="' + B2 + '" onclick="nbtComment(' + x.id + ')">Save</button></div></div></details>';
   }).join('') || '<p class="text-xs text-slate-500">No SOPs yet. The last page of each divider is “Write the SOP.”</p>');
+}
+/* Dec 11, 2026: her comic "Get your brain rolling" notes (Day 1 panels 1-6). */
+function brainNotes(r) { var l = r.lessons && r.lessons.day1, b = (l && l.state && l.state.brain) || {}; return Object.keys(b).filter(function (k) { return (b[k] || '').trim(); }).sort().map(function (k) { return { k: k, t: String(b[k]).trim() }; }); }
+function secBrain(r) {
+  var bn = brainNotes(r); if (!bn.length) return '';
+  return sec('Her brain-rolling ideas (Day 1 comic)', '<div class="space-y-2">' + bn.map(function (x) { return '<p class="text-sm text-slate-100"><span class="text-xs text-slate-400">Panel ' + esc(x.k) + '</span><br>' + esc(x.t) + '</p>'; }).join('') + '</div>');
 }
 function secFounder(r) {
   var qs = R.noteQ || {}, rv = (r.roadmap && r.roadmap.reviews) || {}, out = '', waiting = 0;
@@ -226,6 +232,7 @@ window.nbtCopyHome = function (id) {
   var t = 'AI Lab - ' + f + ' (' + (d.name || '') + ') · Progress update ' + new Date().toLocaleDateString('en-US') + '\n\n' +
     'BUSINESS BASICS\nBusiness: ' + (d.name || '') + '\nSells: ' + (d.sells || '') + '\nWho it\'s for: ' + (d.for_who || '(not written yet)') + '\nBrand words: ' + (brandWords(r) || '(not yet)') + '\n\n' +
     'VERSION LOG\n' + (log || '(none yet)') + '\n\nLATEST CLASS SUMMARY\n' + (L ? 'Built: ' + L.built + '\nTested: ' + L.tested + '\nNext: ' + L.next_step : '(none yet)') + '\n\n' +
+    (brainNotes(r).length ? 'HER BRAIN-ROLLING IDEAS (DAY 1 COMIC)\n' + brainNotes(r).map(function (x) { return '- Panel ' + x.k + ': ' + x.t; }).join('\n') + '\n\n' : '') +
     'HOME MISSION\n' + (homeTxt || '(none yet)') + '\n\n' +
     'RULES FOR HOME PRACTICE\n' + f + ' practices with a grown-up on the grown-up\'s Claude account. No private info (full name, school, address, phone, email). ' + f + ' is the boss: Claude gives ideas, she chooses. After practice, write a 3-line home summary (built / tested / next) and send it to Mrs. Brown.';
   copy(t, null, 'Home-project block copied. Paste it into the parent\'s Claude project doc.');
@@ -239,6 +246,7 @@ window.nbtCopyReport = function (id) {
   if (tn.quote) lines.push(['In her words: “' + tn.quote + '”']);
   if (tn.strength) lines.push(['Strength: ' + tn.strength]);
   if (tn.grow) lines.push(['Next skill to grow: ' + tn.grow]);
+  var bnr = brainNotes(r); if (bnr.length) { lines.push([''], ['Her ideas from today\'s comic:']); bnr.forEach(function (x) { lines.push(['• ' + x.t]); }); }
   if (L.home_mission) lines.push([''], ['Home mission: ' + L.home_mission]);
   lines.push([''], ['She can open her ', 'Founder Notebook', ' at home with the code on her card.'], [''], ['Warmly,'], ['Mrs. Brown']);
   var txt = lines.map(function (l) { return l.length === 3 ? l[0] + l[1] + ' (' + NB_URL + ')' + l[2] : l[0]; }).join('\n');
