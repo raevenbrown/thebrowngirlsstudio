@@ -682,6 +682,7 @@
     { g: 'lab', n: 'The AI Lab page', u: SITE + 'labs.html', w: 'Program page: classes and the waitlist button.', top: 1 },
     { g: 'lab', n: 'Founder Notebook (student notebook)', u: SITE + 'notebook.html', w: 'Saturday students type the 6-letter code on their card to sign in. Each student\'s code is on Saturday AI Lab, Session tab.', top: 1 },
     { g: 'lab', n: 'Saturday AI Lab · Session (live)', u: SITE + 'pipeline.html#view=progress', w: 'Watch students play: SmartScores, levels, missed questions, certificates and student codes.', top: 1 },
+    { g: 'lab', n: 'School pitch deck (living, updated after every session)', u: 'https://claude.ai/artifact/KPeEduFucjLg3vGNjBWJ1d', w: 'The one deck for every school and after-school pitch. Slides 6-8 hold the results and get refreshed after each session.', top: 1 },
     { g: 'lab', n: 'After school program page', u: SITE + 'after-school.html', w: 'For schools: how it works, FAQ and Book a free class.' },
     { g: 'lab', n: 'Student Studio', u: SITE + 'portal.html', w: 'Student page. Its button goes to the waitlist.' },
     { g: 'lab', n: 'Free Family AI Event page', u: SITE + 'free-event.html', w: 'Event page with a parent waitlist button.' },
