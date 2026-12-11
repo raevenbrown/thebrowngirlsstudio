@@ -349,6 +349,7 @@ async function openNotebook(c, keep) {
   code = c; data = d;
   try { sessionStorage.setItem('nb_code', c); if (keep) localStorage.setItem('nb_code', c); } catch (e) {}
   $('gate').style.display = 'none'; $('app').style.display = 'block'; $('helpBtn').style.display = 'flex';
+  if (/parent/i.test(location.hash)) view = { name: 'parents' }; /* notebook.html#parent opens the grown-up page */
   applyTheme(); renderTabs(); render(); renderHelp();
   clearInterval(polling); polling = setInterval(poll, 20000); helpPollLoop();
   return true;
@@ -403,7 +404,7 @@ function applyTheme() {
 function renderTabs() {
   var h = '', v = view;
   var util = function (id, label) { var on = v.name === id; return '<button type="button" class="ttab' + (on ? ' on' : '') + '" data-go="' + id + '"' + (on ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
-  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + util('sops', 'My SOPs') + util('progress', 'My Progress');
+  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + util('sops', 'My SOPs') + util('progress', 'My Progress') + util('parents', 'For Grown-ups');
   R.dividers.forEach(function (d) {
     var open = R.isDividerOpen(rm(), d.n, demo()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
     var ck = rm().checklist || {}, cnt = d.checklist.filter(function (c) { return ck[c[0]]; }).length + '/' + d.checklist.length;
@@ -440,6 +441,7 @@ function render() {
   else if (v.name === 'notes') { el.innerHTML = vNotes(); wireRequest(); }
   else if (v.name === 'sops') el.innerHTML = vSops();
   else if (v.name === 'progress') el.innerHTML = vProgress();
+  else if (v.name === 'parents') el.innerHTML = vParents();
   else if (v.name === 'page') renderPage(v.id);
   el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise');
 }
@@ -694,8 +696,18 @@ function trackerHtml() {
   return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div class="hand" style="font-size:26px">Sat Dec 12 · Day 1</div><b style="font-size:14px">' + n + ' of 5 steps</b></div>' +
     '<div class="bar" role="progressbar" aria-valuenow="' + n * 20 + '" aria-valuemin="0" aria-valuemax="100" aria-label="Day 1 steps done"><div style="width:' + n * 20 + '%"></div></div>' +
     steps.map(function (x) { return '<div class="check"><div class="box' + (x[2] ? ' done' : '') + '" aria-hidden="true">' + (x[2] ? '✓' : '') + '</div><div><div style="font-weight:700;font-size:15px">' + esc(x[0]) + (x[2] ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:13px" class="muted">' + esc(x[1]) + '</div></div></div>'; }).join('') +
-    (s0started('day1') ? '<button type="button" class="btn light" data-goto="progress" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:14px">📋 Grown-ups: read the Day 1 summary</button>' : '') +
+    (s0started('day1') ? '<button type="button" class="btn light" data-goto="parents" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:14px">📋 Grown-ups: read the Day 1 summary</button>' : '') +
     '<p class="muted" style="margin:0;font-size:13px;line-height:1.45">Grown-ups: open this notebook at home with the code on the card to see this checklist.</p></div>';
+}
+/* Dec 11, 2026: the grown-up page (parent view). Grown-ups open the notebook with the code on the card. */
+function vParents() {
+  var first = data.student.first_name;
+  var h = '<div class="hand" style="font-size:26px;line-height:32px">For parents and guardians</div><h2 style="font-size:38px;line-height:64px">' + esc(first) + '\'s class summaries</h2>' +
+    '<p style="line-height:1.6;max-width:640px">After each Saturday class, a short summary shows up here: what ' + esc(first) + ' learned and built, how class went, and questions to ask at home.</p><div style="height:16px"></div>';
+  var sum = grownUpSummary('day1');
+  h += sum || '<div class="card" style="border-radius:16px;line-height:1.6">The Day 1 summary shows up here once ' + esc(first) + ' starts the first class.</div>';
+  if (!sum || !(data.lessons && data.lessons.day1 && data.lessons.day1.state && data.lessons.day1.state.done)) { var cta = enrollCta(); if (cta && sum) h += '<div style="height:16px"></div>' + cta; }
+  return h + '<div style="height:24px"></div>' + trackerHtml();
 }
 function vProgress() {
   var tl = (data.timeline || []).slice().reverse();

@@ -72,7 +72,7 @@ function sec(title, inner) { return '<div class="rounded-xl p-4 space-y-2" style
 function secCode(r) {
   var c = shownCode[r.id] || (r.is_demo && r.roadmap && r.roadmap.demo_code);
   return sec('Student code', (c ? '<p class="font-mono font-bold text-2xl" style="color:#FFD7DB;letter-spacing:.25em">' + esc(c) + '</p>' + (shownCode[r.id] && !r.is_demo ? '<p class="text-xs text-amber-300">Shown once. Write it on ' + esc(first(r)) + '\'s card now. The old code stopped working.</p>' : '') : '<p class="text-xs text-slate-400">' + (r.has_code ? 'Code is set (stored scrambled, so it can\'t be shown again). Reset it if the card is lost.' : 'No code yet.') + '</p>') +
-    '<div class="flex flex-wrap gap-2"><button class="' + B2 + '" onclick="nbtResetCode(' + r.id + ',' + (r.has_code ? 1 : 0) + ')">' + (r.has_code ? 'Reset code' : 'Make code') + '</button><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open notebook page</a></div>');
+    '<div class="flex flex-wrap gap-2"><button class="' + B2 + '" onclick="nbtResetCode(' + r.id + ',' + (r.has_code ? 1 : 0) + ')">' + (r.has_code ? 'Reset code' : 'Make code') + '</button><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open notebook page</a><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '#parent" title="Sign in with her code to land on the For Grown-ups page">👀 Parent view</a></div>');
 }
 function secHelp(r) {
   var msgs = (r.help && r.help.messages) || [];
