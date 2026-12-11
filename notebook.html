@@ -136,6 +136,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .say .who{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .readpg p{margin:0 0 12px;font-size:18px;line-height:1.6}
 .readpg p:first-child::first-letter{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:2.6em;float:left;line-height:.9;margin:4px 8px 0 0;color:var(--brown)}
+.storynote{background:var(--blush);border:2px solid var(--brown);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;line-height:1.45}
 .panelvid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:3px solid var(--brown);background:#EAF4E4;object-fit:cover}
 .funfact{background:#FFF1C9;border:2px dashed var(--brown);border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.5;transform:rotate(-.6deg)}
 .funfact b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
@@ -729,6 +730,7 @@ function comicPanels(c, me, hp) {
     /* Dec 11, 2026: Mrs. Brown's story + her animated meadow + recorded narration (fixed names Calc and Pip, so the voice matches for every student). */
     { scene: 'Panel 1 · What is AI?', title: 'The Rule-Keeper and the Dream-Weaver',
       media: 'assets/day1/panel1-meadow.mp4', poster: 'assets/day1/panel1-meadow.jpg', audio: 'assets/day1/panel1-story.mp3', noPlace: true,
+      note: 'Heads up! Pip is NOT your helper. Pip and Calc are characters in this story. Your helper, ' + hp + ', joins you on the next panel.',
       read: ['Deep inside the pastel meadow of Creative Metrix, two very different neighbors lived side by side.',
         'On the right stood Calc, a trusty calculator who loved order. Whenever someone tapped 2 + 2, Calc clicked happily and showed 4. Every single time, without fail. Rules were Calc\'s superpower: predictable, steady, and exact.',
         'On the left bounced Pip, a bright little green robot with an N badge on his belly and an antenna always tingling with curiosity. Pip didn\'t just follow one fixed rule. He had learned from TONS of examples, soaking up stories, pictures, songs, and ideas like warm sunshine.',
@@ -981,7 +983,7 @@ function comicHtml(s, c) {
   if (!s.panel) {
     h += '<h1 style="font-size:36px;line-height:1.1">Meet your AI helper</h1>' + sp +
       '<div id="lHelperArt">' + helperArt(0, (s.helper || '').trim() || '?') + '</div>' +
-      '<div style="font-size:17px;line-height:1.55">Every founder needs a helper. In today\'s comic, your AI helper works at <b>' + esc(c.name) + '</b> with you. Give it a name!</div>' +
+      '<div style="font-size:17px;line-height:1.55">Every founder needs a helper. First you\'ll read a story about two other characters, Pip the robot and Calc the calculator. Then YOUR helper joins you at <b>' + esc(c.name) + '</b>. Give your helper its own name!</div>' +
       '<label class="lbl">My AI helper\'s name<input class="field" id="lHelper" maxlength="24" placeholder="Like Nova, Sparks, or Coco"></label>' +
       '<p class="muted" style="margin:0;font-size:14px">Pick a fun name, not a real person\'s name.</p>' +
       '<button type="button" class="btn" id="lNext" style="min-height:52px;font-size:17px"' + ((s.helper || '').trim().length < 2 ? ' disabled' : '') + '>Start the comic</button></div>';
@@ -990,6 +992,7 @@ function comicHtml(s, c) {
   var pn = comicPanels(c, me, hp)[s.panel - 1], ini = function (n) { return esc(String(n).charAt(0).toUpperCase()); };
   h += '<h1 style="font-size:32px;line-height:1.1">' + esc(pn.title || pn.scene.replace(/^Panel \d · /, '')) + '</h1>' + sp +
     '<div class="comic"><div class="scene">' + esc(pn.scene) + (pn.noPlace ? '' : ' · inside ' + esc(c.name)) + '</div>' +
+    (pn.note ? '<div class="storynote" role="note">' + esc(pn.note) + '</div>' : '') +
     (pn.media ? '<video class="panelvid" src="' + pn.media + '" poster="' + (pn.poster || '') + '" autoplay muted loop playsinline aria-label="Animated picture: Pip the green robot and Calc the calculator in a sunny meadow"></video>' : helperArt(s.panel, hp)) +
     '<div class="readpg">' + pn.read.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
     '<div class="funfact"><b>' + esc(pn.factLabel || 'Wild but true') + '</b>' + esc(pn.fact) + '</div></div>' +
@@ -1038,7 +1041,7 @@ function lessonClick(e) {
     if (b.id === 'lSpeak') { speakCard(); return; }
     if (b.id === 'lBack') { s.panel = Math.max(0, s.panel - 1); }
     else if (b.id === 'lNext') {
-      if (!s.panel) { var ph = priv(s.helper) || (/\s{2,}|\d{3,}/.test(s.helper) ? 'numbers' : ''); if ((s.helper || '').trim().length < 2) return; if (ph) { window.alert('Take out ' + ph + ' from the name.'); return; } s.helper = s.helper.trim(); s.panel = 1; }
+      if (!s.panel) { var ph = priv(s.helper) || (/\s{2,}|\d{3,}/.test(s.helper) ? 'numbers' : ''); if ((s.helper || '').trim().length < 2) return; if (ph) { window.alert('Take out ' + ph + ' from the name.'); return; } if (/^(pip|calc)$/i.test(s.helper.trim())) { window.alert(s.helper.trim() + ' is already a character in our story. Pick a different name for YOUR helper!'); return; } s.helper = s.helper.trim(); s.panel = 1; }
       else if (s.panel < 6) s.panel += 1;
       else { s.comicDone = true; if (!replay) s.coins += 10; toast(helperName(s) + ' says: now let\'s practice! +10 coins'); }
     } else return;
