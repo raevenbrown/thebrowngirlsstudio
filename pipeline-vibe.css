@@ -14,7 +14,7 @@ body.bg-dark-900{background-image:repeating-linear-gradient(to bottom,transparen
 #sidebarNav{background:var(--pv-paper) !important;border-right:2px solid var(--pv-ink) !important}
 #sidebarNav>div>div:first-child{border-bottom:2px solid var(--pv-ink) !important}
 .pv-logo{height:72px;width:auto;display:block}
-main>header{background:rgba(245,234,220,.94) !important;border-bottom:2px solid var(--pv-ink) !important;backdrop-filter:blur(6px)}
+main>header{background:#F5EADC !important;border-bottom:2px solid var(--pv-ink) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 #sidebarNav nav a,#sidebarNav nav button{font-size:13px}
 #sidebarNav nav .bg-dark-700{background:var(--pv-blush) !important;border-color:var(--pv-ink) !important;color:var(--pv-ink) !important;font-weight:700}
 

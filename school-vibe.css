@@ -226,3 +226,8 @@
 @media (max-width:560px){.sv-biz .ledger-tape{grid-template-columns:1fr}.sv-biz .ledger-tape .tape-item{border-left:0 !important;border-bottom:1px solid var(--line)}}
 .svs select{background:#FFFDF8 !important;color:var(--sv-ink) !important;border:2px solid var(--sv-ink) !important;border-radius:10px !important}
 @media (max-width:560px){.sv .sv-btns,.sv-biz .btn-row{flex-direction:column}.sv .sv-btns .btn,.sv-biz .btn-row .btn{flex:0 0 auto;width:100%}}
+
+/* Dec 11: headers are solid, never see-through. Page content used to show blurred behind the titles while scrolling. */
+.sv .bgx-nav,.svs header:not(.bgx-nav):not(.sv-pagehead){background:#F5EADC !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+/* The AI Lab section bar sits right under the main header (its height is measured on the page), not tucked behind it. */
+.sv .lab-subnav{top:var(--bgx-navh,72px) !important}
