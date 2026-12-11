@@ -1,8 +1,16 @@
 {
   "version": 2,
-  "generated": "2026-12-10",
-  "note": "Dec 10: added a NYC parent survey on AI and thinking skills. Nothing new from Georgia districts on AI policy, no new open grant worth adding, and no verifiable new client lead or funding cut this run. Walton EMC and Dobbs grants close tomorrow, Dec 11.",
+  "generated": "2026-12-11",
+  "note": "Dec 11: added an EdWeek item for principals (11 states with school AI policy). Nothing new from Georgia districts on AI, no new open grant verified, and no new client lead or funding cut this run. Walton EMC and Dobbs grants close today.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "EdWeek, Dec 8: at least 11 states now have a full school AI policy, and students who use AI do not automatically understand it",
+      "why": "Quote this to principals: EdWeek counts at least 11 states with a full school AI policy and warns that heavy AI use by students does not mean they understand it. That is the gap your hands-on AI literacy class fills, taught under the school's own rules.",
+      "url": "https://www.edweek.org/leadership/ai-in-schools-in-2026-6-lessons-for-principals-on-when-to-hit-the-brakes/2026/12",
+      "source": "Education Week",
+      "date": "2026-12-08"
+    },
     {
       "cat": "AI in education",
       "title": "NYC survey of 6,500 parents and teachers: top AI worry is kids letting AI do their thinking",
@@ -113,14 +121,6 @@
       "deadline": "2026-12-11",
       "who": "Public schools in Walton EMC's service territory, and private schools served by Walton EMC electric service",
       "verify": "Confirm the school is in the service territory and read the guidelines PDF: the page does not say whether an outside instructor can be paid, or give a 2026-27 maximum award."
-    },
-    {
-      "cat": "AI in education",
-      "title": "Gallup-Lumina: employers rank critical thinking and communication above AI tool skills",
-      "why": "Quote to a principal: of 2,500 U.S. hiring decision-makers, 68% rate critical thinking very important and 48% say it is hard to find in entry-level hires, while 30% say the same of AI tool skills being very important. Pitch your classes as building judgment and communication through AI projects, not just tool use. It was an opt-in online panel with no margin of error.",
-      "url": "https://news.gallup.com/poll/716915/changing-hiring-human-skills-valued.aspx",
-      "source": "Gallup",
-      "date": "2026-12-01"
     },
     {
       "cat": "Grants",
