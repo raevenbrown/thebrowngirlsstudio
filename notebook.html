@@ -144,6 +144,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .chkfb{border-radius:12px;padding:10px 14px;font-size:16px;line-height:1.45;border:2px solid var(--brown)}
 .chkfb.yes{background:#E3F4EC}
 .chkfb.more{background:#FFF1C9}
+.chkfb.mrs{background:var(--blush)}
 .hintchips{display:flex;flex-wrap:wrap;gap:8px}
 .hintchips span{background:#FFF1C9;border:2px solid var(--brown);border-radius:999px;padding:6px 12px;font-size:15px;font-weight:600}
 .teachit{font-size:14px;line-height:1.45;background:#F7F1EA;border-radius:10px;padding:8px 12px;color:var(--muted)}
@@ -1008,18 +1009,34 @@ var BRAIN_RULES = {
        nudge: 'Think: what could AI get wrong? A price? The spelling of your business name? Add one thing to check.' }
 };
 function brainCheck(k, text) {
-  var r = BRAIN_RULES[k], t = ' ' + String(text || '').toLowerCase() + ' ', words = t.trim().split(/\s+/).filter(Boolean).length;
-  var has = function (list) { return (list || []).filter(function (w) { return t.indexOf(w) >= 0; })[0]; };
-  var ideas = String(text || '').split(/,|\n|\band\b|;/).filter(function (x) { return x.trim().length > 2; }).length;
+  var r = BRAIN_RULES[k], raw = String(text || ''), t = ' ' + raw.toLowerCase() + ' ', words = t.trim().split(/\s+/).filter(Boolean).length;
+  var hasIn = function (str, list) { return (list || []).filter(function (w) { return str.indexOf(w) >= 0; })[0]; };
   if (!r) return null;
   if (!t.trim()) return { ok: false, t: 'Write an idea first. No wrong answers!' };
-  var more = ideas < 2 && (k === 1 || k === 4 || k === 6) ? ' Can you add one more idea?' : '';
+  /* Big mistakes about AI, anywhere in her notes */
+  if (/(ai|it)('s| is) always (right|correct|true)|never (makes?|has) (a |any )?mistakes?|ai knows everything|ai is never wrong/.test(t))
+    return { ok: false, t: 'Hmm, is that true? AI makes smart guesses, and guesses can be wrong. That is why founders check. Read the story again.' };
+  if (k === 6 && /(don'?t|do not|never|not) (need to )?check|no need|nothing to check/.test(t))
+    return { ok: false, t: 'Hmm, AI can make mistakes, so founders always check. What is one thing you would check?' };
+  /* Long answers: rules can't judge a whole paragraph, so Mrs. Brown does */
+  if (words > 40) return { ok: false, mrs: true, t: 'Wow, lots of ideas! Read this one to Mrs. Brown so she can check it with you.' };
   var short = { ok: false, t: 'Nice start! Can you add a little more? Tell me more about it.' };
-  if (r.q && words < 2) return short;
-  if (r.q) return /\?/.test(t) || /^\s*(what|how|why|did|do|does|could|would|who|when|where|was|were|is|are|can)\b/.test(t) ? { ok: true, t: r.ok } : { ok: false, t: r.nudge };
-  if (r.pip && has(r.pip) && !has(r.yes)) return { ok: false, t: r.pipT };
-  if (k === 5) { if (!has(r.yes)) return { ok: false, t: r.nudge }; return has(r.why) ? { ok: true, t: r.ok } : { ok: false, t: r.noWhy }; }
-  if (has(r.yes)) return { ok: true, t: r.ok + more };
+  if (r.q) { if (words < 2) return short; return /\?/.test(t) || /^\s*(what|how|why|did|do|does|could|would|who|when|where|was|were|is|are|can)\b/.test(t) ? { ok: true, t: r.ok } : { ok: false, t: r.nudge }; }
+  if (k === 5) { if (!hasIn(t, r.yes)) return { ok: false, t: r.nudge }; return hasIn(t, r.why) ? { ok: true, t: r.ok } : { ok: false, t: r.noWhy }; }
+  /* Check each idea on its own (split at commas, periods, "and", "or") */
+  var ideas = raw.split(/[,.;!\n]|\band\b|\bor\b/i).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 2; });
+  var LBL = { alarm: 'an alarm clock', oven: 'an oven', elevator: 'an elevator', escalator: 'an escalator', traffic: 'a traffic light', 'switch': 'a light switch', washing: 'a washing machine', vending: 'a vending machine', chatgpt: 'ChatGPT', tiktok: 'TikTok', youtube: 'YouTube', 'face id': 'Face ID', siri: 'Siri', alexa: 'Alexa', claude: 'Claude', netflix: 'Netflix', google: 'Google', gemini: 'Gemini', instagram: 'Instagram' };
+  var name = function (w) { return LBL[w] || ('a ' + w); }, cap = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+  var goods = [], pips = [], wrongAi = [];
+  ideas.forEach(function (x) {
+    var lx = ' ' + x.toLowerCase() + ' ', y = hasIn(lx, r.yes), pp = hasIn(lx, r.pip);
+    if (k === 1 && y && /\b(is|are) (an? )?ai\b|\bguess|\bsmart\b|\blearn/.test(lx)) wrongAi.push(name(y));
+    else if (y) goods.push(name(y)); if (pp && !y) pips.push(name(pp));
+  });
+  if (wrongAi.length) return { ok: false, t: cap(wrongAi[0]) + ' follows the exact same rules every time, so it is like Calc, not AI. Can you fix that part?' };
+  if (pips.length && goods.length) return { ok: false, t: cap(goods.join(' and ')) + ': yes, like Calc! But ' + pips.join(' and ') + ' makes smart guesses, so it is more like Pip. Swap that one out?' };
+  if (pips.length) return { ok: false, t: r.pipT };
+  if (goods.length) return { ok: true, t: r.ok + (goods.length < 2 && (k === 1 || k === 4 || k === 6) ? ' Can you add one more idea?' : '') };
   return words < 2 ? short : { ok: false, t: r.nudge };
 }
 /* Dec 11: "Get your brain rolling" replaces the Mrs. Brown ask line. Student answers in her own notes; hints only if she wants them. */
@@ -1031,7 +1048,7 @@ function brainBox(s, b) {
     (open ? '<div class="hintchips">' + b.hints.map(function (h) { return '<span>' + esc(h) + '</span>'; }).join('') + '</div><p class="muted" style="margin:0;font-size:14px">Use one of these, or think of your own!</p>' : '') +
     '<label class="lbl">My notes<textarea class="field" id="lBrain" rows="3" maxlength="400" placeholder="Write 2 or 3 ideas. No wrong answers!"></textarea></label>' +
     '<button type="button" class="btn" id="lCheck" style="align-self:flex-start;min-height:44px;padding:8px 18px;font-size:16px">✓ Check my idea</button>' +
-    (s.chk && s.chk[k] ? '<div class="chkfb ' + (s.chk[k].ok ? 'yes' : 'more') + '" id="lChk" role="status"><b>' + esc(helperName(s)) + ' says:</b> ' + esc(s.chk[k].t) +
+    (s.chk && s.chk[k] ? '<div class="chkfb ' + (s.chk[k].ok ? 'yes' : s.chk[k].mrs ? 'mrs' : 'more') + '" id="lChk" role="status"><b>' + esc(helperName(s)) + ' says:</b> ' + esc(s.chk[k].t) +
       '<div class="muted" style="font-size:13px;margin-top:6px">This check uses rules, like Calc. It is not AI. 🤔</div></div>' : '') + '</div>';
 }
 function comicHtml(s, c) {
