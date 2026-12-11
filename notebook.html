@@ -286,7 +286,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 
 <script>
 /* Refresh button: reloads the newest version of the page (skips the saved copy). The student's code stays for this visit. */
-function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now() + location.hash; location.replace(u); }
+function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now(); location.replace(u); } /* no #hash: a refresh lands on Overview */
 </script>
 <script src="notebook-roadmap.js?b=2026.12.11-2"></script>
 <script>
@@ -372,7 +372,10 @@ async function openNotebook(c, keep) {
   code = c; data = d;
   try { sessionStorage.setItem('nb_code', c); if (keep) localStorage.setItem('nb_code', c); } catch (e) {}
   $('gate').style.display = 'none'; $('app').style.display = 'block'; $('helpBtn').style.display = 'flex';
-  if (/parent/i.test(location.hash)) view = { name: 'parents' }; /* notebook.html#parent opens the grown-up page */
+  /* notebook.html#parent opens the grown-up page ONCE (e.g. from the parent check-in link). Dec 11, 2026: the #parent is then
+     cleared from the address so the next sign-in or refresh opens Overview, not the Parent Portal. */
+  if (/parent/i.test(location.hash)) { view = { name: 'parents' }; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  else view = { name: 'overview' };
   applyTheme(); renderTabs(); render(); renderHelp();
   clearInterval(polling); polling = setInterval(poll, 20000); helpPollLoop();
   return true;
