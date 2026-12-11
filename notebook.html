@@ -136,6 +136,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .say .who{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .readpg p{margin:0 0 12px;font-size:18px;line-height:1.6}
 .readpg p:first-child::first-letter{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:2.6em;float:left;line-height:.9;margin:4px 8px 0 0;color:var(--brown)}
+.panelvid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:3px solid var(--brown);background:#EAF4E4;object-fit:cover}
 .funfact{background:#FFF1C9;border:2px dashed var(--brown);border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.5;transform:rotate(-.6deg)}
 .funfact b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 .teachit{font-size:14px;line-height:1.45;background:#F7F1EA;border-radius:10px;padding:8px 12px;color:var(--muted)}
@@ -397,7 +398,7 @@ function tabClick(e) {
 $('topTabs').addEventListener('click', tabClick);
 $('tabs').addEventListener('click', tabClick);
 function go(v) {
-  flushAll(); if (lesson && !(v.name === 'page' && pageById(v.id) && pageById(v.id).type === 'lesson')) lesson = null;
+  stopNarration(); flushAll(); if (lesson && !(v.name === 'page' && pageById(v.id) && pageById(v.id).type === 'lesson')) lesson = null;
   view = v; renderTabs(); render(); $('page').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 $('view').addEventListener('click', function (e) {
@@ -725,10 +726,20 @@ function comicPanels(c, me, hp) {
   c = Object.assign({}, c, { name: c.name.replace(/\.+$/, '') }); /* no "Co.." at the end of a sentence */
   /* Dec 10, 2026: rewritten as a read-and-learn page (narration + fun fact), not a chat between the student and the helper. */
   return [
-    { scene: 'Panel 1 · What is AI?',
-      read: ['AI stands for artificial intelligence. It is a computer program that learned from TONS of examples. Now it can make smart guesses and even create brand-new things: stories, pictures, slogans and product names.',
-        'A calculator is NOT AI. It follows the exact same rules every time, so 2 + 2 is always 4. AI does not follow one fixed rule. It looks at what it learned and makes its best guess.'],
-      fact: 'Your phone uses AI when it suggests the next word while you text or sorts your photos by who is in them.',
+    /* Dec 11, 2026: Mrs. Brown's story + her animated meadow + recorded narration (fixed names Calc and Pip, so the voice matches for every student). */
+    { scene: 'Panel 1 · What is AI?', title: 'The Rule-Keeper and the Dream-Weaver',
+      media: 'assets/day1/panel1-meadow.mp4', poster: 'assets/day1/panel1-meadow.jpg', audio: 'assets/day1/panel1-story.mp3', noPlace: true,
+      read: ['Deep inside the pastel meadow of Creative Metrix, two very different neighbors lived side by side.',
+        'On the right stood Calc, a trusty calculator who loved order. Whenever someone tapped 2 + 2, Calc clicked happily and showed 4. Every single time, without fail. Rules were Calc\'s superpower: predictable, steady, and exact.',
+        'On the left bounced Pip, a bright little green robot with an N badge on his belly and an antenna always tingling with curiosity. Pip didn\'t just follow one fixed rule. He had learned from TONS of examples, soaking up stories, pictures, songs, and ideas like warm sunshine.',
+        'One bright morning, Calc asked, "Pip, if 2 + 2 is always 4, what\'s 2 + 2 to you?"',
+        'Pip blinked his shiny eyes and thought about all the patterns and examples he had seen. "Well," Pip grinned, "math-wise, it\'s 4. And story-wise, it could be two little beetles meeting two flowers on a sunny day!"',
+        'Calc\'s buttons gave a gentle boop. "That\'s not a rule, Pip. That\'s a guess!"',
+        '"A smart guess!" Pip cheered. Suddenly, Pip\'s antenna spun with sparks of imagination. From all the examples he\'d studied, Pip wove brand-new creations out of thin air: whimsical tales, colorful pictures, catchy slogans, and clever names for new inventions.',
+        'Even outside the meadow, Pip\'s clever guessing showed up in everyday life, like helping a phone suggest the very next word while someone was texting, or neatly sorting photos by who was smiling inside them.',
+        'Calc still kept every rule in its exact place, steady as clockwork, while Pip kept exploring, imagining, and making smart guesses. Proving that both steady rules and creative guesses have a special kind of magic.'],
+      factLabel: 'Remember this',
+      fact: 'Calc is like a calculator: same rules, same answer, every time. Pip is like AI: he learned from TONS of examples, so he makes smart guesses and creates new things.',
       ask: 'Ask: What else follows the same rules every time? (a microwave timer, a light switch)' },
     { scene: 'Panel 2 · Where did AI start?',
       read: ['In the summer of 1956, a group of scientists met at Dartmouth College in New Hampshire. They had one giant question: could a machine learn the way people do?',
@@ -832,7 +843,7 @@ function speakText() {
   if (inComic(s)) {
     if (!s.panel) return 'Every founder needs a helper. Give your AI helper a name!';
     var pn = comicPanels(c, data.student.first_name, helperName(s))[s.panel - 1];
-    return (pn.scene + '. ' + pn.read.join(' ') + ' Wild but true: ' + pn.fact).replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
+    return ((pn.title || pn.scene) + '. ' + pn.read.join(' ') + ' ' + (pn.factLabel || 'Wild but true') + ': ' + pn.fact).replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
   }
   parts.push(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]);
   if (s.step === 1) parts.push('Predictive text on a phone. A calculator. A chatbot. Spell check. For each one, tap AI or Not AI.');
@@ -843,8 +854,23 @@ function speakText() {
   if (s.fb && s.fb.ok && NOTE_Q[s.step]) parts.push('Founder note. ' + NOTE_Q[s.step]);
   return parts.join(' ').replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
 }
-function speakCard() {
-  var syn = window.speechSynthesis, btn = $('lSpeak'); if (!syn) return;
+/* Panels with a recorded narration (panel 1) play the mp3 instead of the device voice. */
+var nbAudio = null;
+function stopNarration() { try { if (nbAudio) { nbAudio.pause(); nbAudio = null; } } catch (e) {} }
+function panelAudio() {
+  var s = lesson && lesson.s; if (!s || !inComic(s) || !s.panel) return '';
+  var pn = comicPanels(lessonCtx(), data.student.first_name, helperName(s))[s.panel - 1]; return (pn && pn.audio) || '';
+}
+function speakCard(noRec) {
+  var src = noRec ? '' : panelAudio(), btn = $('lSpeak'), reset = function () { var b2 = $('lSpeak'); if (b2) { b2.textContent = '🔊 Read to me'; b2.setAttribute('aria-pressed', 'false'); } };
+  if (src) {
+    if (nbAudio) { stopNarration(); reset(); return; }
+    nbAudio = new Audio(src); nbAudio.onended = function () { nbAudio = null; reset(); };
+    nbAudio.onerror = function () { nbAudio = null; reset(); speakCard(true); }; /* no recording yet: use the device voice */
+    if (btn) { btn.textContent = '⏹ Stop reading'; btn.setAttribute('aria-pressed', 'true'); }
+    nbAudio.play().catch(function () { nbAudio = null; reset(); }); return;
+  }
+  var syn = window.speechSynthesis; if (!syn) return;
   if (syn.speaking) { syn.cancel(); if (btn) { btn.textContent = '🔊 Read to me'; btn.setAttribute('aria-pressed', 'false'); } return; }
   var u = new SpeechSynthesisUtterance(speakText()); u.lang = 'en-US'; u.rate = 0.9;
   var v = syn.getVoices().filter(function (x) { return /^en-US/.test(x.lang); }), pref = v.filter(function (x) { return /Samantha|Ava|Allison|Google US English/.test(x.name); })[0] || v[0]; if (pref) u.voice = pref;
@@ -854,6 +880,7 @@ function speakCard() {
 }
 function drawLesson() {
   try { if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); } catch (e) {}
+  stopNarration();
 
   var box = $('lessonBox'); if (!box || !lesson) return;
   var s = lesson.s, c = lessonCtx(), k = CARDS[Math.min(s.step, NCARDS)];
@@ -961,10 +988,11 @@ function comicHtml(s, c) {
     return h;
   }
   var pn = comicPanels(c, me, hp)[s.panel - 1], ini = function (n) { return esc(String(n).charAt(0).toUpperCase()); };
-  h += '<h1 style="font-size:32px;line-height:1.1">' + esc(pn.scene.replace(/^Panel \d · /, '')) + '</h1>' + sp +
-    '<div class="comic"><div class="scene">' + esc(pn.scene) + ' · inside ' + esc(c.name) + '</div>' + helperArt(s.panel, hp) +
+  h += '<h1 style="font-size:32px;line-height:1.1">' + esc(pn.title || pn.scene.replace(/^Panel \d · /, '')) + '</h1>' + sp +
+    '<div class="comic"><div class="scene">' + esc(pn.scene) + (pn.noPlace ? '' : ' · inside ' + esc(c.name)) + '</div>' +
+    (pn.media ? '<video class="panelvid" src="' + pn.media + '" poster="' + (pn.poster || '') + '" autoplay muted loop playsinline aria-label="Animated picture: Pip the green robot and Calc the calculator in a sunny meadow"></video>' : helperArt(s.panel, hp)) +
     '<div class="readpg">' + pn.read.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
-    '<div class="funfact"><b>Wild but true</b>' + esc(pn.fact) + '</div></div>' +
+    '<div class="funfact"><b>' + esc(pn.factLabel || 'Wild but true') + '</b>' + esc(pn.fact) + '</div></div>' +
     '<div class="teachit"><b>Mrs. Brown:</b> ' + esc(pn.ask) + '</div>' +
     '<div class="dots" aria-hidden="true">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<i' + (i === s.panel ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
     '<button type="button" class="btn" id="lNext" style="min-height:52px;font-size:17px">' + (s.panel < 6 ? 'Next panel' : 'Start the games!') + '</button>' +
