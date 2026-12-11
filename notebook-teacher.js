@@ -72,7 +72,7 @@ function sec(title, inner) { return '<div class="rounded-xl p-4 space-y-2" style
 function secCode(r) {
   var c = shownCode[r.id] || (r.is_demo && r.roadmap && r.roadmap.demo_code);
   return sec('Student code', (c ? '<p class="font-mono font-bold text-2xl" style="color:#FFD7DB;letter-spacing:.25em">' + esc(c) + '</p>' + (shownCode[r.id] && !r.is_demo ? '<p class="text-xs text-amber-300">Shown once. Write it on ' + esc(first(r)) + '\'s card now. The old code stopped working.</p>' : '') : '<p class="text-xs text-slate-400">' + (r.has_code ? 'Code is set (stored scrambled, so it can\'t be shown again). Reset it if the card is lost.' : 'No code yet.') + '</p>') +
-    '<div class="flex flex-wrap gap-2"><button class="' + B2 + '" onclick="nbtResetCode(' + r.id + ',' + (r.has_code ? 1 : 0) + ')">' + (r.has_code ? 'Reset code' : 'Make code') + '</button><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open notebook page</a></div>');
+    '<div class="flex flex-wrap gap-2"><button class="' + B2 + '" onclick="nbtResetCode(' + r.id + ',' + (r.has_code ? 1 : 0) + ')">' + (r.has_code ? 'Reset code' : 'Make code') + '</button><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '">Open notebook page</a><a class="' + B2 + '" target="_blank" rel="noopener" href="' + NB_URL + '#parent" title="Sign in with her code to land on the For Grown-ups page">👀 Parent view</a></div>');
 }
 function secHelp(r) {
   var msgs = (r.help && r.help.messages) || [];
@@ -101,7 +101,7 @@ function secUnlock(r) {
 }
 function secChecklist(r) {
   var ck = (r.roadmap && r.roadmap.checklist) || {};
-  return sec('Business checklist', R.dividers.map(function (d) {
+  return sec('Business checklist', '<label class="flex items-center gap-2 text-sm font-bold text-slate-100 pb-2 mb-1" style="border-bottom:1px solid rgba(148,163,184,0.2)"><input type="checkbox" class="accent-pink-400" ' + (ck.enrolled ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'enrolled\',this.checked)"> Enrolled in Saturday classes <span class="text-xs font-normal text-slate-400">(hides the Book Saturday classes box for her family)</span></label>' + R.dividers.map(function (d) {
     return '<p class="text-[11px] uppercase tracking-wider text-slate-500 mt-2">' + d.n + ' · ' + esc(d.name) + '</p>' + d.checklist.map(function (c) {
       return '<label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" class="accent-pink-400" ' + (ck[c[0]] ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'' + c[0] + '\',this.checked)"> ' + esc(c[1]) + ' <span class="text-slate-500">· ' + esc(c[2]) + '</span></label>';
     }).join('');
