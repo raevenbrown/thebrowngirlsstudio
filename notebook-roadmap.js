@@ -7,7 +7,7 @@ window.NB_ROADMAP = {
       skill: 'AI skill: how AI learns from words and predicts what comes next.',
       goal: 'Business goal: know who you are, who you serve, and why.',
       peek: 'Brand words · who it\'s for · your mission · your first SOP',
-      sessions: [{"date": "Sat Dec 12", "opens": "Comic: meet my AI helper", "learn": "What AI is, where it started, training, language models, and why it can be wrong", "claude": "Start your business's Claude project and ask it real business questions", "build": "Blueprint V1"}, {"date": "Sat Dec 19", "opens": "Recipe race", "learn": "Your mission, and how to write an SOP (a recipe for your business)", "claude": "Make your mission stronger, then let Claude ask you questions about your SOP", "build": "Mission + your first SOP"}],
+      sessions: [{"date": "Sat Dec 12", "lesson": "day1", "opens": "Comic: meet my AI helper", "learn": "What AI is, where it started, training, language models, and why it can be wrong", "claude": "Start your business's Claude project and ask it real business questions", "build": "Blueprint V1"}, {"date": "Sat Dec 19", "opens": "Recipe race", "learn": "Your mission, and how to write an SOP (a recipe for your business)", "claude": "Make your mission stronger, then let Claude ask you questions about your SOP", "build": "Mission + your first SOP"}],
       pages: [
         { id: 'd1-day1', type: 'lesson', lesson: 'day1', tag: 'SAT DEC 12 · CLASS · BLUEPRINT V1', title: 'Day 1: What is AI + my brand', blurb: 'Comic + 8 hands-on cards + quiz' },
         { id: 'd1-home1', type: 'home', tag: 'HOME · WITH YOUR GROWN-UP', title: 'Home mission', blurb: 'Opens after class' },
