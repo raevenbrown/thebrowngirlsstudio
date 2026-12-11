@@ -670,7 +670,7 @@ function grownUpSummary(lid) {
       row('Spot the AI:', sp.tries ? (sp.streak ? '🔥 all 4 right on the first try' : 'got all 4 after ' + sp.tries + ' tries') : '') +
       row('Coins earned:', s.coins ? String(s.coins) : '') +
       (sess ? row('Mrs. Brown\'s class notes:', esc('Built ' + (sess.built || '') + '. Tested ' + (sess.tested || '') + '. Next: ' + (sess.next_step || '') + '.')) : '') + '</div>' +
-    (nts.length || bk.length ? '<details style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><summary style="cursor:pointer;font-weight:700">Read her answers (' + (nts.length + bk.length) + ')</summary><ul style="margin:8px 0 0;list-style:none;padding:0">' +
+    (nts.length || bk.length ? '<details style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><summary style="cursor:pointer;font-weight:700">Read ' + esc(first) + '\'s answers (' + (nts.length + bk.length) + ')</summary><ul style="margin:8px 0 0;list-style:none;padding:0">' +
       nts.map(function (n) { return qaHtml(NOTE_Q[n], s.notes[n]); }).join('') + bk.map(function (k) { return qaHtml(bq[k] || 'Comic panel ' + k, s.brain[k]); }).join('') + '</ul></details>' : '') +
     '<div><b>Ask at home:</b> What is AI? How can you tell? Why do founders check what AI says?</div>' +
     (mission ? '<div><b>Home mission:</b> ' + esc(mission) + '</div>' : '') +
