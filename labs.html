@@ -940,6 +940,11 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
 .bgx-sub .metric-card p{ color:var(--bgx-cream); font-size:0.9rem; }
 .bgx-sub .pilot-cta-bar{ border-top:none; padding-top:22px; }
 .bgx-sub .pilot-cta-text strong{ color:var(--bgx-gold-bright); }
+/* Dec 10: school-vibe boxes need breathing room (boxes were touching, text hugging the edges) */
+.sv.bgx-sub .metrics-grid{ gap:18px; border:none; }
+.sv.bgx-sub .metric-card{ justify-content:flex-start; padding:22px 22px 24px; }
+.sv.bgx-sub .metric-card:last-child{ border-right:2px solid var(--sv-ink) !important; }
+.sv.bgx-sub .pilot-cta-bar{ padding:20px 24px; gap:18px; margin-top:26px; }
 @media (max-width:900px){ .bgx-sub .metric-card{ border-bottom:1px solid var(--bgx-line); } }
 @media (max-width:650px){
   .bgx-sub .hero,.bgx-sub .header-section,.bgx-sub .header{ padding:72px 24px 60px; }
