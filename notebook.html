@@ -196,7 +196,11 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
     <p id="gateMsg" role="alert" style="margin:0;min-height:24px;font-weight:700;color:var(--bad)"></p>
     <p class="muted" style="margin:0;font-size:13px;line-height:1.5">No code? Ask Mrs. Brown. Never type your last name, address, phone or email in your notebook.</p>
   </form>
-  <button type="button" onclick="nbHardRefresh()" style="background:none;border:0;color:inherit;opacity:.7;font-size:14px;text-decoration:underline;margin-top:34px;cursor:pointer">↻ Page not working? Refresh</button>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:48px;position:relative;z-index:1">
+    <button type="button" onclick="nbHardRefresh()" style="background:none;border:0;color:inherit;opacity:.7;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px">↻ Page not working? Refresh</button>
+    <!-- Staff view: opens the pipeline sign-in (GitHub only). The pipeline only opens for Mrs. Brown's account, so students can't get in. -->
+    <a class="btn light" href="pipeline.html?staff=1#view=progress" style="min-height:44px;padding:8px 18px;text-decoration:none;display:inline-flex;align-items:center;font-size:14px">Staff view</a>
+  </div>
 </section>
 
 <div id="app">
