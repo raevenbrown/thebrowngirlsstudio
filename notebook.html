@@ -801,10 +801,22 @@ function comicPanels(c, me, hp) {
       factLabel: 'Real-world fact check',
       fact: 'This really happened! It was called the Dartmouth Summer Research Project on Artificial Intelligence, in Hanover, New Hampshire, in 1956. The name "artificial intelligence" came from John McCarthy, one of the scientists who planned it. Pip is pretend. The scientists and the summer are real.',
       brain: { q: '1956 was 70 years ago! If you could meet those scientists, what would you ask them?', hints: ['Did you think AI would ever talk?', 'What did computers look like?', 'Did you think kids would use AI?', 'What was the hardest part?'] } },
-    { scene: 'Panel 3 · How does AI learn?',
-      read: ['AI learns by studying examples, thousands and even millions of them. This is called TRAINING.',
-        'Think about practicing free throws. The first shots miss. After hundreds of tries, your aim gets better. AI learns the same way, just with far more practice than one person could fit in a lifetime.'],
-      fact: 'To learn what a cat looks like, an AI may study millions of cat photos. You learned it from a few cats and a picture book.',
+    /* Dec 11, 2026: Mrs. Brown's Panel 3 story "Pip's Practice Meadow" + her animated meadow (GIF -> mp4). */
+    { scene: 'Panel 3 · How does AI learn?', title: 'How Does AI Learn? (Pip\'s Practice Meadow)',
+      media: 'assets/day1/panel3-practice-meadow.mp4', poster: 'assets/day1/panel3-practice-meadow.jpg', mediaAlt: 'Animated picture: Pip the green robot in a sunny meadow with the 1956 scientists and a chalkboard that says 1956 Dartmouth', noPlace: true,
+      read: ['After cheering on that first spark from 1956 Dartmouth, Pip, our cheerful little green robot with the N badge on his belly, had a new question of his own: "Okay, I know AI can make smart guesses... but how does it actually learn?"',
+        'Down in the sunny meadow, the cartoon researchers held up notebooks and chalkboards to show Pip what happens, step by step.',
+        '## 1. Start with lots of examples',
+        'Instead of memorizing just one fixed rule like a calculator, Pip looked at tons of examples: pictures of friendly animals, short stories, everyday sentences, and patterns. Every example showed a clue about how things fit together.',
+        '## 2. Spot patterns and make a guess',
+        'Next, Pip looked for patterns across those examples. When someone showed him something new, like a fresh picture or the start of a sentence, Pip made his best smart guess based on what looked familiar.',
+        '## 3. Check and get feedback',
+        'Sometimes Pip nailed it on the first try. Other times, his guess was a little off! Whenever someone gave feedback, pointing out what worked and what missed, Pip adjusted his patterns so his next guess was a little sharper.',
+        '## 4. Practice over and over',
+        'One guess doesn\'t make an expert. By repeating that loop (examples, pattern guess, feedback, try again), Pip got better at spotting clues, writing ideas, and helping with everyday tasks like suggesting words or sorting photos.',
+        'Pip\'s antenna gave a bright little spin. Learning wasn\'t magic. It was practice, pattern-spotting, and learning from feedback, one try at a time.'],
+      factLabel: 'Real-world fact check',
+      fact: 'Real AI learns this way too! This is called TRAINING. The AI makes a guess, measures how far off it was, and adjusts a tiny bit. Then it does that again, millions of times. Even after all that practice, AI can still make mistakes, so people check its work.',
       brain: { q: 'AI gets better by practicing with tons of examples. What is something YOU got better at by practicing?', hints: ['A sport', 'Drawing or writing', 'A video game', 'Doing hair', 'Reading faster'] } },
     { scene: 'Panel 4 · What\'s a language model?',
       read: ['A LANGUAGE MODEL is a kind of AI trained on huge amounts of writing, like books, articles and websites. That is how it learned to read and write. Claude is a language model.',
@@ -1124,7 +1136,7 @@ function comicHtml(s, c) {
   h += '<h1 style="font-size:32px;line-height:1.1">' + esc(pn.title || pn.scene.replace(/^Panel \d · /, '')) + '</h1>' + sp +
     '<div class="comic"><div class="scene">' + esc(pn.scene) + (pn.noPlace ? '' : ' · inside ' + esc(c.name)) + '</div>' +
     (pn.note ? '<div class="storynote" role="note">' + esc(pn.note) + '</div>' : '') +
-    (pn.media ? '<video class="panelvid" src="' + pn.media + '" poster="' + (pn.poster || '') + '" autoplay muted loop playsinline aria-label="Animated picture: Pip the green robot and Calc the calculator in a sunny meadow"></video>' : pn.img ? '<img class="panelvid" src="' + pn.img + '" alt="' + esc(pn.imgAlt || '') + '">' : helperArt(s.panel, hp)) +
+    (pn.media ? '<video class="panelvid" src="' + pn.media + '" poster="' + (pn.poster || '') + '" autoplay muted loop playsinline aria-label="' + esc(pn.mediaAlt || 'Animated picture: Pip the green robot and Calc the calculator in a sunny meadow') + '"></video>' : pn.img ? '<img class="panelvid" src="' + pn.img + '" alt="' + esc(pn.imgAlt || '') + '">' : helperArt(s.panel, hp)) +
     '<div class="readpg">' + pn.read.map(readLine).join('') + '</div>' +
     '<div class="funfact"><b>' + esc(pn.factLabel || 'Wild but true') + '</b>' + esc(pn.fact) + '</div></div>' +
     (pn.brain ? brainBox(s, pn.brain) : '') +
