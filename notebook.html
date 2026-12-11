@@ -436,10 +436,12 @@ function applyTheme() {
 }
 
 /* ---------- tabs ---------- */
+/* Dec 11, 2026: My SOPs tab shows once her first SOP page is unlocked (or she already has a SOP). */
+function sopsOpen() { return (data.sops || []).length > 0 || R.allPages().some(function (p) { return p.type === 'sop' && R.isPageOpen(rm(), p, demo()); }); }
 function renderTabs() {
   var h = '', v = view;
   var util = function (id, label) { var on = v.name === id; return '<button type="button" class="ttab' + (on ? ' on' : '') + '" data-go="' + id + '"' + (on ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
-  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + util('sops', 'My SOPs') + util('progress', 'My Progress') + util('parents', 'Parent Portal');
+  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + (sopsOpen() ? util('sops', 'My SOPs') : '') + util('parents', 'Parent Portal');
   R.dividers.forEach(function (d) {
     var open = R.isDividerOpen(rm(), d.n, demo()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
     var ck = rm().checklist || {}, cnt = d.checklist.filter(function (c) { return ck[c[0]]; }).length + '/' + d.checklist.length;
@@ -475,7 +477,7 @@ function render() {
   else if (v.name === 'locked') el.innerHTML = vLocked(v.n);
   else if (v.name === 'notes') { el.innerHTML = vNotes(); wireRequest(); }
   else if (v.name === 'sops') el.innerHTML = vSops();
-  else if (v.name === 'progress') el.innerHTML = vProgress();
+  else if (v.name === 'progress') el.innerHTML = vOverview(); /* My Progress now lives on Overview (Dec 11, 2026) */
   else if (v.name === 'parents') el.innerHTML = vParents();
   else if (v.name === 'page') renderPage(v.id);
   el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise');
@@ -538,7 +540,7 @@ function vOverview() {
         '<div class="muted" style="font-size:13px">' + esc(curD.goal) + '</div></div>' +
       '<div class="card" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px;border-radius:16px"><div class="hand" style="font-size:24px">Business checklist</div><div class="kicker">Divider ' + cur + ' · ' + esc(curD.name) + '</div>' + ckHtml + '</div></div>' +
   '</div>';
-  return h;
+  return h + progressBlock();
 }
 function stat(l, v, s) { return '<div class="card stat"><div class="hand" style="font-size:22px">' + esc(l) + '</div><div class="v">' + esc(v) + '</div><div style="font-size:13px" class="muted">' + esc(s) + '</div></div>'; }
 function pageLink(p, isNext) {
@@ -611,10 +613,42 @@ function founderNotesHtml() {
   }
   return out;
 }
+/* Dec 11, 2026: "My founder summary" at the top of My Notes. Written automatically from her business details and
+   Day 1 founder notes (no AI service): her own words, cleaned up (capitals, "I", end punctuation) and set in full sentences. */
+function nbClean(s) {
+  s = String(s || '').replace(/\s+/g, ' ').trim(); if (!s) return '';
+  s = s.replace(/\bi\b/g, 'I').replace(/\bim\b/gi, "I'm").replace(/\bdont\b/gi, "don't").replace(/\bcant\b/gi, "can't").replace(/\bai\b/gi, 'AI').replace(/\bclaude\b/gi, 'Claude');
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  return /[.!?…"”]$/.test(s) ? s : s + '.';
+}
+function nbList(a) { a = a.filter(Boolean); return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+function founderSummaryHtml() {
+  var d = det(), first = data.student.first_name, biz = d.name || '', l = data.lessons && data.lessons.day1, s = (l && l.state) || {}, n = s.notes || {};
+  var who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine; who = (d.for_who || who || '').trim().replace(/^for\s+/i, '').replace(/[.!]+$/, '');
+  var sells = String(d.sells || '').trim().replace(/[.!]+$/, '');
+  var words = String(s.words || '').trim(); words = words ? nbList((/,/.test(words) ? words.split(',') : words.split(/\s+/)).map(function (w) { return w.trim().toLowerCase(); })) : '';
+  var p1 = [];
+  if (biz) p1.push(biz + ' is a business started by founder ' + first + '.');
+  if (biz && sells) p1.push(biz + ' sells ' + sells + (who ? ' for ' + who : '') + '.');
+  else if (who) p1.push('It is made for ' + who + '.');
+  if (words) p1.push('Its brand words are ' + words + '.');
+  if ((s.helper || '').trim()) p1.push(first + '\'s AI helper is named ' + s.helper.trim() + '.');
+  var p2 = [];
+  if ((n[1] || '').trim()) p2.push('What AI is, in ' + first + '\'s words: “' + nbClean(n[1]) + '”');
+  if ((n[2] || '').trim()) p2.push('A corpus, as ' + first + ' explains it: “' + nbClean(n[2]) + '”');
+  if ((n[5] || '').trim()) p2.push('One thing ' + first + ' learned about how Claude works: “' + nbClean(n[5]) + '”');
+  if (!p1.length && !p2.length) return '';
+  return '<div class="card" style="margin-top:16px;display:flex;flex-direction:column;gap:10px;border-radius:16px;background:var(--blush);line-height:1.65">' +
+    '<div class="hand" style="font-size:26px">✨ My founder summary</div>' +
+    (p1.length ? '<p style="margin:0">' + esc(p1.join(' ')) + '</p>' : '') +
+    (p2.length ? '<p style="margin:0">' + esc(p2.join(' ')) + '</p>' : '') +
+    '<div class="muted" style="font-size:13px">Written from your notes. Change a note and this updates too.</div></div>';
+}
 function vNotes() {
   var notes = (data.notes || []).filter(function (n) { return n.kind === 'note' && (n.body || '').trim(); });
   var reqs = (data.notes || []).filter(function (n) { return n.kind === 'request'; });
   var h = '<div class="hand" style="font-size:26px;line-height:32px">Everything I wrote down</div><h2 style="font-size:38px;line-height:64px">My Notes</h2>';
+  h += founderSummaryHtml();
   var fnh = founderNotesHtml(); h += fnh;
   if (!notes.length && !fnh) h += '<p style="line-height:32px">No notes yet. Every page has a notes space at the bottom. Type what you learn and it saves by itself.</p>';
   R.dividers.forEach(function (d) {
@@ -808,9 +842,11 @@ function vParents() {
     : enrollCta());
   return h; /* no step tracker here: it names her AI helper and other things she typed */
 }
-function vProgress() {
+function vProgress() { return vOverview(); }
+/* Dec 11, 2026: progress block for the Overview: step tracker + every version of her business. */
+function progressBlock() {
   var tl = (data.timeline || []).slice().reverse();
-  var h = '<div class="hand" style="font-size:26px;line-height:32px">Every version of my business</div><h2 style="font-size:38px;line-height:64px">' + esc(data.student.first_name) + '\'s Progress</h2>' + trackerHtml() + '<div style="height:24px"></div>' + grownUpSummary('day1') + (s0started('day1') ? '<div style="height:24px"></div>' : '');
+  var h = '<div style="height:40px"></div><div class="hand" style="font-size:26px;line-height:32px">Every version of my business</div><h2 style="font-size:32px;line-height:48px">My progress</h2>' + trackerHtml() + '<div style="height:24px"></div>';
   if (!tl.length) return h + '<p style="line-height:32px">Your first version (V1) shows up here after class.</p>';
   h += '<div class="tl">' + tl.map(function (t) {
     var head, body = '';
