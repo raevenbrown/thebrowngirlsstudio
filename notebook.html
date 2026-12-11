@@ -134,6 +134,10 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .say .bub{position:relative;background:#FFF7F2;border:2px solid var(--brown);border-radius:16px;padding:10px 14px;font-size:17px;line-height:1.5;max-width:520px}
 .say.me .bub{background:var(--blush)}
 .say .who{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.readpg p{margin:0 0 12px;font-size:18px;line-height:1.6}
+.readpg p:first-child::first-letter{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:2.6em;float:left;line-height:.9;margin:4px 8px 0 0;color:var(--brown)}
+.funfact{background:#FFF1C9;border:2px dashed var(--brown);border-radius:14px;padding:12px 16px;font-size:16px;line-height:1.5;transform:rotate(-.6deg)}
+.funfact b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
 .teachit{font-size:14px;line-height:1.45;background:#F7F1EA;border-radius:10px;padding:8px 12px;color:var(--muted)}
 .comicart{display:block;width:100%;height:auto;border:3px solid var(--brown);border-radius:12px;background:#FFFDF8}
 .dots{display:flex;gap:6px;justify-content:center}.dots i{width:10px;height:10px;border-radius:50%;background:var(--edge)}.dots i.on{background:var(--accent)}
@@ -719,18 +723,37 @@ var TAKEAWAYS = [
 /* Day 1 comic (LEARN first). Setting A: the story happens inside her own business; the helper is HER AI helper, named by her. */
 function comicPanels(c, me, hp) {
   c = Object.assign({}, c, { name: c.name.replace(/\.+$/, '') }); /* no "Co.." at the end of a sentence */
+  /* Dec 10, 2026: rewritten as a read-and-learn page (narration + fun fact), not a chat between the student and the helper. */
   return [
-    { scene: 'Panel 1 · What is AI?', lines: [['h', 'Hi ' + me + '! I\'m ' + hp + ', the AI helper at ' + c.name + '. AI is a computer program that learned from TONS of examples. That\'s how I can guess and make new things.'], ['m', 'So is a calculator AI?'], ['h', 'Nope! A calculator follows the same rules every time. Rules-only tools are not AI.']],
+    { scene: 'Panel 1 · What is AI?',
+      read: ['AI stands for artificial intelligence. It is a computer program that learned from TONS of examples. Now it can make smart guesses and even create brand-new things: stories, pictures, slogans and product names.',
+        'A calculator is NOT AI. It follows the exact same rules every time, so 2 + 2 is always 4. AI does not follow one fixed rule. It looks at what it learned and makes its best guess.'],
+      fact: 'Your phone uses AI when it suggests the next word while you text or sorts your photos by who is in them.',
       ask: 'Ask: What else follows the same rules every time? (a microwave timer, a light switch)' },
-    { scene: 'Panel 2 · Where did AI start?', lines: [['m', 'Where did AI even come from?'], ['h', 'In the summer of 1956, scientists met at Dartmouth College to study "artificial intelligence." That\'s when AI became its own field.'], ['m', 'That was 70 years ago!']],
+    { scene: 'Panel 2 · Where did AI start?',
+      read: ['In the summer of 1956, a group of scientists met at Dartmouth College in New Hampshire. They had one giant question: could a machine learn the way people do?',
+        'They named their idea "artificial intelligence," and that summer AI became its own field of science. That was 70 years ago, long before smartphones or the internet existed.'],
+      fact: 'The scientists hoped to make big progress in just one summer. Seventy years later, people are still working on it.',
       ask: 'Ask: How long ago was 1956? Who do you think was there: kids, scientists, or robots?' },
-    { scene: 'Panel 3 · How does AI learn?', lines: [['h', 'I studied tons and tons of examples. That\'s called TRAINING.'], ['m', 'Like when I practice free throws over and over?'], ['h', 'Exactly! Thousands of tries, and you get better. Training works the same way for AI.']],
+    { scene: 'Panel 3 · How does AI learn?',
+      read: ['AI learns by studying examples, thousands and even millions of them. This is called TRAINING.',
+        'Think about practicing free throws. The first shots miss. After hundreds of tries, your aim gets better. AI learns the same way, just with far more practice than one person could fit in a lifetime.'],
+      fact: 'To learn what a cat looks like, an AI may study millions of cat photos. You learned it from a few cats and a picture book.',
       ask: 'Ask: What\'s something YOU got better at by practicing?' },
-    { scene: 'Panel 4 · What\'s a language model?', lines: [['h', 'I\'m a LANGUAGE MODEL: an AI trained on huge amounts of writing, so I can read and write. Claude is one too.'], ['m', 'So you could help ' + c.name + '?'], ['h', 'Yes! I can brainstorm ideas, like new product names for ' + c.name + '. You pick the winner.']],
+    { scene: 'Panel 4 · What\'s a language model?',
+      read: ['A LANGUAGE MODEL is a kind of AI trained on huge amounts of writing, like books, articles and websites. That is how it learned to read and write. Claude is a language model.',
+        'At ' + c.name + ', an AI helper like ' + hp + ' could brainstorm product names, write a slogan or draft a post. The founder still picks the winner.'],
+      fact: 'A language model has read more words than one person could read in thousands of lifetimes.',
       ask: 'Ask: What could a language model help ' + c.name + ' write?' },
-    { scene: 'Panel 5 · How does AI write?', lines: [['h', 'I predict the NEXT word, one word at a time, from what I learned.'], ['h', 'Try it: "With ' + c.name + ', ' + c.aud + ' feel ____"'], ['m', 'Confident!'], ['h', 'That\'s how I think too. Guessing, not knowing.']],
+    { scene: 'Panel 5 · How does AI write?',
+      read: ['Here is the secret: AI writes one word at a time. It looks at the words so far and predicts which word most likely comes NEXT.',
+        'Try it: "With ' + c.name + ', ' + c.aud + ' feel ____." If you thought "confident," you just did what AI does. It guesses the next word from patterns it has seen before. Guessing, not knowing.'],
+      fact: 'Your phone keyboard does a tiny version of this every time it suggests your next word.',
       ask: 'Ask: What word would YOU guess next? Why that one?' },
-    { scene: 'Panel 6 · Can AI be wrong?', lines: [['m', 'Are you ever wrong?'], ['h', 'Yes! I can sound super sure and still make things up.'], ['h', 'That\'s why YOU, the founder, check what I say and decide. You\'re the boss of ' + c.name + '.']],
+    { scene: 'Panel 6 · Can AI be wrong?',
+      read: ['Yes! AI can sound super sure and still be totally wrong. It can make up a fact, a price, or even a book that does not exist. People call this a hallucination.',
+        'That is why the founder is always the boss. At ' + c.name + ', the founder checks what AI says, fixes what is wrong and makes the final call.'],
+      fact: 'AI does not know when it is wrong. It is guessing, so the checking job belongs to a person.',
       ask: 'Ask: What should a founder always check before posting? (prices, what products are made of)' }
   ];
 }
@@ -809,7 +832,7 @@ function speakText() {
   if (inComic(s)) {
     if (!s.panel) return 'Every founder needs a helper. Give your AI helper a name!';
     var pn = comicPanels(c, data.student.first_name, helperName(s))[s.panel - 1];
-    return (pn.scene + '. ' + pn.lines.map(function (l) { return (l[0] === 'h' ? helperName(s) : data.student.first_name) + ' says: ' + l[1]; }).join(' ')).replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
+    return (pn.scene + '. ' + pn.read.join(' ') + ' Wild but true: ' + pn.fact).replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
   }
   parts.push(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]);
   if (s.step === 1) parts.push('Predictive text on a phone. A calculator. A chatbot. Spell check. For each one, tap AI or Not AI.');
@@ -940,7 +963,8 @@ function comicHtml(s, c) {
   var pn = comicPanels(c, me, hp)[s.panel - 1], ini = function (n) { return esc(String(n).charAt(0).toUpperCase()); };
   h += '<h1 style="font-size:32px;line-height:1.1">' + esc(pn.scene.replace(/^Panel \d · /, '')) + '</h1>' + sp +
     '<div class="comic"><div class="scene">' + esc(pn.scene) + ' · inside ' + esc(c.name) + '</div>' + helperArt(s.panel, hp) +
-    pn.lines.map(function (l) { var isH = l[0] === 'h'; return '<div class="say' + (isH ? '' : ' me') + '"><div class="av" aria-hidden="true" style="background:' + (isH ? 'var(--accent)' : '#FFF1C9') + '">' + (isH ? ini(hp) : ini(me)) + '</div><div class="bub"><span class="who">' + esc(isH ? hp : me) + '</span>' + esc(l[1]) + '</div></div>'; }).join('') + '</div>' +
+    '<div class="readpg">' + pn.read.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+    '<div class="funfact"><b>Wild but true</b>' + esc(pn.fact) + '</div></div>' +
     '<div class="teachit"><b>Mrs. Brown:</b> ' + esc(pn.ask) + '</div>' +
     '<div class="dots" aria-hidden="true">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<i' + (i === s.panel ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
     '<button type="button" class="btn" id="lNext" style="min-height:52px;font-size:17px">' + (s.panel < 6 ? 'Next panel' : 'Start the games!') + '</button>' +
