@@ -184,7 +184,7 @@
 })();
 </script>
 <script data-k="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsZ25zdG9lc2R6bWtjbXlhcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczNjg2NDgsImV4cCI6MjEwMjk0NDY0OH0.7p3zQALq-208_CLcHEsHAEePx0QoA4AN8BxCrzJ9CuQ">
-/* Dec 11, 2026: Day 1 grown-up check-in (checkin.html?day1=1&student=Name). Saves to monthly_checkins with month "day1-YYYY-MM-DD". */
+/* Dec 11, 2026: Day 1 grown-up check-in (checkin.html?day1=1&student=Name). Saves to monthly_checkins with month "YYYY-MM" and parent_answers.type "day1". Backup link; the main path is the Parent Portal review card. */
 (function(){
   var p=new URLSearchParams(location.search); if(!p.get("day1")) return;
   var SB="https://qlgnstoesdzmkcmyaqyw.supabase.co", K=document.currentScript.getAttribute("data-k");
@@ -200,10 +200,11 @@
     e.preventDefault(); if(f.website.value) return;
     if(!f.student.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){m.textContent="Please add the student's first name and a valid email.";return;}
     if(!v("expect")||!v("back")){m.textContent="Please answer both questions.";return;}
-    var d=new Date(), day="day1-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    /* Dec 11 fix: monthly_checkins only accepts month "YYYY-MM" (the old "day1-YYYY-MM-DD" was rejected, so nothing saved). The Day 1 tag lives in parent_answers.type/review. */
+    var d=new Date(), day=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
     m.textContent="Sending...";
     fetch(SB+"/rest/v1/rpc/submit_checkin",{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},
-      body:JSON.stringify({p_student_name:f.student.value,p_parent_email:f.email.value,p_month:day,p_student:{},p_parent:{type:"day1",expected:v("expect"),coming_back:v("back"),note:v("note")}})})
+      body:JSON.stringify({p_student_name:f.student.value,p_parent_email:f.email.value,p_month:day,p_student:{},p_parent:{type:"day1",review:"day1",via:"form",expected:v("expect"),coming_back:v("back"),note:v("note")}})})
     .then(function(r){if(!r.ok) throw 0; f.hidden=true; document.getElementById("d1done").hidden=false;
       if(v("back")==="booking"||v("back")==="maybe") document.getElementById("d1book").hidden=false; window.scrollTo(0,0);})
     .catch(function(){m.textContent="That didn't send. Please try again, or tell Mrs. Brown after class.";});

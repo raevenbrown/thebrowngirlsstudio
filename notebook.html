@@ -499,7 +499,7 @@ function render() {
   else if (v.name === 'notes') { el.innerHTML = vNotes(); wireRequest(); wireColorPicker('cpNotes', 'cpNotesMsg', function () { setTimeout(function () { if (view.name === 'notes' && !colorChangesLeft()) { var mc = $('myColor'); if (mc) mc.outerHTML = myColorCard(); } }, 2500); }); }
   else if (v.name === 'sops') el.innerHTML = vSops();
   else if (v.name === 'progress') el.innerHTML = vOverview(); /* My Progress now lives on Overview (Dec 11, 2026) */
-  else if (v.name === 'parents') el.innerHTML = vParents();
+  else if (v.name === 'parents') { el.innerHTML = vParents(); wirePR(); }
   else if (v.name === 'page') renderPage(v.id);
   el.classList.remove('rise'); void el.offsetWidth; el.classList.add('rise');
 }
@@ -797,7 +797,7 @@ function sessionSteps(lid) {
 function s0started(lid) { var l = data.lessons && data.lessons[lid]; return !!(l && l.state && (l.state.comicDone || l.state.done || (l.state.step || 1) > 1)); }
 /* Dec 11, 2026: high-level session summary for grown-ups (they open the notebook with her code). One card per session. */
 /* Dec 11, 2026: Day 1 check-in. 3 taps for the student, saved inside her Day 1 lesson (state.review).
-   Then a link for her grown-up to the 30-second parent check-in (checkin.html?day1=1). */
+   Then a button to the Parent Portal, where her grown-up's Day 1 review card waits (prCard). */
 var REVIEW_Q = [
   ['vibe', 'How was today?', [['1', '😞'], ['2', '😕'], ['3', '🙂'], ['4', '😀'], ['5', '🤩']]],
   ['expect', 'Was it what you expected?', [['better', 'Better than I expected'], ['same', 'About what I expected'], ['not', 'Not what I expected']]],
@@ -813,10 +813,10 @@ function reviewHtml(s) {
   });
   if (rv.expect) h += '<label class="lbl">What surprised you? <span class="muted">(optional)</span><textarea class="field" id="lSurprise" maxlength="300" rows="2" style="min-height:56px" placeholder="I didn\'t know AI could…">' + esc(rv.surprise || '') + '</textarea></label>';
   if (reviewDone(rv)) {
-    var link = 'checkin.html?day1=1&student=' + encodeURIComponent(data.student.first_name || '');
+    /* Dec 11: the grown-up review now lives at the top of the Parent Portal (prCard), not checkin.html. */
     h += '<div class="fb ok"><b>Thanks! Mrs. Brown reads every answer.</b></div>' +
-      '<div style="line-height:1.55"><b>Now hand this to your grown-up:</b> a 30-second check-in. Then they can read today\'s Saturday report and how to set up for next Saturday in the Parent Portal.</div>' +
-      '<a class="btn" href="' + link + '" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center">Grown-up check-in →</a>';
+      '<div style="line-height:1.55"><b>Now hand this to your grown-up:</b> 🎉 their Day 1 review is waiting in the Parent Portal, with today\'s Saturday report and how to set up for next Saturday.</div>' +
+      '<button type="button" class="btn" data-goto="parents" style="align-self:flex-start">Open the Parent Portal →</button>';
   }
   return h + '</div>';
 }
@@ -883,6 +883,118 @@ var PP_MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, S
 function ppWhen(s) { var m = /(\w{3}) (\d+)/.exec(String(s).replace(/^Sat /, '')); if (!m) return null; var mo = PP_MON[m[1]]; return new Date(mo === 11 ? 2026 : 2027, mo, +m[2], 15, 30); }
 function ppSessions() { var a = []; R.dividers.forEach(function (d) { (d.sessions || []).forEach(function (s, i) { a.push(Object.assign({ divider: d, i: i, at: ppWhen(s.date) }, s)); }); }); return a; }
 function ppMonth(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
+/* Dec 11, 2026: Parent Portal review card (Raeven). One card at the top of the Parent Portal.
+   - Day 1 review: shows once Day 1 is finished (same 3 questions as checkin.html?day1=1).
+   - Monthly review: shows after the last Saturday session of a month has ended (ppWhen = 3:30 PM end time), skipping the month Day 1 happened
+     (first monthly review = end of her first full month). Same anchor rating every month so growth can be compared.
+   - Stage by how many monthly reviews came before: new (1st), growing (2nd-3rd), veteran (4th+).
+     Only "new" questions are written so far; growing/veteran reuse them until Raeven writes theirs (January).
+   Saved by nb_save_review(p_code, p_review, p_answers): full answers go to monthly_checkins (pipeline),
+   a small copy {at, rating, stage} goes to roadmap.parent_reviews (NOT roadmap.reviews: that's Mrs. Brown's card checks).
+   Parents only ever see their own answers here, never the student's notebook answers. */
+var PR_D1 = [
+  ['expected', 'Was Day 1 what you expected?', [['better', 'Better than I expected'], ['same', 'About what I expected'], ['not', 'Not what I expected']]],
+  ['coming_back', 'Will {n} be back next Saturday?', [['booked', 'Yes, we\'re booked'], ['booking', 'Yes, booking now'], ['maybe', 'Maybe'], ['no', 'Not this time']]]
+];
+var PR_RATE = [['1', '1', 'Struggling'], ['2', '2', ''], ['3', '3', 'Getting there'], ['4', '4', ''], ['5', '5', 'Thriving']];
+var PR_SETUP = [['smooth', 'Smooth'], ['hiccups', 'A few hiccups'], ['hard', 'Hard to make work']];
+var PR_WHY = [['time', 'Time'], ['location', 'Location'], ['tech', 'Tech'], ['cost', 'Cost']];
+var prDraft = {}, prJust = null, prBusy = false;
+function prAll() { return rm().parent_reviews || {}; }
+function prMonthLabel(k, long) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, 15).toLocaleDateString('en-US', { month: long ? 'long' : 'short' }); }
+function prMonthly() { var a = prAll(); return Object.keys(a).filter(function (k) { return k !== 'day1' && a[k] && a[k].rating; }).sort(); }
+function prStage(nBefore) { return nBefore === 0 ? 'new' : nBefore < 3 ? 'growing' : 'veteran'; }
+/* Which review is waiting right now? null when nothing is due. */
+function prDue() {
+  var a = prAll(), d1 = data.lessons && data.lessons.day1, now = new Date();
+  if (!(d1 && d1.completed_at)) return null;
+  if (!a.day1) return { key: 'day1' };
+  var startMonth = ppMonth(new Date(d1.completed_at)), last = {};
+  ppSessions().forEach(function (s) { if (s.at) { var k = ppMonth(s.at); if (!last[k] || s.at > last[k]) last[k] = s.at; } });
+  var due = Object.keys(last).filter(function (k) { return k > startMonth && k <= ppMonth(now) && now >= last[k] && !a[k]; }).sort().pop();
+  if (!due && demo() && !a[ppMonth(now)]) due = ppMonth(now); /* sample notebook: preview the monthly card right away */
+  if (!due) return null;
+  return { key: due, stage: prStage(prMonthly().filter(function (k) { return k < due; }).length) };
+}
+function prBtns(field, opts, cur, big) {
+  return '<div style="display:flex;flex-wrap:' + (big ? 'nowrap;max-width:330px' : 'wrap') + ';gap:8px" role="group">' + opts.map(function (o) {
+    var on = Array.isArray(cur) ? cur.indexOf(o[0]) >= 0 : cur != null && String(cur) === o[0];
+    return '<button type="button" class="btn' + (on ? '' : ' light') + '" data-pr="' + field + '" data-v="' + o[0] + '" aria-pressed="' + on + '" style="min-height:44px;padding:8px 16px' + (big ? ';flex:1 1 0;min-width:0;padding:8px 0;font-size:20px' : '') + '">' + esc(o[1]) + '</button>';
+  }).join('') + '</div>';
+}
+function prQ(label, inner) { return '<div style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:700">' + label + '</div>' + inner + '</div>'; }
+function prTrend() {
+  var ks = prMonthly(); if (!ks.length) return '';
+  var a = prAll(), first = esc(data.student.first_name);
+  return '<div style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px"><div class="kicker">How ' + first + '\'s doing, by your ratings</div>' +
+    '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700">' + ks.map(function (k, i) {
+      var r = a[k].rating, up = i && r > a[ks[i - 1]].rating;
+      return (i ? '<span aria-hidden="true" style="color:var(--muted)">→</span>' : '') + '<span style="display:inline-flex;flex-direction:column;align-items:center;background:var(--accent-soft);border-radius:12px;padding:6px 12px;min-width:56px"><span style="font-size:12px;font-weight:600">' + esc(prMonthLabel(k)) + '</span><span style="font-size:22px">' + r + (up ? ' ⬆' : '') + '</span></span>';
+    }).join('') + '</div>' + (ks.length === 1 ? '<div class="muted" style="font-size:14px">Next month\'s rating shows up here so you can see the change.</div>' : '') + '</div>';
+}
+function prCard() {
+  var first = esc(data.student.first_name), due = prDue(), wrap = 'display:flex;flex-direction:column;gap:14px;border-radius:16px;line-height:1.55;border:2px solid var(--accent);background:linear-gradient(135deg,var(--accent-soft),#FFFDF8 70%)';
+  if (prJust) {
+    var j = prJust, h = '<div class="card" id="prCard" style="' + wrap + '"><div style="font-size:40px;animation:pop .5s ease both" aria-hidden="true">🎉</div><div class="hand" style="font-size:28px">Thank you! Mrs. Brown reads every one.</div>';
+    if (j.key === 'day1' && (j.a.coming_back === 'booking' || j.a.coming_back === 'maybe')) h += '<div>Ready to book? See the tuition box below, or <a href="season2.html#book" target="_blank" rel="noopener">book Saturday classes</a>.</div>';
+    if (j.a.refer === 'yes') h += '<div>Thank you for sharing The AI Lab! Send this link to a family:</div><button type="button" class="btn" id="prShare" style="align-self:flex-start">Share The AI Lab →</button><div id="prShareMsg" class="muted" aria-live="polite"></div>';
+    return h + prTrend() + '</div><div style="height:16px"></div>';
+  }
+  if (!due) { var t = prTrend(); return t ? '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px"><div class="hand" style="font-size:24px">📈 Your monthly reviews</div>' + t + '</div><div style="height:16px"></div>' : ''; }
+  var d = prDraft[due.key] = prDraft[due.key] || {}, h2, ready;
+  if (due.key === 'day1') {
+    h2 = '<div class="hand" style="font-size:28px">🎉 ' + first + '\'s Day 1 review is ready</div><div class="muted">2 taps and an optional note. Mrs. Brown reads every answer.</div>' +
+      PR_D1.map(function (q) { return prQ(esc(q[1].replace('{n}', data.student.first_name)), prBtns(q[0], q[2], d[q[0]])); }).join('') +
+      '<label class="lbl">Anything Mrs. Brown should know before next Saturday? <span class="muted">(optional)</span><textarea class="field" id="prNote" maxlength="500" rows="2" style="min-height:56px">' + esc(d.note || '') + '</textarea></label>';
+    ready = d.expected && d.coming_back;
+  } else {
+    var mo = esc(prMonthLabel(due.key, true));
+    h2 = '<div class="hand" style="font-size:28px">🎉 ' + first + '\'s ' + mo + ' review is ready</div><div class="muted">Read ' + first + '\'s report below first, then 3 quick taps.' + (demo() ? ' (Sample notebook: a preview of the monthly card.)' : '') + '</div>' +
+      prQ('After reading ' + first + '\'s report, how do you think ' + first + ' is doing?', prBtns('rating', PR_RATE.map(function (r) { return [r[0], r[1]]; }), d.rating, true) + '<div class="muted" style="display:flex;justify-content:space-between;font-size:13px;max-width:330px"><span>1 Struggling</span><span>3 Getting there</span><span>5 Thriving</span></div>') +
+      prQ('How\'s the setup working for your family?', prBtns('setup', PR_SETUP, d.setup)) +
+      (d.setup && d.setup !== 'smooth' ? prQ('What\'s getting in the way? <span class="muted" style="font-weight:400">(tap any)</span>', prBtns('setup_why', PR_WHY, d.setup_why || [])) : '') +
+      (d.rating >= 4 ? prQ('Would you tell another family about The AI Lab?', prBtns('refer', [['yes', 'Yes, send me a link to share'], ['later', 'Maybe later']], d.refer)) : '') +
+      (d.rating && d.rating <= 3 ? '<label class="lbl">What would make it better? <span class="muted">(optional)</span><textarea class="field" id="prNote" maxlength="500" rows="2" style="min-height:56px">' + esc(d.better || '') + '</textarea></label>' : '');
+    ready = d.rating && d.setup;
+  }
+  return '<div class="card" id="prCard" data-key="' + due.key + '" data-stage="' + (due.stage || '') + '" style="' + wrap + '">' + h2 +
+    '<button type="button" class="btn" id="prSend" style="align-self:flex-start"' + (ready ? '' : ' disabled') + '>Send to Mrs. Brown →</button><div id="prMsg" aria-live="polite"></div>' + prTrend() + '</div><div style="height:16px"></div>';
+}
+function prRedraw() { var c = $('prCard'); if (!c) return; var t = document.createElement('div'); t.innerHTML = prCard(); var n = t.querySelector('#prCard'); if (n) c.replaceWith(n); wirePR(); }
+function wirePR() {
+  var c = $('prCard'); if (!c) return;
+  var key = c.getAttribute('data-key'), d = key ? (prDraft[key] = prDraft[key] || {}) : null;
+  c.onclick = async function (e) {
+    var b = e.target.closest('[data-pr]');
+    if (b && d) {
+      var f = b.getAttribute('data-pr'), v = b.getAttribute('data-v');
+      if (f === 'setup_why') { var w = d.setup_why = d.setup_why || [], i = w.indexOf(v); if (i >= 0) w.splice(i, 1); else w.push(v); }
+      else d[f] = f === 'rating' ? +v : v;
+      return prRedraw();
+    }
+    if (e.target.id === 'prShare') {
+      var url = location.origin + location.pathname.replace(/[^/]*$/, '') + 'labs.html', m = $('prShareMsg');
+      try { if (navigator.share) { await navigator.share({ title: 'The AI Lab', text: 'My kid is building a real business with AI at The AI Lab. Check it out:', url: url }); return; } } catch (x) { return; }
+      try { await navigator.clipboard.writeText(url); m.textContent = 'Link copied ✓ Paste it in a text to a friend.'; } catch (x) { m.textContent = url; }
+      return;
+    }
+    if (e.target.id === 'prSend' && d && !prBusy) {
+      var msg = $('prMsg'), ans = Object.assign({}, d);
+      if (key !== 'day1') ans.stage = c.getAttribute('data-stage') || 'new';
+      prBusy = true; e.target.disabled = true; msg.textContent = 'Sending…';
+      try {
+        var r = await rpc('nb_save_review', { p_code: code, p_review: key, p_answers: ans });
+        if (r.ok || r.error === 'already') {
+          data.roadmap = data.roadmap || {}; data.roadmap.parent_reviews = data.roadmap.parent_reviews || {};
+          if (r.saved) data.roadmap.parent_reviews[key] = r.saved; else data.roadmap.parent_reviews[key] = { at: new Date().toISOString() };
+          prJust = { key: key, a: ans }; delete prDraft[key]; prRedraw();
+        } else { msg.textContent = errText(r); e.target.disabled = false; }
+      } catch (x) { msg.textContent = 'That didn\'t send. Check Wi-Fi and try again.'; e.target.disabled = false; }
+      prBusy = false;
+    }
+  };
+  var ta = $('prNote'); if (ta && d) ta.addEventListener('input', function () { d[key === 'day1' ? 'note' : 'better'] = ta.value.slice(0, 500); });
+}
 function vParents() {
   /* Dec 11, 2026 order (Raeven): 1 report (one high-level box, dated the day she finished; none of her own typed answers)
      -> 2 set up for next Saturday (+ caught-up status) -> 3 payment box ONLY if this month isn't marked paid.
@@ -892,7 +1004,7 @@ function vParents() {
   var monthName = now.toLocaleDateString('en-US', { month: 'long' }), paid = !!ck['paid_' + ppMonth(now)];
   var box = 'background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px';
   var h = '<div class="hand" style="font-size:26px;line-height:32px">For parents and guardians</div><h2 style="font-size:38px;line-height:64px">Parent Portal</h2>' +
-    '<p style="line-height:1.6;max-width:640px">' + esc(first) + '\'s Saturday report, how to get ready for next Saturday, and tuition. Reports show the big picture. ' + esc(first) + '\'s own notebook answers stay between ' + esc(first) + ' and Mrs. Brown.</p><div style="height:16px"></div>';
+    '<p style="line-height:1.6;max-width:640px">' + esc(first) + '\'s Saturday report, how to get ready for next Saturday, and tuition. Reports show the big picture. ' + esc(first) + '\'s own notebook answers stay between ' + esc(first) + ' and Mrs. Brown.</p><div style="height:16px"></div>' + prCard(); /* Dec 11: review card on top */
   /* 1. Reports: one box per FINISHED session, dated by the real finish day (completed_at). */
   var done = all.filter(function (s) { var l = s.lesson && data.lessons && data.lessons[s.lesson]; return l && l.completed_at; }).reverse();
   if (done.length) done.forEach(function (ses, n) {
