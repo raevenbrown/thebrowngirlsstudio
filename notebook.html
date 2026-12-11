@@ -136,6 +136,8 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .say .who{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .readpg p{margin:0 0 12px;font-size:18px;line-height:1.6}
 .readpg .readh{margin:18px 0 8px;font-family:'Fraunces',Georgia,serif;font-size:21px;line-height:1.25;color:var(--brown)}
+.gamechip{align-self:flex-start;background:#FFE9D6;border:2px solid var(--accent);border-radius:999px;padding:8px 16px;font-weight:700;font-size:16px}
+.gamebox{display:flex;flex-direction:column;gap:10px;background:#F3FAEF;border:2px dashed #9BD37A;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.5}
 .readpg .readli{padding-left:22px;text-indent:-14px}
 .readpg p:first-child::first-letter{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:2.6em;float:left;line-height:.9;margin:4px 8px 0 0;color:var(--brown)}
 .storynote{background:var(--blush);border:2px solid var(--brown);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;line-height:1.45}
@@ -933,7 +935,7 @@ function helperArt(pose, name) {
     flowers + props + '<g transform="translate(' + (pose === 0 ? 300 : 220) + ' 104) scale(.78)">' + bot + '</g></svg>';
 }
 function helperName(s) { return (s.helper || '').trim() || 'my AI helper'; }
-function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false, notes: {}, quiz: {}, quizScore: null, quizFirst: null, comicDone: false, panel: 0, helper: '', brain: {}, hint: {}, chk: {}, chkOk: {} }; }
+function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess: null, fib: null, claude_said: '', mine: '', theirs: '', pick: null, done: false, fb: null, why: false, notes: {}, quiz: {}, quizScore: null, quizFirst: null, comicDone: false, panel: 0, helper: '', spot: {}, brain: {}, hint: {}, chk: {}, chkOk: {} }; }
 function startLesson(p) {
   var saved = data.lessons && data.lessons[p.lesson];
   lesson = { id: p.lesson, page: p, s: Object.assign(lessonFresh(), saved && saved.state ? saved.state : {}) };
@@ -1018,7 +1020,9 @@ function drawLesson() {
     '<div style="font-size:17px;line-height:1.55">' + esc(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]) + '</div>';
   var cls = function (cond, base) { return base + (cond ? ' sel' : ''); };
   if (s.step === 1) {
-    var items = [['Predictive text on a phone', true], ['A calculator', false], ['A chatbot', true], ['Spell check', false]], checked = s.fb && s.fb.step === 1;
+    var items = [['Predictive text on a phone', true], ['A calculator', false], ['A chatbot', true], ['Spell check', false]], checked = s.fb && s.fb.step === 1, sp = s.spot = s.spot || {}, won = s.fb && s.fb.ok && s.fb.step === 1;
+    /* Dec 11, 2026: game layer: first-try streak, defend a pick before Check, bonus round after. */
+    if (!won) h += '<div class="gamechip">🔥 Challenge: get all 4 right on the FIRST try!' + (sp.tries ? ' <span class="muted">(Try ' + (sp.tries + 1) + ')</span>' : '') + '</div>';
     h += items.map(function (it, i) {
       var mark = checked ? (s.sort[i] === it[1] ? '✓ ' : '✗ ') : '';
       return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--edge);border-radius:14px;padding:10px 12px">' +
@@ -1027,6 +1031,12 @@ function drawLesson() {
         '<button type="button" class="' + cls(s.sort[i] === false, 'opt') + '" data-sort="' + i + ':0" aria-pressed="' + (s.sort[i] === false) + '">Not AI</button></div></div>';
     }).join('');
   }
+  if (s.step === 1 && !(s.fb && s.fb.ok && s.fb.step === 1)) h += '<label class="lbl gamebox"><span class="hand" style="font-size:22px">🗣️ Defend one pick</span>Before you Check: why is a calculator Not AI? Or pick a different one and tell why.<textarea class="field" id="lDefend" rows="2" maxlength="300" placeholder="A calculator is Not AI because…" style="min-height:60px"></textarea></label>';
+  if (s.step === 1 && s.fb && s.fb.ok && s.fb.step === 1) h += (s.spot && s.spot.bonus ? '<div class="gamebox"><span class="hand" style="font-size:22px">⭐ Bonus round: locked in!</span><div>AI: <b>' + esc(s.spot.ai) + '</b> · Not AI: <b>' + esc(s.spot.notai) + '</b></div></div>'
+    : '<div class="gamebox"><span class="hand" style="font-size:22px">⭐ Bonus round</span><div>Look around the room, or at your tablet. Name one thing that IS AI and one thing that is NOT AI.</div>' +
+      '<label class="lbl">One thing that IS AI<input class="field" id="lSpotAI" maxlength="80" placeholder="Like a voice assistant"></label>' +
+      '<label class="lbl">One thing that is NOT AI<input class="field" id="lSpotNot" maxlength="80" placeholder="Like a light switch"></label>' +
+      '<button type="button" class="btn light" id="lBonus" style="align-self:flex-start">Lock in my bonus +5</button></div>');
   if (s.step === 2) h += '<label class="lbl">Type 5 words that describe ' + esc(c.name) + ' (use commas)<input class="field" id="lWords" maxlength="200" placeholder="confident, real, bold…"></label>';
   if (s.step === 3) {
     var g = ['confident', 'bold', 'beautiful', 'pizza'];
@@ -1068,7 +1078,7 @@ function drawLesson() {
   if (answered && NOTE_Q[s.step] && (s.notes[s.step] || '').trim().length < 5) { label = 'Write your note to continue'; enabled = false; }
   if (answered && s.step === 8) label = 'Finish Day 1';
   if (!answered) {
-    if (s.step === 1) label = 'Check';
+    if (s.step === 1) { if (((s.spot && s.spot.defend) || '').trim().length < 3) { label = 'Defend one pick to Check'; enabled = false; } else label = 'Check'; }
     else if (s.step === 2) label = 'Save my words';
     else if (s.step === 5) label = 'We asked Claude!';
     else if (s.step === 7) label = 'I commit!';
@@ -1080,6 +1090,8 @@ function drawLesson() {
   box.innerHTML = h;
   var bindIn = function (id, key) { var el = $(id); if (!el) return; el.value = s[key] || ''; el.addEventListener('input', function () { s[key] = el.value; if (s.fb && !s.fb.ok) { s.fb = null; } saveLesson(false); }); };
   var nEl = $('lNote'); if (nEl) { nEl.value = s.notes[s.step] || ''; nEl.addEventListener('input', function () { s.notes[s.step] = nEl.value; var nb = $('lNext'), okN = nEl.value.trim().length >= 5; if (nb) { nb.disabled = !okN; nb.textContent = okN ? 'Continue' : 'Write your note to continue'; } saveLesson(false); }); }
+  var dEl = $('lDefend'); if (dEl) { s.spot = s.spot || {}; dEl.value = s.spot.defend || ''; dEl.addEventListener('input', function () { s.spot.defend = dEl.value.slice(0, 300); var nb = $('lNext'), okD = s.spot.defend.trim().length >= 3; if (nb && !(s.fb && s.fb.ok)) { nb.disabled = !okD; nb.textContent = okD ? 'Check' : 'Defend one pick to Check'; } saveLesson(false); }); }
+  ['lSpotAI', 'lSpotNot'].forEach(function (id) { var e2 = $(id); if (!e2) return; var key = id === 'lSpotAI' ? 'ai' : 'notai'; s.spot = s.spot || {}; e2.value = s.spot[key] || ''; e2.addEventListener('input', function () { s.spot[key] = e2.value.slice(0, 80); saveLesson(false); }); });
   bindIn('lWords', 'words'); bindIn('lClaude', 'claude_said'); bindIn('lMine', 'mine'); bindIn('lTheirs', 'theirs'); bindIn('lMix', 'mix');
   box.onclick = lessonClick;
 }
@@ -1253,6 +1265,10 @@ function lessonClick(e) {
   else if (b.dataset.fib) { if (s.fb && s.fb.ok) return; var i = +b.dataset.fib, f = fibList(lessonCtx())[i]; s.fib = i; if (f[1]) good('Caught it! +10 coins. Real gold for $1? No way.'); else bad('That one\'s true. Look for something that can\'t be right.'); }
   else if (b.dataset.pick) { var first = !s.pick; s.pick = b.dataset.pick; s.fb = { ok: true, t: 'You made the call. That\'s what a founder does!' + (first ? ' +10 coins' : ''), step: 6 }; if (first && !replay) s.coins += 10; }
   else if (b.id === 'lSpeak') { speakCard(); return; }
+  else if (b.id === 'lBonus') { var sp2 = s.spot = s.spot || {}, a1 = (sp2.ai || '').trim(), a2 = (sp2.notai || '').trim(), pb2 = priv(a1) || priv(a2);
+    if (!a1 || !a2) { window.alert('Name one thing that IS AI and one that is NOT AI.'); return; }
+    if (pb2) { window.alert('Take out ' + pb2 + ' first.'); return; }
+    if (!sp2.bonus) { sp2.bonus = true; if (!replay) { s.coins += 5; toast('Bonus locked in! +5 coins ⭐'); } } }
   else if (b.id === 'lWhy') { s.why = !s.why; }
   else if (b.id === 'lBack') { s.step = Math.max(1, s.step - 1); s.fb = null; }
   else if (b.id === 'lNext') {
@@ -1264,7 +1280,7 @@ function lessonClick(e) {
       else { var sc = QUIZ.filter(function (q, qi) { return s.quiz[qi] === q[2]; }).length; var firstTry = s.quizFirst == null; if (firstTry) s.quizFirst = sc; s.quizScore = sc;
         if (sc === QUIZ.length) { if (firstTry) good('Perfect! ' + sc + ' of ' + QUIZ.length + ' +25 coins', 25); else s.fb = { ok: true, t: 'Fixed! ' + sc + ' of ' + QUIZ.length + '. Great job going back.', step: 8 }; }
         else { s.fb = { ok: false, t: sc + ' of ' + QUIZ.length + '. Read the ✗ ones, fix them, and check again.', step: 8 }; } } }
-    else if (s.step === 1) { var items = [true, false, true, false]; if (Object.keys(s.sort).length < 4) bad('Sort all 4 first.'); else if (items.every(function (v, i) { return s.sort[i] === v; })) good('That\'s it! +10 coins'); else bad('Almost! Fix the ones with ✗.'); }
+    else if (s.step === 1) { var items = [true, false, true, false]; s.spot = s.spot || {}; var pd = priv(s.spot.defend); if (pd) { bad('Take out ' + pd + ' from your answer.'); } else if (Object.keys(s.sort).length < 4) bad('Sort all 4 first.'); else { s.spot.tries = (s.spot.tries || 0) + 1; if (items.every(function (v, i) { return s.sort[i] === v; })) { if (s.spot.tries === 1) { s.spot.streak = true; good('4 out of 4 on the FIRST try! 🔥 Streak bonus! +15 coins', 15); } else good('That\'s it! +10 coins'); } else bad('Almost! Fix the ones with ✗.'); } }
     else if (s.step === 2) { var pw = priv(s.words); if (pw) bad('Take out ' + pw + '. Just describing words!'); else if (s.words.split(',').filter(function (w) { return w.trim(); }).length >= 3) good('Those words sound like YOU. +10 coins'); else bad('Add at least 3 words, with commas between.'); }
     else if (s.step === 5) { var pc = priv(s.claude_said); if (pc) bad('Take out ' + pc + ' first.'); else good('You just used a real AI! +10 coins'); }
     else if (s.step === 7) good('Goal locked in! +20 coins', 20);
@@ -1278,8 +1294,8 @@ async function finishLesson() {
 function lessonPayload() {
   var s = lesson.s, who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine;
   var st = { step: s.step, coins: s.coins, sort: s.sort, words: s.words, guess: s.guess, fib: s.fib, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, mix: s.mix || '', pick: s.pick, done: s.done };
-  st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst; st.comicDone = !!s.comicDone; st.panel = s.panel || 0; st.helper = s.helper || ''; st.brain = s.brain || {}; st.hint = s.hint || {}; st.chk = s.chk || {}; st.chkOk = s.chkOk || {};
-  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst, helper: s.helper || '', comic_notes: s.brain || {} };
+  st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst; st.comicDone = !!s.comicDone; st.panel = s.panel || 0; st.helper = s.helper || ''; st.brain = s.brain || {}; st.spot = s.spot || {}; st.hint = s.hint || {}; st.chk = s.chk || {}; st.chkOk = s.chkOk || {};
+  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst, helper: s.helper || '', comic_notes: s.brain || {}, spot: s.spot || {} };
   return st;
 }
 function saveLesson(completed, now) {
