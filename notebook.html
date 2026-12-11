@@ -75,6 +75,9 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .sw:hover{transform:scale(1.08)}
 .sw.on{box-shadow:0 0 0 3px var(--brown);transform:scale(1.1)}
 .tab,.marq,.sticky,.hl,.coins,.box.done,.page,.btn{transition:background-color .6s ease,border-color .6s ease,color .6s ease,box-shadow .6s ease}
+.teachrow{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;margin-bottom:14px;border:2px dashed var(--accent);border-radius:14px;background:#FFFDF8}
+.tchip{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--edge);background:#fff;font-weight:700;font-size:13px;cursor:pointer}
+.tchip.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
 @media (max-width:640px){.tmenu-list{right:auto;left:0}}
 .top .who{font-size:13px;color:var(--muted)}
 .folder{max-width:1240px;margin:0 auto;display:flex;align-items:flex-start}
@@ -289,7 +292,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 
 <script>
 /* Refresh button: reloads the newest version of the page (skips the saved copy). The student's code stays for this visit. */
-function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now() + location.hash; location.replace(u); }
+function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now(); location.replace(u); } /* no #hash: a refresh lands on Overview */
 </script>
 <script src="notebook-roadmap.js?b=2026.12.11-2"></script>
 <script>
@@ -375,7 +378,10 @@ async function openNotebook(c, keep) {
   code = c; data = d;
   try { sessionStorage.setItem('nb_code', c); if (keep) localStorage.setItem('nb_code', c); } catch (e) {}
   $('gate').style.display = 'none'; $('app').style.display = 'block'; $('helpBtn').style.display = 'flex';
-  if (/parent/i.test(location.hash)) view = { name: 'parents' }; /* notebook.html#parent opens the grown-up page */
+  /* notebook.html#parent opens the grown-up page ONCE (e.g. from the parent check-in link). Dec 11, 2026: the #parent is then
+     cleared from the address so the next sign-in or refresh opens Overview, not the Parent Portal. */
+  if (/parent/i.test(location.hash)) { view = { name: 'parents' }; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  else view = { name: 'overview' };
   applyTheme(); renderTabs(); render(); renderHelp();
   clearInterval(polling); polling = setInterval(poll, 20000); helpPollLoop();
   return true;
@@ -892,8 +898,9 @@ function vProgress() { return vOverview(); }
 /* Dec 11, 2026: progress block for the Overview: step tracker + every version of her business. */
 function progressBlock() {
   var tl = (data.timeline || []).slice().reverse();
-  var h = '<div style="height:40px"></div><div class="hand" style="font-size:26px;line-height:32px">Every version of my business</div><h2 style="font-size:32px;line-height:48px">My progress</h2>' + trackerHtml() + '<div style="height:24px"></div>';
-  if (!tl.length) return h + '<p style="line-height:32px">Your first version (V1) shows up here after class.</p>';
+  /* Dec 11, 2026 (Raeven): Overview looks like it did this morning. No second steps list; this block appears only once she has versions. */
+  if (!tl.length) return '';
+  var h = '<div style="height:40px"></div><div class="hand" style="font-size:26px;line-height:32px">Every version of my business</div><h2 style="font-size:32px;line-height:48px">My progress</h2>';
   h += '<div class="tl">' + tl.map(function (t) {
     var head, body = '';
     if (t.kind === 'session' || t.kind === 'home') {
@@ -1262,7 +1269,26 @@ function speakCard(noRec) {
   if (btn) { btn.textContent = '⏹ Stop reading'; btn.setAttribute('aria-pressed', 'true'); }
   syn.speak(u);
 }
-function drawLesson() {
+/* Dec 11, 2026: teach mode (sample student only). A row of jump buttons above the lesson so Mrs. Brown can open any
+   comic panel or card, tap 🔊 Read to me, and take notes with the class. Real students still go in order. */
+function drawLesson() { _drawLesson(); if (demo() && lesson && lesson.id === 'day1') teachRow(); }
+function teachRow() {
+  var box = $('lessonBox'); if (!box || $('teachRow')) return;
+  var s = lesson.s, cur = s.done ? 'done' : inComic(s) ? 'p' + (s.panel || 0) : 'c' + s.step;
+  var chip = function (k, label) { return '<button type="button" class="tchip' + (k === cur ? ' on' : '') + '" data-jump="' + k + '">' + label + '</button>'; };
+  var h = '<div id="teachRow" class="teachrow" aria-label="Teach mode: jump to any part"><div class="kicker" style="width:100%">Teach mode (sample only) · jump to any part, then tap 🔊 Read to me</div>' +
+    chip('p0', 'Start') + [1, 2, 3, 4, 5, 6].map(function (n) { return chip('p' + n, 'Comic ' + n); }).join('') +
+    DAY1_ORDER.map(function (n, i) { return chip('c' + n, i === DAY1_ORDER.length - 1 ? 'Quiz' : 'Card ' + (i + 1)); }).join('') + '</div>';
+  box.insertAdjacentHTML('afterbegin', h);
+  $('teachRow').onclick = function (e) {
+    var b = e.target.closest('[data-jump]'); if (!b) return; e.stopPropagation();
+    var k = b.getAttribute('data-jump'), n = +k.slice(1);
+    s.done = false; s.fb = null; s.why = false;
+    if (k.charAt(0) === 'p') { s.comicDone = false; s.step = 1; s.panel = n; } else { s.comicDone = true; s.step = n; }
+    drawLesson(); box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+function _drawLesson() {
   try { if (window.speechSynthesis && speechSynthesis.speaking) speechSynthesis.cancel(); } catch (e) {}
   stopNarration();
 
