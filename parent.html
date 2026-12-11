@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Portal | The AI Lab</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#402E2A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- Parent Portal (Dec 11, 2026): one place for grown-ups to pay monthly and read a high-level Saturday report.
+     Sign in with the student's notebook code (same nb_open RPC as notebook.html). The report is built from the
+     Level 1 roadmap (what she learned, how she used AI, what she built) plus progress. It never shows the
+     student's own notebook answers. -->
+<style>
+  :root{--cream:#F5EADC;--blush:#FFD7DB;--pink:#E18498;--brown:#402E2A;--muted:#6B4F4A;--edge:#E0D2C2;--ok:#1E5435;--okbg:#E7F4EC}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--brown);font-family:'Public Sans',system-ui,sans-serif;line-height:1.55}
+  header{background:var(--brown);color:var(--cream);padding:22px 20px;text-align:center}
+  header .k{color:var(--pink);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  header h1{font-family:'Fraunces',Georgia,serif;font-weight:800;margin:6px 0 2px;font-size:clamp(1.8rem,5vw,2.5rem)}
+  header p{margin:0;color:var(--blush)}
+  main{max-width:720px;margin:0 auto;padding:22px 16px 60px;display:flex;flex-direction:column;gap:18px}
+  .card{background:#fff;border:1px solid var(--pink);border-radius:16px;padding:20px}
+  .card h2{font-family:'Fraunces',Georgia,serif;margin:0 0 6px;font-size:1.4rem}
+  .hand{font-family:'Caveat',cursive;font-size:1.6rem;line-height:1.1}
+  .muted{color:var(--muted);font-size:.92rem}
+  .kv{display:grid;gap:10px;margin-top:10px}
+  .kv div{background:#FFF7F2;border-radius:12px;padding:10px 14px}
+  .kv b{display:block;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+  .bar{height:12px;background:var(--edge);border-radius:99px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:var(--pink)}
+  .pill{display:inline-block;font-weight:700;font-size:.85rem;padding:4px 12px;border-radius:99px;background:var(--okbg);color:var(--ok)}
+  .pill.wait{background:#FFF1C9;color:#7A5300}
+  ul.check{margin:8px 0 0;padding:0;list-style:none}
+  ul.check li{padding:6px 0 6px 30px;position:relative}
+  ul.check li:before{content:"☐";position:absolute;left:4px;font-size:1.1rem}
+  input{width:100%;font:inherit;font-size:22px;letter-spacing:.25em;text-transform:uppercase;text-align:center;padding:12px;border:2px solid var(--pink);border-radius:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--brown);color:var(--cream);text-decoration:none;cursor:pointer}
+  .btn.light{background:#fff;color:var(--brown);border:2px solid var(--edge)}
+  .dark{background:var(--brown);color:var(--cream);border:0}
+  .dark h2{color:var(--cream)} .dark .muted{color:var(--blush)}
+  .dark .btn{background:var(--cream);color:var(--brown)}
+  #msg{font-weight:600;min-height:1.4em}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">The AI Lab &middot; Saturday classes</div>
+  <h1 id="title">Parent Portal</h1>
+  <p id="sub">Pay for Saturday classes and read your student's Saturday report.</p>
+</header>
+<main>
+  <section class="card" id="gate">
+    <h2>Sign in</h2>
+    <p class="muted">Use the notebook code on your student's code card.</p>
+    <form id="gf"><input id="code" maxlength="8" autocomplete="off" autocapitalize="characters" aria-label="Notebook code" placeholder="CODE">
+    <p id="msg" aria-live="polite"></p><button class="btn" type="submit">Open Parent Portal</button></form>
+  </section>
+  <div id="app" hidden style="display:flex;flex-direction:column;gap:18px"></div>
+</main>
+<script src="notebook-roadmap.js"></script>
+<script>
+(function () {
+  var SB_URL = 'https://qlgnstoesdzmkcmyaqyw.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsZ25zdG9lc2R6bWtjbXlhcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczNjg2NDgsImV4cCI6MjEwMjk0NDY0OH0.7p3zQALq-208_CLcHEsHAEePx0QoA4AN8BxCrzJ9CuQ';
+  var R = window.NB_ROADMAP, $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  async function rpc(fn, args) {
+    var r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+    return r.json();
+  }
+  /* "Sat Dec 12" -> Date. Dec belongs to 2026; Jan to Nov to 2027 (Cohort 1 runs Dec 2026 to Mar 2027). */
+  var MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+  function when(s) { var m = /(\w{3}) (\d+)/.exec(s.replace(/^Sat /, '')); if (!m) return null; var mo = MON[m[1]]; return new Date(mo === 11 ? 2026 : 2027, mo, +m[2], 15, 30); }
+  function sessions() { var a = []; R.dividers.forEach(function (d) { (d.sessions || []).forEach(function (s, i) { a.push(Object.assign({ divider: d, i: i, at: when(s.date) }, s)); }); }); return a; }
+
+  function render(d) {
+    var first = d.student.first_name || 'your student', rm = d.roadmap || {}, det = rm.details || {}, biz = det.name || '';
+    var all = sessions(), now = new Date(), past = all.filter(function (s) { return s.at && s.at <= now; }), last = past[past.length - 1], next = all.filter(function (s) { return s.at && s.at > now; })[0];
+    var enrolled = !!(rm.checklist || {}).enrolled, pr = R.progress(rm);
+    $('title').textContent = first + '’s Parent Portal';
+    $('sub').textContent = biz ? 'Founder of ' + biz + ' · The AI Lab, Level 1' : 'The AI Lab, Level 1';
+    var h = '';
+
+    /* 1. Pay monthly */
+    h += '<section class="card dark"><h2>Saturday classes</h2>' + (enrolled
+      ? '<p><span class="pill">Enrolled ✓</span></p><p class="muted">$125 per month, every Saturday 2:30 to 3:30 PM, in person at the Conyers-Rockdale Library or online.</p><a class="btn" href="season2.html#book">Pay or add Saturdays →</a>'
+      : '<p class="muted">$125 per month, every Saturday 2:30 to 3:30 PM, in person at the Conyers-Rockdale Library or online. Only 20 seats in Cohort 1.</p><a class="btn" href="season2.html#book">Book and pay for Saturday classes →</a>') +
+      '<p class="muted" style="margin:10px 0 0">You pick your Saturdays, then pay securely with Stripe.</p></section>';
+
+    /* 2. Saturday report (high level only) */
+    if (last) {
+      var day1 = last.divider.n === 1 && last.i === 0, st = day1 ? R.sessionStatus(rm, d.lessons, 'day1') : null;
+      var pill = st ? (st.key === 'complete' ? '<span class="pill">Complete ✓</span>' : st.key === 'waiting' ? '<span class="pill wait">Finished in class · Mrs. Brown is reviewing</span>' : st.key === 'started' ? '<span class="pill wait">In progress</span>' : '') : '';
+      var note = (rm.parent_notes || {})[last.date];
+      h += '<section class="card"><div class="hand">Saturday report</div><h2>' + esc(last.date) + ': ' + esc(last.build) + '</h2>' + pill +
+        '<div class="kv"><div><b>What ' + esc(first) + ' learned</b>' + esc(last.learn) + '</div>' +
+        '<div><b>How ' + esc(first) + ' used AI</b>' + esc(last.claude) + '</div>' +
+        '<div><b>What ' + esc(first) + ' built</b>' + esc(last.build) + (biz ? ' for ' + esc(biz) : '') + '</div>' +
+        '<div><b>This unit</b>' + esc(last.divider.name) + ': ' + esc(last.divider.skill) + ' ' + esc(last.divider.goal) + '</div>' +
+        (note ? '<div><b>A note from Mrs. Brown</b>' + esc(note) + '</div>' : '') + '</div>' +
+        '<p class="muted" style="margin:12px 0 0">This is the big picture. ' + esc(first) + '’s notebook answers stay private to ' + esc(first) + ' and Mrs. Brown.</p></section>';
+    } else {
+      h += '<section class="card"><div class="hand">Saturday report</div><h2>Your first report arrives after class</h2><p class="muted">Check back after Saturday class for what ' + esc(first) + ' learned and built.</p></section>';
+    }
+
+    /* 3. Progress toward the March goal */
+    h += '<section class="card"><h2>Level 1 progress</h2><div class="bar" role="progressbar" aria-valuenow="' + pr.pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="Level 1 progress"><i style="width:' + pr.pct + '%"></i></div>' +
+      '<p class="muted" style="margin:0">' + pr.pct + '% of Level 1. The goal: by March, ' + esc(first) + ' finishes ' + (biz ? esc(biz) + '’s' : 'her business’s') + ' Operations Manual.</p></section>';
+
+    /* 4. Set up for next Saturday */
+    if (next) h += '<section class="card"><h2>Set up for next Saturday</h2><p style="margin:0"><b>' + esc(next.date) + ', 2:30 to 3:30 PM.</b> ' + esc(first) + ' will work on: ' + esc(next.build) + '.</p>' +
+      '<ul class="check"><li>Charge the laptop or tablet the night before</li><li>Bring ' + esc(first) + '’s notebook code card</li><li>Arrive by 2:25 at the Conyers-Rockdale Library, or log in online a few minutes early</li><li>Ask ' + esc(first) + ' to tell you one thing AI got wrong this week</li></ul></section>';
+
+    h += '<p style="text-align:center"><button class="btn light" type="button" id="out">Sign out</button></p>';
+    $('app').innerHTML = h; $('gate').hidden = true; $('app').hidden = false;
+    $('out').onclick = function () { try { sessionStorage.removeItem('pp_code'); } catch (e) {} location.reload(); };
+  }
+
+  async function open(c) {
+    $('msg').textContent = 'Opening…';
+    try {
+      var d = await rpc('nb_open', { p_code: c });
+      if (!d || !d.ok) { $('msg').textContent = 'That code didn’t work. Check the code card and try again.'; return; }
+      try { sessionStorage.setItem('pp_code', c); } catch (e) {}
+      render(d);
+    } catch (e) { $('msg').textContent = 'No internet right now. Check Wi-Fi and try again.'; }
+  }
+  $('gf').onsubmit = function (e) { e.preventDefault(); var c = $('code').value.trim().toUpperCase(); if (c.length < 4) { $('msg').textContent = 'Type the code from the card.'; return; } open(c); };
+  var saved = null; try { saved = sessionStorage.getItem('pp_code'); } catch (e) {}
+  var q = new URLSearchParams(location.search).get('code');
+  if (q) $('code').value = q.toUpperCase(); else if (saved) open(saved);
+})();
+</script>
+</body>
+</html>

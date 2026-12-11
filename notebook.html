@@ -671,7 +671,7 @@ function reviewHtml(s) {
   if (reviewDone(rv)) {
     var link = 'checkin.html?day1=1&student=' + encodeURIComponent(data.student.first_name || '');
     h += '<div class="fb ok"><b>Thanks! Mrs. Brown reads every answer.</b></div>' +
-      '<div style="line-height:1.55"><b>Now hand this to your grown-up:</b> a 30-second check-in so Mrs. Brown can email them today\'s report and how to set up for next Saturday.</div>' +
+      '<div style="line-height:1.55"><b>Now hand this to your grown-up:</b> a 30-second check-in. Then they can read today\'s Saturday report and how to set up for next Saturday in the Parent Portal.</div>' +
       '<a class="btn" href="' + link + '" target="_blank" rel="noopener" style="align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center">Grown-up check-in →</a>';
   }
   return h + '</div>';
