@@ -127,12 +127,12 @@ function secSops(r) {
   }).join('') || '<p class="text-xs text-slate-500">No SOPs yet. The last page of each divider is “Write the SOP.”</p>');
 }
 /* Dec 11, 2026: her comic "Get your brain rolling" notes (Day 1 panels 1-6). */
-function brainNotes(r) { var l = r.lessons && r.lessons.day1, b = (l && l.state && l.state.brain) || {}; return Object.keys(b).filter(function (k) { return (b[k] || '').trim(); }).sort().map(function (k) { return { k: k, t: String(b[k]).trim() }; }); }
+function brainNotes(r) { var l = r.lessons && r.lessons.day1, st = (l && l.state) || {}, b = st.brain || {}, q = (st.answers && st.answers.comic_q) || {}; return Object.keys(b).filter(function (k) { return (b[k] || '').trim(); }).sort().map(function (k) { return { k: k, q: q[k] || '', t: String(b[k]).trim() }; }); }
 function spotOf(r) { var l = r.lessons && r.lessons.day1; return (l && l.state && l.state.spot) || {}; }
 function secBrain(r) {
   var bn = brainNotes(r), sp = spotOf(r), spH = (sp.defend || sp.bonus) ? '<p class="text-sm text-slate-100"><span class="text-xs text-slate-400">Card 1 · Spot the AI' + (sp.tries ? ' · ' + (sp.streak ? '🔥 4/4 first try' : sp.tries + ' tries') : '') + '</span>' + (sp.defend ? '<br>Her why: ' + esc(sp.defend) : '') + (sp.bonus ? '<br>Bonus: AI = ' + esc(sp.ai || '') + ' · Not AI = ' + esc(sp.notai || '') : '') + '</p>' : '';
   if (!bn.length && !spH) return '';
-  return sec('Her brain-rolling ideas (Day 1)', '<div class="space-y-2">' + spH + bn.map(function (x) { return '<p class="text-sm text-slate-100"><span class="text-xs text-slate-400">Panel ' + esc(x.k) + '</span><br>' + esc(x.t) + '</p>'; }).join('') + '</div>');
+  return sec('Her brain-rolling ideas (Day 1)', '<div class="space-y-2">' + spH + bn.map(function (x) { return '<p class="text-sm text-slate-100"><span class="text-xs text-slate-400">Panel ' + esc(x.k) + (x.q ? ' · ' + esc(x.q) : '') + '</span><br>' + esc(x.t) + '</p>'; }).join('') + '</div>');
 }
 function secFounder(r) {
   var qs = R.noteQ || {}, rv = (r.roadmap && r.roadmap.reviews) || {}, out = '', waiting = 0;
@@ -234,7 +234,7 @@ window.nbtCopyHome = function (id) {
   var t = 'AI Lab - ' + f + ' (' + (d.name || '') + ') · Progress update ' + new Date().toLocaleDateString('en-US') + '\n\n' +
     'BUSINESS BASICS\nBusiness: ' + (d.name || '') + '\nSells: ' + (d.sells || '') + '\nWho it\'s for: ' + (d.for_who || '(not written yet)') + '\nBrand words: ' + (brandWords(r) || '(not yet)') + '\n\n' +
     'VERSION LOG\n' + (log || '(none yet)') + '\n\nLATEST CLASS SUMMARY\n' + (L ? 'Built: ' + L.built + '\nTested: ' + L.tested + '\nNext: ' + L.next_step : '(none yet)') + '\n\n' +
-    (brainNotes(r).length ? 'HER BRAIN-ROLLING IDEAS (DAY 1 COMIC)\n' + brainNotes(r).map(function (x) { return '- Panel ' + x.k + ': ' + x.t; }).join('\n') + '\n\n' : '') +
+    (brainNotes(r).length ? 'HER BRAIN-ROLLING IDEAS (DAY 1 COMIC)\n' + brainNotes(r).map(function (x) { return '- Q: ' + (x.q || 'Panel ' + x.k) + '\n  A: ' + x.t; }).join('\n') + '\n\n' : '') +
     'HOME MISSION\n' + (homeTxt || '(none yet)') + '\n\n' +
     'RULES FOR HOME PRACTICE\n' + f + ' practices with a grown-up on the grown-up\'s Claude account. No private info (full name, school, address, phone, email). ' + f + ' is the boss: Claude gives ideas, she chooses. After practice, write a 3-line home summary (built / tested / next) and send it to Mrs. Brown.';
   copy(t, null, 'Home-project block copied. Paste it into the parent\'s Claude project doc.');
@@ -248,7 +248,7 @@ window.nbtCopyReport = function (id) {
   if (tn.quote) lines.push(['In her words: “' + tn.quote + '”']);
   if (tn.strength) lines.push(['Strength: ' + tn.strength]);
   if (tn.grow) lines.push(['Next skill to grow: ' + tn.grow]);
-  var bnr = brainNotes(r); if (bnr.length) { lines.push([''], ['Her ideas from today\'s comic:']); bnr.forEach(function (x) { lines.push(['• ' + x.t]); }); }
+  var bnr = brainNotes(r); if (bnr.length) { lines.push([''], ['Her ideas from today\'s comic:']); bnr.forEach(function (x) { lines.push(['• ' + (x.q ? x.q + ' → ' : '') + x.t]); }); }
   if (L.home_mission) lines.push([''], ['Home mission: ' + L.home_mission]);
   lines.push([''], ['She can open her ', 'Founder Notebook', ' at home with the code on her card.'], [''], ['Warmly,'], ['Mrs. Brown']);
   var txt = lines.map(function (l) { return l.length === 3 ? l[0] + l[1] + ' (' + NB_URL + ')' + l[2] : l[0]; }).join('\n');
