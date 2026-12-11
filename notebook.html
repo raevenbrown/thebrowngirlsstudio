@@ -642,11 +642,39 @@ function sessionSteps(lid) {
   var l = data.lessons && data.lessons[lid], s = (l && l.state) || {}, ss = R.sessionStatus(rm(), data.lessons, lid), st = s.done ? 99 : (s.step || 1);
   return [
     ['Learn', 'Comic: meet ' + ((s.helper || '').trim() || 'my AI helper'), !!(s.comicDone || s.done)],
-    ['Practice', 'Games: AI or not, my brand words, guess the next word, catch the fib', st > 4],
+    ['Practice', 'Games: spot the AI + my brand words', st > 2],
     ['Build', 'With Claude: my question + who my business is for', st > 6],
     ['Check', 'Quiz' + (s.quizFirst != null ? ': ' + s.quizFirst + ' of 5 on the first try' : ''), !!s.done],
     ['Mrs. Brown ✓', ss.key === 'complete' ? 'Every founder note checked. Day 1 complete!' : ss.ok + ' of ' + ss.notes + ' founder notes checked' + (ss.fix ? ' · ' + ss.fix + ' to fix' : ''), ss.key === 'complete']
   ];
+}
+function s0started(lid) { var l = data.lessons && data.lessons[lid]; return !!(l && l.state && (l.state.comicDone || l.state.done || (l.state.step || 1) > 1)); }
+/* Dec 11, 2026: high-level session summary for grown-ups (they open the notebook with her code). One card per session. */
+function grownUpSummary(lid) {
+  var l = data.lessons && data.lessons[lid]; if (!l || !l.state || !s0started(lid)) return '';
+  var s = l.state, c = lessonCtx(), d = det(), ss = R.sessionStatus(rm(), data.lessons, lid), first = data.student.first_name;
+  var who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine, sp = s.spot || {}, hm = rm().home || {}, mission = '';
+  Object.keys(hm).forEach(function (k) { if (hm[k] && hm[k].text) mission = hm[k].text; });
+  var sess = (data.timeline || []).filter(function (t) { return t.kind === 'session'; }).slice(-1)[0];
+  var nts = Object.keys(NOTE_Q).filter(function (n) { return (s.notes && s.notes[n] || '').trim(); });
+  var bq = brainQs(s), bk = Object.keys(s.brain || {}).filter(function (k) { return (s.brain[k] || '').trim(); }).sort();
+  var row = function (label, val) { return val ? '<div><b>' + label + '</b> ' + val + '</div>' : ''; };
+  var status = s.done ? (ss.key === 'complete' ? '✓ Complete. Mrs. Brown checked every founder note.' : 'Finished in class. Mrs. Brown is checking ' + (ss.notes - ss.ok) + ' founder note' + (ss.notes - ss.ok === 1 ? '' : 's') + '.') : 'In progress.';
+  return '<div class="card" style="display:flex;flex-direction:column;gap:12px;border-radius:16px;background:#FFF7F2;line-height:1.55">' +
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div class="hand" style="font-size:26px">📋 For grown-ups · Day 1 summary</div><span class="muted" style="font-size:14px">' + esc(status) + '</span></div>' +
+    '<div><b>Today ' + esc(first) + ' learned what AI is</b>, where it started (Dartmouth, 1956), how it learns from tons of examples, how it writes one word at a time, and why a founder always checks what AI says.</div>' +
+    '<div style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div class="kicker">What ' + esc(first) + ' built</div>' +
+      row('Business:', esc(c.name)) + row('Brand words:', esc(s.words || '')) + row('Who it\'s for:', esc(who || '')) + row('AI helper\'s name:', esc((s.helper || '').trim())) + '</div>' +
+    '<div style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><div class="kicker">How it went</div>' +
+      row('Quiz:', s.quizFirst != null ? s.quizFirst + ' of ' + QUIZ.length + ' on the first try' + (s.quizScore != null && s.quizScore !== s.quizFirst ? ', then fixed to ' + s.quizScore + ' of ' + QUIZ.length : '') : '') +
+      row('Spot the AI:', sp.tries ? (sp.streak ? '🔥 all 4 right on the first try' : 'got all 4 after ' + sp.tries + ' tries') : '') +
+      row('Coins earned:', s.coins ? String(s.coins) : '') +
+      (sess ? row('Mrs. Brown\'s class notes:', esc('Built ' + (sess.built || '') + '. Tested ' + (sess.tested || '') + '. Next: ' + (sess.next_step || '') + '.')) : '') + '</div>' +
+    (nts.length || bk.length ? '<details style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><summary style="cursor:pointer;font-weight:700">Read her answers (' + (nts.length + bk.length) + ')</summary><ul style="margin:8px 0 0;list-style:none;padding:0">' +
+      nts.map(function (n) { return qaHtml(NOTE_Q[n], s.notes[n]); }).join('') + bk.map(function (k) { return qaHtml(bq[k] || 'Comic panel ' + k, s.brain[k]); }).join('') + '</ul></details>' : '') +
+    '<div><b>Ask at home:</b> What is AI? How can you tell? Why do founders check what AI says?</div>' +
+    (mission ? '<div><b>Home mission:</b> ' + esc(mission) + '</div>' : '') +
+    '<div><b>' + esc(first) + '\'s goal:</b> By March, build the ' + esc(c.name) + ' Operations Manual. <span class="muted">Next class: Sat Dec 19.</span></div></div>';
 }
 function trackerHtml() {
   var pg = pageById('d1-day1'); if (!pg) return '';
@@ -654,11 +682,12 @@ function trackerHtml() {
   return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div class="hand" style="font-size:26px">Sat Dec 12 · Day 1</div><b style="font-size:14px">' + n + ' of 5 steps</b></div>' +
     '<div class="bar" role="progressbar" aria-valuenow="' + n * 20 + '" aria-valuemin="0" aria-valuemax="100" aria-label="Day 1 steps done"><div style="width:' + n * 20 + '%"></div></div>' +
     steps.map(function (x) { return '<div class="check"><div class="box' + (x[2] ? ' done' : '') + '" aria-hidden="true">' + (x[2] ? '✓' : '') + '</div><div><div style="font-weight:700;font-size:15px">' + esc(x[0]) + (x[2] ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:13px" class="muted">' + esc(x[1]) + '</div></div></div>'; }).join('') +
+    (s0started('day1') ? '<button type="button" class="btn light" data-goto="progress" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:14px">📋 Grown-ups: read the Day 1 summary</button>' : '') +
     '<p class="muted" style="margin:0;font-size:13px;line-height:1.45">Grown-ups: open this notebook at home with the code on the card to see this checklist.</p></div>';
 }
 function vProgress() {
   var tl = (data.timeline || []).slice().reverse();
-  var h = '<div class="hand" style="font-size:26px;line-height:32px">Every version of my business</div><h2 style="font-size:38px;line-height:64px">' + esc(data.student.first_name) + '\'s Progress</h2>' + trackerHtml() + '<div style="height:24px"></div>';
+  var h = '<div class="hand" style="font-size:26px;line-height:32px">Every version of my business</div><h2 style="font-size:38px;line-height:64px">' + esc(data.student.first_name) + '\'s Progress</h2>' + trackerHtml() + '<div style="height:24px"></div>' + grownUpSummary('day1') + (s0started('day1') ? '<div style="height:24px"></div>' : '');
   if (!tl.length) return h + '<p style="line-height:32px">Your first version (V1) shows up here after class.</p>';
   h += '<div class="tl">' + tl.map(function (t) {
     var head, body = '';
