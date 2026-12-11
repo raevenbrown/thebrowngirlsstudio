@@ -87,3 +87,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--pv-rose)}
 .hx-quote *{color:var(--pv-ink) !important}
 #hxUpd .hx-btn{background:var(--pv-ink) !important;color:var(--pv-cream) !important;border-color:var(--pv-ink) !important;box-shadow:none !important}
 #hxUpd{border:2px solid var(--pv-ink) !important;color:var(--pv-ink) !important}
+
+/* Dec 11, 2026: rose action buttons (Add Prospect, Unlock, Connect, Send) were wearing a soft pink glow
+   (Tailwind shadow-lg shadow-amber-600/20 from the old dark look). On the light theme it read as a blur.
+   Now crisp: rose fill, ink outline + text, no soft shadow. */
+.bg-amber-700{background-color:var(--pv-rose) !important;color:var(--pv-ink) !important;border:1.5px solid var(--pv-ink) !important;box-shadow:none !important;-webkit-font-smoothing:antialiased}
+.bg-amber-700:hover{background-color:var(--pv-blush) !important}
