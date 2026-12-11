@@ -1280,21 +1280,24 @@ function reviewText(s, c) {
   var who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine;
   var t = data.student.first_name + "'s Founder Notebook · Day 1 review\n\nWhat I learned:\n" + TAKEAWAYS.map(function (x) { return '• ' + x; }).join('\n');
   var nts = Object.keys(NOTE_Q).filter(function (n) { return (s.notes && s.notes[n] || '').trim(); });
-  if (nts.length) t += '\n\nMy notes:\n' + nts.map(function (n) { return '• ' + s.notes[n].trim(); }).join('\n');
+  if (nts.length) t += '\n\nMy notes:\n' + nts.map(function (n) { return 'Q: ' + NOTE_Q[n] + '\nA: ' + s.notes[n].trim(); }).join('\n\n');
   var bn = Object.keys(s.brain || {}).filter(function (k) { return (s.brain[k] || '').trim(); });
-  if (bn.length) t += '\n\nMy brain-rolling ideas:\n' + bn.map(function (k) { return '• ' + s.brain[k].trim(); }).join('\n');
+  if (bn.length) t += '\n\nMy brain-rolling ideas:\n' + bn.sort().map(function (k) { var bq = brainQs(s); return 'Q: ' + (bq[k] || 'Panel ' + k) + '\nA: ' + s.brain[k].trim(); }).join('\n\n');
   if (s.quizFirst != null) t += '\n\nQuiz: ' + s.quizFirst + ' of ' + QUIZ.length + ' on the first try';
   t += '\n\nMy Blueprint V1\nBusiness: ' + c.name + '\nBrand words: ' + (s.words || '') + '\nWho it\'s for: ' + (who || '');
   t += '\n\nAsk me at home: What is AI? How can you tell? Why do founders check what AI says?\n— The AI Lab with Mrs. Brown';
   return t;
 }
+/* Dec 11, 2026: each note shows the question it answers, so a grown-up reading it has the context. */
+function brainQs(s) { var q = {}; try { comicPanels(lessonCtx(), data.student.first_name, helperName(s)).forEach(function (p, i) { if (p.brain) q[i + 1] = p.brain.q; }); } catch (e) {} return q; }
+function qaHtml(q, a) { return '<li style="margin-bottom:8px"><div style="font-size:14px;font-weight:700;color:var(--brown)">Q: ' + esc(q) + '</div><div>' + esc(a) + '</div></li>'; }
 function homeReview(s, c) {
   var nts = Object.keys(NOTE_Q).filter(function (n) { return (s.notes && s.notes[n] || '').trim(); });
   return '<div style="background:#FFF7F2;border:2px dashed var(--accent);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%">' +
     '<div class="hand" style="font-size:26px">Share with home</div>' +
     '<div><strong>What I learned today</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + TAKEAWAYS.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-    (nts.length ? '<div><strong>My notes</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + nts.map(function (n) { return '<li>' + esc(s.notes[n]) + '</li>'; }).join('') + '</ul></div>' : '') +
-    (Object.keys(s.brain || {}).filter(function (k) { return (s.brain[k] || '').trim(); }).length ? '<div><strong>My brain-rolling ideas</strong><ul style="margin:6px 0 0 18px;line-height:1.55">' + Object.keys(s.brain).filter(function (k) { return (s.brain[k] || '').trim(); }).sort().map(function (k) { return '<li>' + esc(s.brain[k]) + '</li>'; }).join('') + '</ul></div>' : '') +
+    (nts.length ? '<div><strong>My notes</strong><ul style="margin:6px 0 0 0;list-style:none;padding:0;line-height:1.55">' + nts.map(function (n) { return qaHtml(NOTE_Q[n], s.notes[n]); }).join('') + '</ul></div>' : '') +
+    (Object.keys(s.brain || {}).filter(function (k) { return (s.brain[k] || '').trim(); }).length ? '<div><strong>My brain-rolling ideas</strong><ul style="margin:6px 0 0 0;list-style:none;padding:0;line-height:1.55">' + Object.keys(s.brain).filter(function (k) { return (s.brain[k] || '').trim(); }).sort().map(function (k) { var bq = brainQs(s); return qaHtml('Panel ' + k + (bq[k] ? ': ' + bq[k] : ''), s.brain[k]); }).join('') + '</ul></div>' : '') +
     (s.quizFirst != null ? '<div><strong>Quiz:</strong> ' + s.quizFirst + ' of ' + QUIZ.length + ' on the first try</div>' : '') +
     '<div><strong>Ask me at home:</strong> What is AI? How can you tell? Why do founders check what AI says?</div>' +
     '<button type="button" class="btn" id="lShare" style="align-self:flex-start">Share with my grown-up</button><span class="muted" id="lShareMsg" style="font-size:14px"></span></div>';
@@ -1374,7 +1377,7 @@ function lessonPayload() {
   var s = lesson.s, who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine;
   var st = { step: s.step, coins: s.coins, sort: s.sort, words: s.words, guess: s.guess, fib: s.fib, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, mix: s.mix || '', pick: s.pick, done: s.done };
   st.notes = s.notes || {}; st.quiz = s.quiz || {}; st.quizScore = s.quizScore; st.quizFirst = s.quizFirst; st.comicDone = !!s.comicDone; st.panel = s.panel || 0; st.helper = s.helper || ''; st.brain = s.brain || {}; st.spot = s.spot || {}; st.hint = s.hint || {}; st.chk = s.chk || {}; st.chkOk = s.chkOk || {};
-  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst, helper: s.helper || '', comic_notes: s.brain || {}, spot: s.spot || {} };
+  st.answers = { words: s.words, claude_said: s.claude_said, mine: s.mine, theirs: s.theirs, pick: s.pick, who_for: who || '', coins: s.coins, notes: s.notes || {}, quiz_score: s.quizFirst, helper: s.helper || '', comic_notes: s.brain || {}, comic_q: brainQs(s), spot: s.spot || {} };
   return st;
 }
 function saveLesson(completed, now) {
