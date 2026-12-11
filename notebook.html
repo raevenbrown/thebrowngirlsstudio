@@ -57,6 +57,19 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 #app{display:none;min-height:100vh;padding:calc(18px + env(safe-area-inset-top)) calc(18px + env(safe-area-inset-right)) calc(100px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left))}
 .top{max-width:1240px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .top .brand{font-family:'Fraunces',serif;font-weight:800;font-size:20px;line-height:1.15}
+.topnav{display:flex;gap:6px;align-items:center}
+.tbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--edge);background:#FFFDF8;color:var(--brown);font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.tbtn span{font-size:18px;line-height:1}
+.tbtn:hover{border-color:var(--pink)}
+.tbtn.icon{width:40px;padding:0;justify-content:center}
+.tmenu{position:relative}
+.tmenu summary::-webkit-details-marker{display:none}
+.tmenu[open] summary{border-color:var(--pink);background:var(--blush)}
+.tmenu-list{position:absolute;right:0;top:calc(100% + 6px);z-index:50;min-width:190px;background:#FFFDF8;border:1.5px solid var(--edge);border-radius:14px;padding:6px;box-shadow:0 10px 28px rgba(64,46,42,.18);display:flex;flex-direction:column}
+.tmi{display:flex;align-items:center;width:100%;min-height:44px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--brown);font-weight:600;font-size:15px;text-align:left;text-decoration:none;cursor:pointer}
+.tmi:hover,.tmi:focus-visible{background:#FFF1F3}
+#signOut{color:var(--bad)}
+@media (max-width:640px){.tmenu-list{right:auto;left:0}}
 .top .who{font-size:13px;color:var(--muted)}
 .folder{max-width:1240px;margin:0 auto;display:flex;align-items:flex-start}
 .page{flex:1 1 auto;min-width:0;position:relative;border-radius:20px 6px 20px 20px;padding:32px 30px 40px 92px;
@@ -227,11 +240,17 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 <div id="app">
   <header class="top">
     <div><div class="brand" id="topBrand">Founder Notebook</div><div class="who" id="topWho"></div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn light" id="adminBtn" href="pipeline.html#view=progress" style="display:none;min-height:44px;padding:8px 16px;text-decoration:none;align-items:center">⚙ My pipeline</a>
-      <button class="btn" type="button" id="homeBtn" style="min-height:44px;padding:8px 18px">🏠 Home</button>
-      <button class="btn light" type="button" onclick="nbHardRefresh()" aria-label="Refresh the notebook" style="min-height:44px;padding:8px 16px">↻ Refresh</button>
-      <button class="btn light" type="button" id="signOut" style="min-height:44px;padding:8px 16px">Close notebook</button>
+    <!-- Dec 11, 2026: header controls tidied. Home is one small pill; Refresh, Close notebook and My pipeline live in a ⋯ menu. -->
+    <div class="topnav">
+      <button type="button" class="tbtn" id="homeBtn" aria-label="Home"><span aria-hidden="true">⌂</span> Home</button>
+      <details class="tmenu" id="topMenu">
+        <summary class="tbtn icon" aria-label="More options"><span aria-hidden="true">⋯</span></summary>
+        <div class="tmenu-list" role="menu">
+          <a class="tmi" id="adminBtn" href="pipeline.html#view=progress" role="menuitem" style="display:none">⚙ My pipeline</a>
+          <button type="button" class="tmi" role="menuitem" onclick="nbHardRefresh()">↻ Refresh page</button>
+          <button type="button" class="tmi" role="menuitem" id="signOut">Close notebook</button>
+        </div>
+      </details>
     </div>
   </header>
   <div class="book">
@@ -356,6 +375,7 @@ async function openNotebook(c, keep) {
 }
 function forget() { try { sessionStorage.removeItem('nb_code'); localStorage.removeItem('nb_code'); } catch (e) {} }
 $('homeBtn').addEventListener('click', function () { go({ name: 'overview' }); });
+document.addEventListener('click', function (e) { var m = $('topMenu'); if (m && m.open && (!m.contains(e.target) || e.target.closest('.tmi'))) m.open = false; });
 $('signOut').addEventListener('click', function () { flushAll(); forget(); code = null; data = null; clearInterval(polling); startGate('Notebook closed. See you next time!'); });
 
 async function poll() {
@@ -397,7 +417,7 @@ function applyTheme() {
   $('topBrand').textContent = bizName() + ' · Founder Notebook';
   $('topWho').textContent = 'Founder: ' + data.student.first_name + ' · Level 1' + (demo() ? ' · SAMPLE (everything unlocked)' : '');
   document.title = bizName() + ' · Founder Notebook';
-  $('adminBtn').style.display = demo() ? 'inline-flex' : 'none'; /* only on the sample: Mrs. Brown's way back to her pipeline */
+  $('adminBtn').style.display = demo() ? 'flex' : 'none'; /* only on the sample: Mrs. Brown's way back to her pipeline */
 }
 
 /* ---------- tabs ---------- */
