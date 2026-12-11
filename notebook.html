@@ -650,6 +650,18 @@ function sessionSteps(lid) {
 }
 function s0started(lid) { var l = data.lessons && data.lessons[lid]; return !!(l && l.state && (l.state.comicDone || l.state.done || (l.state.step || 1) > 1)); }
 /* Dec 11, 2026: high-level session summary for grown-ups (they open the notebook with her code). One card per session. */
+/* Dec 11, 2026: after the free Day 1 class, send the grown-up to the paid Saturday booking (season2.html#book = booking + Stripe).
+   Hidden once Mrs. Brown checks "Enrolled in Saturday classes" in teacher view (roadmap.checklist.enrolled). */
+function enrollCta() {
+  if ((rm().checklist || {}).enrolled) return '';
+  var eb = Date.now() < new Date('2026-12-25T00:00:00-05:00').getTime();
+  return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px;background:#402E2A;color:#F5EADC;line-height:1.55;text-align:left;width:100%">' +
+    '<div class="hand" style="font-size:26px;color:#F5EADC">Grown-ups: keep the momentum going</div>' +
+    '<div>' + esc(data.student.first_name) + '\'s first class was free. To keep building ' + esc(bizName()) + ', book Saturday AI Lab classes: every Saturday, 2:30 to 3:30 PM, in person at the Conyers-Rockdale Library or online.</div>' +
+    '<ul style="margin:0 0 0 18px"><li><b>$125 per month</b>, flat (December is prorated)</li>' + (eb ? '<li><b>Early bird: save $75</b> with code <b>EARLYBIRD12</b> when you pay January to March in full before Dec 25</li>' : '') + '<li>Only 20 seats in Cohort 1</li></ul>' +
+    '<a class="btn" href="season2.html#book" target="_blank" rel="noopener" style="align-self:flex-start;min-height:52px;font-size:17px;background:#F5EADC;color:#402E2A;text-decoration:none;display:inline-flex;align-items:center">Book Saturday classes →</a>' +
+    '<div style="font-size:13px;opacity:.85">Pick your Saturdays, then pay securely with Stripe. Questions? Ask Mrs. Brown after class.</div></div>';
+}
 function grownUpSummary(lid) {
   var l = data.lessons && data.lessons[lid]; if (!l || !l.state || !s0started(lid)) return '';
   var s = l.state, c = lessonCtx(), d = det(), ss = R.sessionStatus(rm(), data.lessons, lid), first = data.student.first_name;
@@ -674,7 +686,7 @@ function grownUpSummary(lid) {
       nts.map(function (n) { return qaHtml(NOTE_Q[n], s.notes[n]); }).join('') + bk.map(function (k) { return qaHtml(bq[k] || 'Comic panel ' + k, s.brain[k]); }).join('') + '</ul></details>' : '') +
     '<div><b>Ask at home:</b> What is AI? How can you tell? Why do founders check what AI says?</div>' +
     (mission ? '<div><b>Home mission:</b> ' + esc(mission) + '</div>' : '') +
-    '<div><b>' + esc(first) + '\'s goal:</b> By March, build the ' + esc(c.name) + ' Operations Manual. <span class="muted">Next class: Sat Dec 19.</span></div></div>';
+    '<div><b>' + esc(first) + '\'s goal:</b> By March, build the ' + esc(c.name) + ' Operations Manual. <span class="muted">Next class: Sat Dec 19.</span></div></div>' + (s.done ? '<div style="height:16px"></div>' + enrollCta() : '');
 }
 function trackerHtml() {
   var pg = pageById('d1-day1'); if (!pg) return '';
@@ -1074,7 +1086,7 @@ function drawLesson() {
         return '<div class="hand" style="font-size:28px">Almost done!</div><h1 style="font-size:36px">Mrs. Brown checks your notes</h1>' +
           '<div class="fb ' + (ss.fix ? 'no' : 'ok') + '" style="text-align:left;max-width:480px"><b>' + ss.ok + ' of ' + ss.notes + ' founder notes marked right.</b>' + (ss.fix ? ' Fix the ✎ ones in My Notes, then Mrs. Brown checks again.' : ' Day 1 is complete when Mrs. Brown ✓ all of them.') + '</div>'; })() +
       '<p style="line-height:1.6;max-width:460px;margin:0">You earned ' + s.coins + ' coins and the <strong>Founder</strong> badge. Now pitch Blueprint V1 to your grown-up!</p>' +
-      blueprint(a, c) + '<div class="fb ok" style="text-align:left;max-width:480px"><b>🎯 My goal:</b> By March, I build my Operations Manual. Say it out loud to your grown-up!</div>' + homeReview(a, c) + '<p class="muted" style="margin:0">Next up Sat Dec 19: <b>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</b></p>' +
+      blueprint(a, c) + '<div class="fb ok" style="text-align:left;max-width:480px"><b>🎯 My goal:</b> By March, I build my Operations Manual. Say it out loud to your grown-up!</div>' + homeReview(a, c) + enrollCta() + '<p class="muted" style="margin:0">Next up Sat Dec 19: <b>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</b></p>' +
       '<button type="button" class="btn light" id="lReview">Look at my cards again</button>' + (demo() ? '<button type="button" class="btn light" id="lReset">Start this lesson over (sample)</button>' : '') + '</div></div>';
     box.innerHTML = h;
     $('lReview').onclick = function () { s.done = false; s.step = 1; s.fb = null; s.comicDone = false; s.panel = 1; drawLesson(); };
