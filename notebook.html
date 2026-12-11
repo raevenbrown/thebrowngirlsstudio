@@ -430,16 +430,37 @@ function render() {
 }
 var WORDS = [['Corpus', 'The pile of words an AI learns from. Your brand words will be your first one!'], ['Prompt', 'The instructions you give AI. Who it is + what to make + who it\'s for + how it sounds.'],
   ['Predict', 'AI guesses the next word that fits best. It\'s guessing, not knowing!'], ['Fact-check', 'Checking if something AI said is true before you use it.'], ['SOP', 'A recipe for your business: steps anyone on your team can follow.']];
+/* Dec 11: every student gets her own affirmations. If Mrs. Brown set custom ones (Business details), those win.
+   If the notebook still has the starter set everyone gets, she sees her own mix from this bank instead
+   (always starts with "I am a founder."; the same mix every visit, different from other students). */
+var AFF_START = ['I am authentic.', 'I am a founder.', 'I build with AI.', 'My ideas matter.'];
+var AFF_BANK = ['I am creative.', 'I am brave enough to try.', 'I learn from mistakes.', 'My voice matters.', 'I can figure it out.',
+  'I am the boss of my ideas.', 'I finish what I start.', 'I ask great questions.', 'I am kind and confident.', 'I make smart choices.',
+  'I am proud of my work.', 'I can learn anything with practice.', 'I build things that help people.', 'I check before I share.',
+  'I am a problem solver.', 'I believe in myself.', 'I lead with kindness.', 'I am growing every day.', 'I turn ideas into action.',
+  'I shine in my own way.', 'I am a leader.', 'My dreams are worth working for.', 'I use AI wisely.', 'I am authentic.'];
+function affirmationsFor(d, first) {
+  var a = (d.affirmations || []).map(function (x) { return String(x || '').trim(); }).filter(Boolean);
+  if (a.length && a.join('|') !== AFF_START.join('|')) return a;
+  var seed = String(first || '') + '|' + String(d.name || ''), h = 0;
+  for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  var pool = AFF_BANK.slice(), out = ['I am a founder.'];
+  var mix = function () { h = (h + 0x9e3779b9) >>> 0; var z = h; z = Math.imul(z ^ (z >>> 16), 0x85ebca6b) >>> 0; z = Math.imul(z ^ (z >>> 13), 0xc2b2ae35) >>> 0; return (z ^ (z >>> 16)) >>> 0; };
+  while (out.length < 4 && pool.length) out.push(pool.splice(mix() % pool.length, 1)[0]);
+  return out;
+}
 function vOverview() {
   var d = det(), first = data.student.first_name, pr = R.progress(rm()), cur = R.currentDivider(rm(), demo()), curD = R.dividers[cur - 1];
   var pages = R.allPages(), open = pages.filter(function (p) { return R.isPageOpen(rm(), p, demo()); });
   var next = open.filter(function (p) { var st = pageStatus(p); return st !== 'Done ✓' && st !== 'Waiting for Mrs. Brown ✓'; })[0];
   var nextLocked = pages.filter(function (p) { return !R.isPageOpen(rm(), p, demo()); })[0];
   var wod = WORDS[(new Date().getDate()) % WORDS.length];
-  var aff = (d.affirmations && d.affirmations.length ? d.affirmations : ['I am a founder.', 'I build with AI.', 'My ideas matter.']).map(function (a) { return esc(a); }).join(' ♥ ') + ' ♥ ';
+  var myAff = affirmationsFor(d, first), aff = myAff.map(function (a) { return esc(a); }).join(' ♥ ') + ' ♥ ';
   var ck = rm().checklist || {};
   var ckHtml = curD.checklist.map(function (c) { var dn = !!ck[c[0]]; return '<div class="check"><div class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : '') + '</div><div><div style="font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:12px" class="muted">' + esc(c[2]) + '</div></div></div>'; }).join('');
   var h = '<div style="display:flex;flex-direction:column;gap:28px">' +
+    /* 0. her affirmations, at the top (Dec 11) */
+    '<div class="marq" role="marquee" aria-label="My affirmations: ' + esc(myAff.join(' ')) + '"><div aria-hidden="true">' + aff + aff + '&nbsp;</div></div>' +
     /* 1. hello + one next move */
     '<div class="row"><div style="flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:6px">' +
       '<div class="hand" style="font-size:26px;line-height:32px">' + esc(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</div>' +
@@ -464,7 +485,6 @@ function vOverview() {
         '<div style="font-size:14px">Now in <b>Divider ' + cur + ' of 4 · ' + esc(curD.name) + '</b></div>' +
         '<div class="muted" style="font-size:13px">' + esc(curD.goal) + '</div></div>' +
       '<div class="card" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px;border-radius:16px"><div class="hand" style="font-size:24px">Business checklist</div><div class="kicker">Divider ' + cur + ' · ' + esc(curD.name) + '</div>' + ckHtml + '</div></div>' +
-    '<div class="marq" aria-label="' + esc((d.affirmations || []).join(' ')) + '"><div aria-hidden="true">' + aff + aff + '&nbsp;</div></div>' +
   '</div>';
   return h;
 }
