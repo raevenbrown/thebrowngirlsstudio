@@ -265,7 +265,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 /* Refresh button: reloads the newest version of the page (skips the saved copy). The student's code stays for this visit. */
 function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now() + location.hash; location.replace(u); }
 </script>
-<script src="notebook-roadmap.js?b=2026.12.10-2"></script>
+<script src="notebook-roadmap.js?b=2026.12.11-1"></script>
 <script>
 (function () {
 'use strict';
@@ -749,6 +749,11 @@ var CARDS = {
   8: ['Card 8 · Quick Quiz', 'Show what you know', 'Answer all 5. Look back at your notes if you need to!', '']
 };
 var NCARDS = 8;
+/* Dec 11, 2026: Day 1 trimmed to 5 cards for the 1-hour class. Cards 3 (next word) and 4 (fib) are taught by comic Panels 5 and 6; Card 7 (goal) is a line on the finish screen. Old code stays so they can come back. */
+var DAY1_ORDER = [1, 2, 5, 6, 8];
+function stepNext(n) { var i = DAY1_ORDER.indexOf(n); if (i >= 0) return DAY1_ORDER[i + 1]; return DAY1_ORDER.filter(function (x) { return x > n; })[0] || NCARDS; }
+function stepPrev(n) { var i = DAY1_ORDER.indexOf(n); return i > 0 ? DAY1_ORDER[i - 1] : DAY1_ORDER[0]; }
+function stepPos(n) { var i = DAY1_ORDER.indexOf(n); return (i >= 0 ? i : 0) + 1; }
 /* Founder notes: after the learning cards, students write what they want to remember (needed to continue). */
 var NOTE_Q = (window.NB_ROADMAP.noteQ && window.NB_ROADMAP.noteQ.day1) || {};
 var SORT_WHY = [
@@ -943,7 +948,7 @@ function lessonFresh() { return { step: 1, coins: 0, sort: {}, words: '', guess:
 function startLesson(p) {
   var saved = data.lessons && data.lessons[p.lesson];
   lesson = { id: p.lesson, page: p, s: Object.assign(lessonFresh(), saved && saved.state ? saved.state : {}) };
-  lesson.s.fb = null; lesson.s.why = false; lesson.s.notes = lesson.s.notes || {}; lesson.s.quiz = lesson.s.quiz || {};
+  lesson.s.fb = null; lesson.s.why = false; if (!lesson.s.done && DAY1_ORDER.indexOf(lesson.s.step) < 0) lesson.s.step = stepNext(lesson.s.step); lesson.s.notes = lesson.s.notes || {}; lesson.s.quiz = lesson.s.quiz || {};
   drawLesson();
 }
 /* Dec 11, 2026: Card 2 word bank. Bubbles picked from her intake details (name, what she sells, who it's for). */
@@ -1029,8 +1034,8 @@ function drawLesson() {
 
   var box = $('lessonBox'); if (!box || !lesson) return;
   var s = lesson.s, c = lessonCtx(), k = CARDS[Math.min(s.step, NCARDS)];
-  var pct = Math.round(((s.done ? NCARDS : s.step - 1) / NCARDS) * 100);
-  var h = '<div class="lesson"><div class="lbar"><span style="font-weight:700;font-size:14px;white-space:nowrap">' + (s.done ? 'Done!' : inComic(s) ? (s.panel ? 'Comic ' + s.panel + ' of 6' : 'Comic') : 'Card ' + Math.min(s.step, NCARDS) + ' of ' + NCARDS) + '</span><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div><span class="coins">' + s.coins + ' coins</span></div>';
+  var pct = Math.round(((s.done ? DAY1_ORDER.length : stepPos(s.step) - 1) / DAY1_ORDER.length) * 100);
+  var h = '<div class="lesson"><div class="lbar"><span style="font-weight:700;font-size:14px;white-space:nowrap">' + (s.done ? 'Done!' : inComic(s) ? (s.panel ? 'Comic ' + s.panel + ' of 6' : 'Comic') : 'Card ' + stepPos(s.step) + ' of ' + DAY1_ORDER.length) + '</span><div class="track" role="progressbar" aria-label="Lesson progress" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><div style="width:' + pct + '%"></div></div><span class="coins">' + s.coins + ' coins</span></div>';
   if (s.done) {
     var a = s;
     h += '<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:16px 0">' +
@@ -1040,7 +1045,7 @@ function drawLesson() {
         return '<div class="hand" style="font-size:28px">Almost done!</div><h1 style="font-size:36px">Mrs. Brown checks your notes</h1>' +
           '<div class="fb ' + (ss.fix ? 'no' : 'ok') + '" style="text-align:left;max-width:480px"><b>' + ss.ok + ' of ' + ss.notes + ' founder notes marked right.</b>' + (ss.fix ? ' Fix the ✎ ones in My Notes, then Mrs. Brown checks again.' : ' Day 1 is complete when Mrs. Brown ✓ all of them.') + '</div>'; })() +
       '<p style="line-height:1.6;max-width:460px;margin:0">You earned ' + s.coins + ' coins and the <strong>Founder</strong> badge. Now pitch Blueprint V1 to your grown-up!</p>' +
-      blueprint(a, c) + homeReview(a, c) + '<p class="muted" style="margin:0">Next up Sat Dec 19: <b>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</b></p>' +
+      blueprint(a, c) + '<div class="fb ok" style="text-align:left;max-width:480px"><b>🎯 My goal:</b> By March, I build my Operations Manual. Say it out loud to your grown-up!</div>' + homeReview(a, c) + '<p class="muted" style="margin:0">Next up Sat Dec 19: <b>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</b></p>' +
       '<button type="button" class="btn light" id="lReview">Look at my cards again</button>' + (demo() ? '<button type="button" class="btn light" id="lReset">Start this lesson over (sample)</button>' : '') + '</div></div>';
     box.innerHTML = h;
     $('lReview').onclick = function () { s.done = false; s.step = 1; s.fb = null; s.comicDone = false; s.panel = 1; drawLesson(); };
@@ -1049,7 +1054,7 @@ function drawLesson() {
     return;
   }
   if (inComic(s)) { box.innerHTML = h + comicHtml(s, c) + '</div>'; var hIn = $('lHelper'); if (hIn) { hIn.value = s.helper || ''; hIn.addEventListener('input', function () { s.helper = hIn.value.slice(0, 24); var nb = $('lNext'); if (nb) nb.disabled = s.helper.trim().length < 2; var ha = $('lHelperArt'); if (ha) ha.innerHTML = helperArt(0, s.helper.trim() || '?'); saveLesson(false); }); } var bIn = $('lBrain'); if (bIn) { s.brain = s.brain || {}; bIn.value = s.brain[s.panel] || ''; bIn.addEventListener('input', function () { s.brain = s.brain || {}; s.brain[s.panel] = bIn.value.slice(0, 400); if (s.chk && s.chk[s.panel]) { s.chk[s.panel] = null; var f = $('lChk'); if (f) f.remove(); } var nb2 = $('lNext'); if (nb2) { nb2.disabled = !brainDone(s); nb2.textContent = nextLabel(s); } saveLesson(false); }); } box.onclick = lessonClick; return; }
-  h += '<div class="rise" style="display:flex;flex-direction:column;gap:16px"><div class="kicker">' + esc(k[0]) + '</div><h1 style="font-size:36px;line-height:1.1">' + esc(k[1]) + '</h1>' +
+  h += '<div class="rise" style="display:flex;flex-direction:column;gap:16px"><div class="kicker">' + esc(k[0].replace(/^Card \d+/, 'Card ' + stepPos(s.step))) + '</div><h1 style="font-size:36px;line-height:1.1">' + esc(k[1]) + '</h1>' +
     ('speechSynthesis' in window ? '<button type="button" class="btn light" id="lSpeak" aria-pressed="false" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">🔊 Read to me</button>' : '') +
     '<div style="font-size:17px;line-height:1.55">' + esc(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]) + '</div>';
   var cls = function (cond, base) { return base + (cond ? ' sel' : ''); };
@@ -1315,11 +1320,11 @@ function lessonClick(e) {
     if (pb2) { window.alert('Take out ' + pb2 + ' first.'); return; }
     if (!sp2.bonus) { sp2.bonus = true; if (!replay) { s.coins += 5; toast('Bonus locked in! +5 coins ⭐'); } } }
   else if (b.id === 'lWhy') { s.why = !s.why; }
-  else if (b.id === 'lBack') { s.step = Math.max(1, s.step - 1); s.fb = null; }
+  else if (b.id === 'lBack') { s.step = stepPrev(s.step); s.fb = null; }
   else if (b.id === 'lNext') {
     if (s.fb && s.fb.ok) {
       if (NOTE_Q[s.step]) { var pn = priv(s.notes[s.step]); if (pn) { window.alert('Take out ' + pn + ' from your note first.'); return; } }
-      if (s.step === NCARDS) return finishLesson(); s.step += 1; s.fb = null; s.why = false; }
+      if (s.step === NCARDS) return finishLesson(); s.step = stepNext(s.step); s.fb = null; s.why = false; }
     else if (s.step === 8) {
       if (Object.keys(s.quiz).length < QUIZ.length) bad('Answer all ' + QUIZ.length + ' questions first.');
       else { var sc = QUIZ.filter(function (q, qi) { return s.quiz[qi] === q[2]; }).length; var firstTry = s.quizFirst == null; if (firstTry) s.quizFirst = sc; s.quizScore = sc;
