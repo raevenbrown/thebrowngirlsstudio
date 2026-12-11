@@ -852,10 +852,20 @@ function comicPanels(c, me, hp) {
       factLabel: 'Real-world fact check',
       fact: 'This is really how tools like Claude write: they predict the next word (or piece of a word) again and again. AI does not have feelings or memories like people. Your phone keyboard does a tiny version of this when it suggests your next word!',
       brain: { q: 'Be the AI! Finish this: "Peanut butter and ___." What word would YOU guess next, and why that one?', hints: ['Think about what you hear most', 'What would most people say?', 'Is there more than one good guess?'] } },
-    { scene: 'Panel 6 · Can AI be wrong?',
-      read: ['Yes! AI can sound super sure and still be totally wrong. It can make up a fact, a price, or even a book that does not exist. People call this a hallucination.',
-        'That is why the founder is always the boss. At ' + c.name + ', the founder checks what AI says, fixes what is wrong and makes the final call.'],
-      fact: 'AI does not know when it is wrong. It is guessing, so the checking job belongs to a person.',
+    /* Dec 11, 2026: Mrs. Brown's Panel 6 story "When AI Sounds Super Sure" + her animated meadow (made-up "Super Secret Book - $9999"). */
+    { scene: 'Panel 6 · Can AI be wrong?', title: 'When AI Sounds Super Sure (And Why the Founder Checks)',
+      media: 'assets/day1/panel6-founder-checks.mp4', poster: 'assets/day1/panel6-founder-checks.jpg', mediaAlt: 'Animated picture: Pip the green robot points proudly at a chalkboard with a made-up book title and a $9999 price, while a founder looks closely through a magnifying glass', noPlace: true,
+      read: ['Out in the sunny meadow, Pip, our cheerful little green robot with the N badge on his belly, stood puffed up with pride as he announced a brand-new book title and price tag, like he had written it himself.',
+        'Nearby, the founder lifted a magnifying glass and looked closely. Because, as every founder knows: the founder checks!',
+        '## 1. Confident doesn\'t always mean right',
+        'AI can sound super sure and still be completely off. Because AI predicts patterns instead of truly knowing facts or checking the real world, it can make up a detail, like a book that doesn\'t exist or a wrong price, and say it with total confidence. People call this a HALLUCINATION.',
+        '## 2. Why the founder is always the boss',
+        'Sounding sure isn\'t the same as being right. At ' + c.name + ', the founder checks what AI says, fixes what\'s wrong, and makes the final call, so helpful ideas don\'t turn into silly mistakes.',
+        '## 3. A person holds the checking job',
+        'AI doesn\'t know when it\'s guessing wrong. It\'s predicting based on patterns. That means the checking job always belongs to a person who knows how to check facts, spot mistakes, and decide what stays.',
+        'Pip gave a sheepish little boop. Having a smart helper is fun, and having a careful founder check the work is what keeps things true.'],
+      factLabel: 'Real-world fact check',
+      fact: 'Look at Pip\'s chalkboard: "Super Secret Book, $9999." That book is made up! Real AI tools sometimes make up facts, prices, or books that sound real. To check, look at a real source: the actual store, the real website, or a grown-up who knows.',
       brain: { q: 'AI can make mistakes. What should a founder always check before posting what AI wrote?', hints: ['Prices', 'What products are made of', 'How the business name is spelled', 'Facts and dates'] } }
   ];
 }
