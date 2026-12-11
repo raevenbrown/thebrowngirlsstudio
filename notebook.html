@@ -404,7 +404,7 @@ function applyTheme() {
 function renderTabs() {
   var h = '', v = view;
   var util = function (id, label) { var on = v.name === id; return '<button type="button" class="ttab' + (on ? ' on' : '') + '" data-go="' + id + '"' + (on ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
-  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + util('sops', 'My SOPs') + util('progress', 'My Progress') + util('parents', 'For Grown-ups');
+  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + util('sops', 'My SOPs') + util('progress', 'My Progress') + util('parents', 'Parent Portal');
   R.dividers.forEach(function (d) {
     var open = R.isDividerOpen(rm(), d.n, demo()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
     var ck = rm().checklist || {}, cnt = d.checklist.filter(function (c) { return ck[c[0]]; }).length + '/' + d.checklist.length;
@@ -697,7 +697,7 @@ function enrollCta() {
     '<a class="btn" href="season2.html#book" target="_blank" rel="noopener" style="align-self:flex-start;min-height:52px;font-size:17px;background:#F5EADC;color:#402E2A;text-decoration:none;display:inline-flex;align-items:center">Book Saturday classes →</a>' +
     '<div style="font-size:13px;opacity:.85">Pick your Saturdays, then pay securely with Stripe. Questions? Ask Mrs. Brown after class.</div></div>';
 }
-function grownUpSummary(lid) {
+function grownUpSummary(lid, forParent) {
   var l = data.lessons && data.lessons[lid]; if (!l || !l.state || !s0started(lid)) return '';
   var s = l.state, c = lessonCtx(), d = det(), ss = R.sessionStatus(rm(), data.lessons, lid), first = data.student.first_name;
   var who = s.pick === 'theirs' ? s.theirs : s.pick === 'mix' ? (s.mix || s.mine) : s.mine, sp = s.spot || {}, hm = rm().home || {}, mission = '';
@@ -717,11 +717,11 @@ function grownUpSummary(lid) {
       row('Spot the AI:', sp.tries ? (sp.streak ? '🔥 all 4 right on the first try' : 'got all 4 after ' + sp.tries + ' tries') : '') +
       row('Coins earned:', s.coins ? String(s.coins) : '') +
       (sess ? row('Mrs. Brown\'s class notes:', esc('Built ' + (sess.built || '') + '. Tested ' + (sess.tested || '') + '. Next: ' + (sess.next_step || '') + '.')) : '') + '</div>' +
-    (nts.length || bk.length ? '<details style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><summary style="cursor:pointer;font-weight:700">Read ' + esc(first) + '\'s answers (' + (nts.length + bk.length) + ')</summary><ul style="margin:8px 0 0;list-style:none;padding:0">' +
+    (!forParent && (nts.length || bk.length) ? '<details style="background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px"><summary style="cursor:pointer;font-weight:700">Read ' + esc(first) + '\'s answers (' + (nts.length + bk.length) + ')</summary><ul style="margin:8px 0 0;list-style:none;padding:0">' +
       nts.map(function (n) { return qaHtml(NOTE_Q[n], s.notes[n]); }).join('') + bk.map(function (k) { return qaHtml(bq[k] || 'Comic panel ' + k, s.brain[k]); }).join('') + '</ul></details>' : '') +
     '<div><b>Ask at home:</b> What is AI? How can you tell? Why do founders check what AI says?</div>' +
     (mission ? '<div><b>Home mission:</b> ' + esc(mission) + '</div>' : '') +
-    '<div><b>' + esc(first) + '\'s goal:</b> By March, build the ' + esc(c.name) + ' Operations Manual. <span class="muted">Next class: Sat Dec 19.</span></div></div>' + (s.done ? '<div style="height:16px"></div>' + enrollCta() : '');
+    '<div><b>' + esc(first) + '\'s goal:</b> By March, build the ' + esc(c.name) + ' Operations Manual. <span class="muted">Next class: Sat Dec 19.</span></div></div>' + (s.done && !forParent ? '<div style="height:16px"></div>' + enrollCta() : '');
 }
 function trackerHtml() {
   var pg = pageById('d1-day1'); if (!pg) return '';
@@ -733,13 +733,38 @@ function trackerHtml() {
     '<p class="muted" style="margin:0;font-size:13px;line-height:1.45">Grown-ups: open this notebook at home with the code on the card to see this checklist.</p></div>';
 }
 /* Dec 11, 2026: the grown-up page (parent view). Grown-ups open the notebook with the code on the card. */
+/* Dec 11, 2026: Parent Portal (was "For Grown-ups"). Pay monthly + high-level Saturday report + next-Saturday setup.
+   Parents see the big picture only, never the student's own notebook answers (grownUpSummary(lid, true) hides them). */
+var PP_MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+function ppWhen(s) { var m = /(\w{3}) (\d+)/.exec(String(s).replace(/^Sat /, '')); if (!m) return null; var mo = PP_MON[m[1]]; return new Date(mo === 11 ? 2026 : 2027, mo, +m[2], 15, 30); }
+function ppSessions() { var a = []; R.dividers.forEach(function (d) { (d.sessions || []).forEach(function (s, i) { a.push(Object.assign({ divider: d, i: i, at: ppWhen(s.date) }, s)); }); }); return a; }
 function vParents() {
-  var first = data.student.first_name;
-  var h = '<div class="hand" style="font-size:26px;line-height:32px">For parents and guardians</div><h2 style="font-size:38px;line-height:64px">' + esc(first) + '\'s class summaries</h2>' +
-    '<p style="line-height:1.6;max-width:640px">After each Saturday class, a short summary shows up here: what ' + esc(first) + ' learned and built, how class went, and questions to ask at home.</p><div style="height:16px"></div>';
-  var sum = grownUpSummary('day1');
-  h += sum || '<div class="card" style="border-radius:16px;line-height:1.6">The Day 1 summary shows up here once ' + esc(first) + ' starts the first class.</div>';
-  if (!sum || !(data.lessons && data.lessons.day1 && data.lessons.day1.state && data.lessons.day1.state.done)) { var cta = enrollCta(); if (cta && sum) h += '<div style="height:16px"></div>' + cta; }
+  var first = data.student.first_name, enrolled = !!(rm().checklist || {}).enrolled, biz = det().name || '';
+  var all = ppSessions(), now = new Date(), past = all.filter(function (s) { return s.at && s.at <= now; }), last = past[past.length - 1], next = all.filter(function (s) { return s.at && s.at > now; })[0];
+  var box = 'background:#fff;border:1px solid var(--edge);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px';
+  var h = '<div class="hand" style="font-size:26px;line-height:32px">For parents and guardians</div><h2 style="font-size:38px;line-height:64px">Parent Portal</h2>' +
+    '<p style="line-height:1.6;max-width:640px">Pay for Saturday classes and read ' + esc(first) + '\'s Saturday report. Reports show the big picture. ' + esc(first) + '\'s own notebook answers stay between ' + esc(first) + ' and Mrs. Brown.</p><div style="height:16px"></div>';
+  /* 1. Pay monthly */
+  h += enrolled
+    ? '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px;background:#402E2A;color:#F5EADC;line-height:1.55"><div class="hand" style="font-size:26px;color:#F5EADC">Saturday classes · Enrolled ✓</div><div>$125 per month. Every Saturday, 2:30 to 3:30 PM, in person at the Conyers-Rockdale Library or online.</div><a class="btn" href="season2.html#book" target="_blank" rel="noopener" style="align-self:flex-start;background:#F5EADC;color:#402E2A;text-decoration:none;display:inline-flex;align-items:center">Pay or add Saturdays →</a></div>'
+    : enrollCta();
+  h += '<div style="height:16px"></div>';
+  /* 2. Saturday report (high level) */
+  if (last) {
+    var sum = last.divider.n === 1 && last.i === 0 ? grownUpSummary('day1', true) : '';
+    h += '<div class="card" style="display:flex;flex-direction:column;gap:12px;border-radius:16px;line-height:1.55"><div class="hand" style="font-size:26px">📋 Saturday report · ' + esc(last.date) + '</div>' +
+      '<div style="' + box + '"><div class="kicker">What ' + esc(first) + ' learned</div><div>' + esc(last.learn) + '</div></div>' +
+      '<div style="' + box + '"><div class="kicker">How ' + esc(first) + ' used AI</div><div>' + esc(last.claude) + '</div></div>' +
+      '<div style="' + box + '"><div class="kicker">What ' + esc(first) + ' built</div><div>' + esc(last.build) + (biz ? ' for ' + esc(biz) : '') + '</div></div>' +
+      ((rm().parent_notes || {})[last.date] ? '<div style="' + box + '"><div class="kicker">A note from Mrs. Brown</div><div>' + esc(rm().parent_notes[last.date]) + '</div></div>' : '') + '</div>' +
+      (sum ? '<div style="height:16px"></div>' + sum : '');
+  } else {
+    h += '<div class="card" style="border-radius:16px;line-height:1.6"><div class="hand" style="font-size:26px">📋 Saturday report</div>' + esc(first) + '\'s first report shows up here after Saturday class.</div>';
+  }
+  /* 3. Set up for next Saturday */
+  if (next) h += '<div style="height:16px"></div><div class="card" style="display:flex;flex-direction:column;gap:8px;border-radius:16px;line-height:1.55"><div class="hand" style="font-size:26px">🗓️ Set up for next Saturday</div>' +
+    '<div><b>' + esc(next.date) + ', 2:30 to 3:30 PM.</b> ' + esc(first) + ' will work on: ' + esc(next.build) + '.</div>' +
+    '<ul style="margin:0 0 0 18px"><li>Charge the laptop or tablet the night before</li><li>Bring ' + esc(first) + '\'s notebook code card</li><li>Arrive by 2:25 at the Conyers-Rockdale Library, or log in online a few minutes early</li><li>Ask ' + esc(first) + ' to tell you one thing AI got wrong this week</li></ul></div>';
   return h + '<div style="height:24px"></div>' + trackerHtml();
 }
 function vProgress() {
