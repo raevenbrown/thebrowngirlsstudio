@@ -78,6 +78,10 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .teachrow{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;margin-bottom:14px;border:2px dashed var(--accent);border-radius:14px;background:#FFFDF8}
 .tchip{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--edge);background:#fff;font-weight:700;font-size:13px;cursor:pointer}
 .tchip.on{background:var(--brown);color:var(--cream);border-color:var(--brown)}
+.teachbox{margin:0 0 14px;padding:10px 14px;border:2px solid var(--brown);border-radius:14px;background:#FFF6E0;font-size:15px;line-height:1.45}
+.teachbox summary{cursor:pointer;font-weight:800;font-size:15px}
+.teachbox p{margin:6px 0 0}
+.teachbox b{color:var(--brown)}
 @media (max-width:640px){.tmenu-list{right:auto;left:0}}
 .top .who{font-size:13px;color:var(--muted)}
 .folder{max-width:1240px;margin:0 auto;display:flex;align-items:flex-start}
@@ -390,7 +394,7 @@ function forget() { try { sessionStorage.removeItem('nb_code'); localStorage.rem
 $('homeBtn').addEventListener('click', function () { go({ name: 'overview' }); });
 $('colorBtn').addEventListener('click', function () { go({ name: 'notes', to: 'myColor' }); });
 document.addEventListener('click', function (e) { var m = $('topMenu'); if (m && m.open && (!m.contains(e.target) || e.target.closest('.tmi'))) m.open = false; });
-$('signOut').addEventListener('click', function () { ['--accent', '--accent-soft', '--blush', '--pink'].forEach(function (v) { document.documentElement.style.removeProperty(v); }); flushAll(); forget(); code = null; data = null; clearInterval(polling); startGate('Notebook closed. See you next time!'); });
+$('signOut').addEventListener('click', function () { try { sessionStorage.removeItem('nb_teach'); } catch (e) {} ['--accent', '--accent-soft', '--blush', '--pink'].forEach(function (v) { document.documentElement.style.removeProperty(v); }); flushAll(); forget(); code = null; data = null; clearInterval(polling); startGate('Notebook closed. See you next time!'); });
 
 async function poll() {
   if (!code || document.hidden) return;
@@ -1271,7 +1275,38 @@ function speakCard(noRec) {
 }
 /* Dec 11, 2026: teach mode (sample student only). A row of jump buttons above the lesson so Mrs. Brown can open any
    comic panel or card, tap 🔊 Read to me, and take notes with the class. Real students still go in order. */
-function drawLesson() { _drawLesson(); if (demo() && lesson && lesson.id === 'day1') teachRow(); }
+function drawLesson() { _drawLesson(); if (demo() && lesson && lesson.id === 'day1') teachRow(); if (teachOn() && lesson && lesson.id === 'day1') teachBox(); }
+/* Dec 11, 2026: teacher talking points (Raeven). Shown on the sample student always, and on a real student only when Mrs. Brown
+   opens notebook.html?teach=1 (this tab only; Close notebook turns it off). Personalized to each student's business. Not saved anywhere. */
+try { if (/[?&]teach=1\b/.test(location.search)) sessionStorage.setItem('nb_teach', '1'); } catch (e) {}
+function teachOn() { if (demo()) return true; try { return sessionStorage.getItem('nb_teach') === '1'; } catch (e) { return false; } }
+function teachTips(k, c, hp) {
+  var n = c.name, pr = c.prods[0];
+  var T = {
+    p0: { say: 'Every founder needs a helper. First pick your notebook color, then give your AI helper a fun name. Not a real person\'s name.', ask: 'What name feels like ' + n + '?', look: 'Any fun name, 2 letters or more.', stuck: 'Nova, Sparks, Coco, or a word from your business.' },
+    p1: { say: 'Calc follows the same rules every time. Pip learned from TONS of examples, so he makes smart guesses and creates new things. Pip is like AI.', ask: 'What else in your life works like Calc?', look: 'Microwave timer, light switch, traffic light, alarm clock. (Siri or YouTube = Pip, that\'s AI.)', stuck: 'Does it do the exact same thing every single time?' },
+    p2: { say: 'AI is not brand new. In 1956, scientists met at Dartmouth College and named it "artificial intelligence." That was 70 years ago!', ask: 'If you could meet those scientists, what would you ask them?', look: 'A real question that ends with a ?', stuck: 'Start with What, How, Why or Did.' },
+    p3: { say: 'AI learns by practicing with tons of examples: guess, get feedback, fix it, try again. That is called TRAINING.', ask: 'What is something YOU got better at by practicing?', look: 'She names it AND what she did over and over.', stuck: 'A sport, drawing, reading, doing hair.' },
+    p4: { say: 'An AI trained on tons of writing is a LANGUAGE MODEL. Claude is one. It gives options, and the founder picks.', ask: 'What could a language model help ' + n + ' write?', look: 'Captions, a slogan, product descriptions for the ' + pr + ', a thank-you note.', stuck: 'What words does ' + n + ' need on a post or a label?' },
+    p5: { say: 'AI writes one word at a time. It picks the word it has seen come next the most. Your phone keyboard does a tiny version of this.', ask: '"Peanut butter and ___." What would you guess, and WHY that word?', look: '"Jelly, because most people say it." The WHY is the lesson.', stuck: 'What do you hear people say the most?' },
+    p6: { say: 'AI can sound super sure and still be wrong. That is called a HALLUCINATION. The founder always checks.', ask: 'What should you check before ' + n + ' posts something AI wrote?', look: 'Prices, how ' + n + ' is spelled, facts and dates, what the ' + pr + ' are made of.', stuck: 'What if AI got the price of your ' + pr + ' wrong?' },
+    c1: { say: 'Here\'s the test: did it learn from examples and guess? That\'s AI. Does it follow the same rule every time? Not AI.', ask: 'Why is a calculator Not AI?', look: 'Same math rules, same answer every time.', ans: 'Predictive text = AI · Calculator = Not AI · Chatbot = AI · Spell check = Not AI', note: 'Founder note you ✓ later: "learned from tons of examples, guesses / makes new things; same rules every time = not AI."' },
+    c2: { say: 'All the writing an AI learns from is its CORPUS, like its library. Your brand words are a tiny library for ' + n + '.', ask: 'How should people feel when they see ' + n + '?', look: '3 to 8 words, from different groups. No wrong picks.', note: 'Founder note you ✓ later: "a corpus is all the writing an AI learns from, like its library."' },
+    c5: { say: 'Claude is a real language model. It guesses words like the tiny AI did, but it read a giant library. It can still be wrong.', ask: 'What surprised you about Claude\'s answer?', look: 'One thing, in her own words.', do: 'On your laptop, in ' + n + '\'s Claude project, type: "Why were you created?"', note: 'Founder note you ✓ later: "it predicts the next word / read a giant library / can still be wrong."' },
+    c6: { say: 'AI gives ideas. YOU are the boss, and you make the final choice.', ask: 'Which one sounds most like ' + n + '? Why?', look: 'Any pick (Mine, Claude\'s or a Mix) with a reason. No wrong answer.', do: 'She writes "' + n + ' is for…". You ask Claude: "Make my sentence stronger."' },
+    c8: { say: 'Every answer was in the comic. Look back at your notes if you need to.', ans: '1 a program that learned from tons of examples · 2 training · 3 language model · 4 a microwave timer · 5 brainstorm product names', stuck: 'Send her back: Q1 → Comic 1 · Q2 → Comic 3 · Q3 → Comic 4 · Q4 → Card 1 · Q5 → Comic 4.' },
+    done: { say: 'You finished Day 1! Now pitch your Blueprint to your grown-up.', do: 'She does the 3-tap check-in, then hand the screen to her grown-up for "Grown-up check-in →".', note: 'Then ✓ her 3 founder notes (Cards 1, 2, 3) in your pipeline. Day 1 says complete only after that.' }
+  };
+  return T[k];
+}
+function teachBox() {
+  var box = $('lessonBox'); if (!box || $('teachBox')) return;
+  var s = lesson.s, k = s.done ? 'done' : inComic(s) ? 'p' + (s.panel || 0) : 'c' + s.step, t = teachTips(k, lessonCtx(), helperName(s)); if (!t) return;
+  var row = function (lab, v) { return v ? '<p><b>' + lab + '</b> ' + esc(v) + '</p>' : ''; };
+  var h = '<details class="teachbox" id="teachBox" open><summary>🍎 Teacher talking points</summary>' +
+    row('Say:', t.say) + row('Do:', t.do) + row('Ask:', t.ask) + row('Look for:', t.look) + row('Answers:', t.ans) + row('If stuck:', t.stuck) + row('✓', t.note) + '</details>';
+  var tr = $('teachRow'); if (tr) tr.insertAdjacentHTML('afterend', h); else box.insertAdjacentHTML('afterbegin', h);
+}
 function teachRow() {
   var box = $('lessonBox'); if (!box || $('teachRow')) return;
   var s = lesson.s, cur = s.done ? 'done' : inComic(s) ? 'p' + (s.panel || 0) : 'c' + s.step;
