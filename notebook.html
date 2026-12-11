@@ -139,6 +139,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .wordbank{display:flex;flex-wrap:wrap;gap:8px}
 .wbub{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--edge);background:#fff;color:var(--ink,#3b2a24);cursor:pointer}
 .wbub.on{background:#FFE9D6;border-color:var(--accent);font-weight:800}
+.wmean{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:10px 12px;font-size:16px;line-height:1.45}
 .gamechip{align-self:flex-start;background:#FFE9D6;border:2px solid var(--accent);border-radius:999px;padding:8px 16px;font-weight:700;font-size:16px}
 .gamebox{display:flex;flex-direction:column;gap:10px;background:#F3FAEF;border:2px dashed #9BD37A;border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.5}
 .readpg .readli{padding-left:22px;text-indent:-14px}
@@ -946,29 +947,33 @@ function startLesson(p) {
   drawLesson();
 }
 /* Dec 11, 2026: Card 2 word bank. Bubbles picked from her intake details (name, what she sells, who it's for). */
-var WORD_MAP = [
-  [/slime|glitter|craft|kit|clay|squish|toy|fidget/, ['colorful', 'squishy', 'sparkly', 'playful', 'hands-on', 'calming', 'stretchy', 'creative']],
-  [/sweater|sneaker|shoe|shirt|hoodie|cloth|fashion|tote|bag|hat|wear/, ['stylish', 'cozy', 'trendy', 'comfy', 'fresh', 'classy', 'one-of-a-kind']],
-  [/jewel|bracelet|necklace|earring|ring|charm|bead/, ['sparkly', 'shiny', 'elegant', 'pretty', 'special']],
-  [/bake|cookie|cake|cupcake|candy|snack|treat|food|lemonade|juice/, ['sweet', 'tasty', 'homemade', 'yummy', 'fresh']],
-  [/\bai\b|tech|app|code|coding|robot|data|website|digital|computer|game/, ['smart', 'techy', 'innovative', 'helpful', 'futuristic', 'organized', 'clear']],
-  [/art|paint|draw|design|sticker|print|card/, ['artsy', 'imaginative', 'colorful', 'original', 'creative']],
-  [/hair|beauty|lip|nail|skin|lotion|makeup|bow/, ['glowing', 'pretty', 'pampered', 'fresh', 'beautiful']],
-  [/candle|soap|bath|scent/, ['calming', 'cozy', 'relaxing', 'fresh']],
-  [/pet|dog|cat/, ['caring', 'friendly', 'gentle']],
-  [/book|school|tutor|learn|read/, ['smart', 'helpful', 'curious']],
-  [/girl|women|woman|sister|daughter|queen/, ['confident', 'empowering', 'brave', 'beautiful']],
-  [/kid|child|children/, ['fun', 'playful', 'joyful', 'exciting']],
-  [/teen/, ['trendy', 'cool', 'bold']],
-  [/authentic|real|true/, ['authentic', 'real', 'genuine']],
-  [/creativ|metrix|studio|lab/, ['creative', 'imaginative', 'smart']]
+/* Dec 11, 2026 (v2): stronger brand words, in 4 groups, chosen by business type from her intake details. Tapping a word shows what it means. */
+var WORD_TYPES = [
+  { re: /slime|glitter|craft|kit|clay|squish|toy|fidget|putty/, look: ['vibrant', 'sparkly', 'dreamy', 'bright', 'glossy', 'rainbow'], vibe: ['whimsical', 'playful', 'inventive', 'bubbly', 'magical', 'adventurous'], promise: ['handmade', 'satisfying', 'small-batch', 'kid-safe', 'high-quality', 'one-of-a-kind'], feel: ['calm', 'delighted', 'creative', 'focused'] },
+  { re: /sweater|sneaker|shoe|shirt|hoodie|cloth|fashion|tote|bag|hat|wear|apparel/, look: ['stylish', 'chic', 'polished', 'modern', 'bold', 'fresh'], vibe: ['confident', 'trendsetting', 'expressive', 'cool', 'fearless', 'classy'], promise: ['comfortable', 'well-made', 'one-of-a-kind', 'everyday', 'thoughtful', 'high-quality'], feel: ['seen', 'stylish', 'cozy', 'proud'] },
+  { re: /jewel|bracelet|necklace|earring|ring|charm|bead/, look: ['elegant', 'dazzling', 'delicate', 'radiant', 'shiny', 'timeless'], vibe: ['graceful', 'glamorous', 'meaningful', 'classy', 'bold', 'sweet'], promise: ['handcrafted', 'one-of-a-kind', 'giftable', 'lasting', 'thoughtful', 'special'], feel: ['beautiful', 'special', 'treasured', 'radiant'] },
+  { re: /bake|cookie|cake|cupcake|candy|snack|treat|food|lemonade|juice|kitchen/, look: ['colorful', 'golden', 'fresh', 'tempting', 'pretty', 'bright'], vibe: ['sweet', 'cheerful', 'homemade', 'friendly', 'generous', 'cozy'], promise: ['fresh-baked', 'tasty', 'small-batch', 'made with love', 'high-quality', 'local'], feel: ['happy', 'cared-for', 'satisfied', 'welcome'] },
+  { re: /\bai\b|tech|app|code|coding|robot|data|website|digital|computer|game|stem|science/, look: ['sleek', 'modern', 'clean', 'futuristic', 'bright', 'bold'], vibe: ['innovative', 'curious', 'inventive', 'smart', 'forward-thinking', 'fearless'], promise: ['reliable', 'helpful', 'easy-to-use', 'trustworthy', 'organized', 'powerful'], feel: ['smart', 'capable', 'empowered', 'inspired'] },
+  { re: /art|paint|draw|design|sticker|print|card|photo/, look: ['colorful', 'vivid', 'original', 'artistic', 'bold', 'dreamy'], vibe: ['imaginative', 'expressive', 'whimsical', 'creative', 'thoughtful', 'unique'], promise: ['handmade', 'one-of-a-kind', 'custom', 'high-quality', 'giftable', 'original'], feel: ['inspired', 'creative', 'joyful', 'seen'] },
+  { re: /hair|beauty|lip|nail|skin|lotion|makeup|bow|lash/, look: ['glowing', 'radiant', 'polished', 'pretty', 'fresh', 'chic'], vibe: ['glamorous', 'gentle', 'confident', 'uplifting', 'pampering', 'bold'], promise: ['gentle', 'natural', 'high-quality', 'self-care', 'trustworthy', 'made for you'], feel: ['beautiful', 'confident', 'pampered', 'glowing'] },
+  { re: /candle|soap|bath|scent|spa/, look: ['soft', 'calming', 'natural', 'elegant', 'warm', 'clean'], vibe: ['peaceful', 'cozy', 'soothing', 'gentle', 'thoughtful', 'earthy'], promise: ['handmade', 'natural', 'small-batch', 'long-lasting', 'giftable', 'high-quality'], feel: ['relaxed', 'calm', 'refreshed', 'cared-for'] }
 ];
-var WORD_BASE = ['confident', 'happy', 'proud', 'inspired', 'unique', 'bold', 'kind', 'welcoming', 'joyful', 'fun'];
-function wordBank(c) {
-  var d = det(), out = [], add = function (txt) { txt = String(txt || '').toLowerCase(); WORD_MAP.forEach(function (m) { if (m[0].test(txt)) m[1].forEach(function (w) { if (out.indexOf(w) < 0) out.push(w); }); }); };
-  add(bizName()); add([d.sells, d.audience, d.for_who].join(' ')); /* her business name's words come first */
-  WORD_BASE.forEach(function (w) { if (out.indexOf(w) < 0) out.push(w); });
-  return out.slice(0, 20);
+var WORD_GENERIC = { look: ['bright', 'bold', 'modern', 'colorful', 'clean', 'fresh'], vibe: ['friendly', 'creative', 'confident', 'cheerful', 'unique', 'inspiring'], promise: ['high-quality', 'trustworthy', 'thoughtful', 'helpful', 'original', 'one-of-a-kind'], feel: ['happy', 'proud', 'inspired', 'welcome'] };
+var WORD_WHO = [[/girl|women|woman|sister|daughter|queen/, ['empowered', 'confident', 'brave', 'beautiful']], [/kid|child|children/, ['joyful', 'excited', 'creative', 'proud']], [/teen/, ['confident', 'cool', 'seen', 'proud']]];
+var WORD_NAME = [[/authentic|real|true/, ['authentic', 'genuine', 'real']], [/creativ|metrix|studio|lab/, ['creative', 'imaginative', 'inventive']], [/glow|shine|spark/, ['radiant', 'sparkly', 'glowing']]];
+var WORD_GROUPS = [['vibe', 'Our personality'], ['look', 'How it looks'], ['promise', 'What we promise'], ['feel', 'How customers feel']];
+var WORD_MEAN = { vibrant: 'full of bright color and energy', whimsical: 'playful in a fun, magical, surprising way', inventive: 'great at coming up with new ideas', bubbly: 'happy and full of energy', dreamy: 'soft and magical, like a nice dream', glossy: 'smooth and shiny', 'small-batch': 'made a few at a time, with extra care', satisfying: 'feels really good to touch, use, or finish', 'kid-safe': 'safe for kids to use', 'one-of-a-kind': 'there is no other one exactly like it', handmade: 'made by hand by a real person', handcrafted: 'made by hand with skill', chic: 'stylish in a classy, put-together way', polished: 'neat, finished, and well done', trendsetting: 'starts new styles that others copy', expressive: 'shows who you are and how you feel', fearless: 'not afraid to be bold', elegant: 'graceful and fancy in a simple way', dazzling: 'so shiny it catches everyone\'s eye', delicate: 'small, light, and pretty', radiant: 'glowing and bright', timeless: 'always in style, never old', glamorous: 'fancy and exciting, like a star', giftable: 'great to give as a present', lasting: 'made to last a long time', tempting: 'makes you really want some', generous: 'gives a lot and shares', sleek: 'smooth, simple, and modern', futuristic: 'looks like it is from the future', innovative: 'new and better than what came before', 'forward-thinking': 'plans for the future', reliable: 'works every time, you can count on it', trustworthy: 'people can believe and trust it', 'easy-to-use': 'simple for anyone to use', empowered: 'feeling strong and able to do big things', capable: 'able to do it', vivid: 'very bright and clear', uplifting: 'makes people feel happier and lifted up', pampering: 'treating someone extra nicely', soothing: 'calming, makes you feel better', earthy: 'natural, like plants and the outdoors', authentic: 'real and true to who you are', genuine: 'real, not fake', imaginative: 'full of creative ideas', confident: 'sure of yourself', 'made with love': 'made with care for the person who gets it', focused: 'paying close attention' };
+function wordGroups(c) {
+  var d = det(), all = [bizName(), d.sells, d.audience, d.for_who].join(' ').toLowerCase(), name = bizName().toLowerCase(), sells = String(d.sells || '').toLowerCase();
+  var types = WORD_TYPES.filter(function (t) { return t.re.test(sells); }); if (!types.length) types = WORD_TYPES.filter(function (t) { return t.re.test(all); });
+  var src = types.length ? types : [WORD_GENERIC], seen = {}, out = {};
+  WORD_GROUPS.forEach(function (g) { out[g[0]] = []; });
+  var push = function (k, w) { if (!seen[w] && out[k].length < 7) { seen[w] = 1; out[k].push(w); } };
+  WORD_NAME.forEach(function (m) { if (m[0].test(name)) m[1].forEach(function (w) { push('vibe', w); }); });
+  WORD_WHO.forEach(function (m) { if (m[0].test(all)) m[1].forEach(function (w) { push('feel', w); }); });
+  for (var i = 0; i < 6; i++) src.forEach(function (t) { WORD_GROUPS.forEach(function (g) { if (t[g[0]][i]) push(g[0], t[g[0]][i]); }); });
+  WORD_GROUPS.forEach(function (g) { WORD_GENERIC[g[0]].forEach(function (w) { if (out[g[0]].length < 5) push(g[0], w); }); });
+  return out;
 }
 function myWords(s) { return (s.words || '').split(',').map(function (w) { return w.trim(); }).filter(Boolean); }
 function lessonCtx() {
@@ -1071,8 +1076,9 @@ function drawLesson() {
     h += '<div class="corpus" style="display:flex;flex-direction:column;gap:6px"><span class="hand" style="font-size:22px">📚 New word: CORPUS (say it: KOR-pus)</span>' +
       '<div>Remember Pip\'s tall stack of books in Panel 4? All the writing an AI learns from is called its <b>corpus</b>. Think of it as the AI\'s library.</div>' +
       '<div>Big AI tools have a HUGE corpus. Today you start a tiny one: the 5 words you pick are a mini library for <b>' + esc(c.name) + '</b>. The next cards use them!</div></div>' +
-      '<div class="gamebox"><span class="hand" style="font-size:22px">💬 Word bank for ' + esc(c.name) + '</span><div style="font-size:15px">Tap the words that sound like YOUR business. Tap again to take one off. <b>' + mw.length + ' of 5</b> picked.</div>' +
-      '<div class="wordbank">' + wordBank(c).map(function (w) { var on = mwl.indexOf(w) >= 0; return '<button type="button" class="wbub' + (on ? ' on' : '') + '" data-word="' + esc(w) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(w) + '</button>'; }).join('') + '</div></div>' +
+      '<div class="gamebox"><span class="hand" style="font-size:22px">💬 Word bank for ' + esc(c.name) + '</span><div style="font-size:15px">Tap the words that sound like YOUR business. Try to pick from different groups. Tap again to take one off. <b>' + mw.length + ' of 5</b> picked.</div>' +
+      (function () { var gs = wordGroups(c); return WORD_GROUPS.map(function (g) { return gs[g[0]].length ? '<div><div class="kicker" style="margin:2px 0 6px">' + esc(g[1]) + '</div><div class="wordbank">' + gs[g[0]].map(function (w) { var on = mwl.indexOf(w) >= 0; return '<button type="button" class="wbub' + (on ? ' on' : '') + '" data-word="' + esc(w) + '" aria-pressed="' + on + '">' + (on ? '✓ ' : '') + esc(w) + '</button>'; }).join('') + '</div></div>' : ''; }).join(''); })() +
+      (s.lastWord && WORD_MEAN[s.lastWord] ? '<div class="wmean" role="status">📖 <b>' + esc(s.lastWord) + '</b> means ' + esc(WORD_MEAN[s.lastWord]) + '.</div>' : '') + '</div>' +
       '<label class="lbl">My words (tap bubbles above, or type your own with commas)<input class="field" id="lWords" maxlength="200" placeholder="confident, real, bold…"></label>'; }
   if (s.step === 3) {
     var g = ['confident', 'bold', 'beautiful', 'pizza'];
@@ -1299,7 +1305,7 @@ function lessonClick(e) {
   else if (b.dataset.sort) { var p = b.dataset.sort.split(':'); s.sort[p[0]] = p[1] === '1'; s.fb = null; }
   else if (b.dataset.word) { if (s.fb && s.fb.ok) return; var ws = myWords(s), wi = ws.map(function (w) { return w.toLowerCase(); }).indexOf(b.dataset.word);
     if (wi >= 0) ws.splice(wi, 1); else { if (ws.length >= 5) { toast('You have 5! Tap one to take it off first.'); return; } ws.push(b.dataset.word); }
-    s.words = ws.join(', '); s.fb = null; }
+    s.words = ws.join(', '); s.lastWord = wi >= 0 ? null : b.dataset.word; s.fb = null; }
   else if (b.dataset.guess) { if (s.fb && s.fb.ok) return; s.guess = b.dataset.guess; if (s.guess === 'confident') good('That\'s it! +10 coins'); else bad('Not quite. Count which word comes after "feel" the most.'); }
   else if (b.dataset.fib) { if (s.fb && s.fb.ok) return; var i = +b.dataset.fib, f = fibList(lessonCtx())[i]; s.fib = i; if (f[1]) good('Caught it! +10 coins. Real gold for $1? No way.'); else bad('That one\'s true. Look for something that can\'t be right.'); }
   else if (b.dataset.pick) { var first = !s.pick; s.pick = b.dataset.pick; s.fb = { ok: true, t: 'You made the call. That\'s what a founder does!' + (first ? ' +10 coins' : ''), step: 6 }; if (first && !replay) s.coins += 10; }
