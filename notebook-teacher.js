@@ -128,9 +128,11 @@ function secSops(r) {
 }
 /* Dec 11, 2026: her comic "Get your brain rolling" notes (Day 1 panels 1-6). */
 function brainNotes(r) { var l = r.lessons && r.lessons.day1, b = (l && l.state && l.state.brain) || {}; return Object.keys(b).filter(function (k) { return (b[k] || '').trim(); }).sort().map(function (k) { return { k: k, t: String(b[k]).trim() }; }); }
+function spotOf(r) { var l = r.lessons && r.lessons.day1; return (l && l.state && l.state.spot) || {}; }
 function secBrain(r) {
-  var bn = brainNotes(r); if (!bn.length) return '';
-  return sec('Her brain-rolling ideas (Day 1 comic)', '<div class="space-y-2">' + bn.map(function (x) { return '<p class="text-sm text-slate-100"><span class="text-xs text-slate-400">Panel ' + esc(x.k) + '</span><br>' + esc(x.t) + '</p>'; }).join('') + '</div>');
+  var bn = brainNotes(r), sp = spotOf(r), spH = (sp.defend || sp.bonus) ? '<p class="text-sm text-slate-100"><span class="text-xs text-slate-400">Card 1 · Spot the AI' + (sp.tries ? ' · ' + (sp.streak ? '🔥 4/4 first try' : sp.tries + ' tries') : '') + '</span>' + (sp.defend ? '<br>Her why: ' + esc(sp.defend) : '') + (sp.bonus ? '<br>Bonus: AI = ' + esc(sp.ai || '') + ' · Not AI = ' + esc(sp.notai || '') : '') + '</p>' : '';
+  if (!bn.length && !spH) return '';
+  return sec('Her brain-rolling ideas (Day 1)', '<div class="space-y-2">' + spH + bn.map(function (x) { return '<p class="text-sm text-slate-100"><span class="text-xs text-slate-400">Panel ' + esc(x.k) + '</span><br>' + esc(x.t) + '</p>'; }).join('') + '</div>');
 }
 function secFounder(r) {
   var qs = R.noteQ || {}, rv = (r.roadmap && r.roadmap.reviews) || {}, out = '', waiting = 0;
