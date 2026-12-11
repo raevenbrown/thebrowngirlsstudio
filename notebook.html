@@ -135,6 +135,8 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .say.me .bub{background:var(--blush)}
 .say .who{display:block;font-size:12px;font-weight:700;color:var(--muted)}
 .readpg p{margin:0 0 12px;font-size:18px;line-height:1.6}
+.readpg .readh{margin:18px 0 8px;font-family:'Fraunces',Georgia,serif;font-size:21px;line-height:1.25;color:var(--brown)}
+.readpg .readli{padding-left:22px;text-indent:-14px}
 .readpg p:first-child::first-letter{font-family:'Fraunces',Georgia,serif;font-weight:800;font-size:2.6em;float:left;line-height:.9;margin:4px 8px 0 0;color:var(--brown)}
 .storynote{background:var(--blush);border:2px solid var(--brown);border-radius:12px;padding:10px 14px;font-size:16px;font-weight:700;line-height:1.45}
 .panelvid{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:3px solid var(--brown);background:#EAF4E4;object-fit:cover}
@@ -750,10 +752,25 @@ function comicPanels(c, me, hp) {
       factLabel: 'Remember this',
       fact: 'Calc is like a calculator: same rules, same answer, every time. Pip is like AI: he learned from TONS of examples, so he makes smart guesses and creates new things.',
       brain: { q: 'Calc follows the exact same rules every time. What else in your life works like Calc?', hints: ['A microwave timer', 'A light switch', 'A traffic light', 'An alarm clock', 'A vending machine'] } },
-    { scene: 'Panel 2 · Where did AI start?',
-      read: ['In the summer of 1956, a group of scientists met at Dartmouth College in New Hampshire. They had one giant question: could a machine learn the way people do?',
-        'They named their idea "artificial intelligence," and that summer AI became its own field of science. That was 70 years ago, long before smartphones or the internet existed.'],
-      fact: 'The scientists hoped to make big progress in just one summer. Seventy years later, people are still working on it.',
+    /* Dec 11, 2026: Mrs. Brown's Panel 2 story "The Summer Spark at 1956 Dartmouth" + her picture. Fact box = real-world fact check. */
+    { scene: 'Panel 2 · Where did AI start?', title: 'The Summer Spark at 1956 Dartmouth (And What Came Next)',
+      img: 'assets/day1/panel2-dartmouth.jpg', imgAlt: 'Picture: Pip the green robot in a sunny meadow with a group of 1956 scientists, chalkboards that say 1956 Dartmouth and Can a machine learn like people?, and a brick college building', noPlace: true,
+      read: ['Long before smartphones fit in pockets or the internet connected the world, the summer of 1956 arrived warm and bright in New Hampshire. In a sunny meadow beside Dartmouth College, a chalkboard held a bold date and a name that would echo through history: 1956, Dartmouth.',
+        'Pip, our cheerful little green robot with the N badge on his belly, tilted his head as a group of curious scientists gathered with notebooks, big ideas, and one giant question: Could a machine learn the way people do?',
+        '## 1. What they worked on in 1956',
+        'Over several weeks that summer, the researchers sketched ideas across chalkboards and notebooks. Some focused on logic and problem-solving: how a machine could reason through steps like a puzzle. Others explored early neural networks and learning from patterns. And they gave their shared mission a new name: "artificial intelligence."',
+        '## 2. What they found',
+        'They didn\'t walk out of that summer with a finished, talking robot, and early computers were much slower and smaller than their big dreams. What they did find was just as important: thinking about how machines reason and learn wasn\'t just science fiction. It could be studied as a real field of science, even if it would take decades to solve.',
+        '## 3. What made it kick off after 1956',
+        '@img:assets/day1/panel2-spark-spreads.jpg|Picture: Pip holding letters while the scientists pack boxes addressed to MIT and Stanford, type reports, and fill a mailbox. A chalkboard says Spreading the spark: sending letters and reports, sharing research worldwide, new AI labs at MIT, Stanford, CMU.',
+        'Once the workshop ended, the spark spread fast. Researchers sent letters, wrote reports, shared notes, and connected with labs and universities, so the work wouldn\'t stay locked inside one summer meeting.',
+        '## 4. What they did next',
+        'Over the decades that followed, the journey had plenty of twists and turns:',
+        '• Early programs and rule-based tools: Researchers built early reasoning programs and rule systems. They also hit limits and quiet stretches called "AI winters," when progress slowed and money for research cooled down.',
+        '• More data, faster computers, and new breakthroughs: Years later, faster chips, huge amounts of data, and deeper learning methods helped AI leap forward, from recognizing pictures and text to powering everyday tools like smart photo sorting and text suggestions.',
+        'Pip gave a happy little bounce in the meadow. That one summer in 1956 didn\'t finish the story. It wrote the very first chapter, so people could keep building on it for seventy years and counting.'],
+      factLabel: 'Real-world fact check',
+      fact: 'This really happened! It was called the Dartmouth Summer Research Project on Artificial Intelligence, in Hanover, New Hampshire, in 1956. The name "artificial intelligence" came from John McCarthy, one of the scientists who planned it. Pip is pretend. The scientists and the summer are real.',
       brain: { q: '1956 was 70 years ago! If you could meet those scientists, what would you ask them?', hints: ['Did you think AI would ever talk?', 'What did computers look like?', 'Did you think kids would use AI?', 'What was the hardest part?'] } },
     { scene: 'Panel 3 · How does AI learn?',
       read: ['AI learns by studying examples, thousands and even millions of them. This is called TRAINING.',
@@ -852,7 +869,7 @@ function speakText() {
   if (inComic(s)) {
     if (!s.panel) return 'Every founder needs a helper. Give your AI helper a name!';
     var pn = comicPanels(c, data.student.first_name, helperName(s))[s.panel - 1];
-    return ((pn.title || pn.scene) + '. ' + pn.read.join(' ') + ' ' + (pn.factLabel || 'Wild but true') + ': ' + pn.fact).replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
+    return ((pn.title || pn.scene) + '. ' + readSpeak(pn.read) + ' ' + (pn.factLabel || 'Wild but true') + ': ' + pn.fact).replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
   }
   parts.push(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]);
   if (s.step === 1) parts.push('Predictive text on a phone. A calculator. A chatbot. Spell check. For each one, tap AI or Not AI.');
@@ -912,7 +929,7 @@ function drawLesson() {
     if ($('lReset')) $('lReset').onclick = function () { lesson.s = lessonFresh(); saveLesson(false, true); drawLesson(); };
     return;
   }
-  if (inComic(s)) { box.innerHTML = h + comicHtml(s, c) + '</div>'; var hIn = $('lHelper'); if (hIn) { hIn.value = s.helper || ''; hIn.addEventListener('input', function () { s.helper = hIn.value.slice(0, 24); var nb = $('lNext'); if (nb) nb.disabled = s.helper.trim().length < 2; var ha = $('lHelperArt'); if (ha) ha.innerHTML = helperArt(0, s.helper.trim() || '?'); saveLesson(false); }); } var bIn = $('lBrain'); if (bIn) { s.brain = s.brain || {}; bIn.value = s.brain[s.panel] || ''; bIn.addEventListener('input', function () { s.brain = s.brain || {}; s.brain[s.panel] = bIn.value.slice(0, 400); if (s.chk && s.chk[s.panel]) { s.chk[s.panel] = null; var f = $('lChk'); if (f) f.remove(); } saveLesson(false); }); } box.onclick = lessonClick; return; }
+  if (inComic(s)) { box.innerHTML = h + comicHtml(s, c) + '</div>'; var hIn = $('lHelper'); if (hIn) { hIn.value = s.helper || ''; hIn.addEventListener('input', function () { s.helper = hIn.value.slice(0, 24); var nb = $('lNext'); if (nb) nb.disabled = s.helper.trim().length < 2; var ha = $('lHelperArt'); if (ha) ha.innerHTML = helperArt(0, s.helper.trim() || '?'); saveLesson(false); }); } var bIn = $('lBrain'); if (bIn) { s.brain = s.brain || {}; bIn.value = s.brain[s.panel] || ''; bIn.addEventListener('input', function () { s.brain = s.brain || {}; s.brain[s.panel] = bIn.value.slice(0, 400); if (s.chk && s.chk[s.panel]) { s.chk[s.panel] = null; var f = $('lChk'); if (f) f.remove(); } var nb2 = $('lNext'); if (nb2) { nb2.disabled = !brainDone(s); nb2.textContent = nextLabel(s); } saveLesson(false); }); } box.onclick = lessonClick; return; }
   h += '<div class="rise" style="display:flex;flex-direction:column;gap:16px"><div class="kicker">' + esc(k[0]) + '</div><h1 style="font-size:36px;line-height:1.1">' + esc(k[1]) + '</h1>' +
     ('speechSynthesis' in window ? '<button type="button" class="btn light" id="lSpeak" aria-pressed="false" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:15px">🔊 Read to me</button>' : '') +
     '<div style="font-size:17px;line-height:1.55">' + esc(s.step === 6 ? 'Write who ' + c.name + ' is for. Then let Claude make it stronger, and YOU decide which one wins.' : k[2]) + '</div>';
@@ -1040,6 +1057,17 @@ function brainCheck(k, text) {
   return words < 2 ? short : { ok: false, t: r.nudge };
 }
 /* Dec 11: "Get your brain rolling" replaces the Mrs. Brown ask line. Student answers in her own notes; hints only if she wants them. */
+/* Dec 11, 2026: Next stays locked until the brain box is done: notes written AND "Check my idea" tapped after the last edit. */
+function brainDone(s) { var k = s.panel, t = ((s.brain && s.brain[k]) || '').trim(); return t.length >= 3 && !!(s.chk && s.chk[k]); }
+function nextLabel(s) { return brainDone(s) ? (s.panel < 6 ? 'Next panel' : 'Start the games!') : 'Finish 🧠 above to go on'; }
+/* Dec 11, 2026: story lines can be '## heading', '• bullet', or '@img:path|alt text' (a picture inside the story). */
+function readLine(p) {
+  if (p.indexOf('@img:') === 0) { var q = p.slice(5).split('|'); return '<img class="panelvid" style="margin:4px 0 14px" src="' + q[0] + '" alt="' + esc(q[1] || '') + '">'; }
+  if (p.indexOf('## ') === 0) return '<h3 class="readh">' + esc(p.slice(3)) + '</h3>';
+  if (p.indexOf('• ') === 0) return '<p class="readli">' + esc(p) + '</p>';
+  return '<p>' + esc(p) + '</p>';
+}
+function readSpeak(arr) { return arr.filter(function (p) { return p.indexOf('@img:') !== 0; }).map(function (p) { return p.replace(/^## (\d+\. )?/, '').replace(/^• /, '') + (p.indexOf('## ') === 0 ? '.' : ''); }).join(' '); }
 function brainBox(s, b) {
   var k = s.panel, open = !!(s.hint && s.hint[k]), mine = (s.brain && s.brain[k]) || '';
   return '<div class="brainbox"><div class="hand" style="font-size:26px">🧠 Get your brain rolling</div>' +
@@ -1067,12 +1095,13 @@ function comicHtml(s, c) {
   h += '<h1 style="font-size:32px;line-height:1.1">' + esc(pn.title || pn.scene.replace(/^Panel \d · /, '')) + '</h1>' + sp +
     '<div class="comic"><div class="scene">' + esc(pn.scene) + (pn.noPlace ? '' : ' · inside ' + esc(c.name)) + '</div>' +
     (pn.note ? '<div class="storynote" role="note">' + esc(pn.note) + '</div>' : '') +
-    (pn.media ? '<video class="panelvid" src="' + pn.media + '" poster="' + (pn.poster || '') + '" autoplay muted loop playsinline aria-label="Animated picture: Pip the green robot and Calc the calculator in a sunny meadow"></video>' : helperArt(s.panel, hp)) +
-    '<div class="readpg">' + pn.read.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+    (pn.media ? '<video class="panelvid" src="' + pn.media + '" poster="' + (pn.poster || '') + '" autoplay muted loop playsinline aria-label="Animated picture: Pip the green robot and Calc the calculator in a sunny meadow"></video>' : pn.img ? '<img class="panelvid" src="' + pn.img + '" alt="' + esc(pn.imgAlt || '') + '">' : helperArt(s.panel, hp)) +
+    '<div class="readpg">' + pn.read.map(readLine).join('') + '</div>' +
     '<div class="funfact"><b>' + esc(pn.factLabel || 'Wild but true') + '</b>' + esc(pn.fact) + '</div></div>' +
     (pn.brain ? brainBox(s, pn.brain) : '') +
     '<div class="dots" aria-hidden="true">' + [1, 2, 3, 4, 5, 6].map(function (i) { return '<i' + (i === s.panel ? ' class="on"' : '') + '></i>'; }).join('') + '</div>' +
-    '<button type="button" class="btn" id="lNext" style="min-height:52px;font-size:17px">' + (s.panel < 6 ? 'Next panel' : 'Start the games!') + '</button>' +
+    (pn.brain && !brainDone(s) ? '<p class="muted" id="lGate" style="margin:0;font-size:15px">Write your idea in 🧠 Get your brain rolling, then tap ✓ Check my idea. Then Next opens.</p>' : '') +
+    '<button type="button" class="btn" id="lNext" style="min-height:52px;font-size:17px"' + (pn.brain && !brainDone(s) ? ' disabled' : '') + '>' + (pn.brain ? nextLabel(s) : (s.panel < 6 ? 'Next panel' : 'Start the games!')) + '</button>' +
     '<button type="button" class="btn light" id="lBack" style="align-self:flex-start;min-height:40px;padding:6px 16px;font-size:14px">← Back</button></div>';
   return h;
 }
@@ -1124,6 +1153,7 @@ function lessonClick(e) {
     if (b.id === 'lBack') { s.panel = Math.max(0, s.panel - 1); }
     else if (b.id === 'lNext') {
       if (!s.panel) { var ph = priv(s.helper) || (/\s{2,}|\d{3,}/.test(s.helper) ? 'numbers' : ''); if ((s.helper || '').trim().length < 2) return; if (ph) { window.alert('Take out ' + ph + ' from the name.'); return; } if (/^(pip|calc)$/i.test(s.helper.trim())) { window.alert(s.helper.trim() + ' is already a character in our story. Pick a different name for YOUR helper!'); return; } s.helper = s.helper.trim(); s.panel = 1; }
+      else if (!brainDone(s)) { var bx = $('lBrain'); if (bx) { bx.focus(); bx.scrollIntoView({ behavior: 'smooth', block: 'center' }); } return; }
       else if (s.brain && priv(s.brain[s.panel])) { window.alert('Take out ' + priv(s.brain[s.panel]) + ' from your notes first.'); return; }
       else if (s.panel < 6) s.panel += 1;
       else if (s.brain && priv(s.brain[6])) { window.alert('Take out ' + priv(s.brain[6]) + ' from your notes first.'); return; }
