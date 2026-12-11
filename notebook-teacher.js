@@ -49,7 +49,7 @@ function student(r) {
     '<span><span class="text-base font-bold text-slate-100">' + esc(r.student_name) + '</span> ' + (r.is_demo ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#FFD7DB;color:#402E2A">SAMPLE</span>' : '') +
     '<span class="block text-xs text-slate-400">' + esc(biz(r)) + ' · ' + esc(r.grade || '') + ' · Divider ' + cur + ' · ' + R.dividers[cur - 1].name + (lastAct ? ' · active ' + ago(lastAct) : '') + '</span></span></span>' +
     '<span class="flex items-center gap-3"><span class="text-xs text-slate-300">' + pr.pct + '%</span><span style="width:110px;height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden;display:inline-block"><span style="display:block;height:100%;width:' + pr.pct + '%;background:#E18498"></span></span>' +
-    dayBadge(r) + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#C62828">needs help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
+    dayBadge(r) + reviewBadge(r) + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#C62828">needs help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
     '<span class="text-slate-400">' + (open ? '▲' : '▼') + '</span></span></button>';
   if (!open) return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600">' + head + '</div>';
   return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600 space-y-4">' + head + (flash[r.id] ? '<p class="text-xs font-bold" style="color:#3fbf9b">' + esc(flash[r.id]) + '</p>' : '') +
@@ -58,6 +58,17 @@ function student(r) {
     '<div class="grid lg:grid-cols-2 gap-4">' + secDetails(r, reqs) + secSops(r) + '</div>' +
     secFounder(r) + secBrain(r) +
     '<div class="grid lg:grid-cols-2 gap-4">' + secNotes(r) + secTimeline(r) + '</div></div>';
+}
+/* Dec 11, 2026: her Day 1 check-in (3 taps saved in lesson state.review). */
+function reviewBadge(r) {
+  var l = r.lessons && r.lessons.day1, rv = l && l.state && l.state.review;
+  if (!rv || !rv.back) return '';
+  var face = { 1: '😞', 2: '😕', 3: '🙂', 4: '😀', 5: '🤩' }[rv.vibe] || '';
+  var exp = { better: 'better than expected', same: 'about as expected', not: 'NOT what she expected' }[rv.expect] || '';
+  var back = { yes: 'coming back', maybe: 'MAYBE back', no: 'NOT coming back' }[rv.back] || '';
+  var col = rv.back === 'yes' && rv.expect !== 'not' ? '#3fbf9b' : rv.back === 'no' || rv.expect === 'not' ? '#f87171' : '#fbbf24';
+  return '<span class="text-xs font-bold" style="color:' + col + '">Check-in: ' + face + ' · ' + esc(exp) + ' · ' + esc(back) + '</span>' +
+    (rv.surprise ? '<span class="block text-xs text-slate-300">"' + esc(rv.surprise) + '"</span>' : '');
 }
 /* Day 1 status (gate B): complete = she finished (quiz all right) + you marked every founder note right. */
 function dayBadge(r) {

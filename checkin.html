@@ -48,6 +48,40 @@
   <p>Five minutes. Helps Mrs. Brown plan next month around your student.</p>
 </header>
 <main>
+<form id="d1" novalidate hidden>
+  <div class="card">
+    <h2>Grown-up check-in: Day 1</h2>
+    <p class="sub">30 seconds. Your answers help Mrs. Brown plan next Saturday.</p>
+    <div class="row">
+      <label>Student first name<input type="text" name="student" required maxlength="80" autocomplete="off"></label>
+      <label>Your email (we'll send the report here)<input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+    </div>
+    <label>Was today what you expected?</label>
+    <div class="scale" role="radiogroup" aria-label="Was today what you expected">
+      <label><input type="radio" name="expect" value="better"><span>Better than I expected</span></label>
+      <label><input type="radio" name="expect" value="same"><span>About what I expected</span></label>
+      <label><input type="radio" name="expect" value="not"><span>Not what I expected</span></label>
+    </div>
+    <label>Will <span class="kid">your student</span> be back next Saturday?</label>
+    <div class="scale" role="radiogroup" aria-label="Coming back next Saturday">
+      <label><input type="radio" name="back" value="booked"><span>Yes, we're booked</span></label>
+      <label><input type="radio" name="back" value="booking"><span>Yes, booking now</span></label>
+      <label><input type="radio" name="back" value="maybe"><span>Maybe</span></label>
+      <label><input type="radio" name="back" value="no"><span>Not this time</span></label>
+    </div>
+    <label for="d1note">Anything Mrs. Brown should know before next Saturday? (optional)</label>
+    <textarea id="d1note" name="note" maxlength="600"></textarea>
+    <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+  </div>
+  <button class="btn" type="submit">Send check-in</button>
+  <p id="d1msg" aria-live="polite"></p>
+</form>
+<div class="card done" id="d1done" hidden>
+  <div class="big">✓</div>
+  <h2>Thank you!</h2>
+  <p>Mrs. Brown will email you <b>by Monday</b> with a report of today's session and how to set up for next Saturday, so <span class="kid">your student</span> can keep building her business and learning AI.</p>
+  <p id="d1book" hidden><a class="btn" href="season2.html#book">Book Saturday classes</a></p>
+</div>
 <form id="ci" novalidate>
   <div class="card">
     <h2>Who's checking in?</h2>
@@ -145,6 +179,33 @@
       body:JSON.stringify({p_student_name:f.student.value,p_parent_email:f.email.value,p_month:sel.value,p_student:stu,p_parent:par})})
     .then(function(r){if(!r.ok) throw 0; f.hidden=true; document.getElementById("done").hidden=false; window.scrollTo(0,0);})
     .catch(function(){msg.textContent="That didn't send. Please try again, or reply to Mrs. Brown's email.";});
+  });
+})();
+</script>
+<script data-k="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFsZ25zdG9lc2R6bWtjbXlhcXl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODczNjg2NDgsImV4cCI6MjEwMjk0NDY0OH0.7p3zQALq-208_CLcHEsHAEePx0QoA4AN8BxCrzJ9CuQ">
+/* Dec 11, 2026: Day 1 grown-up check-in (checkin.html?day1=1&student=Name). Saves to monthly_checkins with month "day1-YYYY-MM-DD". */
+(function(){
+  var p=new URLSearchParams(location.search); if(!p.get("day1")) return;
+  var SB="https://qlgnstoesdzmkcmyaqyw.supabase.co", K=document.currentScript.getAttribute("data-k");
+  var f=document.getElementById("d1"), m=document.getElementById("d1msg");
+  document.getElementById("ci").hidden=true; f.hidden=false;
+  var h=document.querySelector(".sv-pagehead h1"), hp=document.querySelector(".sv-pagehead p");
+  if(h) h.textContent="Day 1 Check-In"; if(hp) hp.textContent="Thirty seconds. Then watch your inbox.";
+  function kid(n){document.querySelectorAll(".kid").forEach(function(e){e.textContent=n||"your student";});}
+  if(p.get("student")){f.student.value=p.get("student");kid(p.get("student"));}
+  f.student.addEventListener("input",function(){kid(f.student.value.trim());});
+  function v(n){var e=f.querySelector('[name="'+n+'"]:checked')||f.elements[n];return e&&e.value?String(e.value).trim():null;}
+  f.addEventListener("submit",function(e){
+    e.preventDefault(); if(f.website.value) return;
+    if(!f.student.value.trim()||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email.value.trim())){m.textContent="Please add the student's first name and a valid email.";return;}
+    if(!v("expect")||!v("back")){m.textContent="Please answer both questions.";return;}
+    var d=new Date(), day="day1-"+d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    m.textContent="Sending...";
+    fetch(SB+"/rest/v1/rpc/submit_checkin",{method:"POST",headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},
+      body:JSON.stringify({p_student_name:f.student.value,p_parent_email:f.email.value,p_month:day,p_student:{},p_parent:{type:"day1",expected:v("expect"),coming_back:v("back"),note:v("note")}})})
+    .then(function(r){if(!r.ok) throw 0; f.hidden=true; document.getElementById("d1done").hidden=false;
+      if(v("back")==="booking"||v("back")==="maybe") document.getElementById("d1book").hidden=false; window.scrollTo(0,0);})
+    .catch(function(){m.textContent="That didn't send. Please try again, or tell Mrs. Brown after class.";});
   });
 })();
 </script>
