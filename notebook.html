@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#F5EADC;--blush:#FFD7DB;--pink:#E18498;--brown:#402E2A;--muted:#6B4F4A;--line:#E9DFD3;--edge:#E0D2C2;--accent:#E18498;--ok:#1E5435;--okbg:#E7F4EC;--bad:#8C1D18;--badbg:#FBEAEA}
+:root{--cream:#F5EADC;--blush:#FFD7DB;--pink:#E18498;--brown:#402E2A;--muted:#6B4F4A;--line:#E9DFD3;--edge:#E0D2C2;--accent:#E18498;--accent-soft:#FFD7DB;--ok:#1E5435;--okbg:#E7F4EC;--bad:#8C1D18;--badbg:#FBEAEA}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--cream);color:var(--brown);font-family:'Public Sans',system-ui,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
 button,input,textarea,select{font-family:inherit;font-size:16px;color:inherit}
@@ -97,7 +97,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .tab.on{width:62px;z-index:20!important;box-shadow:4px 4px 0 rgba(64,46,42,.24)}
 .tab .cnt{font-size:12px;opacity:.85}.tabgap{height:10px}
 .hello{font-size:56px;line-height:64px}
-.hl{background:linear-gradient(transparent 55%,var(--blush) 55%);padding:0 6px}
+.hl{background:linear-gradient(transparent 55%,var(--accent-soft) 55%);padding:0 6px}
 .sect{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-family:'Caveat',cursive;font-weight:700;font-size:30px;line-height:32px;margin:0;border-bottom:2px dashed var(--edge);padding-bottom:4px}
 .sect small{font-family:'Public Sans',sans-serif;font-size:13px;font-weight:600;color:var(--muted)}
 .row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
@@ -105,7 +105,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
 .stat .v{font-family:'Fraunces',serif;font-size:40px;font-weight:800;line-height:1.1}
 .bar{height:14px;background:#EADFD2;border-radius:999px;overflow:hidden}.bar>div{height:100%;background:var(--accent);border-radius:999px;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
-.marq{background:var(--blush);border-radius:8px;overflow:hidden;white-space:nowrap}
+.marq{background:var(--accent-soft);border-radius:8px;overflow:hidden;white-space:nowrap}
 .marq>div{display:inline-block;padding:12px 0;font-size:18px;font-weight:700;animation:marq 28s linear infinite}
 .check{display:flex;gap:12px;align-items:flex-start}
 .box{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:22px;font-weight:700;border:2px solid #C9B7A6}
@@ -414,6 +414,9 @@ function mergeLocal(local, remote) { /* keep notes she is still typing that have
 function applyTheme() {
   var a = det().accent; if (!/^#[0-9A-Fa-f]{6}$/.test(a || '')) a = '#E18498';
   document.documentElement.style.setProperty('--accent', a);
+  /* Dec 11, 2026: light tint of her color (35% color, 65% white) for the affirmation banner and the name highlight. */
+  var soft = '#' + [1, 3, 5].map(function (i) { var c = parseInt(a.substr(i, 2), 16); return ('0' + Math.round(c * 0.35 + 255 * 0.65).toString(16)).slice(-2); }).join('');
+  document.documentElement.style.setProperty('--accent-soft', soft);
   $('topBrand').textContent = bizName() + ' · Founder Notebook';
   $('topWho').textContent = 'Founder: ' + data.student.first_name + ' · Level 1' + (demo() ? ' · SAMPLE (everything unlocked)' : '');
   document.title = bizName() + ' · Founder Notebook';
