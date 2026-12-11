@@ -4875,6 +4875,12 @@ var DEFAULTS_JSON = JSON.stringify(defaultFinancialProspects);
       ex.push({ id: 'ex_seed_claude_2', date: '2026-11-11', vendor: 'Claude (Anthropic)', cat: 'Software & AI', amt: 20, note: 'Monthly subscription (month 2)', recur: true });
       localStorage.setItem('bgcs_expenses', JSON.stringify(ex));
     }
+    /* MacBook payoff, added Dec 10, 2026: $139.14 on the 1st of each month, 7 payments left (Jan 1 - Jul 1, 2027), $973.98 total */
+    ex = JSON.parse(localStorage.getItem('bgcs_expenses') || '[]') || [];
+    if (!ex.some(function (x) { return x.id === 'ex_seed_macbook'; })) {
+      ex.push({ id: 'ex_seed_macbook', date: '2027-01-01', vendor: 'MacBook payoff', cat: 'Other', amt: 139.14, note: 'Due the 1st of each month. 7 payments left (Jan 1 - Jul 1, 2027), $973.98 total.', recur: true });
+      localStorage.setItem('bgcs_expenses', JSON.stringify(ex));
+    }
   } catch (e) {}
 })();
 (function () {
@@ -7030,7 +7036,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.10-4"></script>
+<script src="pipeline-home.js?b=2026.12.10-5"></script>
 <script src="notebook-roadmap.js?b=2026.12.10-2"></script>
 <script src="notebook-teacher.js?b=2026.12.10-2"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
