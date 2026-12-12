@@ -258,6 +258,8 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
     <div><div class="brand" id="topBrand">Founder Notebook</div><div class="who" id="topWho"></div></div>
     <!-- Dec 11, 2026: header controls tidied. Home is one small pill; Refresh, Close notebook and My pipeline live in a ⋯ menu. -->
     <div class="topnav">
+      <!-- Dec 11, 2026: Teacher view / Student view switch (sample, or a real student opened with ?teach=1). Student view hides every teacher-only piece so a demo looks exactly like what a student sees. -->
+      <button type="button" class="tbtn" id="viewBtn" style="display:none" title="Tap to switch views"></button>
       <button type="button" class="tbtn" id="homeBtn" aria-label="Home"><span aria-hidden="true">⌂</span> Home</button>
       <details class="tmenu" id="topMenu">
         <summary class="tbtn icon" aria-label="More options"><span aria-hidden="true">⋯</span></summary>
@@ -397,7 +399,10 @@ function forget() { try { sessionStorage.removeItem('nb_code'); localStorage.rem
 $('homeBtn').addEventListener('click', function () { go({ name: 'overview' }); });
 $('colorBtn').addEventListener('click', function () { go({ name: 'notes', to: 'myColor' }); });
 document.addEventListener('click', function (e) { var m = $('topMenu'); if (m && m.open && (!m.contains(e.target) || e.target.closest('.tmi'))) m.open = false; });
-$('signOut').addEventListener('click', function () { try { sessionStorage.removeItem('nb_teach'); } catch (e) {} ['--accent', '--accent-soft', '--blush', '--pink'].forEach(function (v) { document.documentElement.style.removeProperty(v); }); flushAll(); forget(); code = null; data = null; clearInterval(polling); startGate('Notebook closed. See you next time!'); });
+$('viewBtn').addEventListener('click', function () { try { if (studentView()) sessionStorage.removeItem('nb_view'); else sessionStorage.setItem('nb_view', 'student'); } catch (e) {} applyTheme(); renderTabs();
+  if (view.name === 'page' && lesson && $('lessonBox')) { ['teachRow', 'teachBox'].forEach(function (id) { var x = $(id); if (x) x.remove(); }); drawLesson(); } /* keeps her place in the lesson */
+  else render(); });
+$('signOut').addEventListener('click', function () { try { sessionStorage.removeItem('nb_teach'); sessionStorage.removeItem('nb_view'); } catch (e) {} ['--accent', '--accent-soft', '--blush', '--pink'].forEach(function (v) { document.documentElement.style.removeProperty(v); }); flushAll(); forget(); code = null; data = null; clearInterval(polling); startGate('Notebook closed. See you next time!'); });
 
 async function poll() {
   if (!code || document.hidden) return;
@@ -450,9 +455,12 @@ function applyTheme() {
     R.dividers.forEach(function (d, i) { if (shades[i]) { d.color = shades[i]; d.ink = lum(shades[i]) < 0.4 ? '#F5EADC' : '#402E2A'; } });
   }
   $('topBrand').textContent = bizName() + ' · Founder Notebook';
-  $('topWho').textContent = 'Founder: ' + data.student.first_name + ' · Level 1' + (demo() ? ' · SAMPLE (everything unlocked)' : '');
+  $('topWho').textContent = 'Founder: ' + data.student.first_name + ' · Level 1' + (demo() && teacherView() ? ' · SAMPLE (everything unlocked)' : '');
   document.title = bizName() + ' · Founder Notebook';
-  $('adminBtn').style.display = demo() ? 'flex' : 'none'; /* only on the sample: Mrs. Brown's way back to her pipeline */
+  $('adminBtn').style.display = demo() && teacherView() ? 'flex' : 'none';
+  var vb = $('viewBtn'); vb.style.display = canTeach() ? 'inline-flex' : 'none';
+  vb.innerHTML = teacherView() ? '<span aria-hidden="true">🍎</span> Teacher view' : '<span aria-hidden="true">🎒</span> Student view';
+  vb.setAttribute('aria-label', (teacherView() ? 'Teacher view is on' : 'Student view is on') + '. Tap to switch.'); /* only on the sample: Mrs. Brown's way back to her pipeline */
 }
 
 /* ---------- tabs ---------- */
@@ -949,7 +957,7 @@ function prCard() {
     ready = d.expected && d.coming_back;
   } else {
     var mo = esc(prMonthLabel(due.key, true));
-    h2 = '<div class="hand" style="font-size:28px">🎉 ' + first + '\'s ' + mo + ' review is ready</div><div class="muted">Read ' + first + '\'s report below first, then 3 quick taps.' + (demo() ? ' (Sample notebook: a preview of the monthly card.)' : '') + '</div>' +
+    h2 = '<div class="hand" style="font-size:28px">🎉 ' + first + '\'s ' + mo + ' review is ready</div><div class="muted">Read ' + first + '\'s report below first, then 3 quick taps.' + (demo() && teacherView() ? ' (Sample notebook: a preview of the monthly card.)' : '') + '</div>' +
       prQ('After reading ' + first + '\'s report, how do you think ' + first + ' is doing?', prBtns('rating', PR_RATE.map(function (r) { return [r[0], r[1]]; }), d.rating, true) + '<div class="muted" style="display:flex;justify-content:space-between;font-size:13px;max-width:330px"><span>1 Struggling</span><span>3 Getting there</span><span>5 Thriving</span></div>') +
       prQ('How\'s the setup working for your family?', prBtns('setup', PR_SETUP, d.setup)) +
       (d.setup && d.setup !== 'smooth' ? prQ('What\'s getting in the way? <span class="muted" style="font-weight:400">(tap any)</span>', prBtns('setup_why', PR_WHY, d.setup_why || [])) : '') +
@@ -1406,11 +1414,14 @@ function speakCard(noRec) {
 }
 /* Dec 11, 2026: teach mode (sample student only). A row of jump buttons above the lesson so Mrs. Brown can open any
    comic panel or card, tap 🔊 Read to me, and take notes with the class. Real students still go in order. */
-function drawLesson() { _drawLesson(); if (demo() && lesson && lesson.id === 'day1') teachRow(); if (teachOn() && lesson && lesson.id === 'day1') teachBox(); }
+function drawLesson() { _drawLesson(); if (demo() && teacherView() && lesson && lesson.id === 'day1') teachRow(); if (teachOn() && lesson && lesson.id === 'day1') teachBox(); }
 /* Dec 11, 2026: teacher talking points (Raeven). Shown on the sample student always, and on a real student only when Mrs. Brown
    opens notebook.html?teach=1 (this tab only; Close notebook turns it off). Personalized to each student's business. Not saved anywhere. */
 try { if (/[?&]teach=1\b/.test(location.search)) sessionStorage.setItem('nb_teach', '1'); } catch (e) {}
-function teachOn() { if (demo()) return true; try { return sessionStorage.getItem('nb_teach') === '1'; } catch (e) { return false; } }
+function canTeach() { if (demo()) return true; try { return sessionStorage.getItem('nb_teach') === '1'; } catch (e) { return false; } }
+function studentView() { try { return sessionStorage.getItem('nb_view') === 'student'; } catch (e) { return false; } }
+function teacherView() { return canTeach() && !studentView(); }
+function teachOn() { return teacherView(); }
 function teachTips(k, c, hp) {
   var n = c.name, pr = c.prods[0];
   var T = {
@@ -1472,7 +1483,7 @@ function _drawLesson() {
           '<div class="fb ' + (ss.fix ? 'no' : 'ok') + '" style="text-align:left;max-width:480px"><b>' + ss.ok + ' of ' + ss.notes + ' founder notes marked right.</b>' + (ss.fix ? ' Fix the ✎ ones in My Notes, then Mrs. Brown checks again.' : ' Day 1 is complete when Mrs. Brown ✓ all of them.') + '</div>'; })() +
       '<p style="line-height:1.6;max-width:460px;margin:0">You earned ' + s.coins + ' coins and the <strong>Founder</strong> badge. Now pitch Blueprint V1 to your grown-up!</p>' +
       blueprint(a, c) + '<div class="fb ok" style="text-align:left;max-width:480px"><b>🎯 My goal:</b> By March, I build my Operations Manual. Say it out loud to your grown-up!</div>' + reviewHtml(a) + homeReview(a, c) + enrollCta() + '<p class="muted" style="margin:0">Next up Sat Dec 19: <b>' + esc(pageById('d1-day2').title.replace(/^Day 2: /, '')) + '</b></p>' +
-      '<button type="button" class="btn light" id="lReview">Look at my cards again</button>' + (demo() ? '<button type="button" class="btn light" id="lReset">Start this lesson over (sample)</button>' : '') + '</div></div>';
+      '<button type="button" class="btn light" id="lReview">Look at my cards again</button>' + (demo() && teacherView() ? '<button type="button" class="btn light" id="lReset">Start this lesson over (sample)</button>' : '') + '</div></div>';
     box.innerHTML = h;
     $('lReview').onclick = function () { s.done = false; s.step = 1; s.fb = null; s.comicDone = false; s.panel = 1; drawLesson(); };
     if ($('lShare')) $('lShare').onclick = function () { shareHome(a, c); };
