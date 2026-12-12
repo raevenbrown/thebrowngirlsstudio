@@ -4927,6 +4927,12 @@ var DEFAULTS_JSON = JSON.stringify(defaultFinancialProspects);
     if (!a.some(function (x) { return x.id === 'ex_seed_printcharming_1201'; })) a.push({ id: 'ex_seed_printcharming_1201', date: '2026-12-01', vendor: 'Print Charming (McDonough)', cat: 'Events & supplies', amt: 20.10, note: 'Order #25897, credit card.', recur: false });
     save('bgcs_expenses', a);
   });
+  /* Dec 11, 2026: ElevenLabs Starter ($1 first month, then $6/mo) for the Day 1 Bolanle narration + commercial license. */
+  once('elevenlabs_starter_1211', function () {
+    var a = ex();
+    if (!a.some(function (x) { return x.id === 'ex_seed_elevenlabs_1211'; })) a.push({ id: 'ex_seed_elevenlabs_1211', date: '2026-12-11', vendor: 'ElevenLabs', cat: 'Software & AI', amt: 1, note: 'Starter plan, first month $1 (then $6/mo unless canceled). Day 1 comic narration, Bolanle voice, commercial license.', recur: false });
+    save('bgcs_expenses', a);
+  });
   /* Dec 11, 2026: print shop pickups (Raeven fills in the miles). */
   once('miles_print', function () {
     var mi = JSON.parse(localStorage.getItem('bgcs_miles') || '[]') || [];
