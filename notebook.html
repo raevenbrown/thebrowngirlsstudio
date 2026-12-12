@@ -1127,7 +1127,7 @@ var CARDS = {
   2: ['Card 2 · My Brand Words', 'Words that sound like you', 'AI learns by reading lots and lots of words. Pick 3 to 8 words that describe your business. Think: how should people feel when they see it?', 'All the words an AI learns from are called its corpus (say it: KOR-pus). Think of it as the AI\'s library. Your words are a tiny library for your business, and the next cards use them.'],
   3: ['Card 3 · Guess the Next Word', 'Think like an AI', 'This tiny AI has only read these 4 sentences. That\'s its whole library! What word will it guess next?', 'AI counts which word came next the most times. "Confident" came after "feel" 2 out of 4 times, so that\'s its best guess. It never read "pizza," so it can\'t pick it.'],
   4: ['Card 4 · Catch the Fib', 'AI can be wrong', 'AI can sound super sure even when it\'s wrong. A founder always checks.', 'AI guesses words that SOUND right. It doesn\'t always know what\'s true. That\'s why you check important things, like prices and what your products are made of.'],
-  5: ['Card 5 · Meet Claude', 'Ask a real AI', 'Claude is a real AI tool. Ask it the question you wrote in your packet.', 'Claude guesses words the same way the tiny AI did, but it read a giant library. More reading means better guesses, but it can still be wrong.'],
+  5: ['Card 5 · Meet Claude', 'Ask a real AI', 'Claude is a real AI tool. Ask it the question you wrote in your packet.', 'Claude guesses words the same way Pip does, but it read a giant library. More reading means better guesses, but it can still be wrong.'],
   6: ['Card 6 · Who It\'s For', 'You\'re the boss', '', 'AI gives ideas, but YOU know your business best. Use AI as a helper, and you make the final choice.'],
   7: ['Card 7 · My Goal', 'Say it out loud', 'Here\'s what you built today. Say your goal out loud to your grown-up, then tap I commit.', 'Saying a goal out loud makes you more likely to do it. It\'s like a streak, but for founders.'],
   8: ['Card 8 · Quick Quiz', 'Show what you know', 'Answer all 5. Look back at your notes if you need to!', '']
@@ -1375,7 +1375,7 @@ function lessonCtx() {
 function speakText() {
   var s = lesson.s, c = lessonCtx(), k = CARDS[Math.min(s.step, NCARDS)], parts = [k[1] + '.'];
   if (inComic(s)) {
-    if (!s.panel) return 'Every founder needs a helper. Give your AI helper a name!';
+    if (!s.panel) return 'Meet your AI helper. Every founder needs a helper. Panel 1 is a quick story about Calc the calculator and Pip the robot. After that, your helper joins you. Pick your notebook color, then give your AI helper a name.';
     var pn = comicPanels(c, data.student.first_name, helperName(s))[s.panel - 1];
     return ((pn.title || pn.scene) + '. ' + readSpeak(pn.read) + ' ' + (pn.factLabel || 'Wild but true') + ': ' + pn.fact).replace(/\bAI\b/g, 'A.I.').replace(/·/g, ',');
   }
@@ -1392,7 +1392,14 @@ function speakText() {
 var nbAudio = null;
 function stopNarration() { try { if (nbAudio) { nbAudio.pause(); nbAudio = null; } } catch (e) {} }
 function panelAudio() {
-  var s = lesson && lesson.s; if (!s || !inComic(s) || !s.panel) return '';
+  var s = lesson && lesson.s; if (!s) return '';
+  /* Dec 11, 2026: Day 1 cards + quiz in Bolanle too. Before answering: the card's intro. After a right answer: Remember this + founder note. */
+  if (!inComic(s)) {
+    if (!lesson || lesson.id !== 'day1' || s.done) return '';
+    var ok = s.fb && s.fb.ok, C = { 1: ['card1', 'card1-done'], 2: ['card2', 'card2-done'], 5: ['card5', 'card5-done'], 6: ['card6', 'card6-done'], 8: ['quiz', ''] }[s.step];
+    if (!C) return ''; var f = ok ? C[1] : C[0]; return f ? 'assets/day1/' + f + '-voice.mp3' : '';
+  }
+  if (!s.panel) return 'assets/day1/start-helper-voice.mp3'; /* Meet your AI helper screen, Bolanle */
   var pn = comicPanels(lessonCtx(), data.student.first_name, helperName(s))[s.panel - 1]; return (pn && pn.audio) || '';
 }
 function speakCard(noRec) {
@@ -1666,7 +1673,7 @@ function comicHtml(s, c) {
     h += '<h1 style="font-size:36px;line-height:1.1">Meet your AI helper</h1>' + sp +
       /* Dec 11, 2026: Mrs. Brown's animated start picture (Pip + a helper robot at Dartmouth) replaces the drawn helper. */
       '<video class="panelvid" src="assets/day1/start-helper.mp4" poster="assets/day1/start-helper.jpg" autoplay muted loop playsinline aria-label="Animated picture: Pip the green robot and a friendly helper robot waving in a sunny meadow by a college, with a rainbow, question marks and smiling scientists"></video>' +
-      '<div style="font-size:17px;line-height:1.55">Every founder needs a helper. First you\'ll read a story about two other characters, Pip the robot and Calc the calculator. Then YOUR helper joins you at <b>' + esc(c.name) + '</b>. Give your helper its own name!</div>' +
+      '<div style="font-size:17px;line-height:1.55">Every founder needs a helper. Panel 1 is a quick story about Calc the calculator and Pip the robot. After that, YOUR helper joins you at <b>' + esc(c.name) + '</b>. Give your helper its own name!</div>' +
       '<div class="lbl" style="gap:8px"><span>1. Pick your notebook color</span>' + colorPickerHtml('cpDay1') + '<span class="muted" style="font-size:14px;font-weight:400">Your whole notebook turns your color. You can change it 1 more time later.</span><div id="cpDay1Msg" role="status" style="font-weight:700;font-size:15px"></div></div>' +
       '<label class="lbl">2. My AI helper\'s name<input class="field" id="lHelper" maxlength="24" placeholder="Like Nova, Sparks, or Coco"></label>' +
       '<p class="muted" style="margin:0;font-size:14px">Pick a fun name, not a real person\'s name.</p>' +
