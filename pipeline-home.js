@@ -507,6 +507,7 @@
     { d: '2027-03-20', t: '2:30-3:30 PM', title: 'Cohort 1 last Saturday', org: 'Cohort 2 opens in April' }
   ];
   function prepGet() { try { return JSON.parse(ls.get(PREP_KEY, '{}')) || {}; } catch (e) { return {}; } }
+  window.hxPrepDone = function () { S.prepShowDone = !S.prepShowDone; renderHome(); };
   window.hxPrep = function (i) { var t = prepGet(); if (t[i]) delete t[i]; else { t[i] = 1; winsAdd(); buzz(10); } ls.set(PREP_KEY, JSON.stringify(t)); renderHome(); };
   function eventsCard(m) {
     var today = m.today, ev = [];
@@ -529,7 +530,10 @@
     function inDays(d) { var n = Math.round((new Date(d + 'T00:00:00') - new Date(today + 'T00:00:00')) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
     var list = ev.slice(0, 6).map(function (e) { return '<div class="hx-row" onclick="' + (e.cal ? 'switchMainView(\'calendar\')' : e.ev ? 'switchMainView(\'events\')' : 'homeOpen(' + e.id + ',\'trail\')') + '" style="cursor:pointer"><div class="ev-d"><b>' + E(e.approx ? e.t : fmtD(e.d)) + '</b>' + (e.approx ? '' : '<small>' + inDays(e.d) + '</small>') + '</div><div style="min-width:0"><b style="color:#F5EADC">' + E(e.title) + '</b><div class="hx-mu" style="font-size:12px">' + E(e.org) + (e.t && !e.approx ? ' &middot; ' + E(e.t) : '') + '</div></div></div>'; }).join('') || '<p class="hx-mu">Nothing dated yet.</p>';
     var pr = prepGet(), done = 0; PREP.forEach(function (_, i) { if (pr[i]) done++; });
-    var prep = PREP.map(function (t, i) { return '<label class="tr-todo' + (pr[i] ? ' on' : '') + '"><input type="checkbox" ' + (pr[i] ? 'checked ' : '') + 'onchange="hxPrep(' + i + ')"><span>' + E(t) + '</span></label>'; }).join('');
+    /* Dec 12, 2026 (Raeven): checked items drop off the list. "Show done" brings them back in case of a mis-tap. */
+    var prep = PREP.map(function (t, i) { if (pr[i] && !S.prepShowDone) return ''; return '<label class="tr-todo' + (pr[i] ? ' on' : '') + '"><input type="checkbox" ' + (pr[i] ? 'checked ' : '') + 'onchange="hxPrep(' + i + ')"><span>' + E(t) + '</span></label>'; }).join('') +
+      (done ? '<button class="hx-btn" style="margin-top:6px;font-size:12px" onclick="hxPrepDone()">' + (S.prepShowDone ? 'Hide done' : 'Show ' + done + ' done') + '</button>' : '') +
+      (done === PREP.length && !S.prepShowDone ? '<p class="hx-mu" style="margin-top:6px">All done. Go teach!</p>' : '');
     return '<div class="hx-card fx-tilt hx-in"><div class="hx-k">Coming up &middot; plan for it</div>' + list + '<div class="hx-btnrow" style="margin-top:8px"><button class="hx-btn" onclick="switchMainView(\'calendar\')">Open full calendar</button></div>' +
       '<div class="hx-k" style="margin-top:12px">Cohort 1 launch prep &middot; ' + done + ' of ' + PREP.length + ' done</div>' + bar(done, PREP.length) + prep +
       '<div class="ev-qr"><img src="inspiher-qr.png" alt="QR code to the Season 2 parent sign-up page" width="112" height="112"><div style="min-width:0;flex:1"><b style="color:#F5EADC">Parent QR code</b><p class="hx-mu" style="font-size:12px;margin:2px 0 8px">Scans to the Saturday AI Lab booking page. Share with families to book Saturday classes.</p><div class="hx-btnrow"><a class="hx-btn pri" href="season2.html?src=inspiher" target="_blank" rel="noopener">Open the page</a><a class="hx-btn" href="inspiher-qr.png" download="inspiher-season2-qr.png">Download QR</a><a class="hx-btn" href="parent-card.html" target="_blank" rel="noopener">Print card</a><a class="hx-btn" href="inspiher-plan.html" target="_blank" rel="noopener">Session plan</a></div></div></div></div>';
@@ -614,9 +618,7 @@
     } catch (e) {}
   }
   window.hxNudge = function () { nudgeCheck(true); };
-  setTimeout(function () { nudgeCheck(false); }, 6000);
-  var hiddenAt = 0;
-  document.addEventListener('visibilitychange', function () { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > 30 * 60000) setTimeout(function () { nudgeCheck(false); }, 1500); });
+  /* Dec 12, 2026 (Raeven): no automatic coach pop-up. Straight talk opens only from its button on the home card. */
 
 
   /* ---------- news, split into separate sections ---------- */
