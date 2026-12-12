@@ -1,8 +1,35 @@
 {
   "version": 2,
-  "generated": "2026-12-11",
-  "note": "Dec 11: checked Georgia district and state AI policy, open grants, new youth-program leads and district funding cuts. Nothing new and verifiable this run: the APS AI policy vote (Nov.) has no reported result yet, and the BOOST, aiEDU and BGCMA pages found were old or closed. Kept earlier items still in date. Walton EMC and Dobbs grants close today.",
+  "generated": "2026-12-12",
+  "note": "Dec 12: checked Georgia district and state AI policy, AI-in-schools news, open grants, youth-program leads and funding cuts. Nothing new from Georgia districts this run (no reported result yet on the APS AI policy) and no new grant worth adding.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "Google will turn off Gemini and Search on school K-12 student accounts in early 2027 unless administrators turn them on",
+      "why": "Ask a principal or tech director: 'Which Google tools will your students have in early 2027?' Then plan your class around what the school allows, since Gemini, and even Google Search, may be off on student accounts until an administrator enables them.",
+      "url": "https://michiganadvance.com/2026/12/12/no-ai-no-search-googles-announcement-gives-school-districts-a-tough-choice/",
+      "source": "Michigan Advance",
+      "date": "2026-12-12"
+    },
+    {
+      "cat": "AI in education",
+      "title": "Entry-level computing job ads now ask more for problem-solving and less for specific tools",
+      "why": "Tell a parent or program director: a Burning Glass Institute and Girls Who Code study found mentions of skills like problem-solving and communication in entry-level computing postings rose 18% while mentions of specific tools fell 11%. Say your classes practice problem-solving by building real web projects. It studies computing jobs, not K-12 classes.",
+      "url": "https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/",
+      "source": "Fortune",
+      "date": "2026-12-08"
+    },
+    {
+      "cat": "Radar",
+      "title": "PAWKids, a Grove Park (Atlanta) after-school and community nonprofit, was selected for a $15,000 Delta Community grant",
+      "why": "Email founder and executive director LaTonya Gates Johnston through programs@pawkids.org: congratulate her and offer a small or grant-funded AI and web-building pilot for their after-school youth. The pages opened list no STEM or AI classes, so ask what they already offer, and do not assume this grant can pay for your class.",
+      "url": "https://metroatlantaceo.com/news/2026/12/delta-community-selects-10-metro-atlanta-nonprofits-receive-150000-total-grants/",
+      "source": "Metro Atlanta CEO; contact from pawkids.org",
+      "date": "2026-12-07",
+      "amount": "$15,000",
+      "verify": "The announcement does not say which PAWKids program the grant pays for. Confirm ages served and current offerings before pitching.",
+      "kind": "lead"
+    },
     {
       "cat": "AI in education",
       "title": "EdWeek, Dec 8: at least 11 states now have a full school AI policy, and students who use AI do not automatically understand it",
@@ -86,14 +113,6 @@
       "verify": "Confirm on the official grants.gov notice (NASA TEAM II STEM Innovator), including whether an outside instructor can be paid. This summary says awards depend on federal appropriations."
     },
     {
-      "cat": "AI in education",
-      "title": "Virginia survey: most responding school divisions let students use AI, but few feel fully ready",
-      "why": "If a Georgia district hesitates, say: in Virginia's fall 2026 state survey, 78% of responding divisions allow student AI use in some or all classrooms, but only 31% felt well or fully prepared. Offer your teacher-guided class as help closing that gap, and say clearly these are Virginia figures (94 of 131 divisions responded).",
-      "url": "https://www.29news.com/2026/12/04/statewide-survey-finds-gaps-virginia-schools-readiness-ai/",
-      "source": "29News (WVIR)",
-      "date": "2026-12-04"
-    },
-    {
       "cat": "Grants",
       "title": "Burns & McDonnell STEM grants: up to $5,000 for schools and homeschool groups near Atlanta, due March 12",
       "why": "Send to a STEM coordinator, charter school or homeschool group now so they can plan: it funds equipment for coding and other STEM kits and ongoing project-based STEM programs, and a school staff member must apply. The page says applications open in early January, for 2027-28.",
@@ -103,35 +122,6 @@
       "amount": "Up to $5,000 per applicant",
       "who": "K-12 public, private, parochial, charter or independent schools and homeschool consortiums within 75 miles of an eligible community (Atlanta is one)",
       "verify": "Ask stem@burnsmcd.com whether an outside instructor's fees can be paid: staff salaries and stipends are excluded and the page does not address outside instructors. Confirm the school is within 75 miles of Atlanta."
-    },
-    {
-      "cat": "AI in education",
-      "title": "Parents in Georgia and seven other states sue Google over Gemini AI in school products",
-      "why": "If a principal or parent raises concerns about Google's AI in schools, acknowledge it and describe your class as teacher-present, with clear rules on which tools are used and what student information is entered. These are allegations in a lawsuit, not findings, and the article names no Georgia district.",
-      "url": "https://nowgeorgia.com/parents-across-8-states-including-georgia-sue-google-over-ai-in-schools/",
-      "source": "Now Georgia",
-      "date": "2026-12-03"
-    },
-    {
-      "cat": "Grants",
-      "title": "Walton EMC School EmPOWERment Grants close December 11",
-      "why": "Message a teacher or principal at a school served by Walton EMC before December 11: schools and classroom teachers can apply for uses that further instructional programs, so ask whether they would put a short AI class in an application.",
-      "url": "https://www.waltonemc.com/community/youth-programs-and-scholarships/school-empowerment-grants/",
-      "source": "Walton EMC",
-      "deadline": "2026-12-11",
-      "who": "Public schools in Walton EMC's service territory, and private schools served by Walton EMC electric service",
-      "verify": "Confirm the school is in the service territory and read the guidelines PDF: the page does not say whether an outside instructor can be paid, or give a 2026-27 maximum award."
-    },
-    {
-      "cat": "Grants",
-      "title": "R. Howard Dobbs Foundation Winter 2027 cycle open to Georgia nonprofits (education among focus areas)",
-      "why": "Send to a youth organization, library or church program you partner with: if a nonprofit applies for a program that includes your classes, the application closes Dec. 11, so this only works as a quick heads-up this week.",
-      "url": "https://opportunitiesforyouth.org/2026/11/12/r-howard-dobbs-foundation-winter-2027-grantmaking-cycle-applications-open-for-nonprofit-organisations-supporting-health-education-and-enustainability-in-georgia/?amp=1",
-      "source": "Opportunities for Youth (listing of Dobbs Foundation cycle)",
-      "date": "2026-11-12",
-      "deadline": "2026-12-11",
-      "who": "Mission-driven organizations in Georgia strengthening families, communities and the environment",
-      "verify": "No amount listed. Confirm eligibility, whether youth education or STEM programs fit, and whether a for-profit studio can be a paid partner on the official page http://www.dobbsfoundation.org/winter-loi/"
     },
     {
       "cat": "Grants",
