@@ -1392,7 +1392,8 @@ function speakText() {
 var nbAudio = null;
 function stopNarration() { try { if (nbAudio) { nbAudio.pause(); nbAudio = null; } } catch (e) {} }
 function panelAudio() {
-  var s = lesson && lesson.s; if (!s || !inComic(s) || !s.panel) return '';
+  var s = lesson && lesson.s; if (!s || !inComic(s)) return '';
+  if (!s.panel) return 'assets/day1/start-helper-voice.mp3'; /* Meet your AI helper screen, Bolanle */
   var pn = comicPanels(lessonCtx(), data.student.first_name, helperName(s))[s.panel - 1]; return (pn && pn.audio) || '';
 }
 function speakCard(noRec) {
