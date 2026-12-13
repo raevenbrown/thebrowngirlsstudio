@@ -1,8 +1,24 @@
 {
   "version": 2,
-  "generated": "2026-12-12",
-  "note": "Dec 12 evening check: added DeKalb's Dec. 17 redistricting vote. No new grant, lead or Georgia school AI policy decision worth adding.",
+  "generated": "2026-12-13",
+  "note": "Dec 13 check: added two national talking points on hiring skills and girls in AI courses. Nothing new from Georgia districts, grants or new-client leads.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "Gallup: employers rank using AI tools last among eight new-hire skills, and say critical thinking is the hardest to find",
+      "why": "Tell a principal or parent: in a Lumina-Gallup study, 30% of employers called using AI tools very important for entry-level hires, 68% said that about critical thinking, and 48% said critical thinking is hard to find. Say your classes use AI as a way to practice thinking and building, not just prompting.",
+      "url": "https://news.gallup.com/poll/716915/changing-hiring-human-skills-valued.aspx",
+      "source": "Gallup",
+      "date": "2026-12-01"
+    },
+    {
+      "cat": "AI in education",
+      "title": "65% of U.S. high schools offer computer science or AI courses, but 7% of students take them and about a third are girls",
+      "why": "Use with a high school principal, Girl Scouts or YWCA director: EdWeek reports CodeAI's 2026 figures that 7% of high school students took these classes and girls were 34.4% of them. Offer your hands-on class as a way to get girls started. These are national figures, not Georgia's.",
+      "url": "https://www.edweek.org/technology/more-high-schools-offer-ai-and-computer-science-courses-but-few-students-enroll/2026/12",
+      "source": "Education Week",
+      "date": "2026-12-11"
+    },
     {
       "cat": "Radar",
       "title": "DeKalb school board vote on first phase of redistricting plan is set for December 17",
@@ -20,14 +36,6 @@
       "url": "https://michiganadvance.com/2026/12/12/no-ai-no-search-googles-announcement-gives-school-districts-a-tough-choice/",
       "source": "Michigan Advance",
       "date": "2026-12-12"
-    },
-    {
-      "cat": "AI in education",
-      "title": "Entry-level computing job ads now ask more for problem-solving and less for specific tools",
-      "why": "Tell a parent or program director: a Burning Glass Institute and Girls Who Code study found mentions of skills like problem-solving and communication in entry-level computing postings rose 18% while mentions of specific tools fell 11%. Say your classes practice problem-solving by building real web projects. It studies computing jobs, not K-12 classes.",
-      "url": "https://fortune.com/2026/12/08/young-workers-ai-entry-level-software-jobs-bar-going-up-burning-glass-girls-who-code/",
-      "source": "Fortune",
-      "date": "2026-12-08"
     },
     {
       "cat": "Radar",
@@ -74,14 +82,6 @@
       "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
       "source": "Atlanta Journal-Constitution (guest opinion)",
       "date": "2026-11-24"
-    },
-    {
-      "cat": "AI in education",
-      "title": "Bipartisan national task force recommends bringing AI learning into K-12",
-      "why": "If a principal or district contact doubts AI literacy belongs in school, write: a task force co-chaired by Senators Mike Rounds (R) and Mark Warner (D) recommended on Dec. 2 to 'Bring age-appropriate AI learning into K–12.' Then offer your teacher-guided class as one way to do it. It is a recommendation, not law or funding.",
-      "url": "https://finance.yahoo.com/technology/ai/articles/bipartisan-task-force-releases-final-160800885.html",
-      "source": "PR Newswire via Yahoo Finance (Special Competitive Studies Project release)",
-      "date": "2026-12-02"
     },
     {
       "cat": "Radar",
