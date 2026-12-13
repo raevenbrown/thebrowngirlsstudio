@@ -595,11 +595,14 @@ function topLine(d) {
   var nx = (d.sessions || []).filter(function (x) { return new Date(x.date.replace(/^Sat /, '') + ', ' + (/Dec/.test(x.date) ? '2026' : '2027')) >= today; })[0];
   return (nx ? nx.date + ' · ' : '') + 'Section ' + d.n;
 }
+/* Dec 13, 2026 (Raeven): each student moves at her own pace. roadmap.sessions_override["Sat Dec 19"] = {opens, learn, claude, build}
+   replaces those fields of the shared plan for THIS student only. Set by Claude from Mrs. Brown's notes. */
+function mySes(d) { var o = rm().sessions_override || {}; return (d.sessions || []).map(function (s) { return o[s.date] ? Object.assign({}, s, o[s.date]) : s; }); }
 function sessionsHtml(d) {
   if (!d.sessions || !d.sessions.length) return '';
   var today = new Date(); today.setHours(0, 0, 0, 0);
   return '<div style="margin-bottom:32px"><div class="hand" style="font-size:26px;line-height:32px">My Saturdays</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:10px">' +
-    d.sessions.map(function (x) {
+    mySes(d).map(function (x) {
       var dt = new Date(x.date.replace(/^Sat /, '') + ', ' + (/Dec/.test(x.date) ? '2026' : '2027')), past = dt < today;
       return '<div class="card" style="display:flex;flex-direction:column;gap:6px;' + (past ? 'opacity:.7' : '') + '">' +
         '<div class="kicker">' + esc(x.date) + (past ? ' · done' : '') + '</div>' +
@@ -616,7 +619,7 @@ function vLocked(n) {
     '<div class="hand" style="font-size:26px;line-height:32px;margin-top:32px">' + esc(topLine(d)) + '</div><h2 style="font-size:38px;line-height:64px">' + esc(d.name) + '</h2>' +
     '<div style="font-size:16px;max-width:480px;line-height:32px;margin-bottom:32px">Mrs. Brown unlocks this divider when you\'re ready. A peek at what\'s coming:</div>' +
     '<div class="sticky" style="background:#FFF1C9;max-width:520px;font-size:15px;font-weight:600;line-height:1.5;transform:rotate(-1deg)">' + esc(d.peek) + '</div>' +
-    (d.sessions ? '<div style="margin-top:24px;font-size:15px;line-height:1.6">' + d.sessions.map(function (x) { return '<div><b>' + esc(x.date) + ':</b> ' + esc(x.opens) + '</div>'; }).join('') + '</div>' : '') + '</div>';
+    (d.sessions ? '<div style="margin-top:24px;font-size:15px;line-height:1.6">' + mySes(d).map(function (x) { return '<div><b>' + esc(x.date) + ':</b> ' + esc(x.opens) + '</div>'; }).join('') + '</div>' : '') + '</div>';
 }
 function founderNotesHtml() {
   var qs = R.noteQ || {}, rv = (rm().reviews) || {}, out = '';
@@ -889,7 +892,7 @@ function trackerHtml() {
    Parents see the big picture only, never the student's own notebook answers (grownUpSummary(lid, true) hides them). */
 var PP_MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
 function ppWhen(s) { var m = /(\w{3}) (\d+)/.exec(String(s).replace(/^Sat /, '')); if (!m) return null; var mo = PP_MON[m[1]]; return new Date(mo === 11 ? 2026 : 2027, mo, +m[2], 15, 30); }
-function ppSessions() { var a = []; R.dividers.forEach(function (d) { (d.sessions || []).forEach(function (s, i) { a.push(Object.assign({ divider: d, i: i, at: ppWhen(s.date) }, s)); }); }); return a; }
+function ppSessions() { var a = []; R.dividers.forEach(function (d) { mySes(d).forEach(function (s, i) { a.push(Object.assign({ divider: d, i: i, at: ppWhen(s.date) }, s)); }); }); return a; }
 function ppMonth(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2); }
 /* Dec 11, 2026: Parent Portal review card (Raeven). One card at the top of the Parent Portal.
    - Day 1 review: shows once Day 1 is finished (same 3 questions as checkin.html?day1=1).
