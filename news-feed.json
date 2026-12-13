@@ -1,8 +1,18 @@
 {
   "version": 2,
   "generated": "2026-12-12",
-  "note": "Dec 12: checked Georgia district and state AI policy, AI-in-schools news, open grants, youth-program leads and funding cuts. Nothing new from Georgia districts this run (no reported result yet on the APS AI policy) and no new grant worth adding.",
+  "note": "Dec 12 evening check: added DeKalb's Dec. 17 redistricting vote. No new grant, lead or Georgia school AI policy decision worth adding.",
   "items": [
+    {
+      "cat": "Radar",
+      "title": "DeKalb school board vote on first phase of redistricting plan is set for December 17",
+      "why": "Check before pitching DeKalb schools: the superintendent's Dec. 8 plan would close Cary Reynolds Elementary after 2027-28, turn John Lewis Elementary into a middle school in fall 2028 and change attendance zones in the Chamblee, Cross Keys, Druid Hills, Dunwoody, Lakeside and Tucker clusters. Ask a principal there how it affects their school before you propose a multi-year program.",
+      "url": "https://www.atlantanewsfirst.com/2026/12/08/dekalb-superintendent-unveils-school-redistricting-plan/",
+      "source": "Atlanta News First (vote date from WSB-TV, Dec. 10)",
+      "date": "2026-12-08",
+      "verify": "Nothing is final until the board votes. This is a school consolidation plan, not an announced after-school funding cut.",
+      "kind": "funding-risk"
+    },
     {
       "cat": "AI in education",
       "title": "Google will turn off Gemini and Search on school K-12 student accounts in early 2027 unless administrators turn them on",
