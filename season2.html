@@ -235,6 +235,8 @@
       </div>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.95rem"><input type="checkbox" name="final_sale" required style="margin-top:4px"> <span><b>I understand all payments are final and non-refundable.</b> If The AI Lab cancels a class, it will be made up or credited.</span></label>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:.95rem"><input type="checkbox" name="ai_consent" required style="margin-top:4px"> <span><b>I give permission for my child to use AI tools during AI Lab classes,</b> with guidance and supervision from Mrs. Brown.</span></label>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:.95rem"><input type="checkbox" name="research_consent" style="margin-top:4px"> <span><b>Optional:</b> My child&rsquo;s class work and survey answers may be used, without names, in education research about how students learn AI. Saying no does not affect my child&rsquo;s place in class.</span></label>
+      <p class="note" style="margin-top:8px"><b>How we use data.</b> The AI Lab collects class work and short surveys to see what students learn and to improve the program. We share only group results, never names. With a parent&rsquo;s optional permission above, anonymous data may also be used in education research. Families can change their answer at any time by emailing Mrs. Brown.</p>
       <p id="promoMsg" class="note" aria-live="polite"></p>
       <p id="trialMsg" class="note" aria-live="polite"></p>
       </div>
@@ -449,6 +451,11 @@
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
       p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value,p_plan:(window.BK||{}).plan||"full"})})
     .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(bookingId){
+      /* Keep a dated record of what the parent agreed to. Separate from booking so it can never block a seat. */
+      fetch(SB+"/rest/v1/rpc/record_consent",{method:"POST",headers:H,body:JSON.stringify({
+        p_parent_name:f.pname.value,p_parent_email:f.email.value,p_student_name:f.sname.value,
+        p_final_sale:f.final_sale.checked,p_ai_consent:f.ai_consent.checked,
+        p_research_consent:f.research_consent.checked,p_form_version:"season2-2026-12-14"})}).catch(function(){});
       var B=window.BK||{}, full=B.plan!=="monthly", qty=full?B.units:B.firstUnits, due=full?B.sum:B.first, em=f.email.value.trim();
       var fallbackUrl=PAY_LINK?PAY_LINK+(PAY_LINK.indexOf("?")<0?"?":"&")+"prefilled_email="+encodeURIComponent(em)+(full&&B.early?"&prefilled_promo_code=EARLYBIRD12":""):"";
       var fallbackHtml=fallbackUrl?'<p class="note">On the secure payment page, set <b>Quantity</b> to <b>'+qty+'</b>.'+(full&&B.early?' Your early-bird code is already filled in.':'')+'</p><a class="btn" href="'+fallbackUrl+'">Pay '+money(due)+' securely</a>'
