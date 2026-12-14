@@ -1,8 +1,27 @@
 {
   "version": 2,
   "generated": "2026-12-13",
-  "note": "Dec 13 check: added two national talking points on hiring skills and girls in AI courses. Nothing new from Georgia districts, grants or new-client leads.",
+  "note": "Dec 13 evening check: added two local electric co-op grants for nonprofit partners. No new Georgia district AI decision, new-client lead or talking point worth adding.",
   "items": [
+    {
+      "cat": "Grants",
+      "title": "Snapping Shoals EMC Operation Round Up funds local nonprofits, including in Newton, Rockdale and Henry",
+      "why": "Send the form to a Newton, Rockdale or Henry nonprofit youth program or civic group and offer to help write up an AI and web-building project with an itemized budget. Schools cannot apply, and the form says salary requests are not considered.",
+      "url": "https://ssemc.com/form/operation-round-up-organization",
+      "source": "Snapping Shoals EMC",
+      "who": "Nonprofit social, charitable and civic groups; priority to Newton, Rockdale, DeKalb, Henry, Butts, Walton, Jasper and Morgan counties",
+      "verify": "Call (770) 786-3484 for deadlines and grant limits, which the page does not list, and ask whether an outside instructor's contract fee counts as a salary request. Applicants need documents including financial statements, an audit report and a tax-exempt letter."
+    },
+    {
+      "cat": "Grants",
+      "title": "Walton EMC Operation Round Up takes applications from community nonprofits",
+      "why": "Suggest it to a nonprofit youth program in Walton EMC's service area (its listed recipients include Newton, Rockdale, Walton, Gwinnett and DeKalb groups) as a way to pay for a pilot class. Offer to draft the program description and budget for them.",
+      "url": "https://www.waltonemc.com/community/operation-round-up/",
+      "source": "Walton EMC",
+      "amount": "No minimum or maximum stated; recent grants listed range from $2,181 to $15,000",
+      "who": "Nonprofit community-based organizations in Walton EMC's 10-county area",
+      "verify": "Call 770.266.2353 for the next distribution date, confirm the partner is in the service area and ask whether instructor fees are allowed. The page lists no deadline."
+    },
     {
       "cat": "AI in education",
       "title": "Gallup: employers rank using AI tools last among eight new-hire skills, and say critical thinking is the hardest to find",
