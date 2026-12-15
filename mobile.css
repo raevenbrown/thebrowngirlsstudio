@@ -1,0 +1,188 @@
+/* Phone layout for every public page (Dec 15, 2026). Loaded LAST, after school-vibe.css.
+   Everything here is inside a max-width rule, so computers are never affected.
+   To undo the phone layout on a page, remove its mobile.css link. */
+
+/* ---------- class timeline: phones and small tablets read it top to bottom, no sideways swiping ---------- */
+@media (max-width:900px){
+  .tl .tl-row{display:block;overflow:visible}
+  .tl .tp{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-items:start;padding:22px 20px 22px 24px}
+  .tl .tp .dt{grid-column:1;grid-row:1;font-size:31px;line-height:1.1}
+  .tl .tp h3{grid-column:2;grid-row:1;font-size:21px;line-height:1.2;margin:3px 0 0;min-height:0}
+  .tl .tp strong{grid-column:2;margin-top:8px;font-size:16px}
+  .tl .tp p{grid-column:2;font-size:15px;margin:2px 0 0;padding-bottom:0}
+  .tl .tp .tl-play{grid-column:2;justify-self:start;margin-top:14px}
+  .tl .tp .ln{position:absolute;left:34px;top:68px;bottom:0;width:22px;height:auto;margin:0 !important}
+  .tl .tp .ln::before{left:10px !important;right:auto;top:10px;bottom:0;width:2px;height:auto}
+  .tl .tp .ln::after{left:0 !important;top:0}
+  .tl .tp:last-child .ln::before{display:none}
+  .tl-dlg{padding:12px}
+  .tl-dlg .tl-bar button{min-height:44px}
+}
+
+@media (max-width:700px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{overflow-wrap:break-word}
+
+  /* ---------- top of every page ---------- */
+  .bgx-ribbon{padding:8px 14px !important;font-size:13px !important;gap:0 10px !important}
+  .bgx-nav .bgx-nav-inner{padding:8px 16px !important;gap:10px !important;min-height:0 !important}
+  .bgx-nav .bgx-logo-img img{height:52px}
+  .bgx-nav .bgx-cta.bgx-book{padding:10px 16px !important;font-size:14px !important;margin-right:0 !important}
+  .bgx-nav .bgx-burger{width:46px;height:44px;border-radius:10px;border-width:2px;font-size:21px;flex:none}
+  .bgx-nav .bgx-links{padding:6px 20px 20px !important;max-height:calc(100vh - 130px);overflow-y:auto}
+  .sv .bgx-nav .bgx-links{background:#F5EADC !important;border-bottom:2px solid #402E2A !important}
+  .bgx-nav .bgx-links a{padding:14px 0;font-size:17px}
+  .bgx-nav .bgx-links a.bgx-links-cta{padding:13px 16px !important;font-size:15px}
+  .svs header:not(.bgx-nav) .brand img{height:52px}
+  .svs header:not(.bgx-nav):not(.sv-pagehead){padding:8px 0 !important}
+  .svs header:not(.bgx-nav) nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px}
+
+  /* AI Lab section links: all visible as buttons instead of a strip that slides off the screen */
+  .lab-page .lab-subnav,.sv .lab-subnav{position:static !important}
+  .lab-page .lab-subnav .container{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;white-space:normal;padding:16px 20px !important}
+  .lab-page .lab-subnav strong{display:none}
+  .lab-page .lab-subnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:2px solid #402E2A;border-radius:999px;background:#F5EADC;font-size:14.5px;font-weight:700;text-align:center;line-height:1.2}
+
+  /* ---------- spacing ---------- */
+  .bgx-sub .section,.sv .section{padding:44px 0 !important}
+  .bgx-sub .container,.sv .container{padding-left:20px !important;padding-right:20px !important}
+  .bgx-sub .hero,.sv .hero{padding-top:30px !important;padding-bottom:36px !important}
+  .lab-page .hero.lab-hero{padding-left:0 !important;padding-right:0 !important}
+  .sv .cohort-list li::before{color:#9C4A5B !important;filter:none;opacity:1}
+  .bgx-sub .header-section,.bgx-sub .header{padding:28px 20px 28px !important}
+  .tl{padding:44px 0 0}
+  .tl .tl-hd{padding:0 20px;margin-bottom:22px}
+  .bgx-wrap{padding:0 20px}
+  .bgx-explore{padding:40px 0 46px}
+  .bgx-explore h2{margin-bottom:18px !important}
+
+  /* ---------- text sizes ---------- */
+  .sv .eyebrow,.sv .bgx-eyebrow,.sv .lab-tag,.sv .info-kicker,.sv .badge{font-size:12.5px !important;letter-spacing:.12em !important}
+  .sv .lab-path small,.sv .bgx-card small,.sv .bgx-path small{font-size:12.5px !important;letter-spacing:.1em !important}
+  .sv .metric-sub{font-size:13px !important}
+  .sv .hero-subtitle,.sv .subtitle,.sv .lead{font-size:17px !important;line-height:1.55 !important}
+  .sv .skill p,.sv .process-card p,.sv .project-preview-card p,.sv .info-card p,.sv .project-desc,.sv .cohort-list li{font-size:15px !important;line-height:1.5 !important}
+
+  /* ---------- AI Lab page ---------- */
+  .bgx-sub .hero .lab-wordmark{margin:4px 0 16px}
+  .sv .sv-promise{margin:12px 0 20px}
+  .sv .sv-hero-side{padding:0 6px 8px;gap:34px}
+  .sv .sv-cutout{width:min(220px,62%) !important}
+  .sv .sv-tag{white-space:nowrap}
+  .sv .lab-readout{width:100%}
+  .lab-page .lab-readout dl > div{padding:11px 16px;font-size:14.5px}
+  .sv .lab-path{padding:20px !important;margin-top:0}
+  .lab-page .lab-path em{margin-top:10px;font-size:15px}
+  .lab-page .lab-path span{font-size:15px}
+  .sv .pilot-results-banner{padding:28px 18px 20px !important}
+  .sv .metrics-grid{grid-template-columns:1fr 1fr !important;gap:12px !important}
+  .sv .metric-card{padding:16px 12px !important;box-shadow:3px 4px 0 var(--sv-pink) !important}
+  .sv .metric-card h2{font-size:28px !important}
+  .sv .metric-card p{font-size:14px !important;line-height:1.3}
+  .sv .pilot-cta-bar{padding:18px !important}
+  .sv .intro-grid{gap:14px !important}
+  .sv .info-card{padding:22px 20px !important}
+  /* numbered steps: number on the left, words on the right, about half as tall */
+  .sv .skills-grid,.sv .process-grid,.lab-page .arc-grid,.sv .project-preview-grid{grid-template-columns:1fr !important;gap:12px !important}
+  .sv .skill,.sv .process-card,.sv .project-preview-card{display:grid !important;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:start;padding:16px !important;margin:0 !important;box-shadow:3px 4px 0 var(--sv-pink) !important;min-height:0 !important}
+  .sv .skill > :first-child,.sv .process-card > :first-child,.sv .project-preview-card > :first-child{grid-column:1;grid-row:1 / span 2;margin:0 !important}
+  .sv .skill > h3,.sv .process-card > h3,.sv .project-preview-card > h3{grid-column:2;margin:0 0 3px !important;font-size:18px !important}
+  .sv .skill > p,.sv .process-card > p,.sv .project-preview-card > p{grid-column:2;margin:0 !important}
+  .sv .skill > a,.sv .process-card > a,.sv .project-preview-card > a{grid-column:2}
+  .sv .cohort-box{padding:30px 20px 24px !important}
+  .sv .cohort-list{grid-template-columns:1fr !important;gap:8px !important}
+  .sv .parent-note{padding:14px 16px !important;font-size:14.5px !important;line-height:1.5}
+  .sv .access-card{padding:18px 20px !important;margin-top:0}
+  .sv .access-buttons{gap:14px !important}
+
+  /* ---------- "More from the studio" and footer ---------- */
+  .bgx-cards{gap:12px !important}
+  .sv .bgx-card{padding:18px 20px !important;box-shadow:3px 4px 0 var(--sv-pink) !important}
+  .bgx-footer .bgx-logo-img img{height:92px}
+  .bgx-foot-links{display:grid !important;grid-template-columns:1fr 1fr;gap:0 16px !important}
+  .bgx-foot-links a,.bgx-foot-base a{display:inline-flex !important;align-items:center;min-height:44px;font-size:15px !important}
+  .svs footer:not(.bgx-footer) .sv-foot-logo{height:92px}
+  .svs footer:not(.bgx-footer) a{display:inline-block;padding:10px 0}
+
+  /* ---------- studio home ---------- */
+  .sv-biz section:not(.bgx-explore){padding:44px 0}
+  .sv-biz .wrap{padding-left:20px !important;padding-right:20px !important}
+  .sv-biz .hero h1{margin:12px 0 16px;font-size:36px}
+  .sv-biz .hero p.lede{font-size:17px;margin-bottom:24px}
+  .sv-biz .section-head{margin-bottom:24px}
+  .sv-biz .ledger-tape{grid-template-columns:repeat(3,minmax(0,1fr)) !important;margin-top:30px}
+  .sv-biz .ledger-tape .tape-item{min-width:0;padding:12px 8px;border-bottom:0 !important;border-left:0 !important}
+  .sv-biz .tape-item .lbl{font-size:12.5px;line-height:1.35;letter-spacing:0}
+  .sv-biz .bgx-paths{gap:12px}
+  .sv-biz .bgx-path{padding:18px 20px;box-shadow:3px 4px 0 var(--sv-pink) !important}
+  .sv-biz .bgx-path-links{padding-top:8px}
+  .sv-biz .bgx-path-links a{padding:12px 0;font-size:15px}
+  .sv-biz .reality-col-head{padding:13px 18px}
+  .sv-biz .reality-row{padding:12px 18px}
+  .sv-biz .native-check-item{padding:13px 10px;gap:12px}
+  .sv-biz .native-checkbox{width:26px;height:26px}
+  .sv-biz .check-text{font-size:15px}
+  .sv-biz .check-leak{font-size:13px}
+  .sv-biz .audit-grid{gap:22px}
+  .sv-biz .receipt{position:static;padding:20px 18px}
+  .sv-biz .receipt-line,.sv-biz .receipt-empty,.sv-biz .receipt-grade{font-size:14px}
+  .sv-biz .receipt-head,.sv-biz .receipt-rec b,.sv-biz .tier-eyebrow,.sv-biz .edu-track .grade{font-size:12.5px}
+  .sv-biz .cadence-toggle button{min-height:44px;font-size:14.5px}
+  .sv-biz .tier{padding:22px 20px}
+  .sv-biz .tier .desc,.sv-biz .tier-items li{font-size:14.5px}
+  .sv-biz .eco-cell{padding:15px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px}
+  .sv-biz .eco-cell .eco-num{grid-row:1 / span 2;padding-top:4px}
+  .sv-biz .eco-cell h4{margin:0 0 3px;grid-column:2}
+  .sv-biz .eco-cell p{grid-column:2;font-size:14.5px}
+  .sv-biz .edu-wrap{gap:26px}
+  .sv-biz .avatar-box{padding:16px}
+  .sv-biz .style-btn{min-height:44px;font-size:14px}
+  .sv-biz .edu-track{grid-template-columns:1fr;gap:4px;padding:16px 0}
+  .sv-biz .edu-track .grade br{display:none}
+  .sv-biz .edu-track p{font-size:15px}
+  .sv-biz .appr-grid{gap:12px}
+  .sv-biz .appr-card{padding:16px 14px}
+  .sv-biz .appr-card ul{font-size:14px}
+  .sv-biz .intake-wrap{margin-left:20px;margin-right:20px}
+  .sv-biz .intake-panel{padding:24px 20px}
+
+  /* ---------- student work pages ---------- */
+  .bgx-sub .infographic-wrapper{padding:0 20px;margin-bottom:34px}
+  .sv .infographic-card{padding:24px 18px}
+  .sv .infographic-card .asymm-grid,.sv .infographic-card .stats-cluster{gap:12px}
+  .sv .infographic-card .giant-stat-box,.sv .infographic-card .stat-pill-row,.sv .infographic-card .pathway-container,.sv .infographic-card .cohort-breakdown-card{padding:16px}
+  .sv .giant-desc{font-size:14.5px}
+  .sv .cohort-responses-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sv .response-pill{padding:10px 4px}
+  .sv .pathway-steps{flex-direction:row;justify-content:center;gap:8px}
+  .sv .pathway-step{flex:0 0 auto;padding:9px 12px}
+  .sv .pathway-arrow{transform:none;margin:0}
+  .sv .pullquotes-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sv .editorial-quote-box{padding:18px 16px}
+  .bgx-sub .grid{padding:0 20px 44px !important;margin-top:0 !important;gap:18px !important;grid-template-columns:minmax(0,1fr) !important}
+  .bgx-sub .gallery-grid{padding:24px 20px 44px;gap:18px}
+  .sv .project-card{padding:20px}
+  .sv .project-card .tag-row{gap:10px;align-items:flex-start}
+  .sv .project-card .team-badge{text-align:right;font-size:13px}
+  .sv .project-card .vibe-tag,.sv .project-card .category-tag,.sv .project-card .feature-chip,.sv .project-card .tech-pill{font-size:12.5px;letter-spacing:.04em}
+  .sv .back-link{display:inline-block;padding:10px 4px}
+
+  /* ---------- booking and family pages ---------- */
+  .svs .wrap{padding-left:18px;padding-right:18px}
+  .svs .card{padding:18px;box-shadow:3px 4px 0 var(--sv-pink) !important}
+  .svs .grid{gap:12px}
+  .svs .money{display:grid !important;grid-template-columns:1fr 1fr !important;gap:10px !important}
+  .svs .node .tag,.svs .tag,.svs .lvl{font-size:12px}
+  .svs .day small{font-size:12px}
+  .svs input[type=checkbox],.svs input[type=radio]{width:22px;height:22px;flex:none;accent-color:#9C4A5B}
+  .svs input:not([type=checkbox]):not([type=radio]),.svs select,.svs textarea{font-size:16px !important;min-height:48px;width:100%;box-sizing:border-box}
+  .svs .days{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .svs .day.closed{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+  .svs .day small{white-space:nowrap;letter-spacing:-.01em}
+  .svs .day{padding:8px;min-height:56px;line-height:1.3;box-sizing:border-box}
+  .svs .card .fields{gap:12px}
+  .svs .stepbar{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px}
+  .svs .stepbar li+li:before{content:none}
+  .svs .why,.svs .learn{gap:12px}
+  .svs .band{padding-top:38px;padding-bottom:38px}
+}

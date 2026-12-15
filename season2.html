@@ -119,6 +119,7 @@
 </style>
 <link rel="stylesheet" href="brand.css?v=6">
 <link rel="stylesheet" href="school-vibe.css?v=7">
+<link rel="stylesheet" href="mobile.css?v=1">
 </head>
 <body class="sv svs on-light">
 <header><div class="wrap">
@@ -213,7 +214,7 @@
         <label class="opt"><input type="radio" name="format" value="both"> Both: in person some Saturdays, online others</label>
       </div>
       <h3 style="margin-top:18px">2. Check off your Saturdays</h3>
-      <p class="note" style="margin-top:0">Check each Saturday your student will attend. Your total updates on the right as you go. Holiday weekends are off. <b>Each Saturday closes for sign-ups the Tuesday before at 11:59 PM</b> (shown under each date).</p><button type="button" class="btn alt" id="selAll" style="margin:4px 0 6px;padding:9px 16px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer">Select every Saturday (best value: save the seat)</button>
+      <p class="note" style="margin-top:0">Check each Saturday your student will attend. Your total updates as you go. Holiday weekends are off. <b>Each Saturday closes for sign-ups the Tuesday before at 11:59 PM</b> (shown under each date).</p><button type="button" class="btn alt" id="selAll" style="margin:4px 0 6px;padding:9px 16px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer">Select every Saturday (best value: save the seat)</button>
       <div id="sats"></div>
       <h3 style="margin-top:18px">3. Your details</h3>
       <div class="fields">
@@ -365,7 +366,7 @@
   function nice(x){var y=new Date(x+"T12:00:00");return "Sat, "+M[y.getMonth()]+" "+y.getDate();}
   function total(){
     var ds=picked(), byM={}, lines=[], sum=0;
-    if(!ds.length){document.getElementById("total").innerHTML='<div class="r-empty">Check a Saturday on the left to see your total &rarr;</div>';
+    if(!ds.length){document.getElementById("total").innerHTML='<div class="r-empty">Check a Saturday to see your total</div>';
       document.querySelector(".r-due").innerHTML="<span>Total</span><span>$0</span>";document.getElementById("rFirst").innerHTML="";document.getElementById("rSave").innerHTML="";return;}
     var MF={}, FULLM=["January","February","March","April","May","June","July","August","September","October","November","December"];
     ds.forEach(function(x,i){ var k=x.slice(0,7); MF[k]=MF[k]||{n:0,f:0}; MF[k].n++; if(i<free) MF[k].f++; else byM[k]=(byM[k]||0)+1; });
