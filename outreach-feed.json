@@ -2701,6 +2701,36 @@
     "nextSteps": "Add Ms. Threets' address, then send or schedule it.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-201-20261214-1121",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-14",
+    "person": "Dr. Jennifer Williams",
+    "title": "Emailed: Following up on February",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Followed up on the Dec 7 note. Asked for preferred dates, number and length of sessions, grade levels and students per session, the event's focus and other presenters, and who gets the quote and invoice. Also asked about next steps for the Amazon grant.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-314-20261214-1121",
+   "id": 314,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-14",
+    "person": "Dr. Jennifer Williams",
+    "title": "Emailed: Following up on February",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Followed up and asked about any next steps for the Amazon grant, in the same email as the February event questions.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   }
   }
  ]
 }
