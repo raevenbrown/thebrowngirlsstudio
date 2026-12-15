@@ -3031,6 +3031,51 @@
    "completeTasks": [
     "Follow up with Girl Scouts (Kathy Nealy)"
    ]
+  },
+  {
+   "key": "lock-203-20261215",
+   "id": 203,
+   "set": {
+    "classes": 0,
+    "price": 0
+   },
+   "activity": {
+    "type": "Text",
+    "date": "2026-12-15",
+    "person": "Kathy Nealy",
+    "title": "Date locked: Tue Mar 9, 2027 (Girl Scout Week)",
+    "phone": "",
+    "email": "",
+    "message": "Kathy said Girl Scout Week works and that she needs a space. Raeven texted her to confirm the day and sent the AI Lab preview. Locked in on our side: Tuesday evening, March 9, 2027; backup Wednesday, March 10. First event is free, so this card counts as $0 until a paid follow-up is agreed.",
+    "nextSteps": "Kathy to confirm the space. Then get start time, number of girls, ages and laptops.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Girl Scout Week AI Lab session (Kathy Nealy)",
+    "desc": "Evening session; start time and space to be confirmed. Backup date Wed Mar 10. Free first event, short survey at the end.",
+    "date": "2027-03-09",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Ask Kathy for a tentative March 2027 date",
+    "Text Kathy again if no reply"
+   ]
+  },
+  {
+   "key": "space-203-20261215",
+   "id": 203,
+   "addTask": {
+    "title": "Text Kathy: space, start time, headcount",
+    "desc": "Confirm the space for Mar 9, the start time, how many girls, their ages, and whether they have laptops.",
+    "date": "2027-01-05",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
   }
  ]
 }

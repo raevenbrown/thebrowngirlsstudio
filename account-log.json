@@ -669,11 +669,11 @@
    "gq": "from:sams.deena@newton.k12.ga.us OR to:sams.deena@newton.k12.ga.us"
   },
   "203": {
-   "headline": "Texted Dec 15 about Girl Scout Week dates in March; waiting on her reply. She answers texts faster than email.",
+   "headline": "Locked for Tue Mar 9, 2027 (evening), Girl Scout Week. Free first event. Kathy is finding the space.",
    "lastReply": {
-    "d": "2026-12-04",
+    "d": "2026-12-15",
     "who": "Kathy Nealy (by text)",
-    "text": "Your paperwork has to match your Girl Scouts record. Email the council helpline if it needs a change."
+    "text": "Girl Scout Week works. She needs a space."
    },
    "facts": {
     "address": "",
@@ -682,11 +682,10 @@
    },
    "schedule": [
     {
-     "d": "2027-03-01",
-     "approx": true,
-     "t": "March 2027",
-     "title": "Target window: Girl Scout Week (no date set)",
-     "detail": "Exact dates and troop sizes not agreed yet."
+     "d": "2027-03-09",
+     "t": "Tuesday evening",
+     "title": "Girl Scout Week AI Lab session (free first event)",
+     "detail": "Start time and space to be confirmed. Backup: Wed Mar 10."
     }
    ],
    "contacts": [
@@ -720,8 +719,15 @@
     {
      "n": 2,
      "title": "Meeting set-up",
-     "state": "active",
+     "state": "done",
      "items": [
+      {
+       "d": "2026-12-15",
+       "dir": "in",
+       "who": "Kathy Nealy",
+       "sub": "Text message",
+       "sum": "Said Girl Scout Week works and that she needs a space."
+      },
       {
        "d": "2026-12-15",
        "dir": "out",
@@ -756,14 +762,22 @@
     {
      "n": 3,
      "title": "Booking",
-     "state": "waiting",
-     "items": []
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Kathy Nealy",
+       "sub": "Text message",
+       "sum": "Confirmed the day and sent her the AI Lab preview. Locked on our side for Tue Mar 9; backup Wed Mar 10."
+      }
+     ]
     }
    ],
    "todo": [
-    "Make sure your Girl Scouts record is corrected before a date is set.",
-    "If there is no answer, text once more the week of Jan 4.",
-    "Once she gives a date, ask how many girls, their ages and who pays, then send the details and cost."
+    "Make sure your Girl Scouts record is corrected (Kathy's Dec 4 text).",
+    "Week of Jan 4: confirm the space, start time, number of girls, ages and laptops.",
+    "After the event, share the survey results and offer paid sessions."
    ],
    "flags": [
     "Texts with Kathy do not show up in the nightly Gmail check. Tell Claude when she answers so it gets logged."
