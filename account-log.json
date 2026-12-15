@@ -673,7 +673,7 @@
    "lastReply": {
     "d": "2026-12-15",
     "who": "Kathy Nealy (by text)",
-    "text": "Girl Scout Week works. She needs a space."
+    "text": "Girl Scout Week is still the best time. Offered the evening of Mar 9 or 10, or Sun Mar 7 if it has to be a weekend. She will start looking for a location."
    },
    "facts": {
     "address": "",
@@ -726,7 +726,7 @@
        "dir": "in",
        "who": "Kathy Nealy",
        "sub": "Text message",
-       "sum": "Said Girl Scout Week works and that she needs a space."
+       "sum": "Girl Scout Week is still the best time. Offered the evening of Mar 9 or 10, or Sun Mar 7 if it has to be a weekend. She will start looking for a location."
       },
       {
        "d": "2026-12-15",
@@ -769,7 +769,7 @@
        "dir": "out",
        "who": "You to Kathy Nealy",
        "sub": "Text message",
-       "sum": "Confirmed the day and sent her the AI Lab preview. Locked on our side for Tue Mar 9; backup Wed Mar 10."
+       "sum": "Picked Tue Mar 9 in the evening, backup Wed Mar 10. Free first event, with a short survey at the end and the results shared with her. One-hour sessions, more than one if the group is big. Space needs: Wi-Fi, tables, outlets, TV or projector if available. Asked how many girls and what ages, whether parents stay, and whether the girls can bring laptops. Sent the AI Lab preview video to share with troop families."
       }
      ]
     }
