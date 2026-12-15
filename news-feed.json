@@ -1,31 +1,8 @@
 {
   "version": 2,
-  "generated": "2026-12-14",
-  "note": "Dec 14 evening: added a Motorola Solutions Foundation grant (Walton EMC dropped to stay at six grants). No new Georgia district AI decision or new-client lead found.",
+  "generated": "2026-12-15",
+  "note": "No grants passed the LLC/free/no-video rule this run (removed nonprofit-only grants, STEM Next which needs a pitch video, and Burns & McDonnell which does not say an outside instructor can be paid). No new Georgia district or new-client items found in the last 14 days; searches returned only older stories.",
   "items": [
-    {
-      "cat": "Grants",
-      "title": "Motorola Solutions Foundation opens 2027 grants for hands-on coding and AI programs, inquiry due January 21",
-      "why": "Send to a nonprofit youth partner now and offer to write the technology education section: the priorities name hands-on coding and AI for ages 8 to 18. The first step is a short inquiry form, and full applications are by invitation.",
-      "url": "https://www.motorolasolutions.com/content/dam/msi/docs/foundation/grants-priorities-and-process.pdf",
-      "source": "Motorola Solutions Foundation (announcement via Stockhouse, Dec. 7)",
-      "date": "2026-12-07",
-      "deadline": "2027-01-21",
-      "amount": "Maximum request $50,000; returning partners may request more",
-      "who": "Charitable organizations running technology and engineering education programs",
-      "verify": "Atlanta and Georgia are not on the list of priority North American locations, though under-resourced populations are also prioritized. Confirm eligibility (including school districts) and whether an outside instructor can be paid. Full application due April 22, 2027; awards expected August 2027."
-    },
-    {
-      "cat": "Grants",
-      "title": "Jackson EMC Foundation is taking youth and education applications from December 1 to January 15, including from Gwinnett groups",
-      "why": "Send this to a Gwinnett youth or education nonprofit now and offer to write the program description and budget for an AI and web-building class. A nonprofit partner would apply, and this window covers Education and Youth Development.",
-      "url": "https://www.jacksonemc.com/community/jackson-emc-foundation/apply-for-a-grant",
-      "source": "Jackson EMC Foundation",
-      "deadline": "2027-01-15",
-      "amount": "Organization grants up to $20,000, one per year",
-      "who": "Organizations with a Form 990 filed in the last year or audited financials from the last 18 months, in Banks, Barrow, Clarke, Franklin, Gwinnett, Hall, Jackson, Lumpkin, Madison and Oglethorpe counties",
-      "verify": "The page gives the window as December 1 to January 15 without a year, so confirm the date, and ask whether an outside instructor can be paid. Decisions are listed for April and June."
-    },
     {
       "cat": "GA schools",
       "title": "Georgia parents are among families in eight states suing Google over Gemini AI in schools",
@@ -41,15 +18,6 @@
       "url": "https://www.edweek.org/technology/google-ai-policy-has-eroded-trust-with-k-12-schools-more-than-50-education-groups-argue/2026/12",
       "source": "Education Week",
       "date": "2026-12-10"
-    },
-    {
-      "cat": "Grants",
-      "title": "Snapping Shoals EMC Operation Round Up funds local nonprofits, including in Newton, Rockdale and Henry",
-      "why": "Send the form to a Newton, Rockdale or Henry nonprofit youth program or civic group and offer to help write up an AI and web-building project with an itemized budget. Schools cannot apply, and the form says salary requests are not considered.",
-      "url": "https://ssemc.com/form/operation-round-up-organization",
-      "source": "Snapping Shoals EMC",
-      "who": "Nonprofit social, charitable and civic groups; priority to Newton, Rockdale, DeKalb, Henry, Butts, Walton, Jasper and Morgan counties",
-      "verify": "Call (770) 786-3484 for deadlines and grant limits, which the page does not list, and ask whether an outside instructor's contract fee counts as a salary request. Applicants need documents including financial statements, an audit report and a tax-exempt letter."
     },
     {
       "cat": "AI in education",
@@ -105,25 +73,6 @@
       "date": "2026-12-09"
     },
     {
-      "cat": "Grants",
-      "title": "STEM Next AI Innovation Challenge: after-school programs serving grades 9-12 can win up to $5,000, due December 21",
-      "why": "Send this week to a program director running a high school after-school, STEM club or summer program: it is prize money to the program site, and your class could be how their students build the required AI project. Only grades 9-12 qualify, so it does not fit elementary or middle school sites.",
-      "url": "https://stemnext.org/ai-innovation-challenge/",
-      "source": "STEM Next Opportunity Fund",
-      "deadline": "2026-12-21",
-      "amount": "Two $5,000 prizes, three $3,000 and five $1,000, paid to the program site",
-      "who": "Structured out-of-school-time programs in the U.S. serving grades 9-12 (after-school programs, STEM clubs, summer programs); an adult educator or staff member submits",
-      "verify": "Deadline was extended from Nov. 19 to Dec. 21, 11:59 PM ET. Each team needs a slide snapshot and a pitch video of up to 5 minutes, and prizes are competitive, not guaranteed. Confirm the rules on the page before promising a partner anything."
-    },
-    {
-      "cat": "GA schools",
-      "title": "SREB leader: Georgia educators need AI training, and it is uneven across districts",
-      "why": "Quote to a principal: a Nov. 24 AJC guest column by Southern Regional Education Board president Valerie Greenhill says a state audit found most Georgia educators use AI, access to AI training varies widely, and high-poverty districts are less likely to have any. Offer your teacher-guided class as support. It is an opinion column, so attribute it to her.",
-      "url": "https://www.ajc.com/education/2026/11/georgia-schools-should-use-ai-to-help-students-become-stronger-thinkers/",
-      "source": "Atlanta Journal-Constitution (guest opinion)",
-      "date": "2026-11-24"
-    },
-    {
       "cat": "Radar",
       "title": "Rockdale schools put off December vote on closing five schools",
       "why": "Lead with grant-funded or low-cost after-school options in Rockdale: the plan under review could save an estimated $9.4 million, and the district cites falling enrollment and financial challenges. Hearings are to be rescheduled and nothing is final, so check a school's status before pitching it. Proposed closures: Sims, Barksdale, Hightower Trail and Shoal Creek elementaries and Memorial Middle.",
@@ -150,29 +99,6 @@
       "url": "https://www.wsbtv.com/news/local/atlanta/georgias-incoming-school-superintendent-names-transition-team-outlines-priorities/O32HIFNJORFCHFP2YOK73S6SF4/",
       "source": "WSB-TV",
       "date": "2026-12-04"
-    },
-    {
-      "cat": "Grants",
-      "title": "Burns & McDonnell STEM grants: up to $5,000 for schools and homeschool groups near Atlanta, due March 12",
-      "why": "Send to a STEM coordinator, charter school or homeschool group now so they can plan: it funds equipment for coding and other STEM kits and ongoing project-based STEM programs, and a school staff member must apply. The page says applications open in early January, for 2027-28.",
-      "url": "https://info.burnsmcd.com/stem-grant-program",
-      "source": "Burns & McDonnell",
-      "deadline": "2027-03-12",
-      "amount": "Up to $5,000 per applicant",
-      "who": "K-12 public, private, parochial, charter or independent schools and homeschool consortiums within 75 miles of an eligible community (Atlanta is one)",
-      "verify": "Ask stem@burnsmcd.com whether an outside instructor's fees can be paid: staff salaries and stipends are excluded and the page does not address outside instructors. Confirm the school is within 75 miles of Atlanta."
-    },
-    {
-      "cat": "Grants",
-      "title": "Society for Science STEM Action Grants: small grants for community STEM nonprofits",
-      "why": "Applications are open and close at noon Eastern on February 12, 2027. Send the link to a youth organization or library you work with and offer to write the program section: up to $5,000 could help pay for your classes if their application includes them.",
-      "url": "https://societyforscience.org/outreach-and-equity/stem-action-grants/",
-      "source": "Society for Science",
-      "date": "2026-11",
-      "deadline": "2027-02-12",
-      "amount": "Up to $5,000 per grant, renewable up to 3 years",
-      "who": "Nonprofit organizations working to increase public participation in STEM",
-      "verify": "Check the eligibility requirements: the page describes support for community nonprofits and does not say whether a for-profit studio can apply or be paid as a partner."
     }
   ]
 }
