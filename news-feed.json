@@ -1,8 +1,20 @@
 {
   "version": 2,
   "generated": "2026-12-14",
-  "note": "Dec 14: added a Jackson EMC youth grant window (Gwinnett) and two Google-in-schools items. No new Georgia district AI decision or new-client lead found.",
+  "note": "Dec 14 evening: added a Motorola Solutions Foundation grant (Walton EMC dropped to stay at six grants). No new Georgia district AI decision or new-client lead found.",
   "items": [
+    {
+      "cat": "Grants",
+      "title": "Motorola Solutions Foundation opens 2027 grants for hands-on coding and AI programs, inquiry due January 21",
+      "why": "Send to a nonprofit youth partner now and offer to write the technology education section: the priorities name hands-on coding and AI for ages 8 to 18. The first step is a short inquiry form, and full applications are by invitation.",
+      "url": "https://www.motorolasolutions.com/content/dam/msi/docs/foundation/grants-priorities-and-process.pdf",
+      "source": "Motorola Solutions Foundation (announcement via Stockhouse, Dec. 7)",
+      "date": "2026-12-07",
+      "deadline": "2027-01-21",
+      "amount": "Maximum request $50,000; returning partners may request more",
+      "who": "Charitable organizations running technology and engineering education programs",
+      "verify": "Atlanta and Georgia are not on the list of priority North American locations, though under-resourced populations are also prioritized. Confirm eligibility (including school districts) and whether an outside instructor can be paid. Full application due April 22, 2027; awards expected August 2027."
+    },
     {
       "cat": "Grants",
       "title": "Jackson EMC Foundation is taking youth and education applications from December 1 to January 15, including from Gwinnett groups",
@@ -38,16 +50,6 @@
       "source": "Snapping Shoals EMC",
       "who": "Nonprofit social, charitable and civic groups; priority to Newton, Rockdale, DeKalb, Henry, Butts, Walton, Jasper and Morgan counties",
       "verify": "Call (770) 786-3484 for deadlines and grant limits, which the page does not list, and ask whether an outside instructor's contract fee counts as a salary request. Applicants need documents including financial statements, an audit report and a tax-exempt letter."
-    },
-    {
-      "cat": "Grants",
-      "title": "Walton EMC Operation Round Up takes applications from community nonprofits",
-      "why": "Suggest it to a nonprofit youth program in Walton EMC's service area (its listed recipients include Newton, Rockdale, Walton, Gwinnett and DeKalb groups) as a way to pay for a pilot class. Offer to draft the program description and budget for them.",
-      "url": "https://www.waltonemc.com/community/operation-round-up/",
-      "source": "Walton EMC",
-      "amount": "No minimum or maximum stated; recent grants listed range from $2,181 to $15,000",
-      "who": "Nonprofit community-based organizations in Walton EMC's 10-county area",
-      "verify": "Call 770.266.2353 for the next distribution date, confirm the partner is in the service area and ask whether instructor fees are allowed. The page lists no deadline."
     },
     {
       "cat": "AI in education",
