@@ -561,6 +561,78 @@
    ],
    "taxReceipts": [],
    "_u": 1796850000000
+  },
+  {
+   "id": 402,
+   "org": "Peachtree Academy",
+   "stage": "First Touch Sent",
+   "classes": 1,
+   "price": 125.0,
+   "donation": 0,
+   "email": "janice@peachtreeacademy.com",
+   "emailSentDate": "2026-12-15",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-15",
+     "person": "Peachtree Academy team",
+     "title": "Emailed: From digital animation to AI: Spring workshop for Peachtree Academy",
+     "phone": "",
+     "email": "janice@peachtreeacademy.com",
+     "message": "Sent to janice@, mgibbons@ and jeidson@. Offered a Spring 2027 workshop on using AI responsibly, free first session (a small deposit holds the date), and asked for a 15-minute call the second week of January. The overview PDF was not attached.",
+     "nextSteps": "Follow up the second week of January if no reply.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Check Peachtree Academy reply (sent Dec 15)",
+     "desc": "If no reply, send one short follow-up. Attach the overview PDF; it was left off the first email. Do not repeat the \"invited back in February\" line: that event is off as of Dec 15.",
+     "date": "2027-01-11",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1797350000000
+  },
+  {
+   "id": 403,
+   "org": "Walton County Schools (21st CCLC after-school)",
+   "stage": "First Touch Sent",
+   "classes": 1,
+   "price": 125.0,
+   "donation": 0,
+   "email": "dcobb@walton.k12.ga.us",
+   "emailSentDate": "2026-12-15",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-15",
+     "person": "Denise Cobb-Williams",
+     "title": "Emailed: Walnut Grove's STEM Club, and AI for your 21st CCLC students",
+     "phone": "",
+     "email": "dcobb@walton.k12.ga.us",
+     "message": "Opened with the Walnut Grove STEM Club story, offered AI sessions for the 21st CCLC after-school students with a finished project for a family showcase, free first session (a small deposit holds the date), and asked for 15 minutes the second week of January. Overview PDF attached.",
+     "nextSteps": "Follow up the second week of January if no reply.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Check Walton County 21st CCLC reply (sent Dec 15)",
+     "desc": "If no reply, send one short follow-up. Do not repeat the \"invited back in February\" line: that event is off as of Dec 15.",
+     "date": "2027-01-11",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1797350000000
   }
  ],
  "updates": [
@@ -2730,6 +2802,183 @@
     "message": "Followed up and asked about any next steps for the Amazon grant, in the same email as the February event questions.",
     "nextSteps": "Follow up in 5-7 days if no reply.",
     "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-308-20261215-0858",
+   "id": 308,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-15",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-15",
+    "person": "Ms. Dennard",
+    "title": "Emailed: From Digital Dreams to AI: an idea for Team 3",
+    "phone": "",
+    "email": "info@team3asp.com",
+    "message": "Second note, after the Dec 8 free AI hour offer. Tied AI to their summer camp tech weeks, shared the Newton County story, offered a free first session (a small deposit holds the date) and asked for a 15-minute call. Overview PDF attached.",
+    "nextSteps": "Follow up the second week of January if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Check Team 3 After School reply (sent Dec 15)",
+    "desc": "If no reply, send one short follow-up. The email says \"the second of January\" by mistake; suggest days in the second week. Do not repeat the \"invited back in February\" line: that event is off as of Dec 15.",
+    "date": "2027-01-11",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "set": {
+    "hold": false,
+    "draftReady": false
+   },
+   "completeTasks": [
+    "Send draft to",
+    "Follow up with"
+   ]
+  },
+  {
+   "key": "sent-401-20261215-0930",
+   "id": 401,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-15",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-15",
+    "person": "Cindy Greene",
+    "title": "Emailed: Henry County's new STEM High School starts with your B.A.S.E. students",
+    "phone": "",
+    "email": "cgreene@henry.k12.ga.us",
+    "message": "Opened with the new STEM High School (August 2027), offered The AI Lab as a B.A.S.E. enrichment option with a free first session (a small deposit holds the date), and asked for a 15-minute call the second week of January. Overview PDF attached.",
+    "nextSteps": "Follow up the second week of January if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Check Henry County B.A.S.E. reply (sent Dec 15)",
+    "desc": "If no reply, send one short follow-up. Do not repeat the \"invited back in February\" line: that event is off as of Dec 15.",
+    "date": "2027-01-11",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "set": {
+    "hold": false,
+    "draftReady": false
+   },
+   "completeTasks": [
+    "Send draft to",
+    "Follow up with"
+   ]
+  },
+  {
+   "key": "sent-302-20261215-0944",
+   "id": 302,
+   "stage": "First Touch Sent",
+   "emailSentDate": "2026-12-15",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-15",
+    "person": "Kaitlin Silva (cc Thomas Schie, Michael Rotjan)",
+    "title": "Emailed: Helping Rockdale students learn to use AI ethically",
+    "phone": "",
+    "email": "ksilva@rockdale.k12.ga.us",
+    "message": "Opened with the Nov 12 board question about training students to use AI ethically. Offered to start with one Rockdale school, free first session (a small deposit holds the date), and asked for a 15-minute call the second week of January. Overview PDF attached.",
+    "nextSteps": "Follow up the second week of January if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Check Rockdale County reply (sent Dec 15)",
+    "desc": "If no reply, send one short follow-up. If Ms. Silva has not replied, try Tammy Smith (21st CCLC), tsmith@rockdale.k12.ga.us. Do not repeat the \"invited back in February\" line: that event is off as of Dec 15.",
+    "date": "2027-01-11",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "set": {
+    "hold": false,
+    "draftReady": false,
+    "email": "ksilva@rockdale.k12.ga.us"
+   },
+   "completeTasks": [
+    "Send draft to",
+    "Follow up with"
+   ]
+  },
+  {
+   "key": "reply-201-20261215-0949",
+   "id": 201,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-15",
+    "person": "Dr. Jennifer Williams",
+    "title": "Reply: February is full, still connecting you with Amazon",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "The February Literacy Extravaganza is at capacity, so there is no February session. She still wants to connect you with Amazon, meets with them Fri Dec 18, and asked for an impact report or prospectus by Thursday.",
+    "nextSteps": "Send the impact report by Thu Dec 17.",
+    "followUpDone": false
+   },
+   "completeTasks": [
+    "Email Dr. Williams: February STEM Academy event"
+   ]
+  },
+  {
+   "key": "sent-201-20261215-1041",
+   "id": 201,
+   "emailSentDate": "2026-12-15",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-15",
+    "person": "Dr. Jennifer Williams",
+    "title": "Emailed: Re: Following up on February",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Sent the Community Impact Report (PDF) for her Friday Amazon meeting, two days early. Asked to be considered if a February spot opens or another spring event comes up, and offered to send anything else Amazon wants before Friday.",
+    "nextSteps": "Wait for news after her Fri Dec 18 Amazon meeting.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-314-20261215-0949",
+   "id": 314,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-15",
+    "person": "Dr. Jennifer Williams",
+    "title": "Reply: meeting with Amazon Fri Dec 18, asked for an impact report",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "The February Literacy Extravaganza is at capacity, so there is no February session. She still wants to connect you with Amazon, meets with them Fri Dec 18, and asked for an impact report or prospectus by Thursday.",
+    "nextSteps": "Send the impact report by Thu Dec 17.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-314-20261215-1041",
+   "id": 314,
+   "emailSentDate": "2026-12-15",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-15",
+    "person": "Dr. Jennifer Williams",
+    "title": "Emailed: impact report for the Amazon meeting",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Sent the Community Impact Report (PDF) for her Friday Amazon meeting, two days early. Asked to be considered if a February spot opens or another spring event comes up, and offered to send anything else Amazon wants before Friday.",
+    "nextSteps": "Wait for news after her Fri Dec 18 meeting.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Dr. Williams meets with Amazon today",
+    "desc": "She has your impact report. Watch for her email and have rough costs ready: an assistant teacher per class, and a class set of laptops and gear.",
+    "date": "2026-12-18",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
    }
   }
  ]

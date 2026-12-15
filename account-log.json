@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
-   "headline": "InspiHER delivered Dec 2-3 and you followed up with Dr. Williams again Dec 14 about February and the Amazon grant; still open: her event details, your quote and invoice, and no email confirming InspiHER payment.",
+   "headline": "InspiHER delivered Dec 2-3. February is off: Dr. Williams said Dec 15 the event is at capacity. Still open: spring dates if a spot opens, and no email confirming InspiHER payment.",
    "lastReply": {
-    "d": "2026-12-04",
+    "d": "2026-12-15",
     "who": "Dr. Jennifer Williams",
-    "text": "Thank you for sharing your perspective and preparing a session for our students."
+    "text": "February is at capacity, but she still wants to connect you with Amazon (meeting Fri Dec 18)."
    },
    "facts": {
     "address": "10245 Eagle Drive, Covington, GA 30014 (district office, from email signatures; the InspiHER venue has not been given yet)",
@@ -497,8 +497,7 @@
        "dir": "note",
        "who": "Draft",
        "sub": "A personal ask",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
+       "sum": "No longer in Gmail Drafts. Not sent.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1883610176409364774",
        "mid": "1a23ed79c430e926"
       },
@@ -547,6 +546,24 @@
        "sum": "Followed up on the Dec 7 note. Asked for preferred dates, number and length of sessions, grade levels and students per session, the event's focus and other presenters, and who gets the quote and invoice. Also asked about next steps for the Amazon grant.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027",
        "mid": "1a2755c08c99798c"
+      },
+      {
+       "d": "2026-12-15",
+       "dir": "in",
+       "who": "Dr. Jennifer Williams",
+       "sub": "Re: Following up on February",
+       "sum": "The February Literacy Extravaganza is at capacity, so there is no February session. She still wants to connect you with Amazon, meets with them Fri Dec 18, and asked for an impact report or prospectus by Thursday.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027",
+       "mid": "1a27a2e13f732a71"
+      },
+      {
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Dr. Williams",
+       "sub": "Re: Following up on February",
+       "sum": "Sent the Community Impact Report (PDF) for her Friday Amazon meeting, two days early. Asked to be considered if a February spot opens or another spring event comes up, and offered to send anything else Amazon wants before Friday.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027",
+       "mid": "1a27a5dc88676d2e"
       }
      ]
     }
@@ -554,7 +571,7 @@
    "todo": [
     "After Dec 3: ask Dr. Williams for a short testimonial and an introduction to other Newton schools.",
     "Confirm the InspiHER check arrived (Dr. Bowden's understanding was Thursday Dec 3; no email confirms it).",
-    "Send Dr. Williams the February quote and invoice once she shares the event details (you asked for them Dec 7 and Dec 14)."
+    "Ask Dr. Williams about other spring events after her Dec 18 Amazon meeting."
    ],
    "flags": [
     "Your first email went to Chantal Hendrix, not Dr. Williams.",
@@ -1560,12 +1577,12 @@
    "gq": "from:cscott@uga.edu OR to:cscott@uga.edu"
   },
   "302": {
-   "headline": "First email sent Dec 8 to the district inbox; no reply yet, and a separate draft to Ms. Smith (21st CCLC) is waiting.",
+   "headline": "Emailed Ms. Silva on Dec 15 (cc Mr. Schie, Mr. Rotjan) after the Dec 8 note to the district inbox; no reply yet.",
    "lastReply": null,
    "facts": {
     "address": "",
     "phone": "",
-    "email": "rcpsinfo@rockdale.k12.ga.us"
+    "email": "ksilva@rockdale.k12.ga.us"
    },
    "schedule": [],
    "contacts": [],
@@ -1586,14 +1603,13 @@
        "mid": "1a255db873528584"
       },
       {
-       "d": "2026-12-08",
-       "dir": "note",
-       "who": "Draft",
-       "sub": "Rockdale 21st CCLC: hands-on AI",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884572796912754382",
-       "mid": "1a2758f951595ece"
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Kaitlin Silva (cc Thomas Schie, Michael Rotjan)",
+       "sub": "Helping Rockdale students learn to use AI ethically",
+       "sum": "Opened with the Nov 12 board question about training students to use AI ethically. Offered to start with one Rockdale school, free first session (a small deposit holds the date), and asked for a 15-minute call the second week of January. Overview PDF attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884653564300755278",
+       "mid": "1a27a29d3828c489"
       }
      ]
     },
@@ -1611,13 +1627,14 @@
     }
    ],
    "todo": [
-    "Review the draft to Ms. Smith (21st CCLC), then send or schedule it."
+    "Follow up the week of Jan 11 if there is no reply. If Ms. Silva has not replied, try Tammy Smith (21st CCLC), tsmith@rockdale.k12.ga.us."
    ],
    "flags": [
-    "General inbox. Find a named CTAE contact after they reply."
+    "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up.",
+    "The three Dec 15 addresses follow the district pattern and are not published, so watch for a bounce."
    ],
    "related": [],
-   "gq": "from:rcpsinfo@rockdale.k12.ga.us OR to:rcpsinfo@rockdale.k12.ga.us"
+   "gq": "from:rockdale.k12.ga.us OR to:rockdale.k12.ga.us"
   },
   "303": {
    "headline": "Draft waiting since Nov 20. Not sent.",
@@ -1865,7 +1882,7 @@
    "gq": "from:hello@realimpactcenter.org OR to:hello@realimpactcenter.org"
   },
   "308": {
-   "headline": "First email sent Dec 8 offering a free one-hour event; no reply yet. A second note to Ms. Threets, addressed to info@team3asp.com, is waiting in Drafts.",
+   "headline": "Two emails sent (Dec 8 and Dec 15) offering a free first session; no reply yet.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1891,14 +1908,13 @@
        "mid": "1a255db825508665"
       },
       {
-       "d": "2026-12-09",
-       "dir": "note",
-       "who": "Draft",
-       "sub": "Team3: what follows the free AI hour",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884572821620852315",
-       "mid": "1a2758ff1211065b"
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Ms. Dennard",
+       "sub": "From Digital Dreams to AI: an idea for Team 3",
+       "sum": "Second note, after the Dec 8 free AI hour offer. Tied AI to their summer camp tech weeks, shared the Newton County story, offered a free first session (a small deposit holds the date) and asked for a 15-minute call. Overview PDF attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884649738013503423",
+       "mid": "1a279ff9c62fbde6"
       }
      ]
     },
@@ -1915,8 +1931,12 @@
      "items": []
     }
    ],
-   "todo": [],
-   "flags": [],
+   "todo": [
+    "Follow up the week of Jan 11 if there is no reply. The email says \"the second of January\" by mistake; suggest days in the second week."
+   ],
+   "flags": [
+    "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
+   ],
    "related": [],
    "gq": "from:info@team3asp.com OR to:info@team3asp.com"
   },
@@ -2465,8 +2485,12 @@
    "gq": "from:efalco@ivyprepacademy.org OR to:efalco@ivyprepacademy.org"
   },
   "314": {
-   "headline": "Asked Dr. Williams on Dec 7 and again Dec 14 about next steps for the Amazon grant; no reply yet and no award email seen.",
-   "lastReply": null,
+   "headline": "Impact report sent to Dr. Williams Dec 15 for her Amazon meeting on Fri Dec 18. No award email or confirmed amount yet.",
+   "lastReply": {
+    "d": "2026-12-15",
+    "who": "Dr. Jennifer Williams",
+    "text": "February is at capacity, but she still wants to connect you with Amazon (meeting Fri Dec 18)."
+   },
    "facts": {
     "address": "",
     "phone": "",
@@ -2498,12 +2522,31 @@
        "sum": "Followed up and asked about any next steps for the Amazon grant, in the same email as the February event questions.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027",
        "mid": "1a2755c08c99798c"
+      },
+      {
+       "d": "2026-12-15",
+       "dir": "in",
+       "who": "Dr. Jennifer Williams",
+       "sub": "Re: Following up on February",
+       "sum": "The February Literacy Extravaganza is at capacity, so there is no February session. She still wants to connect you with Amazon, meets with them Fri Dec 18, and asked for an impact report or prospectus by Thursday.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027",
+       "mid": "1a27a2e13f732a71"
+      },
+      {
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Dr. Williams",
+       "sub": "Re: Following up on February",
+       "sum": "Sent the Community Impact Report (PDF) for her Friday Amazon meeting, two days early. Asked to be considered if a February spot opens or another spring event comes up, and offered to send anything else Amazon wants before Friday.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027",
+       "mid": "1a27a5dc88676d2e"
       }
      ]
     }
    ],
    "todo": [
-    "Watch for the Amazon award letter."
+    "Watch for news after Dr. Williams' Fri Dec 18 Amazon meeting.",
+    "Have rough costs ready: an assistant teacher per class, and a class set of laptops and gear."
    ],
    "flags": [],
    "related": [
@@ -2564,7 +2607,7 @@
    "gq": "from:info@queenacademy.org OR to:info@queenacademy.org"
   },
   "401": {
-   "headline": "Draft waiting since Dec 8. Not sent.",
+   "headline": "First email sent Dec 15 to Ms. Greene asking for a call the second week of January; no reply yet.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -2578,17 +2621,16 @@
     {
      "n": 1,
      "title": "Welcome email",
-     "state": "todo",
+     "state": "done",
      "items": [
       {
-       "d": "2026-12-08",
-       "dir": "note",
-       "who": "Draft",
-       "sub": "Henry B.A.S.E.: hands-on AI option",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884572803503058763",
-       "mid": "1a2758fada296f4b"
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Cindy Greene",
+       "sub": "Henry County's new STEM High School starts with your B.A.S.E. students",
+       "sum": "Opened with the new STEM High School (August 2027), offered The AI Lab as a B.A.S.E. enrichment option with a free first session (a small deposit holds the date), and asked for a 15-minute call the second week of January. Overview PDF attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884649702957040274",
+       "mid": "1a27a1cee0d3466b"
       }
      ]
     },
@@ -2606,11 +2648,113 @@
     }
    ],
    "todo": [
-    "Review the draft to Ms. Greene (Henry County B.A.S.E.), then send or schedule it."
+    "Follow up the week of Jan 11 if there is no reply."
    ],
-   "flags": [],
+   "flags": [
+    "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
+   ],
    "related": [],
    "gq": "from:cgreene@henry.k12.ga.us OR to:cgreene@henry.k12.ga.us"
+  },
+  "402": {
+   "headline": "First email sent Dec 15 about a Spring 2027 AI workshop; no reply yet.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "janice@peachtreeacademy.com"
+   },
+   "schedule": [],
+   "contacts": [],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "done",
+     "items": [
+      {
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Peachtree Academy team",
+       "sub": "From digital animation to AI: Spring workshop for Peachtree Academy",
+       "sum": "Sent to janice@, mgibbons@ and jeidson@. Offered a Spring 2027 workshop on using AI responsibly, free first session (a small deposit holds the date), and asked for a 15-minute call the second week of January. The overview PDF was not attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884648848331947717",
+       "mid": "1a279f40806e578f"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Follow up the week of Jan 11 if there is no reply. Attach the overview PDF; it was left off the first email."
+   ],
+   "flags": [
+    "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
+   ],
+   "related": [],
+   "gq": "from:peachtreeacademy.com OR to:peachtreeacademy.com"
+  },
+  "403": {
+   "headline": "First email sent Dec 15 to Ms. Cobb-Williams about 21st CCLC after-school; no reply yet.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "dcobb@walton.k12.ga.us"
+   },
+   "schedule": [],
+   "contacts": [],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "done",
+     "items": [
+      {
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Denise Cobb-Williams",
+       "sub": "Walnut Grove's STEM Club, and AI for your 21st CCLC students",
+       "sum": "Opened with the Walnut Grove STEM Club story, offered AI sessions for the 21st CCLC after-school students with a finished project for a family showcase, free first session (a small deposit holds the date), and asked for 15 minutes the second week of January. Overview PDF attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884649714428118296",
+       "mid": "1a27a12241e67f81"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Follow up the week of Jan 11 if there is no reply."
+   ],
+   "flags": [
+    "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
+   ],
+   "related": [],
+   "gq": "from:dcobb@walton.k12.ga.us OR to:dcobb@walton.k12.ga.us"
   }
  }
 }
