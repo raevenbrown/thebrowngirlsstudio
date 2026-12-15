@@ -2980,6 +2980,57 @@
     "done": false,
     "active": true
    }
+  },
+  {
+   "key": "text-203-20261204",
+   "id": 203,
+   "activity": {
+    "type": "Text",
+    "date": "2026-12-04",
+    "person": "Kathy Nealy",
+    "title": "Text: Girl Scouts record has to match",
+    "phone": "",
+    "email": "",
+    "message": "Kathy said your paperwork has to match your record with Girl Scouts, and to email the council helpline if the record needs a change.",
+    "nextSteps": "Confirm the record is corrected.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Confirm Girl Scouts record is corrected",
+    "desc": "Email the council helpline if this is not done yet. See Kathy's Dec 4 text.",
+    "date": "2026-12-17",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "text-203-20261215",
+   "id": 203,
+   "activity": {
+    "type": "Text",
+    "date": "2026-12-15",
+    "person": "Kathy Nealy",
+    "title": "Texted: Girl Scout Week dates in March",
+    "phone": "",
+    "email": "",
+    "message": "Holiday check-in by text. Brought up her idea of building the session into Girl Scout Week and asked which March dates are open if her troops still want to move forward.",
+    "nextSteps": "If no reply, text once more the week of Jan 4.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Text Kathy again if no reply (Girl Scouts)",
+    "desc": "Texted Dec 15 about March dates. She answers texts faster than email.",
+    "date": "2027-01-05",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Follow up with Girl Scouts (Kathy Nealy)"
+   ]
   }
  ]
 }

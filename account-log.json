@@ -604,7 +604,7 @@
    "gq": "from:newton.k12.ga.us OR to:newton.k12.ga.us"
   },
   "202": {
-   "headline": "First email sent Nov 10. No reply after 12 days. Follow-up is overdue.",
+   "headline": "First email sent Nov 10; no reply as of Dec 15. Outreach is paused for now.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -655,8 +655,7 @@
     }
    ],
    "todo": [
-    "Send a short follow-up (day 5-6 was Nov 15-16).",
-    "Ask who approves outside vendors for ASAP."
+    "On hold. Do not follow up until you decide to restart."
    ],
    "flags": [
     "ASAP sits inside the district. Expect the same answer Dr. Williams gave on Aug 31 unless she vouches for you."
@@ -670,11 +669,11 @@
    "gq": "from:sams.deena@newton.k12.ga.us OR to:sams.deena@newton.k12.ga.us"
   },
   "203": {
-   "headline": "Follow-up sent Dec 8 asking for a call the second week of January to pick a March date; no reply yet.",
+   "headline": "Texted Dec 15 about Girl Scout Week dates in March; waiting on her reply. She answers texts faster than email.",
    "lastReply": {
-    "d": "2026-10-21",
-    "who": "Kathy Nealy (per your Oct 21 reply)",
-    "text": "Spring 2027 looks like the best fit for her troops."
+    "d": "2026-12-04",
+    "who": "Kathy Nealy (by text)",
+    "text": "Your paperwork has to match your Girl Scouts record. Email the council helpline if it needs a change."
    },
    "facts": {
     "address": "",
@@ -685,8 +684,8 @@
     {
      "d": "2027-03-01",
      "approx": true,
-     "t": "Spring 2027",
-     "title": "Target window for Girl Scout badge workshops (no date set)",
+     "t": "March 2027",
+     "title": "Target window: Girl Scout Week (no date set)",
      "detail": "Exact dates and troop sizes not agreed yet."
     }
    ],
@@ -696,7 +695,7 @@
      "role": "Girl Scouts, Newton County troops",
      "email": "kathynealy@charter.net",
      "phone": "",
-     "note": "Reached you before Oct 21. Message not found in Gmail. Check text, phone or another inbox.",
+     "note": "Prefers texts over email. She first answered by text on Oct 21, so those messages are not in Gmail.",
      "linked": []
     }
    ],
@@ -721,8 +720,29 @@
     {
      "n": 2,
      "title": "Meeting set-up",
-     "state": "done",
+     "state": "active",
      "items": [
+      {
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Kathy Nealy",
+       "sub": "Text message",
+       "sum": "Holiday check-in. Brought up her Girl Scout Week idea and asked which March dates are open if her troops still want to move forward."
+      },
+      {
+       "d": "2026-12-04",
+       "dir": "in",
+       "who": "Kathy Nealy",
+       "sub": "Text message",
+       "sum": "Said your paperwork has to match your record with Girl Scouts, and to email the council helpline if the record needs a change. You thanked her."
+      },
+      {
+       "d": "2026-10-21",
+       "dir": "in",
+       "who": "Kathy Nealy",
+       "sub": "Text message",
+       "sum": "Said the timing works for her too, suggested building it into Girl Scout Week in March, and would look at the site and get back to you."
+      },
       {
        "d": "2026-10-21",
        "dir": "out",
@@ -741,11 +761,12 @@
     }
    ],
    "todo": [
-    "Ask Kathy for 2-3 Saturday dates, number of troops, and who pays.",
-    "Log where her first message came from so the trail is complete."
+    "Make sure your Girl Scouts record is corrected before a date is set.",
+    "If there is no answer, text once more the week of Jan 4.",
+    "Once she gives a date, ask how many girls, their ages and who pays, then send the details and cost."
    ],
    "flags": [
-    "No reply from Kathy is visible in Gmail after your Oct 21 email."
+    "Texts with Kathy do not show up in the nightly Gmail check. Tell Claude when she answers so it gets logged."
    ],
    "related": [],
    "gq": "from:kathynealy@charter.net OR to:kathynealy@charter.net"
@@ -1115,7 +1136,7 @@
    "gq": "from:newton.k12.ga.us OR to:schmitt.tim@newton.k12.ga.us"
   },
   "207": {
-   "headline": "No reply 9 days after the first email. Follow-up due.",
+   "headline": "First email sent Nov 13; no reply as of Dec 15. Follow-up due.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1173,7 +1194,7 @@
    "gq": "from:dustin.davis-austin@gcpsk12.org OR to:dustin.davis-austin@gcpsk12.org"
   },
   "208": {
-   "headline": "No reply 9 days after the first email. Follow-up due.",
+   "headline": "First email sent Nov 13; no reply as of Dec 15. Follow-up due.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1522,7 +1543,7 @@
    "todo": [
     "Do not say meals are free until PSI confirms in writing.",
     "When the first site is confirmed, send PSI the address and class days.",
-    "If there is no reply by Mon Nov 30, nudge once. When they answer, book the call and ask what PSI needs at each site."
+    "No reply as of Dec 15. Nudge once in January, then book the call and ask what PSI needs at each site."
    ],
    "flags": [
     "Their reply is a good sign but they have not offered a date yet."
@@ -1637,7 +1658,7 @@
    "gq": "from:rockdale.k12.ga.us OR to:rockdale.k12.ga.us"
   },
   "303": {
-   "headline": "Draft waiting since Nov 20. Not sent.",
+   "headline": "New draft written Dec 15. Not sent.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1679,14 +1700,16 @@
     }
    ],
    "todo": [
-    "Verify the \"98%\" figure before sending."
+    "Remove the February line, attach the overview PDF, then send."
    ],
-   "flags": [],
+   "flags": [
+    "The draft says you were invited back in February. That event is off, so take that line out before sending."
+   ],
    "related": [],
    "gq": "from:sooraya.williams@ywcaatlanta.org OR to:sooraya.williams@ywcaatlanta.org"
   },
   "304": {
-   "headline": "Draft waiting since Nov 17. Not sent.",
+   "headline": "Not contacted yet. The old draft is no longer in Gmail, and no sent email was found (checked Dec 15).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1728,14 +1751,14 @@
     }
    ],
    "todo": [
-    "Read the draft, personalize the first line, send it."
+    "Write a new first email, or drop this account."
    ],
    "flags": [],
    "related": [],
    "gq": "from:program@iuatl.org OR to:program@iuatl.org"
   },
   "305": {
-   "headline": "Draft has no recipient yet. Find the local owner's email.",
+   "headline": "Not contacted yet. The old draft is no longer in Gmail, and no sent email was found (checked Dec 15).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1777,14 +1800,14 @@
     }
    ],
    "todo": [
-    "Find the local franchise owner's email, add it, then send."
+    "Find a contact email, then write a new first email, or drop this account."
    ],
    "flags": [],
    "related": [],
    "gq": ""
   },
   "306": {
-   "headline": "Draft has no recipient yet. Find a contact email.",
+   "headline": "Not contacted yet. The old draft is no longer in Gmail, and no sent email was found (checked Dec 15).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1826,14 +1849,14 @@
     }
    ],
    "todo": [
-    "Find a contact email, add it, then send."
+    "Find a contact email, then write a new first email, or drop this account."
    ],
    "flags": [],
    "related": [],
    "gq": ""
   },
   "307": {
-   "headline": "Draft waiting since Nov 17. Not sent.",
+   "headline": "Not contacted yet. The old draft is no longer in Gmail, and no sent email was found (checked Dec 15).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1875,7 +1898,7 @@
     }
    ],
    "todo": [
-    "Read the draft, personalize the first line, send it."
+    "Write a new first email, or drop this account."
    ],
    "flags": [],
    "related": [],
@@ -1941,7 +1964,7 @@
    "gq": "from:info@team3asp.com OR to:info@team3asp.com"
   },
   "309": {
-   "headline": "Draft waiting since Nov 17. Not sent.",
+   "headline": "Not contacted yet. The old draft is no longer in Gmail, and no sent email was found (checked Dec 15).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1983,14 +2006,14 @@
     }
    ],
    "todo": [
-    "Read the draft, personalize the first line, send it."
+    "Write a new first email, or drop this account."
    ],
    "flags": [],
    "related": [],
    "gq": "from:info@chromaela.com OR to:info@chromaela.com"
   },
   "310": {
-   "headline": "Two drafts exist for this account. Keep one, delete the other.",
+   "headline": "Not contacted yet. The old draft is no longer in Gmail, and no sent email was found (checked Dec 15).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -2042,11 +2065,9 @@
     }
    ],
    "todo": [
-    "Delete the duplicate draft, send one."
+    "Write a new first email, or drop this account."
    ],
-   "flags": [
-    "Duplicate drafts in Gmail (Nov 18)."
-   ],
+   "flags": [],
    "related": [],
    "gq": "from:info@blackgirlsdoengineer.org OR to:info@blackgirlsdoengineer.org"
   },
@@ -2268,7 +2289,7 @@
    "gq": "from:info@brilliantandkind.com OR to:info@brilliantandkind.com"
   },
   "312": {
-   "headline": "First email sent Mon Nov 23. Waiting on a reply; no call set.",
+   "headline": "First email sent Mon Nov 23; no reply as of Dec 15. Follow-up due.",
    "lastReply": null,
    "facts": {
     "address": "Johns Creek, GA",
@@ -2318,7 +2339,7 @@
     }
    ],
    "todo": [
-    "Email went out Mon Nov 23, 9:00 AM ET. Follow up in 5-7 days if no reply."
+    "Send one short follow-up in January."
    ],
    "flags": [],
    "related": [],
@@ -2558,7 +2579,7 @@
    "gq": "subject:Amazon (from:williams.jennifer@newton.k12.ga.us OR to:williams.jennifer@newton.k12.ga.us)"
   },
   "400": {
-   "headline": "Draft waiting since Dec 8. Not sent.",
+   "headline": "New draft written Dec 15 (to Ms. Pojah). Not sent.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -2600,9 +2621,11 @@
     }
    ],
    "todo": [
-    "Review the draft to Ms. Washington, then send or schedule it."
+    "Remove the February line, attach the overview PDF, then send."
    ],
-   "flags": [],
+   "flags": [
+    "The draft says you were invited back in February. That event is off, so take that line out before sending."
+   ],
    "related": [],
    "gq": "from:info@queenacademy.org OR to:info@queenacademy.org"
   },
