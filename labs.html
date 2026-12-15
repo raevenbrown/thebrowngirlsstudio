@@ -1034,6 +1034,35 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
 </style>
 <link rel="stylesheet" href="brand.css?v=6">
 <link rel="stylesheet" href="school-vibe.css?v=7">
+<style>
+/* Class timeline: one row of four dated panels. Phones swipe sideways. */
+.tl{padding:76px 0 70px}
+.tl-hd{max-width:1180px;margin:0 auto 34px;padding:0 32px}
+.tl .tl-hd h2{font-size:clamp(34px,4.4vw,56px);margin:0}
+.tl .tl-hd h2 i{font-weight:450;color:#9C4A5B}
+.tl-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #402E2A;border-bottom:2px solid #402E2A;list-style:none;margin:0;padding:0}
+.tp{position:relative;padding:44px 30px 40px;background:var(--b);display:flex;flex-direction:column}
+.tp.c{--b:#F5EADC;--i:#402E2A;--d:#E18498}
+.tp.b{--b:#402E2A;--i:#F5EADC;--d:#E18498}
+.tp.p{--b:#E18498;--i:#402E2A;--d:#F5EADC}
+.tp.l{--b:#FFD7DB;--i:#402E2A;--d:#E18498}
+.sv .tp *{color:var(--i) !important}
+.tp .dt{font:900 clamp(52px,6vw,84px)/1 'Fraunces',serif;letter-spacing:-.035em;font-variant-numeric:lining-nums;white-space:nowrap}
+.tp h3{font:700 26px/1.18 'Fraunces',serif;margin:20px 0 0;min-height:62px}
+.tp .ln{position:relative;height:30px;margin:38px -30px 16px}
+.tp .ln::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--i);opacity:.45}
+.tp .ln::after{content:"";position:absolute;left:30px;top:4px;width:22px;height:22px;border-radius:50%;background:var(--d);border:2px solid var(--i);box-sizing:border-box}
+.tp:first-child .ln::before{left:41px}
+.tp strong{font-size:17px;line-height:1.4}
+.tp p{font-size:15.5px;line-height:1.45;margin:4px 0 0}
+@media(max-width:900px){
+  .tl{padding:52px 0}.tl-hd{padding:0 24px}
+  .tl-row{display:flex;overflow-x:auto;scroll-snap-type:x proximity}
+  .tp{flex:0 0 min(74vw,320px);padding:34px 26px;scroll-snap-align:start}
+  .tp h3{min-height:93px}
+  .tp .ln{margin-left:-26px;margin-right:-26px}.tp .ln::after{left:26px}.tp:first-child .ln::before{left:37px}
+}
+</style>
 </head>
 
 <body class="bgx-sub lab-page sv">
@@ -1083,7 +1112,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
   }
 
   function footer() {
-    var links = ['studio', 'clients', 'lab', 'work'].map(function (k) { return '<a href="' + PAGES[k].href + '">' + PAGES[k].label + '</a>'; }).join('') + '<a href="index.html#apprenticeship">Apprenticeships</a>';
+    var links = ['studio', 'clients', 'lab', 'work'].map(function (k) { return '<a href="' + PAGES[k].href + '">' + PAGES[k].label + '</a>'; }).join('') + '<a href="index.html#apprenticeship">Apprenticeships</a><a href="https://www.instagram.com/thebrowngirlscreativestudio" target="_blank" rel="noopener">Instagram</a>';
     return '<footer class="bgx-footer"><div class="bgx-wrap">' +
       '<a class="bgx-logo bgx-logo-img" href="index.html" aria-label="The Brown Girls Creative Studio home"><img class="lg-c" src="assets/logo-cream.png" alt="The Brown Girls Creative Studio"><img class="lg-b" src="assets/logo-brown.png" alt=""></a>' +
       '<p>Data architecture, AI innovation, workforce impact — built in-house, monthly.</p>' +
@@ -1134,9 +1163,9 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
         <aside class="lab-readout" aria-label="Lab readout">
           <div class="lab-readout-head"><span>Lab readout</span><span class="lab-live"><i></i> Open</span></div>
           <dl>
-            <div><dt>Students trained</dt><dd>100</dd></div>
-            <div><dt>Project completion</dt><dd>100%</dd></div>
-            <div><dt>Teacher rating</dt><dd>5 / 5</dd></div>
+            <div><dt>Students trained</dt><dd>180+</dd></div>
+            <div><dt>Career Day completion</dt><dd>100%</dd></div>
+            <div><dt>Career Day teacher rating</dt><dd>5 / 5</dd></div>
             <div><dt>Next cohort</dt><dd>Now enrolling</dd></div>
             <div><dt>School programs</dt><dd>Booking partners</dd></div>
           </dl>
@@ -1155,6 +1184,17 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     <a href="#student-access">Student access</a>
     <a href="#lab-work">Past lab work</a>
   </div></div>
+
+  <!-- =========================  CLASS TIMELINE  ========================= -->
+  <section class="tl" id="timeline">
+    <div class="tl-hd"><div class="eyebrow">Our classes so far</div><h2>One school opened the door. <i>Look at us now.</i></h2></div>
+    <ul class="tl-row" tabindex="0" aria-label="AI Lab classes in 2026, in date order">
+      <li class="tp c"><span class="dt">Sept</span><h3>Where it all started.</h3><div class="ln" aria-hidden="true"></div><strong>Newton County STEAM Academy</strong><p>100 eighth graders, 5 sessions</p></li>
+      <li class="tp b"><span class="dt">Dec 2</span><h3>Her idea. Her brand. Her website.</h3><div class="ln" aria-hidden="true"></div><strong>InspiHER, Day 1</strong><p>5th grade girls</p></li>
+      <li class="tp p"><span class="dt">Dec 3</span><h3>Older girls, real client briefs.</h3><div class="ln" aria-hidden="true"></div><strong>InspiHER, Day 2</strong><p>Middle and high school girls</p></li>
+      <li class="tp l"><span class="dt">Dec 12</span><h3>Saturday class is in.</h3><div class="ln" aria-hidden="true"></div><strong>Saturday AI Lab</strong><p>Our first Saturday class</p></li>
+    </ul>
+  </section>
 
   <!-- =========================  CHOOSE YOUR PATH  ========================= -->
   <section class="section" id="path">
