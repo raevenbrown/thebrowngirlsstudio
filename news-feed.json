@@ -1,8 +1,17 @@
 {
   "version": 2,
   "generated": "2026-12-15",
-  "note": "No grants passed the LLC/free/no-video rule this run (removed nonprofit-only grants, STEM Next which needs a pitch video, and Burns & McDonnell which does not say an outside instructor can be paid). No new Georgia district or new-client items found in the last 14 days; searches returned only older stories.",
+  "note": "Checked GA districts, GA DOE, grants, after-school funding. One new funding-risk item. Nothing new from Georgia districts. No grants passed the LLC/free/no-video rule this run (LEGO BOOST is nonprofit/municipal only and closed).",
   "items": [
+    {
+      "cat": "Radar",
+      "kind": "funding-risk",
+      "title": "Congress pushes federal school funding decisions to March 19, 2027",
+      "why": "Districts may not know their 2027-28 federal dollars until spring. When a principal or program director says budget is uncertain, lead with a low-cost or grant-funded option and a start date after funding is known.",
+      "url": "https://www.edweek.org/policy-politics/congress-again-delays-education-funding-decisions-to-avert-shutdown/2026/12",
+      "source": "Education Week",
+      "date": "2026-12-11"
+    },
     {
       "cat": "GA schools",
       "title": "Georgia parents are among families in eight states suing Google over Gemini AI in schools",
