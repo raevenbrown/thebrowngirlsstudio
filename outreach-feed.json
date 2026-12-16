@@ -3410,6 +3410,198 @@
    "completeTasks": [
     "Send draft to Queen Academy"
    ]
+  },
+  {
+   "key": "stage-303-20261216",
+   "id": 303,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-304-20261216",
+   "id": 304,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-305-20261216",
+   "id": 305,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-306-20261216",
+   "id": 306,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-307-20261216",
+   "id": 307,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-309-20261216",
+   "id": 309,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-310-20261216",
+   "id": 310,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-311-20261216",
+   "id": 311,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "The Dec 8 email bounced (address not found), so they have not been reached. No draft is in Gmail.",
+    "nextSteps": "Find a working email, then resend.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "stage-400-20261216",
+   "id": 400,
+   "stage": "Prospect",
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Raeven Brown",
+    "title": "Moved back to Prospect (Gmail check)",
+    "phone": "",
+    "email": "",
+    "message": "No draft is in Gmail and no sent email was found, so this card belongs in Prospect, not Email Drafted.",
+    "nextSteps": "Write a first email, or drop this account.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "value-314-20261216",
+   "id": 314,
+   "stage": "Lead",
+   "set": {
+    "classes": 0,
+    "price": 0,
+    "flatAmount": 10000
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Dr. Jennifer Williams",
+    "title": "Value corrected to $10,000",
+    "phone": "",
+    "email": "",
+    "message": "The card was counting $10,000 x 20 students = $200,000. The grant is one flat $10,000. Moved to Lead because no award letter has come and no invoice was sent.",
+    "nextSteps": "Watch for news after the Fri Dec 18 Amazon meeting.",
+    "followUpDone": false
+   }
   }
  ]
 }
