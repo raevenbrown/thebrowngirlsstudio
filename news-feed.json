@@ -1,8 +1,37 @@
 {
   "version": 2,
-  "generated": "2026-12-15",
-  "note": "Checked GA districts, GA DOE, grants, after-school funding. One new funding-risk item. Nothing new from Georgia districts. No grants passed the LLC/free/no-video rule this run (LEGO BOOST is nonprofit/municipal only and closed).",
+  "generated": "2026-12-16",
+  "note": "Checked GA districts, state AI news, grants and funding shifts. One grant passed (Verizon); no school-applies vendor grant is open that I could confirm. No new client leads this run.",
   "items": [
+    {
+      "cat": "Grants",
+      "kind": "apply",
+      "title": "Verizon Digital Ready $10,000 small business grant: last 2026 round",
+      "why": "Apply for your LLC: make the free Digital Ready account, finish two courses or events, then submit the roughly 30-minute application by Dec. 31.",
+      "url": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/",
+      "source": "LISC (Dec. 31 date from Tech.co)",
+      "date": "2026-12",
+      "deadline": "2026-12-31",
+      "amount": "$10,000",
+      "who": "For-profit U.S. businesses (nonprofits not eligible); owner 18 or older with a Digital Ready account",
+      "verify": "Confirm the Dec. 31 cutoff at https://digitalready.verizonwireless.com/funding/details. The LISC page mentions no application fee or video; stop if either appears. Have annual revenue and employee count ready; it must be done in one sitting."
+    },
+    {
+      "cat": "GA schools",
+      "title": "Georgia Senate AI forum in Douglasville focused on student privacy and teaching kids to use AI responsibly",
+      "why": "Tell a principal or district contact: at a Dec. 15 state Senate study committee forum, speakers stressed protecting students and teaching them to use AI tools responsibly. Say your classes do the teaching part, and be ready to explain how you protect student data. No bill has been drafted.",
+      "url": "https://www.wol.com/2026/12/15/georgia-senate-panel-hears-ai-warnings-on-film-jobs-student-privacy/",
+      "source": "Fox 5 Atlanta via WOL",
+      "date": "2026-12-15"
+    },
+    {
+      "cat": "AI in education",
+      "title": "Pew: 51% of U.S. adults now expect AI to hurt K-12 education, up from 34% in 2024",
+      "why": "Expect this worry from parents and principals and name it first: in Pew's October survey of 5,273 adults, 51% expected AI to have a negative effect on K-12 education over 20 years. Then show how your class is supervised, hands-on and teaches students to think, not copy.",
+      "url": "https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/",
+      "source": "Pew Research Center",
+      "date": "2026-12-09"
+    },
     {
       "cat": "Radar",
       "kind": "funding-risk",
@@ -46,12 +75,12 @@
     },
     {
       "cat": "Radar",
-      "title": "DeKalb school board vote on first phase of redistricting plan is set for December 17",
-      "why": "Check before pitching DeKalb schools: the superintendent's Dec. 8 plan would close Cary Reynolds Elementary after 2027-28, turn John Lewis Elementary into a middle school in fall 2028 and change attendance zones in the Chamblee, Cross Keys, Druid Hills, Dunwoody, Lakeside and Tucker clusters. Ask a principal there how it affects their school before you propose a multi-year program.",
-      "url": "https://www.atlantanewsfirst.com/2026/12/08/dekalb-superintendent-unveils-school-redistricting-plan/",
-      "source": "Atlanta News First (vote date from WSB-TV, Dec. 10)",
-      "date": "2026-12-08",
-      "verify": "Nothing is final until the board votes. This is a school consolidation plan, not an announced after-school funding cut.",
+      "title": "DeKalb school board expected to decide the first redistricting plan tomorrow, Dec. 17",
+      "why": "Check the result before pitching DeKalb schools: the plan would move students across six overcrowded clusters over three school years and close Cary Reynolds Elementary. Ask a principal how it affects enrollment before you propose a multi-year program.",
+      "url": "https://roughdraftatlanta.com/2026/12/14/dekalb-school-board-overcrowding-plan/",
+      "source": "Rough Draft Atlanta",
+      "date": "2026-12-14",
+      "verify": "Nothing is final until the board votes, and some parent groups want the plan rejected. This is a school reassignment plan, not an announced after-school funding cut.",
       "kind": "funding-risk"
     },
     {
@@ -74,14 +103,6 @@
       "date": "2026-12-08"
     },
     {
-      "cat": "AI in education",
-      "title": "NYC survey of 6,500 parents and teachers: top AI worry is kids letting AI do their thinking",
-      "why": "Open with the worry parents already have: in New York's survey, more than three-quarters of parents named students' thinking skills as their top AI concern, and the city's final policy leaned on AI literacy training. Tell a principal your classes teach kids to think with AI, not hand their thinking to it.",
-      "url": "https://yahoo.com/news/us/articles/nyc-parents-teachers-worried-students-202800725.html",
-      "source": "New York Daily News via Yahoo News",
-      "date": "2026-12-09"
-    },
-    {
       "cat": "Radar",
       "title": "Rockdale schools put off December vote on closing five schools",
       "why": "Lead with grant-funded or low-cost after-school options in Rockdale: the plan under review could save an estimated $9.4 million, and the district cites falling enrollment and financial challenges. Hearings are to be rescheduled and nothing is final, so check a school's status before pitching it. Proposed closures: Sims, Barksdale, Hightower Trail and Shoal Creek elementaries and Memorial Middle.",
@@ -93,7 +114,7 @@
     {
       "cat": "AI in education",
       "title": "White House school AI readiness seal: K-12 schools must register by December 18",
-      "why": "Email a principal at a public, charter, private or faith-based school this week: schools register by Dec. 18 and show milestone evidence by April 30, 2027, so offer your classes as hands-on student AI learning toward that plan. The program calls AI 'SI'; do not promise your class earns the seal.",
+      "why": "Email a principal at a public, charter, private or faith-based school today or tomorrow: schools register by this Friday, Dec. 18, and show milestone evidence by April 30, 2027, so offer your classes as hands-on student AI learning toward that plan. The program calls AI 'SI'; do not promise your class earns the seal.",
       "url": "https://www.govtech.com/education/k-12/white-house-initiatives-challenge-schools-to-prove-ai-readiness",
       "source": "Government Technology",
       "date": "2026-12-03",
