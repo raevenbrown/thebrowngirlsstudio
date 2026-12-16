@@ -2784,6 +2784,63 @@
    ],
    "related": [],
    "gq": "from:dcobb@walton.k12.ga.us OR to:dcobb@walton.k12.ga.us"
+  },
+  "404": {
+   "headline": "Messaged Ashlei Delaney on Instagram Dec 15; no reply yet.",
+   "lastReply": null,
+   "facts": {
+    "address": "Metro Atlanta",
+    "phone": "",
+    "email": ""
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Ashlei Delaney",
+     "role": "Founder, The Bawse Mom Movement",
+     "email": "",
+     "phone": "",
+     "note": "Reach her on Instagram: @bawsemomofficial.",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "done",
+     "items": [
+      {
+       "d": "2026-12-15",
+       "dir": "out",
+       "who": "You to Ashlei Delaney",
+       "sub": "Instagram message",
+       "sum": "Messaged Ashlei Delaney on Instagram about The AI Lab for Bawse Mom families with kids in 5th through 12th grade, with a free first session for her community. Sent by DM, so it is not in Gmail."
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Check Instagram for a reply. Follow up Jan 5 if there is none."
+   ],
+   "flags": [
+    "First event is free, so this card counts $0."
+   ],
+   "related": [],
+   "gq": "from:bawsemomexperience.com OR to:bawsemomexperience.com"
   }
  }
 }

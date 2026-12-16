@@ -633,6 +633,41 @@
    ],
    "taxReceipts": [],
    "_u": 1797350000000
+  },
+  {
+   "id": 404,
+   "org": "The Bawse Mom Movement",
+   "stage": "First Touch Sent",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "",
+   "activities": [
+    {
+     "type": "Note",
+     "date": "2026-12-15",
+     "person": "Ashlei Delaney",
+     "title": "Instagram message sent",
+     "phone": "",
+     "email": "",
+     "message": "Messaged Ashlei Delaney on Instagram about The AI Lab for Bawse Mom families with kids in 5th through 12th grade, with a free first session for her community. Sent by DM, so it is not in Gmail.",
+     "nextSteps": "If there is no reply, send one light New Year note on Instagram.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Check Bawse Mom reply on Instagram (messaged Dec 15)",
+     "desc": "If there is no reply, send one light New Year note on Instagram. Partnerships inbox if Instagram goes quiet: partnerships@bawsemomexperience.com.",
+     "date": "2027-01-05",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1797390152783
   }
  ],
  "updates": [
