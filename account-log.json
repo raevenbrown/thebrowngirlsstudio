@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -1671,7 +1671,7 @@
    "gq": "from:rockdale.k12.ga.us OR to:rockdale.k12.ga.us"
   },
   "303": {
-   "headline": "New draft written Dec 15. Not sent.",
+   "headline": "Dec 15 draft is ready, with the February line gone and a file attached. Not sent.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1713,11 +1713,9 @@
     }
    ],
    "todo": [
-    "Remove the February line, attach the overview PDF, then send."
+    "Review the Dec 15 draft and send it."
    ],
-   "flags": [
-    "The draft says you were invited back in February. That event is off, so take that line out before sending."
-   ],
+   "flags": [],
    "related": [],
    "gq": "from:sooraya.williams@ywcaatlanta.org OR to:sooraya.williams@ywcaatlanta.org"
   },
@@ -2585,7 +2583,7 @@
    "gq": "subject:Amazon (from:williams.jennifer@newton.k12.ga.us OR to:williams.jennifer@newton.k12.ga.us)"
   },
   "400": {
-   "headline": "New draft written Dec 15 (to Ms. Pojah). Not sent.",
+   "headline": "Dec 15 draft is ready, with the February line gone and a file attached. Not sent.",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -2627,11 +2625,9 @@
     }
    ],
    "todo": [
-    "Remove the February line, attach the overview PDF, then send."
+    "Review the Dec 15 draft and send it."
    ],
-   "flags": [
-    "The draft says you were invited back in February. That event is off, so take that line out before sending."
-   ],
+   "flags": [],
    "related": [],
    "gq": "from:info@queenacademy.org OR to:info@queenacademy.org"
   },
