@@ -669,11 +669,11 @@
    "gq": "from:sams.deena@newton.k12.ga.us OR to:sams.deena@newton.k12.ga.us"
   },
   "203": {
-   "headline": "Locked for Tue Mar 9, 2027 (evening), Girl Scout Week. Free first event. Kathy is finding the space.",
+   "headline": "Moving to Mon Mar 8, 2027, Girl Scout Week. Two sessions, parents invited to stay. Kathy is asking the church. Free first event.",
    "lastReply": {
-    "d": "2026-12-15",
+    "d": "2026-12-16",
     "who": "Kathy Nealy (by text)",
-    "text": "Girl Scout Week is still the best time. Offered the evening of Mar 9 or 10, or Sun Mar 7 if it has to be a weekend. She will start looking for a location."
+    "text": "Asked for Mon Mar 8 and two sessions, younger and older. The church holds 80 per session. Wants information for her Jan 11 leader meeting."
    },
    "facts": {
     "address": "",
@@ -682,10 +682,16 @@
    },
    "schedule": [
     {
-     "d": "2027-03-09",
-     "t": "Tuesday evening",
-     "title": "Girl Scout Week AI Lab session (free first event)",
-     "detail": "Start time and space to be confirmed. Backup: Wed Mar 10."
+     "d": "2027-01-11",
+     "t": "Monday",
+     "title": "Kathy's Girl Scout leader meeting",
+     "detail": "She shares the event with leaders. Sign-up page and write-up due to her before this."
+    },
+    {
+     "d": "2027-03-08",
+     "t": "Monday evening",
+     "title": "Girl Scout Week AI Lab sessions (free first event)",
+     "detail": "Church not confirmed yet. Proposed 5:00 to 6:30 younger, 6:45 to 8:15 older. Backup: Tue Mar 9."
     }
    ],
    "contacts": [
@@ -765,6 +771,20 @@
      "state": "active",
      "items": [
       {
+       "d": "2026-12-16",
+       "dir": "out",
+       "who": "You to Kathy Nealy",
+       "sub": "Text message",
+       "sum": "Said yes to Mon Mar 8. Proposed 90 minutes per session (5:00 to 6:30 younger, 6:45 to 8:15 older), about 40 girls each, parents and a few leaders staying, and groups of 3 or 4 sharing a laptop and presenting together. Offered a sign-up landing page and a short write-up before her Jan 11 leader meeting. Asked whether the 80 includes parents and which grades go in each session."
+      },
+      {
+       "d": "2026-12-16",
+       "dir": "in",
+       "who": "Kathy Nealy",
+       "sub": "Text message",
+       "sum": "Asked if Mon Mar 8 would work, since it may be easier to get a church meeting space that day. Likes separate sessions for younger and older girls. About 300 girls in the county, K-12; she will ask for RSVPs. The church she has in mind holds 80 per session, with Wi-Fi and projection; Mar 9 or 10 would likely hold far fewer. Parents can be asked to stay. Not every girl may have a laptop. She wants to share the information at her Jan 11 leader meeting."
+      },
+      {
        "d": "2026-12-15",
        "dir": "out",
        "who": "You to Kathy Nealy",
@@ -775,7 +795,9 @@
     }
    ],
    "todo": [
-    "Week of Jan 4: confirm the space, start time, number of girls, ages and laptops.",
+    "By Jan 8: send Kathy the sign-up page and write-up, before her Jan 11 leader meeting.",
+    "Week of Jan 4: confirm the church, times, grades per session, and whether 80 includes parents.",
+    "Line up at least one helper for the event.",
     "After the event, share the survey results and offer paid sessions."
    ],
    "flags": [
@@ -2849,6 +2871,155 @@
    ],
    "related": [],
    "gq": "from:bawsemomexperience.com OR to:bawsemomexperience.com"
+  },
+  "405": {
+   "headline": "Forwarded to the Program Director Dec 16. You replied the same day. Waiting to hear if it fits their spring programming.",
+   "lastReply": {
+    "d": "2026-12-16",
+    "who": "Melissa Harris, Chapter Editor",
+    "text": "Melissa Harris, Chapter Editor, forwarded your information to the Program Director, who handles partnerships. They will be in touch if it fits their spring programming."
+   },
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "jjstnmtneditor@gmail.com"
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Melissa Harris",
+     "role": "Chapter Editor, 2025-2027",
+     "email": "jjstnmtneditor@gmail.com",
+     "phone": "",
+     "note": "Forwards partnership requests to the Program Director.",
+     "linked": []
+    },
+    {
+     "name": "Program Director",
+     "role": "Handles partnerships",
+     "email": "",
+     "phone": "",
+     "note": "Copied on the Dec 16 email thread. Name not known yet.",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "done",
+     "items": [
+      {
+       "d": "2026-12-16",
+       "dir": "out",
+       "who": "You to Melissa Harris and the Program Director",
+       "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Thanked Melissa and introduced yourself to the Program Director, who was copied. Asked what they are planning for 5th through 12th graders this spring and where a free AI session could fit.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
+       "mid": "1a27fbeca4cc56f0"
+      },
+      {
+       "d": "2026-12-16",
+       "dir": "in",
+       "who": "Melissa Harris",
+       "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Melissa Harris, Chapter Editor, forwarded your information to the Program Director, who handles partnerships. They will be in touch if it fits their spring programming.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
+       "mid": "1a27f968065ae830"
+      },
+      {
+       "d": "2026-12-16",
+       "dir": "out",
+       "who": "You to Stone Mountain Jack and Jill",
+       "sub": "Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Offered one free AI session this spring for 5th through 12th graders, on its own or as part of a day like Black Family Day, and a 2027 partnership. Asked for the Program Director and a 15-minute call the second week of January. Impact report attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
+       "mid": "1a27f5dc9b0df4c5"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "active",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "If the Program Director has not written by Jan 11, follow up in the same thread."
+   ],
+   "flags": [
+    "Free first session, so this card counts $0.",
+    "Goal is a partnership so families use your services. Not a grant request."
+   ],
+   "related": [],
+   "gq": "from:jjstnmtneditor@gmail.com OR to:jjstnmtneditor@gmail.com"
+  },
+  "406": {
+   "headline": "Emailed Dec 16; no reply yet.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "jjesacpr@gmail.com"
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "East Suburban Atlanta Chapter",
+     "role": "Chapter PR inbox",
+     "email": "jjesacpr@gmail.com",
+     "phone": "",
+     "note": "Asked them to pass it to the Program Director.",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "done",
+     "items": [
+      {
+       "d": "2026-12-16",
+       "dir": "out",
+       "who": "You to East Suburban Atlanta Jack and Jill",
+       "sub": "East Suburban Atlanta Jack and Jill: a free AI class for your kids",
+       "sum": "Offered one free, one-hour AI class this spring for 5th through 12th graders and a 2027 partnership. Asked for the Program Director and a 15-minute call the second week of January. Overview PDF attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884740712390263632",
+       "mid": "1a27f66bbe644790"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Follow up Jan 11 if there is no reply. Attach the impact report and link the class clips."
+   ],
+   "flags": [
+    "Free first session, so this card counts $0."
+   ],
+   "related": [],
+   "gq": "from:jjesacpr@gmail.com OR to:jjesacpr@gmail.com"
   }
  }
 }

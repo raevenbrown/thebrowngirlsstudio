@@ -668,6 +668,100 @@
    ],
    "taxReceipts": [],
    "_u": 1797390152783
+  },
+  {
+   "id": 405,
+   "org": "Jack and Jill, Stone Mountain Chapter",
+   "stage": "First Touch Sent",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "jjstnmtneditor@gmail.com",
+   "emailSentDate": "2026-12-16",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-16",
+     "person": "Program Director",
+     "title": "Replied and met the Program Director by email",
+     "phone": "",
+     "email": "jjstnmtneditor@gmail.com",
+     "message": "Thanked Melissa and introduced yourself to the Program Director, who was copied. Asked what they are planning for 5th through 12th graders this spring and where a free AI session could fit.",
+     "nextSteps": "Wait for the Program Director.",
+     "followUpDone": false
+    },
+    {
+     "type": "Email",
+     "date": "2026-12-16",
+     "person": "Melissa Harris",
+     "title": "Reply: forwarded to the Program Director",
+     "phone": "",
+     "email": "jjstnmtneditor@gmail.com",
+     "message": "Melissa Harris, Chapter Editor, forwarded your information to the Program Director, who handles partnerships. They will be in touch if it fits their spring programming.",
+     "nextSteps": "Reply to thank her and greet the Program Director.",
+     "followUpDone": false
+    },
+    {
+     "type": "Email",
+     "date": "2026-12-16",
+     "person": "Stone Mountain Chapter",
+     "title": "Emailed: Stone Mountain Jack and Jill: a free AI session for your kids",
+     "phone": "",
+     "email": "jjstnmtneditor@gmail.com",
+     "message": "Offered one free AI session this spring for 5th through 12th graders, on its own or as part of a day like Black Family Day, and a 2027 partnership. Asked for the Program Director and a 15-minute call the second week of January. Impact report attached.",
+     "nextSteps": "Follow up Jan 11 if no reply.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Follow up with Stone Mountain Jack and Jill",
+     "desc": "Only if the Program Director has not written back. Reply in the same thread.",
+     "date": "2027-01-11",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1797440025849
+  },
+  {
+   "id": 406,
+   "org": "Jack and Jill, East Suburban Atlanta Chapter",
+   "stage": "First Touch Sent",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "jjesacpr@gmail.com",
+   "emailSentDate": "2026-12-16",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-16",
+     "person": "East Suburban Atlanta Chapter",
+     "title": "Emailed: East Suburban Atlanta Jack and Jill: a free AI class for your kids",
+     "phone": "",
+     "email": "jjesacpr@gmail.com",
+     "message": "Offered one free, one-hour AI class this spring for 5th through 12th graders and a 2027 partnership. Asked for the Program Director and a 15-minute call the second week of January. Overview PDF attached.",
+     "nextSteps": "Follow up Jan 11 if no reply.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Follow up with East Suburban Atlanta Jack and Jill",
+     "desc": "Attach the impact report and link the class clips page.",
+     "date": "2027-01-11",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1797440025849
   }
  ],
  "updates": [
@@ -3156,6 +3250,75 @@
     "date": "2027-01-14",
     "assignee": "Raeven Brown",
     "urgency": "High",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "reply-203-20261216",
+   "id": 203,
+   "activity": {
+    "type": "Text",
+    "date": "2026-12-16",
+    "person": "Kathy Nealy",
+    "title": "Kathy replied: Mon Mar 8, two sessions",
+    "phone": "",
+    "email": "",
+    "message": "Asked if Mon Mar 8 would work, since it may be easier to get a church meeting space that day. Likes separate sessions for younger and older girls. About 300 girls in the county, K-12; she will ask for RSVPs. The church she has in mind holds 80 per session, with Wi-Fi and projection; Mar 9 or 10 would likely hold far fewer. Parents can be asked to stay. Not every girl may have a laptop. She wants to share the information at her Jan 11 leader meeting.",
+    "nextSteps": "Reply and confirm the day.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "text-203-20261216",
+   "id": 203,
+   "activity": {
+    "type": "Text",
+    "date": "2026-12-16",
+    "person": "Kathy Nealy",
+    "title": "Texted back: yes to Mon Mar 8",
+    "phone": "",
+    "email": "",
+    "message": "Said yes to Mon Mar 8. Proposed 90 minutes per session (5:00 to 6:30 younger, 6:45 to 8:15 older), about 40 girls each, parents and a few leaders staying, and groups of 3 or 4 sharing a laptop and presenting together. Offered a sign-up landing page and a short write-up before her Jan 11 leader meeting. Asked whether the 80 includes parents and which grades go in each session.",
+    "nextSteps": "Kathy to check with the church. Send the sign-up page and write-up before Jan 11.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Mar 8: Girl Scouts AI Lab sessions (Kathy Nealy)",
+    "desc": "Two sessions, younger and older. Proposed 5:00 to 6:30 and 6:45 to 8:15. Church not confirmed. Backup Tue Mar 9. Free first event, short survey at the end.",
+    "date": "2027-03-08",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Girl Scout Week AI Lab session (Kathy Nealy)",
+    "Text Kathy: space, start time, headcount"
+   ]
+  },
+  {
+   "key": "signup-203-20261216",
+   "id": 203,
+   "addTask": {
+    "title": "Send Kathy the sign-up page and write-up",
+    "desc": "Parents pick a session, say if they are staying and if they can bring a laptop. She presents it to leaders Mon Jan 11.",
+    "date": "2027-01-08",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "confirm-203-20261216",
+   "id": 203,
+   "addTask": {
+    "title": "Confirm with Kathy: church, times, grades",
+    "desc": "Is the church booked for Mar 8? Do the proposed times work? Which grades in each session? Does 80 include parents?",
+    "date": "2027-01-05",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
     "done": false,
     "active": true
    }
