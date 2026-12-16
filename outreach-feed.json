@@ -3118,6 +3118,47 @@
    "completeTasks": [
     "Confirm Girl Scouts record is corrected"
    ]
+  },
+  {
+   "key": "reply-404-20261216",
+   "id": 404,
+   "stage": "Lead",
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "Ashlei Delaney",
+    "title": "Replied on Instagram: wants to partner",
+    "phone": "",
+    "email": "",
+    "message": "Ashlei replied on Instagram. She wants this to be part of the nonprofit's entrepreneurship and financial literacy programming, open to the public, not only social club members. Kids range from small children to teens. She meets Tuesday to Thursday evenings and is open the week of Jan 11 except the 13th.",
+    "nextSteps": "Confirm Thu Jan 14 video call and get her email for the calendar invite.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Confirm Jan 14 call with Ashlei (Bawse Mom)",
+    "desc": "Get a time (after 4 PM) and her email on Instagram, then send the calendar invite.",
+    "date": "2026-12-18",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Check Bawse Mom reply on Instagram"
+   ]
+  },
+  {
+   "key": "meet-404-20261216",
+   "id": 404,
+   "addTask": {
+    "title": "PENDING: partnership video call with Ashlei (Bawse Mom)",
+    "desc": "Not confirmed yet. Thu Jan 14, after 4 PM, time to be set. Bring program options and pricing.",
+    "date": "2027-01-14",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   }
   }
  ]
 }

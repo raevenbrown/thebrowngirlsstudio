@@ -2782,8 +2782,12 @@
    "gq": "from:dcobb@walton.k12.ga.us OR to:dcobb@walton.k12.ga.us"
   },
   "404": {
-   "headline": "Messaged Ashlei Delaney on Instagram Dec 15; no reply yet.",
-   "lastReply": null,
+   "headline": "Ashlei replied Dec 16 and wants to partner through the nonprofit. Video call Thu Jan 14 is pending.",
+   "lastReply": {
+    "d": "2026-12-16",
+    "who": "Ashlei Delaney",
+    "text": "Wants this in the nonprofit's entrepreneurship and financial literacy programming, open to the public. Free Tue to Thu evenings the week of Jan 11, except the 13th."
+   },
    "facts": {
     "address": "Metro Atlanta",
     "phone": "",
@@ -2813,13 +2817,20 @@
        "who": "You to Ashlei Delaney",
        "sub": "Instagram message",
        "sum": "Messaged Ashlei Delaney on Instagram about The AI Lab for Bawse Mom families with kids in 5th through 12th grade, with a free first session for her community. Sent by DM, so it is not in Gmail."
+      },
+      {
+       "d": "2026-12-16",
+       "dir": "in",
+       "who": "Ashlei Delaney to you",
+       "sub": "Instagram reply",
+       "sum": "Ashlei replied on Instagram. She wants this to be part of the nonprofit's entrepreneurship and financial literacy programming, open to the public, not only social club members. Kids range from small children to teens. She meets Tuesday to Thursday evenings and is open the week of Jan 11 except the 13th."
       }
      ]
     },
     {
      "n": 2,
      "title": "Meeting set-up",
-     "state": "todo",
+     "state": "active",
      "items": []
     },
     {
@@ -2830,10 +2841,11 @@
     }
    ],
    "todo": [
-    "Check Instagram for a reply. Follow up Jan 5 if there is none."
+    "Confirm Thu Jan 14 (after 4 PM) and get her email for the calendar invite."
    ],
    "flags": [
-    "First event is free, so this card counts $0."
+    "Jan 14 is not confirmed yet.",
+    "Counts $0 until a paid program is agreed."
    ],
    "related": [],
    "gq": "from:bawsemomexperience.com OR to:bawsemomexperience.com"
