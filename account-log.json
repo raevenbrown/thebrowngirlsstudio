@@ -1693,7 +1693,7 @@
    "gq": "from:rockdale.k12.ga.us OR to:rockdale.k12.ga.us"
   },
   "303": {
-   "headline": "Dec 15 draft is ready, with the February line gone and a file attached. Not sent.",
+   "headline": "Nothing sent. The Dec 15 draft is no longer in Gmail (checked Dec 16).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -1708,18 +1708,7 @@
      "n": 1,
      "title": "Welcome email",
      "state": "todo",
-     "items": [
-      {
-       "d": "2026-12-15",
-       "dir": "note",
-       "who": "Draft",
-       "sub": "YWCA TGI Tech: an AI next step",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
-       "mid": "1a27b37352279236",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884672276958777910"
-      }
-     ]
+     "items": []
     },
     {
      "n": 2,
@@ -1735,7 +1724,7 @@
     }
    ],
    "todo": [
-    "Review the Dec 15 draft and send it."
+    "Decide in January: write a new first email, or drop this account."
    ],
    "flags": [],
    "related": [],
@@ -2605,7 +2594,7 @@
    "gq": "subject:Amazon (from:williams.jennifer@newton.k12.ga.us OR to:williams.jennifer@newton.k12.ga.us)"
   },
   "400": {
-   "headline": "Dec 15 draft is ready, with the February line gone and a file attached. Not sent.",
+   "headline": "Nothing sent. The Dec 15 draft is no longer in Gmail (checked Dec 16).",
    "lastReply": null,
    "facts": {
     "address": "",
@@ -2620,18 +2609,7 @@
      "n": 1,
      "title": "Welcome email",
      "state": "todo",
-     "items": [
-      {
-       "d": "2026-12-15",
-       "dir": "note",
-       "who": "Draft",
-       "sub": "Queen Academy: a free AI session",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884672270744914185",
-       "mid": "1a27b371dfc78909"
-      }
-     ]
+     "items": []
     },
     {
      "n": 2,
@@ -2647,7 +2625,7 @@
     }
    ],
    "todo": [
-    "Review the Dec 15 draft and send it."
+    "Decide in January: write a new first email, or drop this account."
    ],
    "flags": [],
    "related": [],
@@ -2804,7 +2782,7 @@
    "gq": "from:dcobb@walton.k12.ga.us OR to:dcobb@walton.k12.ga.us"
   },
   "404": {
-   "headline": "Ashlei replied Dec 16 and wants to partner through the nonprofit. Video call Thu Jan 14 is pending.",
+   "headline": "Partnership video call proposed for Thu Jan 14 at 6:00 PM. Emailed Dec 16; waiting for Ashlei to confirm the time.",
    "lastReply": {
     "d": "2026-12-16",
     "who": "Ashlei Delaney",
@@ -2815,14 +2793,21 @@
     "phone": "",
     "email": ""
    },
-   "schedule": [],
+   "schedule": [
+    {
+     "d": "2027-01-14",
+     "t": "6:00 PM (pending)",
+     "title": "Partnership video call with Ashlei (Bawse Mom)",
+     "detail": "Proposed by email Dec 16. Ashlei has not confirmed the time yet."
+    }
+   ],
    "contacts": [
     {
      "name": "Ashlei Delaney",
      "role": "Founder, The Bawse Mom Movement",
      "email": "",
      "phone": "",
-     "note": "Reach her on Instagram: @bawsemomofficial.",
+     "note": "Reach her on Instagram (@bawsemomofficial) or in the Dec 16 Gmail thread.",
      "linked": []
     }
    ],
@@ -2853,7 +2838,24 @@
      "n": 2,
      "title": "Meeting set-up",
      "state": "active",
-     "items": []
+     "items": [
+      {
+       "d": "2026-12-16",
+       "dir": "out",
+       "who": "You to Ashlei Delaney",
+       "sub": "Instagram message",
+       "sum": "Offered a video call Thu Jan 14, any time after 4 PM. Ashlei hearted it but did not name a time."
+      },
+      {
+       "d": "2026-12-16",
+       "dir": "out",
+       "who": "You to Ashlei Delaney",
+       "sub": "Bawse Mom x The AI Lab:",
+       "sum": "Asked if 6:00 PM on Thu Jan 14 works and promised a calendar invite with the video link once she confirms.",
+       "mid": "1a2800174447af92",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884756442584551247"
+      }
+     ]
     },
     {
      "n": 3,
@@ -2863,7 +2865,8 @@
     }
    ],
    "todo": [
-    "Confirm Thu Jan 14 (after 4 PM) and get her email for the calendar invite."
+    "If she has not confirmed 6:00 PM by Fri Dec 18, send one short nudge on Instagram.",
+    "Once she confirms, send the calendar invite with a video link."
    ],
    "flags": [
     "Jan 14 is not confirmed yet.",

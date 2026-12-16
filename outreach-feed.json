@@ -3322,6 +3322,94 @@
     "done": false,
     "active": true
    }
+  },
+  {
+   "key": "sent-404-20261216-1258",
+   "id": 404,
+   "emailSentDate": "2026-12-16",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-16",
+    "person": "Ashlei Delaney",
+    "title": "Emailed: 6:00 PM Thu Jan 14 for the video call",
+    "phone": "",
+    "email": "",
+    "message": "Moved the conversation from Instagram to email and proposed 6:00 PM on Thu Jan 14. Promised a calendar invite with the video link once she confirms.",
+    "nextSteps": "Wait for her to confirm. One short nudge Fri Dec 18 if she has not.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Did Ashlei confirm 6 PM on Jan 14? (Bawse Mom)",
+    "desc": "If yes, send the calendar invite with a video link. If no, send one short Instagram nudge.",
+    "date": "2026-12-18",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Confirm Jan 14 call with Ashlei (Bawse Mom)"
+   ]
+  },
+  {
+   "key": "nodraft-303-20261216",
+   "id": 303,
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "",
+    "title": "No draft in Gmail, nothing sent",
+    "phone": "",
+    "email": "",
+    "message": "Checked Dec 16: the Dec 15 draft is no longer in Gmail and was not sent.",
+    "nextSteps": "Decide in January: new first email, or drop.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Decide on YWCA TGI Tech: new email or drop",
+    "desc": "The old draft is gone and nothing was sent.",
+    "date": "2027-01-11",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Send draft to YWCA TGI Tech"
+   ]
+  },
+  {
+   "key": "nodraft-400-20261216",
+   "id": 400,
+   "set": {
+    "draftReady": false
+   },
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-16",
+    "person": "",
+    "title": "No draft in Gmail, nothing sent",
+    "phone": "",
+    "email": "",
+    "message": "Checked Dec 16: the Dec 15 draft is no longer in Gmail and was not sent.",
+    "nextSteps": "Decide in January: new first email, or drop.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Decide on Queen Academy: new email or drop",
+    "desc": "The old draft is gone and nothing was sent.",
+    "date": "2027-01-11",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Send draft to Queen Academy"
+   ]
   }
  ]
 }
