@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-ward",
+"at": "2026-12-17T13:40:00-05:00",
+"who": "Claude",
+"pid": 205,
+"org": "Porterdale Elementary",
+"type": "change",
+"text": "Follow-up moved from Dec 18 to Jan 7, and close-out from Dec 31 to Jan 29. Q1 was already the plan."
+},
+{
 "id": "c1217-t3",
 "at": "2026-12-17T12:41:00-05:00",
 "who": "Claude",
