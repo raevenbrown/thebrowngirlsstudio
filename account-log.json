@@ -3151,6 +3151,55 @@
     "by": "2026-12-29",
     "close": "2026-12-31"
    }
+  },
+  "407": {
+   "headline": "Pending option for a social media segment. Instagram DM drafted Dec 16, not marked sent yet.",
+   "lastReply": null,
+   "facts": {
+    "address": "Dallas, TX",
+    "phone": "",
+    "email": ""
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Aliyah B. Gibbs",
+     "role": "AI speaker, Aliyah's Intelligence",
+     "email": "",
+     "phone": "",
+     "note": "Reach her on Instagram (@aliyahsintelligence).",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Instagram message",
+     "state": "active",
+     "items": []
+    },
+    {
+     "n": 2,
+     "title": "Pick a date to record",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Record and share clips",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Send the Instagram DM, then move this card to First Touch Sent."
+   ],
+   "flags": [
+    "Social media and education, not revenue. Counts $0."
+   ],
+   "related": [],
+   "gq": ""
   }
  }
 }

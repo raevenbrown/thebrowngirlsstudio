@@ -762,6 +762,32 @@
    ],
    "taxReceipts": [],
    "_u": 1797440025849
+  },
+  {
+   "id": 407,
+   "org": "Aliyah B. Gibbs: social media segment (pending)",
+   "stage": "Prospect",
+   "audience": "socialMedia",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "",
+   "activities": [
+    {
+     "type": "Note",
+     "date": "2026-12-16",
+     "person": "Aliyah B. Gibbs",
+     "title": "Idea: The AI Chat segment",
+     "phone": "",
+     "email": "",
+     "message": "Social media segment, not a revenue deal. An honest, educational conversation about how AI makes us feel and how we use it day to day. Record it and share the parts you both like. Try one, then monthly if you both like it.",
+     "nextSteps": "Send the Instagram DM (@aliyahsintelligence), then move this card to First Touch Sent.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1797469954314
   }
  ],
  "updates": [
