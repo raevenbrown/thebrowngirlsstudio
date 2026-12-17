@@ -2,6 +2,33 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-p3",
+"at": "2026-12-17T11:05:00-05:00",
+"who": "Claude",
+"pid": 404,
+"org": "The Bawse Mom Movement",
+"type": "note",
+"text": "Jan 14 call confirmed for 6 PM ET. Next: send Ashlei the calendar invite and video link."
+},
+{
+"id": "c1217-p2",
+"at": "2026-12-17T11:04:00-05:00",
+"who": "Claude",
+"pid": 203,
+"org": "Girl Scouts of Greater Atlanta (Kathy Nealy)",
+"type": "note",
+"text": "Mar 8 sign-up page drafted, waiting on your review before it goes to Kathy."
+},
+{
+"id": "c1217-p1",
+"at": "2026-12-17T11:03:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "Saturday AI Lab",
+"type": "note",
+"text": "Sat Dec 19 class confirmed by the family. They plan to pay the December balance tonight, so it stays marked payment pending until it comes in."
+},
+{
 "id": "c1216-09",
 "at": "2026-12-16T22:29:00-05:00",
 "who": "Claude",

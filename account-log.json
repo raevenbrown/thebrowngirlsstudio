@@ -799,7 +799,7 @@
     }
    ],
    "todo": [
-    "By Jan 8: send Kathy the sign-up page and write-up, before her Jan 11 leader meeting.",
+    "By Jan 8: send Kathy the sign-up page and write-up, before her Jan 11 leader meeting. The page is drafted and waiting on your review.",
     "Week of Jan 4: confirm the church, times, grades per session, and whether 80 includes parents.",
     "Line up at least one helper for the event.",
     "After the event, share the survey results and offer paid sessions."
@@ -3035,32 +3035,31 @@
    }
   },
   "404": {
-   "headline": "Partnership video call proposed for Thu Jan 14 at 6:00 PM. Emailed Dec 16; waiting for Ashlei to confirm the time.",
+   "headline": "Video call confirmed for Thu Jan 14 at 6:00 PM ET. Ashlei asked for the calendar invite and video link (not sent yet).",
    "lastReply": {
-    "d": "2026-12-16",
+    "d": "2026-12-17",
     "who": "Ashlei Delaney",
-    "text": "Wants this in the nonprofit's entrepreneurship and financial literacy programming, open to the public. Free Tue to Thu evenings the week of Jan 11, except the 13th."
+    "text": "Confirmed Thu Jan 14 at 6 PM ET and asked for the calendar invite and video link."
    },
    "facts": {
     "address": "Metro Atlanta",
     "phone": "",
-    "email": ""
+    "email": "ashlei@bawsemomexperience.com"
    },
    "schedule": [
     {
      "d": "2027-01-14",
      "t": "6:00 PM",
      "title": "Partnership video call with Ashlei (Bawse Mom)",
-     "detail": "Proposed by email Dec 16. Ashlei has not confirmed the time yet.",
-     "status": "pending",
-     "wait": "Waiting on Ashlei to confirm 6:00 PM"
+     "detail": "Confirmed by email Dec 17. Send the calendar invite and video link.",
+     "status": "confirmed"
     }
    ],
    "contacts": [
     {
      "name": "Ashlei Delaney",
      "role": "Founder, The Bawse Mom Movement",
-     "email": "",
+     "email": "ashlei@bawsemomexperience.com",
      "phone": "",
      "note": "Reach her on Instagram (@bawsemomofficial) or in the Dec 16 Gmail thread.",
      "linked": []
@@ -3109,6 +3108,15 @@
        "sum": "Asked if 6:00 PM on Thu Jan 14 works and promised a calendar invite with the video link once she confirms.",
        "mid": "1a2800174447af92",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884756442584551247"
+      },
+      {
+       "d": "2026-12-17",
+       "dir": "in",
+       "who": "Ashlei Delaney",
+       "sub": "Re: Bawse Mom x The AI Lab:",
+       "sum": "Confirmed Thu Jan 14 at 6 PM ET and asked for the calendar invite and video link. Glad the program will be open to the public.",
+       "mid": "1a2842b842189117",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884756442584551247"
       }
      ]
     },
@@ -3120,18 +3128,17 @@
     }
    ],
    "todo": [
-    "If she has not confirmed 6:00 PM by Fri Dec 18, send one short nudge on Instagram.",
-    "Once she confirms, send the calendar invite with a video link."
+    "Send the calendar invite with a video link to ashlei@bawsemomexperience.com.",
+    "On Jan 14, ask for 30 minutes at the end for sign-ups, and how they pay for programs."
    ],
    "flags": [
-    "Jan 14 is not confirmed yet.",
     "Counts $0 until a paid program is agreed."
    ],
    "related": [],
    "gq": "from:bawsemomexperience.com OR to:bawsemomexperience.com",
    "follow": {
-    "set": "2026-12-16",
-    "note": "One nudge on Instagram or email.",
+    "set": "2026-12-17",
+    "note": "Send the calendar invite and video link.",
     "by": "2026-12-18"
    },
    "deal": {
@@ -3140,7 +3147,7 @@
     "what": "Free mom and kid session, then a paid program",
     "said": "Wants it under the nonprofit's entrepreneurship and financial literacy programming, open to the public.",
     "worth": "$0 for the first class. If families then pay monthly, 20 seats x $125 = up to $2,500 a month. Not agreed yet.",
-    "next": "Confirm 6:00 PM on Jan 14. Ask for 30 minutes at the end for sign-ups, and how they pay for programs."
+    "next": "Send the invite. On Jan 14, ask for 30 minutes at the end for sign-ups, and how they pay for programs."
    },
    "ask": [
     "What would make this a win for your moms?",

@@ -3643,6 +3643,62 @@
     "nextSteps": "No action. This is not a reply.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "reply-404-20261217-0822",
+   "id": 404,
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-17",
+    "person": "Ashlei Delaney",
+    "title": "Confirmed Thu Jan 14 at 6 PM ET",
+    "phone": "",
+    "email": "ashlei@bawsemomexperience.com",
+    "message": "Confirmed the video call for Thu Jan 14 at 6:00 PM ET and asked for the calendar invite and video link. Glad the program will be open to the public.",
+    "nextSteps": "Send the calendar invite with a video link.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Send Ashlei the calendar invite and video link (Jan 14, 6 PM)",
+    "desc": "She confirmed by email Dec 17 and asked for both. Send to ashlei@bawsemomexperience.com.",
+    "date": "2026-12-18",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   },
+   "completeTasks": [
+    "Did Ashlei confirm 6 PM on Jan 14?",
+    "PENDING: partnership video call with Ashlei"
+   ]
+  },
+  {
+   "key": "meet-404-20261217",
+   "id": 404,
+   "addTask": {
+    "title": "Jan 14, 6 PM: partnership video call with Ashlei (Bawse Mom)",
+    "desc": "Confirmed by email Dec 17. Bring program options and pricing. Ask for 30 minutes at the end for sign-ups, and how they pay for programs.",
+    "date": "2027-01-14",
+    "assignee": "Raeven Brown",
+    "urgency": "High",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "draft-203-20261217",
+   "id": 203,
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-17",
+    "person": "Raeven Brown",
+    "title": "Mar 8 sign-up page drafted",
+    "phone": "",
+    "email": "",
+    "message": "The event sign-up page for Mar 8 is drafted and waiting on your review. It shows no prices before the event. Not sent to Kathy yet.",
+    "nextSteps": "Review the page, then send it to Kathy by Jan 8.",
+    "followUpDone": false
+   }
   }
  ]
 }
