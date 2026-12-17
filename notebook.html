@@ -844,7 +844,7 @@ function enrollCta() {
   var eb = Date.now() < new Date('2026-12-25T00:00:00-05:00').getTime();
   return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px;background:#402E2A;color:#F5EADC;line-height:1.55;text-align:left;width:100%">' +
     '<div class="hand" style="font-size:26px;color:#F5EADC">Grown-ups: keep the momentum going</div>' +
-    '<div>' + esc(data.student.first_name) + '\'s first class was free. To keep building ' + esc(bizName()) + ', book Saturday AI Lab classes: every Saturday, 2:30 to 3:30 PM, in person at the Conyers-Rockdale Library or online.</div>' +
+    '<div>' + esc(data.student.first_name) + '\'s first class was free. To keep building ' + esc(bizName()) + ', book Saturday AI Lab classes: every Saturday, 2:30 to 3:30 PM, in person or online. Location varies by session.</div>' +
     '<ul style="margin:0 0 0 18px"><li><b>$125 per month</b>, flat (December is prorated)</li>' + (eb ? '<li><b>Early bird: save $75</b> with code <b>EARLYBIRD12</b> when you pay January to March in full before Dec 25</li>' : '') + '<li>Only 20 seats in Cohort 1</li></ul>' +
     '<a class="btn" href="season2.html#book" target="_blank" rel="noopener" style="align-self:flex-start;min-height:52px;font-size:17px;background:#F5EADC;color:#402E2A;text-decoration:none;display:inline-flex;align-items:center">Book Saturday classes →</a>' +
     '<div style="font-size:13px;opacity:.85">Pick your Saturdays, then pay securely with Stripe. Questions? Ask Mrs. Brown after class.</div></div>';
@@ -1028,12 +1028,12 @@ function vParents() {
   /* 2. Set up for next Saturday, with the caught-up check */
   if (next) h += '<div style="height:16px"></div><div class="card" style="display:flex;flex-direction:column;gap:8px;border-radius:16px;line-height:1.55"><div class="hand" style="font-size:26px">🗓️ Set up for next Saturday</div>' +
     '<div><b>' + esc(next.date) + ', 2:30 to 3:30 PM.</b> ' + esc(first) + ' will work on: ' + esc(next.build) + '.</div>' +
-    '<ul style="margin:0 0 0 18px"><li>Charge the laptop or tablet the night before</li><li>Bring ' + esc(first) + '\'s notebook code card</li><li>Arrive by 2:25 at the Conyers-Rockdale Library, or log in online a few minutes early</li><li>Ask ' + esc(first) + ' to tell you one thing AI got wrong this week</li></ul>' +
+    '<ul style="margin:0 0 0 18px"><li>Charge the laptop or tablet the night before</li><li>Bring ' + esc(first) + '\'s notebook code card</li><li>Check your class email for this week\'s location or online link. Be ready by 2:25</li><li>Ask ' + esc(first) + ' to tell you one thing AI got wrong this week</li></ul>' +
     (paid ? '<div class="fb ok" style="padding:10px 14px"><b>✓ Caught up: ' + esc(monthName) + ' tuition is paid. You\'re all set.</b></div>'
           : '<div class="fb no" style="padding:10px 14px"><b>' + esc(monthName) + ' tuition isn\'t marked paid yet.</b> See below to pay.</div>') + '</div>';
   /* 3. Payment box only when this month isn't paid */
   if (!paid) h += '<div style="height:16px"></div>' + (enrolled
-    ? '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px;background:#402E2A;color:#F5EADC;line-height:1.55"><div class="hand" style="font-size:26px;color:#F5EADC">Pay ' + esc(monthName) + ' tuition</div><div>$125 per month. Every Saturday, 2:30 to 3:30 PM, in person at the Conyers-Rockdale Library or online.</div><a class="btn" href="season2.html#book" target="_blank" rel="noopener" style="align-self:flex-start;background:#F5EADC;color:#402E2A;text-decoration:none;display:inline-flex;align-items:center">Pay securely with Stripe →</a><div style="font-size:13px;opacity:.85">Already paid? Mrs. Brown marks it here within a day.</div></div>'
+    ? '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px;background:#402E2A;color:#F5EADC;line-height:1.55"><div class="hand" style="font-size:26px;color:#F5EADC">Pay ' + esc(monthName) + ' tuition</div><div>$125 per month. Every Saturday, 2:30 to 3:30 PM, in person or online. Location varies by session.</div><a class="btn" href="season2.html#book" target="_blank" rel="noopener" style="align-self:flex-start;background:#F5EADC;color:#402E2A;text-decoration:none;display:inline-flex;align-items:center">Pay securely with Stripe →</a><div style="font-size:13px;opacity:.85">Already paid? Mrs. Brown marks it here within a day.</div></div>'
     : enrollCta());
   return h; /* no step tracker here: it names her AI helper and other things she typed */
 }

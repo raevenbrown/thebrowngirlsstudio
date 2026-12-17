@@ -2,6 +2,24 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-one2",
+"at": "2026-12-17T18:45:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "Library name removed from the AI Lab page and the student notebook. Location now varies by session."
+},
+{
+"id": "c1217-one1",
+"at": "2026-12-17T18:45:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "The AI Lab is one page now: students, parents, schools and workshops. After School and Free Family Event links forward to it. Sign-ups go by email until the Google Form is ready."
+},
+{
 "id": "c1217-ward",
 "at": "2026-12-17T13:40:00-05:00",
 "who": "Claude",

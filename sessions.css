@@ -1,0 +1,79 @@
+/* The AI Lab session pages and the event sign-up page (Dec 2026).
+   These pages use the same shell as labs.html (shared nav, bands, cards, footer).
+   This file only adds the pieces labs.html does not have: run of show, games,
+   the event offer, the sign-up form. Same school-vibe look: paper cards,
+   2px espresso line, pink offset shadow, pill buttons. Brand colors only. */
+
+.ses .lab-paths-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (max-width:860px){ .ses .lab-paths-2{ grid-template-columns:1fr; } }
+.ses .lede{ max-width:680px; font-size:17px; }
+.ses .lab-readout dd{ text-align:right; }
+
+/* run of show: one paper card per step, time in a blush pill */
+.ros{ list-style:none; margin:30px 0 0; padding:0; display:grid; gap:14px; max-width:860px; }
+.ros li{ display:grid; grid-template-columns:86px minmax(0,1fr); gap:18px; align-items:start;
+  background:#FFFDF8; border:2px solid #402E2A; border-radius:18px; box-shadow:5px 6px 0 #E18498;
+  padding:18px 22px; color:#402E2A; font-size:16px; line-height:1.55; }
+.ros .t{ display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 10px;
+  background:#FFD7DB; border:2px solid #402E2A; border-radius:999px;
+  font:800 16px/1 'Fraunces',serif; color:#402E2A; white-space:nowrap; }
+.ros b{ display:block; font:700 19px/1.25 'Fraunces',serif; margin-bottom:4px; }
+@media (max-width:560px){ .ros li{ grid-template-columns:1fr; gap:10px; } .ros .t{ justify-self:start; } }
+
+/* lists inside info cards */
+.ses .info-card ul{ margin:12px 0 0; padding-left:20px; }
+.ses .info-card li{ margin:6px 0; }
+.ses .info-card li::marker{ color:#E18498; }
+
+/* games */
+.game{ max-width:720px; margin-top:26px; background:#FFFDF8; border:2px solid #402E2A; border-radius:18px;
+  box-shadow:5px 6px 0 #E18498; padding:24px; color:#402E2A; }
+.game .bar{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  font:800 12px/1.4 'Public Sans',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#9C4A5B; }
+.game .q{ font:700 clamp(22px,3vw,30px)/1.25 'Fraunces',serif; margin:18px 0 20px; min-height:2.5em; }
+.game .blank{ display:inline-block; min-width:90px; padding:0 10px; background:#FFD7DB; border:2px dashed #402E2A; border-radius:10px; text-align:center; }
+.game .row{ display:flex; flex-wrap:wrap; gap:12px; }
+.pick{ min-height:48px; padding:12px 26px; border:2px solid #402E2A; border-radius:999px; background:#FFFDF8; color:#402E2A;
+  font:800 16px 'Public Sans',sans-serif; box-shadow:3px 3px 0 #E18498; cursor:pointer; transition:transform .15s; }
+.pick.yes{ background:#402E2A; color:#F5EADC; }
+.pick:hover{ transform:translate(-1px,-1px); }
+.pick:focus-visible{ outline:3px solid #9C4A5B; outline-offset:3px; }
+.pick:disabled{ opacity:.55; cursor:default; transform:none; }
+.why{ display:none; margin-top:18px; padding:14px 16px; background:#FFD7DB; border:2px dashed #402E2A; border-radius:14px; font-size:15.5px; line-height:1.5; }
+.why.show{ display:block; }
+.meter{ height:14px; margin-top:10px; background:#FFFDF8; border:2px solid #402E2A; border-radius:999px; overflow:hidden; }
+.meter i{ display:block; width:0; height:100%; background:#E18498; transition:width .8s ease; }
+@media (prefers-reduced-motion:reduce){ .meter i,.pick{ transition:none; } }
+
+/* event page: three phases, only one shows */
+.phase{ display:none; }
+.phase.on{ display:block; }
+
+/* tonight's offer: espresso ticket */
+.offer{ max-width:720px; background:#402E2A; color:#F5EADC; border:2px solid #402E2A; border-radius:18px; box-shadow:5px 6px 0 #E18498; padding:28px; }
+.offer *{ color:#F5EADC; }
+.offer .kick{ font:800 12px/1 'Public Sans',sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#FFD7DB; }
+.offer .big{ font:800 clamp(30px,4.6vw,48px)/1.08 'Fraunces',serif; margin-top:12px; }
+.offer .code{ display:inline-block; margin-top:16px; padding:8px 18px; background:#FFD7DB; color:#402E2A; border:2px dashed #F5EADC; border-radius:10px;
+  font:800 22px/1.2 'Public Sans',sans-serif; letter-spacing:.12em; }
+.clock{ display:flex; gap:12px; margin-top:22px; flex-wrap:wrap; }
+.clock div{ min-width:84px; padding:10px 12px; text-align:center; background:#F5EADC; border-radius:12px; }
+.clock div *{ color:#402E2A; }
+.clock b{ display:block; font:800 30px/1 'Fraunces',serif; font-variant-numeric:tabular-nums; }
+.clock small{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; }
+.seats{ display:inline-block; margin-top:20px; padding:6px 14px; background:#E18498; color:#402E2A !important; border-radius:8px; font-weight:800; font-size:14px; }
+.ses .price{ font:700 18px/1.4 'Fraunces',serif; margin:14px 0; }
+.ses .price s{ opacity:.6; margin-right:8px; }
+
+/* sign-up form */
+form.rsvp{ max-width:620px; margin-top:24px; display:grid; gap:16px; background:#FFFDF8; border:2px solid #402E2A; border-radius:18px; box-shadow:5px 6px 0 #E18498; padding:26px; color:#402E2A; }
+form.rsvp label{ display:grid; gap:6px; font-weight:700; font-size:15px; }
+form.rsvp input,form.rsvp select{ min-height:46px; padding:10px 12px; border:2px solid #402E2A; border-radius:10px; background:#F5EADC; color:#402E2A; font:16px 'Public Sans',sans-serif; }
+form.rsvp input:focus-visible,form.rsvp select:focus-visible{ outline:3px solid #E18498; outline-offset:2px; }
+form.rsvp .btn{ justify-self:start; cursor:pointer; }
+.draftflag{ max-width:620px; margin-top:18px; padding:10px 14px; background:#FFD7DB; border:2px dashed #402E2A; border-radius:12px; font-weight:700; font-size:14px; color:#402E2A; }
+.ses .note{ font-size:14.5px; margin-top:12px; }
+
+/* page headline: ink, with the key words on a blush highlight like the other studio headers */
+.sv.bgx-sub .ses-h1{ color:#402E2A !important; -webkit-text-fill-color:#402E2A !important; font-size:clamp(38px,5.4vw,64px); }
+.sv.bgx-sub .ses-h1 span{ font-style:italic; font-weight:450; color:#9C4A5B !important; -webkit-text-fill-color:#9C4A5B !important; background:#FFD7DB; padding:0 10px; border-radius:10px; }

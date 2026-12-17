@@ -1077,9 +1077,56 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
   .tp .ln{margin-left:-26px;margin-right:-26px}.tp .ln::after{left:26px}.tp:first-child .ln::before{left:37px}
 }
 </style>
-</head>
+<link rel="stylesheet" href="sessions.css?v=2">
+<style>
+/* sessions.html: one page, four tabs, the same for every group (Dec 17, 2026) */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.opt{display:flex;flex-direction:column;background:#FFFDF8;border:2px solid #402E2A;border-radius:18px;box-shadow:5px 6px 0 #E18498;padding:26px;color:#402E2A}
+.opt h3{margin:0 0 8px;font:700 25px/1.2 'Fraunces',serif;color:#402E2A}.opt p{margin:0;font-size:16px;line-height:1.55;color:#402E2A}
+.opt dl{margin:18px 0 22px;border-top:2px solid #FFD7DB}.opt dl div{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:2px solid #FFD7DB;font-size:15.5px}
+.opt dt{font-weight:800;color:#9C4A5B}.opt dd{margin:0;color:#402E2A}.opt .btn{margin-top:auto;align-self:flex-start}
+.demo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:34px;align-items:center;margin-top:26px}
+.ctl{display:grid;gap:18px}.ctl label,.ctl .lab{display:block;font-weight:800;font-size:15px;color:#402E2A;margin-bottom:7px}
+.ctl input{width:100%;min-height:48px;padding:10px 14px;border:2px solid #402E2A;border-radius:12px;background:#FFFDF8;color:#402E2A;font:16px 'Public Sans',sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:8px 18px;border:2px solid #402E2A;border-radius:999px;background:#FFFDF8;color:#402E2A;font:700 15px 'Public Sans',sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:#402E2A;color:#F5EADC}.chips button:focus-visible,.ctl input:focus-visible{outline:3px solid #9C4A5B;outline-offset:2px}
+.scr{border:2px solid #402E2A;border-radius:18px;overflow:hidden;box-shadow:5px 6px 0 #E18498;background:var(--a);color:var(--b)}
+.scr .top{padding:30px 26px;background:var(--c);color:var(--d)}.scr .top b{display:block;font:800 clamp(27px,3.6vw,40px)/1.08 'Fraunces',serif;color:inherit;overflow-wrap:anywhere}.scr .top span{display:block;margin-top:8px;font-size:16px;color:inherit}
+.scr ul{list-style:none;margin:0;padding:10px 26px 22px}.scr li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1.5px solid var(--b);font-size:16px;color:inherit}.scr li:last-child{border:0}.scr li b{color:inherit;text-align:right}
+.shots-one p{font-size:17px;line-height:1.6}.shots-one ul{margin:16px 0;padding-left:22px;color:#402E2A;font-size:17px;line-height:1.6}.shots-one li{margin:6px 0}.shots-one li::marker{color:#E18498}.shots-one .btn{margin-top:22px}.shots-one figure{margin:0}.shots-one img{display:block;width:100%;height:auto;border:2px solid #402E2A;border-radius:18px;box-shadow:5px 6px 0 #E18498}.shots-one figcaption{margin-top:16px;font-size:15px;color:#402E2A}
+.hello{max-width:760px;margin-top:20px}.hello p{font-size:18px;line-height:1.65}.hello p+p{margin-top:16px}.opt .btn{margin-top:auto}.opt p+.btn{margin-top:22px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.36fr);gap:26px;align-items:start;margin-top:28px}.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border:2px solid #402E2A;border-radius:18px;box-shadow:5px 6px 0 #E18498}.shots figcaption{margin-top:16px;font-size:16px;line-height:1.5;color:#402E2A}.shots-note{margin:18px 0 0;font-size:14.5px}
+@media(max-width:860px){.shots{grid-template-columns:minmax(0,1fr)}}
+.ses .money-off .money{display:none}
+@media(max-width:860px){.opts,.demo{grid-template-columns:minmax(0,1fr)}.demo{gap:24px}}
+@media(max-width:560px){.tabs .container{gap:6px;padding-left:12px;padding-right:12px}.tabs button{flex:1 1 0;padding:6px 4px;font-size:14.5px}.opt{padding:22px 20px}.ros .t{white-space:normal}}
 
-<body class="bgx-sub lab-page sv">
+/* One AI Lab page (Dec 17, 2026): four sections, one shows at a time */
+[hidden]{display:none!important}
+html{scroll-padding-top:150px}
+.lab-page .lab-paths-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lab-path[aria-current=true]{background:#FFD7DB!important}
+.lab-path[aria-current=true] em::before{content:"\2713  "}
+.why4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:28px}
+.why4 .opt h3{font-size:22px}
+.lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.lv ul{margin:10px 0 0;padding-left:20px;color:#402E2A;line-height:1.7}
+.qa{max-width:860px;margin-top:24px}.qa details{background:#FFFDF8;border:2px solid #402E2A;border-radius:14px;margin:0 0 12px;color:#402E2A}
+.qa summary{padding:15px 20px;font:700 17px/1.35 'Public Sans',sans-serif;cursor:pointer}.qa details>div{padding:0 20px 18px;font-size:16px;line-height:1.6}
+.qa summary:focus-visible,.lab-path:focus-visible,.stick a:focus-visible{outline:3px solid #9C4A5B;outline-offset:3px}
+.two{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.ask{max-width:1180px;margin:44px auto 0;padding:0 32px}.ask h3{font:700 clamp(24px,3vw,34px)/1.15 'Fraunces',serif;color:#402E2A;margin:0}
+.stick{display:none}
+.sv .cohort-box .parent-note{padding:14px 18px;font-size:15px}
+@media(min-width:901px) and (max-width:1439px){.tp h3{min-height:93px}}
+@media(max-width:1060px){.lab-page .lab-paths-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.why4,.lv{grid-template-columns:minmax(0,1fr)}html{scroll-padding-top:90px}.ask{padding:0 24px}}
+@media(max-width:560px){.lab-page .lab-paths-4{grid-template-columns:minmax(0,1fr)}.two{flex-direction:column}
+ .stick{display:block;position:fixed;left:0;right:0;bottom:0;z-index:80;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#F5EADC;border-top:2px solid #402E2A}
+ .stick .btn{display:flex;width:100%}body{padding-bottom:76px}}
+</style>
+</head>
+<body class="bgx-sub lab-page sv ses">
 <script>/* The Brown Girls Creative Studio - shared navigation, "keep exploring" strip and footer.
    Edit the PAGES list once and every page updates. Load this as the first thing inside <body>. */
 (function () {
@@ -1087,31 +1134,30 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     studio:  { href: 'index.html',          label: 'The Studio',     kicker: 'The Studio',      title: 'Data, AI & growth systems for business', text: 'Creative Metrix, done-with-you and done-for-you tiers, and the free growth audit.', cta: 'Visit the studio →' },
     metrix:  { href: 'index.html#metrix',   label: 'Creative Metrix' },
     clients: { href: 'lab-projects.html',   label: 'Demo Labs',      kicker: 'Demo Labs',       title: 'See the demo platforms we build', text: 'Working demo dashboards and analytics engines built in our labs with sample data.', cta: 'View demo labs →' },
-    lab:     { href: 'labs.html',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'Weekly Saturday AI classes where students learn AI, build real projects, and earn a certificate at each level. Cohort 1 runs Dec 12 to Mar 20, 20 seats.', cta: 'Explore The AI Lab →' },
+    lab:     { href: '#top',           label: 'The AI Lab',     kicker: 'For students',    title: 'The AI Lab', text: 'Weekly Saturday AI classes where students learn AI, build real projects, and earn a certificate at each level. Cohort 1 runs Dec 12 to Mar 20, 20 seats.', cta: 'Explore The AI Lab →' },
     after:   { href: 'after-school.html',   label: 'After School',   kicker: 'For schools',     title: 'Bring The AI Lab to your school', text: 'Start with a free class, then weekly one-hour classes for groups of about 20. No long-term contract.', cta: 'See the school program →' },
-    work:    { href: 'showcase.html',       label: 'Student Work',   kicker: 'Student showcase', title: 'Student websites from every school', text: 'Newton County STEAM Academy, InspiHER 2026, and every school The AI Lab visits next.', cta: 'See the showcase →' }
+    work:    { href: '#student-work',       label: 'Student Work',   kicker: 'Student showcase', title: 'Student websites from every school', text: 'Newton County STEAM Academy, InspiHER 2026, and every school The AI Lab visits next.', cta: 'See the showcase →' }
   };
   var NAV = ['studio', 'metrix', 'clients', 'lab', 'work'];
   var STRIP = {
     'index.html':          ['lab', 'after', 'work'],
-    'labs.html':           ['work', 'clients', 'studio'],
     'class-projects.html': ['lab', 'after', 'clients'],
     'showcase.html':       ['lab', 'after', 'clients'],
     'lab-projects.html':   ['lab', 'after', 'work']
   };
-  var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var file = 'labs.html';
 
   function nav() {
     var links = NAV.map(function (k) {
-      var p = PAGES[k], cur = p.href.split('#')[0] === file && p.href.indexOf('#') < 0;
+      var p = PAGES[k], cur = k === 'lab';
       return '<a href="' + p.href + '"' + (cur ? ' class="is-current" aria-current="page"' : '') + '>' + p.label + '</a>';
     }).join('');
     return '<a class="bgx-ribbon" href="season2.html#book"><b>Saturday AI Lab &middot; Cohort 1 (Dec&ndash;Mar)</b><span> Only 20 seats. Code EARLYBIRD12 saves $75 until Dec 25.</span><u>Book Saturday Classes &rarr;</u></a>' +
       '<header class="bgx-nav" id="bgxNav"><div class="bgx-nav-inner">' +
       '<a class="bgx-logo bgx-logo-img" href="index.html" aria-label="The Brown Girls Creative Studio home"><img class="lg-c" src="assets/logo-cream.png" alt="The Brown Girls Creative Studio"><img class="lg-b" src="assets/logo-brown.png" alt=""></a>' +
-      '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta bgx-links-book" href="season2.html#book">Book Saturday Classes</a><a class="bgx-links-cta" href="index.html#audit">Run Free Audit</a></div>' +
+      '<div class="bgx-links" id="bgxLinks">' + links + '<a class="bgx-links-cta bgx-links-book" href="season2.html#book">Book Saturday Classes</a></div>' +
       '<a class="bgx-cta bgx-book" href="season2.html#book"><span class="bk-full">Book Saturday Classes</span><span class="bk-short">Book Classes</span></a>' +
-      '<a class="bgx-cta" href="index.html#audit">Run Free Audit</a>' +
+      '' +
       '<button class="bgx-burger" id="bgxBurger" aria-label="Open menu" aria-expanded="false">☰</button>' +
       '</div></header>';
   }
@@ -1147,14 +1193,11 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
   function tail() { document.body.insertAdjacentHTML('beforeend', strip() + footer()); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tail); else tail();
 })();
-</script>
-
-  <!-- =========================  HERO: THE AI LAB  ========================= -->
-  <header class="hero lab-hero">
+</script><header class="hero lab-hero" id="top">
     <div class="container">
       <div class="lab-hero-grid">
         <div>
-          <span class="sv-sticker">Saturdays &middot; Conyers-Rockdale Library &middot; online</span>
+          <span class="sv-sticker">For students, parents and schools</span>
           <div class="eyebrow" style="margin-top:14px">The Brown Girls Creative Studio presents</div>
           <h1 class="lab-wordmark"><span class="lab-the">The</span><span class="lab-ai">AI</span> Lab</h1>
           <p class="hero-subtitle">
@@ -1162,10 +1205,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
             trained models and launched digital products.
           </p>
           <p class="sv-promise">Your child builds something <mark>real</mark> with AI, then turns it into a college story, a paycheck, or a business.</p>
-          <div class="hero-buttons">
-            <a href="after-school.html" class="btn btn-primary">For schools: After School program</a>
-            <a href="season2.html#book" class="btn btn-secondary">For families: Book Saturday classes</a>
-          </div>
+          <div class="hero-buttons"><a href="season2.html#book" class="btn btn-primary">Save my child's seat</a><a href="index.html?inquiry=after-school#edu-intake" class="btn btn-secondary">Book a free class for my school</a></div>
         </div>
         <div class="sv-hero-side">
         <svg class="sv-star" aria-hidden="true" viewBox="0 0 24 24" style="top:0;left:0"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z" fill="#E18498" stroke="#402E2A" stroke-width="1.4" stroke-linejoin="round"/></svg>
@@ -1189,18 +1229,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     </div>
   </header>
 
-  <div class="lab-subnav"><div class="container">
-    <strong>The AI Lab</strong>
-    <a href="#path">Choose your path</a>
-    <a href="#families">Families</a>
-    <a href="after-school.html">After School</a>
-    <a href="showcase.html">Student showcase</a>
-    <a href="#student-access">Student access</a>
-    <a href="#lab-work">Past lab work</a>
-  </div></div>
-
-  <!-- =========================  CLASS TIMELINE  ========================= -->
-  <section class="tl" id="timeline">
+  <div class="lab-subnav"><div class="container"><strong>The AI Lab</strong><a href="#students">Students</a><a href="#parents">Parents</a><a href="#schools">Schools</a><a href="#workshop">Workshops</a><a href="#student-work">Student work</a><a href="#student-access">Student login</a></div></div><section class="tl" id="timeline">
     <div class="tl-hd"><div class="eyebrow">Our classes so far</div><h2>One school opened the door. <i>Look at us now.</i></h2></div>
     <ul class="tl-row" tabindex="0" aria-label="AI Lab classes in 2026, in date order">
       <li class="tp c"><span class="dt">Sept</span><h3>Where it all started.</h3><div class="ln" aria-hidden="true"></div><strong>Newton County STEAM Academy</strong><p>100 eighth graders, 5 sessions</p><button type="button" class="tl-play" data-video="assets/videos/class-sept.mp4" data-title="Newton County STEAM Academy" aria-label="Watch the video: Newton County STEAM Academy"><span aria-hidden="true"></span>Watch</button></li>
@@ -1208,7 +1237,8 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
       <li class="tp p"><span class="dt">Dec 3</span><h3>Older girls, real client briefs.</h3><div class="ln" aria-hidden="true"></div><strong>InspiHER, Day 2</strong><p>Middle and high school girls</p><button type="button" class="tl-play" data-video="assets/videos/class-dec3.mp4" data-title="InspiHER, Day 2" aria-label="Watch the video: InspiHER, Day 2"><span aria-hidden="true"></span>Watch</button></li>
       <li class="tp l"><span class="dt">Dec 12</span><h3>Saturday class is in.</h3><div class="ln" aria-hidden="true"></div><strong>Saturday AI Lab</strong><p>Our first Saturday class</p><button type="button" class="tl-play" data-video="assets/videos/class-dec12.mp4" data-title="Saturday AI Lab" aria-label="Watch the video: Saturday AI Lab"><span aria-hidden="true"></span>Watch</button></li>
     </ul>
-    <dialog class="tl-dlg" id="tlDlg" aria-labelledby="tlTitle">
+    <div class="ask"><h3>Want your child in the next one?</h3><div class="two"><a href="season2.html#book" class="btn btn-primary">Save my child's seat</a><a href="index.html?inquiry=after-school#edu-intake" class="btn btn-secondary">Book a free class for my school</a></div></div>
+<dialog class="tl-dlg" id="tlDlg" aria-labelledby="tlTitle">
       <div class="tl-bar"><b id="tlTitle"></b><button type="button" id="tlClose">Close</button></div>
       <video id="tlVideo" controls muted playsinline preload="none"></video>
     </dialog>
@@ -1230,34 +1260,7 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
     </script>
   </section>
 
-  <!-- =========================  CHOOSE YOUR PATH  ========================= -->
-  <section class="section" id="path">
-    <div class="container">
-      <div class="eyebrow">Start here</div>
-      <h2>Who is the AI Lab for?</h2>
-      <p style="max-width:640px;">One lab, two ways in. Pick the one that fits.</p>
-      <div class="lab-paths">
-        <a href="after-school.html" class="lab-path">
-          <small>For schools and organizations</small>
-          <b>After school program</b>
-          <span>Start with a free class, then weekly one-hour classes for groups of about 20. No long-term contract.</span>
-          <em>See the program →</em>
-        </a>
-        <a href="season2.html#book" class="lab-path">
-          <small>For families</small>
-          <b>Saturday AI Lab: Cohort 1</b>
-          <span>Every Saturday, 2:30&ndash;3:30 PM, in person or online. Only 20 seats.</span>
-          <em>Book Saturday Classes →</em>
-        </a>
-        <a href="index.html?inquiry=career-day#edu-intake" class="lab-path">
-          <small>Not sure yet?</small>
-          <b>Start with a free Career Day</b>
-          <span>Let your students try the AI Lab first, at no cost to the school.</span>
-          <em>Request a Career Day →</em>
-        </a>
-      </div>
-
-      <div class="pilot-results-banner">
+  <section class="section section-dark" id="results"><div class="container"><div class="pilot-results-banner" style="margin-top:0">
         <div class="eyebrow" style="margin-bottom: 6px;">Classroom Pilot Validation</div>
         <h3>Proven Impact at Newton County STEAM Academy</h3>
         <p class="pilot-subtitle">Tested across 5 live sprints with 100 eighth-grade innovators.</p>
@@ -1267,38 +1270,39 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
           <div class="metric-card"><h2>5 / 5</h2><p>Teacher Endorsement</p><span class="metric-sub">Requested Multi-Week Residency</span></div>
           <div class="metric-card"><h2>100%</h2><p>Project Completion</p><span class="metric-sub">Every Team Pitched a Working Concept</span></div>
         </div>
-        <div class="pilot-cta-bar">
-          <div class="pilot-cta-text">
-            <strong>Saturday Cohort 1 is booking now</strong>
-            <span>With 54 student inquiries already generated from Career Day, seats are allocated on a rolling basis.</span>
-          </div>
-          <a href="season2.html#book" class="btn btn-primary">Book Saturday Classes →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================  WHAT IS THE AI LAB  ========================= -->
-  <section class="section section-dark">
+        </div></div></section><section class="section" id="path"><div class="container"><div class="eyebrow">Start here</div><h2>Who is the AI Lab for?</h2><p style="max-width:640px">Pick the one that fits you. It opens right below.</p><div class="lab-paths lab-paths-4"><a href="#students" class="lab-path" data-p="students"><small>Students</small><b>Saturday AI Lab</b><span>A weekly class where your child builds a real business with AI.</span><em>See Saturday classes</em></a><a href="#parents" class="lab-path" data-p="parents"><small>Parents</small><b>Build with AI</b><span>Make a family dashboard, plan your week or get help with your business.</span><em>See parent classes</em></a><a href="#schools" class="lab-path" data-p="schools"><small>Schools</small><b>Bring us to campus</b><span>Events, after-school classes, teacher training and family nights.</span><em>See school options</em></a><a href="#workshop" class="lab-path" data-p="workshop"><small>Groups and events</small><b>Family workshop</b><span>Kids make a game while parents build a dashboard.</span><em>See the workshop</em></a></div></div></section><main>
+<div class="panel" id="students" data-panel hidden><section class="section">
     <div class="container">
-      <div class="eyebrow">The Program</div>
-      <h2>What is The AI Lab?</h2>
-      <div class="intro-grid">
-        <div class="info-card">
-          <div class="eyebrow">The Studio</div>
-          <h3>The Brown Girls Creative Studio</h3>
-          <p>The Brown Girls Creative Studio builds data systems, websites, dashboards, AI solutions, automation, and digital growth infrastructure for businesses and organizations.</p>
-        </div>
-        <div class="info-card">
-          <div class="eyebrow">The Lab</div>
-          <h3>Where students become builders.</h3>
-          <p>The AI Lab brings those same creative and technical skills into student-centered learning experiences. Students practice AI literacy, prompting, web creation, teamwork, problem-solving, entrepreneurship, and presentation skills through hands-on projects.</p>
-        </div>
+      <div class="lab-tag">For students</div>
+      <div class="cohort-box">
+        <div class="eyebrow">Now enrolling</div>
+        <h2>Saturday AI Lab: Cohort 1</h2>
+        <p class="cohort-lede">
+          Move beyond the one-day experience. Every Saturday, your child takes an idea further, practices new AI skills,
+          and builds a project they can actually show.
+          <br><br>
+          <strong style="color:#F5EADC;">When:</strong> Every Saturday, 2:30&ndash;3:30 PM (off on holiday weekends)<br>
+          <strong style="color:#F5EADC;">Where:</strong> In person or online. Location varies by session, and we email it before class<br>
+          <strong style="color:#F5EADC;">Tuition:</strong> $125 a month<br>
+          <strong style="color:#F5EADC;">Cohort 1:</strong> December through March, only 20 seats. Each quarter starts a new cohort.
+        </p>
+        <ul class="cohort-list">
+          <li>Weekly one-hour guided sessions</li>
+          <li>Hands-on project development</li>
+          <li>Prompt engineering practice</li>
+          <li>Website or prototype creation</li>
+          <li>Creative &amp; technical challenges</li>
+          <li>Teamwork and presentation skills</li>
+          <li>Final project showcase</li>
+          <li>Portfolio-ready project experience</li>
+        </ul>
+        <a href="season2.html#book" class="btn btn-primary">Save my child's seat →</a>
+        <div class="parent-note">Pick the Saturdays that work for your family. Billed monthly, no long-term contract.</div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-dark"><div class="container"><h2>How a Saturday runs.</h2><p class="lede">One hour, hands on the whole time.</p><ol class="ros"><li><span class="t">2:30</span><div><b>Warm up.</b>A quick game: is it AI, or not?</div></li><li><span class="t">2:40</span><div><b>Learn one big idea.</b>Mrs. Brown teaches it. Your child explains it back in their own words.</div></li><li><span class="t">2:50</span><div><b>Build.</b>Students tell AI what to change, then check its work.</div></li><li><span class="t">3:20</span><div><b>Present.</b>They show what they made and say why they made it that way.</div></li></ol></div></section><section class="section">
     <div class="container">
       <div class="eyebrow">Real Skills</div>
       <h2>What students learn.</h2>
@@ -1312,153 +1316,47 @@ h1,h2,h3,h4{ font-family:'Fraunces',serif; }
         <div class="skill"><div class="skill-no">06</div><h3>Pitching &amp; Communication</h3><p>Explain what was built, who it helps, why it matters, and how the idea could grow.</p></div>
       </div>
     </div>
-  </section>
-
-  <section class="section section-dark">
-    <div class="container">
-      <div class="eyebrow">The Experience</div>
-      <h2>How an AI Lab project comes to life.</h2>
-      <div class="process-grid">
-        <div class="process-card"><div class="step">01</div><h3>Imagine</h3><p>Choose an idea, audience, problem, or opportunity.</p></div>
-        <div class="process-card"><div class="step">02</div><h3>Prompt</h3><p>Learn how to give AI clear instructions and improve results through iteration.</p></div>
-        <div class="process-card"><div class="step">03</div><h3>Build</h3><p>Turn the idea into a real digital project, website, prototype, or experience.</p></div>
-        <div class="process-card"><div class="step">04</div><h3>Pitch</h3><p>Present the idea, explain the value, and show what was created.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================  FAMILIES  ========================= -->
-  <section class="section" id="families">
-    <div class="container">
-      <div class="lab-tag">For families</div>
-      <div class="cohort-box">
-        <div class="eyebrow">Now enrolling</div>
-        <h2>Saturday AI Lab: Cohort 1</h2>
-        <p class="cohort-lede">
-          Move beyond the one-day experience. Every Saturday, she takes her idea further, practices new AI skills,
-          and builds a project she can actually show.
-          <br><br>
-          <strong style="color:#F5EADC;">When:</strong> Every Saturday, 2:30&ndash;3:30 PM (off on holiday weekends)<br>
-          <strong style="color:#F5EADC;">Where:</strong> In person or online, your choice<br>
-          <strong style="color:#F5EADC;">Cohort 1:</strong> December through March, only 20 seats. Each quarter starts a new cohort.
-        </p>
-        <ul class="cohort-list">
-          <li>Weekly one-hour guided sessions</li>
-          <li>Hands-on project development</li>
-          <li>Prompt engineering practice</li>
-          <li>Website or prototype creation</li>
-          <li>Creative &amp; technical challenges</li>
-          <li>Teamwork and presentation skills</li>
-          <li>Final project showcase</li>
-          <li>Portfolio-ready project experience</li>
-        </ul>
-        <a href="season2.html#book" class="btn btn-primary">Book Saturday Classes →</a>
-        <div class="parent-note">
-          Pick the Saturdays that work for your family. Billed monthly, no long-term contract.
-          No payment is taken when you book; Mrs. Brown emails your invoice and class details.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================  SCHOOLS  ========================= -->
-  <section class="section section-dark" id="schools">
-    <div class="container">
-      <div class="lab-tag">For schools and organizations</div>
-      <h2>Bring The AI Lab to your school.</h2>
-      <p style="max-width:720px;">
-        An after school program, with no long-term contract, where students learn AI literacy, prompting and web creation,
-        then pitch working projects. Taught in person by The Brown Girls Creative Studio and built on the
-        Career Day model proven at Newton County STEAM Academy.
-      </p>
-      <div class="hero-buttons" style="margin-top:26px;">
-        <a href="index.html?inquiry=after-school#edu-intake" class="btn btn-primary">Book a Call →</a>
-        <a href="class-projects.html" class="btn btn-secondary">See the Newton County Results</a>
-      </div>
-
-      <h3 style="margin-top:60px;">From a free Career Day to a weekly program.</h3>
-      <div class="process-grid">
-        <div class="process-card"><div class="step">01</div><h3>Free Career Day</h3><p>We run a hands-on AI session for your students at no cost to the school.</p></div>
-        <div class="process-card"><div class="step">02</div><h3>Interest Builds</h3><p>Students and teachers see the work. At Newton County, 54 students asked for 20 seats.</p></div>
-        <div class="process-card"><div class="step">03</div><h3>Pick Your Schedule</h3><p>Choose the days and times that fit your school. Classes are one hour, with no long-term contract.</p></div>
-        <div class="process-card"><div class="step">04</div><h3>Weekly Program</h3><p>We teach on site every week and finish with a student pitch showcase.</p></div>
-      </div>
-
-      <div class="cohort-box" style="margin-top:48px;">
-        <div class="eyebrow">Program at a Glance</div>
-        <h2>Simple for schools to say yes to.</h2>
-        <p class="cohort-lede">One instructor, one cohort, one clear price. Weekly sessions fit around your school’s existing after school schedule.</p>
-        <ul class="cohort-list">
-          <li>About 20 students per class</li>
-          <li>Taught in person by the studio team</li>
-          <li>One-hour classes, weekly or more often</li>
-          <li>No long-term contract</li>
-          <li>$125 per student, per month</li>
-          <li>Hands-on projects, not lectures</li>
-          <li>Final student pitch showcase</li>
-          <li>Portfolio-ready student work</li>
-        </ul>
-        <a href="index.html?inquiry=after-school#edu-intake" class="btn btn-primary">Book a Call →</a>
-      </div>
-
-      <h3 style="margin-top:60px;">How a program unfolds.</h3>
-      <div class="process-grid arc-grid">
-        <div class="process-card"><div class="step">PHASE 1</div><h3>Foundations</h3><p>AI literacy, responsible use, and prompting practice. Students choose an idea, audience and problem.</p></div>
-        <div class="process-card"><div class="step">PHASE 2</div><h3>Build</h3><p>Teams turn their concept into a working website, prototype or digital product.</p></div>
-        <div class="process-card"><div class="step">PHASE 3</div><h3>Pitch &amp; Showcase</h3><p>Students refine their work and present it to classmates, staff and families.</p></div>
-      </div>
-
-      <div class="intro-grid">
-        <div class="info-card"><h3>What we bring</h3><p>A lead instructor, a hands-on AI curriculum built on the Newton County pilot, and a final showcase where students present what they built.</p></div>
-        <div class="info-card"><h3>What we need from your school</h3><p>A classroom, student devices with internet access, and one staff point of contact to coordinate the schedule.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================  STUDENT ACCESS  ========================= -->
-  <section class="section student-access" id="student-access">
-    <div class="container">
-      <div class="eyebrow">Career Day Students</div>
-      <h2>You built it. Now go see it.</h2>
-      <p>Use the options below to view your class projects or explore more work created through The AI Lab and The Brown Girls Creative Studio.</p>
-      <div class="access-buttons">
-        <a href="showcase.html" class="access-card"><span>Student Access</span><strong>See My Class Project Site →</strong></a>
-        <a href="season2.html#book" class="access-card"><span>Keep Building</span><strong>Book Saturday Classes →</strong></a>
-        <a href="notebook.html" class="access-card"><span>Saturday Students</span><strong>Open My Founder Notebook →</strong></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================  PAST LAB WORK  ========================= -->
-  <section class="section section-dark" id="lab-work">
-    <div class="container">
-      <div class="eyebrow">Built in the Studio</div>
-      <h2>Examples of past lab work.</h2>
-      <p style="max-width:720px;">The AI Lab connects student learning with the same problem-solving, design, data, AI, and digital-building mindset used throughout The Brown Girls Creative Studio.</p>
-      <div class="project-preview-grid" style="grid-template-columns:repeat(2,1fr);">
-        <div class="project-preview-card"><div class="skill-no">A</div><h3>Creative Metrix</h3><p>A live analytics and growth intelligence platform connecting marketing, pipeline health, attribution, and business performance.</p></div>
-        <div class="project-preview-card"><div class="skill-no">B</div><h3>Applied Data &amp; AI Engines</h3><p>Real-world dashboards, predictive models, automated workflows, and AI-powered tools developed across education, business, and workforce projects.</p></div>
-      </div>
-      <div class="showcase-button"><a href="lab-projects.html" class="btn btn-secondary">View All Lab Projects →</a></div>
-    </div>
-  </section>
-
-  <section class="final-cta">
-    <div class="container">
-      <div class="eyebrow">Your Next Step</div>
-      <h2>Keep creating.</h2>
-      <p>Book Saturday Classes, bring the lab to your school, or explore student work.</p>
-      <div class="final-buttons">
-        <a href="season2.html#book" class="btn btn-primary">Book Saturday Classes</a>
-        <a href="index.html?inquiry=after-school#edu-intake" class="btn btn-secondary">Book a Call for Your School</a>
-        <a href="showcase.html" class="btn btn-secondary">View Class Projects</a>
-        <a href="index.html" class="btn btn-secondary">Visit The Brown Girls Creative Studio</a>
-      </div>
-    </div>
-  </section>
-
-<script src="tracker.js" defer></script>
+  </section><section class="section section-dark"><div class="container"><h2>Try the first step.</h2><p class="lede">Nobody starts with a blank screen. Change this starter page the way students do in class.</p><div class="demo" data-demo="kid"><div class="ctl"><div><label for="kidN">Name the business</label><input id="kidN" maxlength="26" value="Sweet Crumbs" autocomplete="off"></div>
+<div><span class="lab">Pick the look</span><div class="chips" data-set="look"><button type="button" aria-pressed="true">Blush</button><button type="button" aria-pressed="false">Espresso</button><button type="button" aria-pressed="false">Rose</button></div></div>
+<div><span class="lab">What does it sell?</span><div class="chips" data-set="kind"><button type="button" aria-pressed="true">Baked goods</button><button type="button" aria-pressed="false">Hair bows</button><button type="button" aria-pressed="false">Art</button></div></div></div>
+<div class="scr" aria-live="polite"><div class="top"><b></b><span></span></div><ul></ul></div></div></div></section></div>
+<div class="panel" id="parents" data-panel hidden><section class="section" id="adults-example"><div class="container"><div class="lab-tag">For parents</div><h2>See what you can build.</h2><p class="lede">A family dashboard with a folder for each person. You describe it, AI builds it. No coding needed.</p><div class="shots"><figure><img src="assets/family-dashboard-example.webp" width="1400" height="1341" loading="lazy" alt="Family dashboard main screen: a patterned folder and daily task list for each person, plus meals, groceries, action steps and calendar folders"><figcaption><b>The main screen.</b> Everybody's tasks for today, in one place.</figcaption></figure><figure><img src="assets/family-dashboard-inside.webp" width="1600" height="1126" loading="lazy" alt="Inside the folders: one child's task list, the weekly dinners, the grocery list and weekly action steps"><figcaption><b>Inside the folders.</b> Tasks, meals, groceries and weekly action steps.</figcaption></figure></div><p class="shots-note">This is an example family, not a real one.</p></div></section><section class="section section-dark" id=adults-ways><div class="container"><h2>Three ways for parents to join.</h2><p class="lede">Finish what you started, build something new, or build beside your child.</p><div class="opts"><div class="opt" style="grid-column:1/-1"><h3>One-on-one finish session</h3><p>Started something at the workshop? Bring what you have. Mrs. Brown works with you, just the two of you, to finish it and get it working.</p><dl><div><dt>Best for</dt><dd>Anyone who left a workshop with a project they want done</dd></div><div><dt>Bring</dt><dd>Your project, your Claude login and a list of what is not working</dd></div><div class=money><dt>Cost</dt><dd>$77 a session</dd></div></dl><a href="#save" class="btn btn-primary">Save my session</a></div><div class="opt"><h3>Hands-on class</h3><p>One class, one project. Come once, or come back when you are ready to build the next thing.</p><dl><div><dt>Best for</dt><dd>Parents, caregivers and small business owners</dd></div><div><dt>Level</dt><dd>No tech background needed</dd></div><div><dt>Account</dt><dd>Claude Pro works best: $20 a month, paid to Claude</dd></div><div class=money><dt>Cost</dt><dd>$77 a class</dd></div></dl><a href="#save" class="btn btn-primary">Save my seat</a></div><div class="opt"><h3>Parent and child session</h3><p>You build your dashboard while your child makes a game. Then you show each other.</p><dl><div><dt>Best for</dt><dd>Moms groups, troops and family nights</dd></div><div><dt>Length</dt><dd>About 90 minutes</dd></div><div><dt>Finish</dt><dd>Kids present first, then parents</dd></div><div class=money><dt>Cost</dt><dd>A group's first session is free</dd></div></dl><a href="mailto:creativemetrixbgcs@gmail.com?subject=A%20group%20session%20with%20The%20AI%20Lab&amp;body=Group%20name%3A%0AAges%20and%20how%20many%3A%0ADates%20that%20work%3A%0AHow%20did%20you%20hear%20about%20us%3F%3A" class="btn btn-secondary">Ask about a family session</a></div></div></div></section><section class="section"><div class="container"><h2>Try the first step.</h2><p class="lede">This is the kind of starter you get. Change it and watch it become yours.</p><div class="demo" data-demo="mom"><div class="ctl"><div><label for="momN">Name your planner</label><input id="momN" maxlength="26" value="The Johnson Week" autocomplete="off"></div>
+<div><span class="lab">Pick the look</span><div class="chips" data-set="look"><button type="button" aria-pressed="true">Blush</button><button type="button" aria-pressed="false">Espresso</button><button type="button" aria-pressed="false">Rose</button></div></div>
+<div><span class="lab">What should it run?</span><div class="chips" data-set="kind"><button type="button" aria-pressed="true">Home</button><button type="button" aria-pressed="false">Work</button><button type="button" aria-pressed="false">My business</button></div></div></div>
+<div class="scr" aria-live="polite"><div class="top"><b></b><span></span></div><ul></ul></div></div></div></section><section class="section section-dark"><div class="container"><h2>Pick what you want to build.</h2><p class="lede">Each one is its own class. No monthly plan.</p><ol class="ros"><li><span class="t">Home</span><div><b>Run your week.</b>Pickups, appointments, meals and chores in one place.</div></li><li><span class="t">Clients</span><div><b>Stop losing track.</b>Who to follow up with, what you promised and who still owes you.</div></li><li><span class="t">Marketing</span><div><b>Plan your posts.</b>Turn what you already know into a month of content that sounds like you.</div></li><li><span class="t">Time</span><div><b>Hand off a weekly job.</b>Teach AI one task you keep doing by hand.</div></li></ol></div></section></div>
+<div class="panel" id="schools" data-panel hidden><section class="section section-dark" id=schools-ways><div class="container"><div class="lab-tag">For schools</div><h2>Bring The AI Lab to your school.</h2><p class="lede">Four ways to work with us. Pick one, or start with the free session and decide after.</p><div class="opts"><div class="opt"><h3>One-day event</h3><p>A career day, STEM day or assembly where every student builds something and shows it.</p><dl><div><dt>Length</dt><dd>One hour per group</dd></div><div><dt>Students</dt><dd>Up to 20 per group, several groups a day</dd></div><div><dt>You provide</dt><dd>A room, Wi-Fi and a screen</dd></div></dl><a href="index.html?inquiry=after-school#edu-intake" class="btn btn-primary">Book an event</a></div><div class="opt"><h3>After-school program</h3><p>Weekly classes on your campus, grouped by grade, ending with a family showcase.</p><dl><div><dt>Length</dt><dd>One hour a week or more</dd></div><div><dt>Students</dt><dd>Groups of about 20</dd></div><div><dt>Contract</dt><dd>No long-term contract</dd></div></dl><a href="index.html?inquiry=after-school#edu-intake" class="btn btn-primary">Ask about after school</a></div><div class="opt"><h3>Teacher training</h3><p>Your teachers learn what AI is, where it gets things wrong, and how to teach with it safely.</p><dl><div><dt>Length</dt><dd>Half a planning day, or after school</dd></div><div><dt>Teachers</dt><dd>Any subject, any comfort level</dd></div><div><dt>They leave with</dt><dd>One ready-to-teach AI lesson</dd></div></dl><a href="mailto:creativemetrixbgcs@gmail.com?subject=Teacher%20training%20with%20The%20AI%20Lab&amp;body=School%3A%0AGrades%20and%20number%20of%20teachers%3A%0ADates%20that%20work%3A%0AHow%20did%20you%20hear%20about%20us%3F%3A" class="btn btn-primary">Ask about training</a></div><div class="opt"><h3>Family AI night</h3><p>Students and parents build side by side at your school, then present to each other.</p><dl><div><dt>Length</dt><dd>About 90 minutes, in the evening</dd></div><div><dt>Families</dt><dd>As many as your room holds</dd></div><div><dt>Good for</dt><dd>Title I nights, PTA and open house</dd></div></dl><a href="index.html?inquiry=after-school#edu-intake" class="btn btn-primary">Plan a family night</a></div></div></div></section><section class="section"><div class="container"><h2>Why programs choose The AI Lab.</h2><div class="why4"><div class="opt"><h3>Taught by someone who works in AI</h3><p>Classes are led by Mrs. Brown, who builds data and AI systems for businesses and teaches students what that work looks like.</p></div><div class="opt"><h3>Built with girls in mind</h3><p>Our focus is Black and Brown girls seeing themselves in tech, and boys are welcome too.</p></div><div class="opt"><h3>AI plus business</h3><p>Students invent a business and build its website by giving AI clear instructions. They learn prompting, checking AI's work, and pitching their idea.</p></div><div class="opt"><h3>School-safe by design</h3><p>No student accounts, no emails, no last names. Private details like phone numbers are blocked. Live AI is only used where the school agrees in writing.</p></div></div></div></section><section class="section section-dark"><div class="container"><h2>What each grade learns.</h2><p class="lede">Every level ends with something students built and can show.</p><div class="lv"><div class="opt"><h3>Grade 5</h3><ul><li>What AI is (and isn't)</li><li>The prompt recipe: who, what, style</li><li>Build and share a business website</li></ul></div><div class="opt"><h3>Grades 6 to 8</h3><ul><li>AI can be wrong, so check it</li><li>Better prompts with details</li><li>Fix what the AI got wrong</li></ul></div><div class="opt"><h3>Grades 9 to 12</h3><ul><li>AI careers, bias and responsibility</li><li>Writing a client brief</li><li>Build and pitch for a "client"</li></ul></div></div></div></section><section class="section"><div class="container"><h2>How booking works.</h2><p class="lede">From first call to class day.</p><ol class="ros"><li><span class="t">Step 1</span><div><b>Book a call.</b>Tell us your grades, your dates and your rules on AI.</div></li><li><span class="t">Step 2</span><div><b>Try a free session.</b>See your own students do it before you decide.</div></li><li><span class="t">Step 3</span><div><b>See the results.</b>We share what students made and what they learned.</div></li><li><span class="t">Step 4</span><div><b>Pick what comes next.</b>An event, a weekly program or teacher training.</div></li></ol></div></section><section class="section"><div class="container"><h2>Questions schools ask.</h2><div class="qa"><details><summary>Is the first class free?</summary><div>Yes. Your first one-hour class is free, so you and your students can try it before you decide.</div></details><details><summary>What does it cost?</summary><div>$125 per student per month for the after-school program.</div></details><details><summary>Is it online or in person?</summary><div>Both are available. We go with what your parents and program ask for: in person at your site, or live online.</div></details><details><summary>Do students need a laptop?</summary><div>Yes, each student brings a laptop or Chromebook. If a student doesn't have one, we help their family get one from a local library.</div></details><details><summary>What grades do you teach?</summary><div>Grades K&ndash;12. Classes are grouped by grade so every student works at their level.</div></details><details><summary>How long is each class?</summary><div>One hour, hands-on the whole time.</div></details><details><summary>How many students are in a class?</summary><div>Up to 20 students per class.</div></details><details><summary>How do you use student data?</summary><div>The AI Lab collects class work and short surveys to see what students learn and to improve the program. We share only group results, never names. With a parent&rsquo;s optional permission, anonymous data may also be used in education research. Families can say no at any time without affecting their child&rsquo;s place in class. For school-day programs, we follow the district&rsquo;s written agreement and research approval process.</div></details><details><summary>Is there a contract?</summary><div>No long-term contract. Start with the free class and continue if it fits.</div></details><details><summary>What do you need from us?</summary><div>A room, Wi-Fi, and a projector or screen.</div></details><details><summary>Do students need accounts?</summary><div>No. They open one web page and use a class code.</div></details></div><div class="two"><a href="index.html?inquiry=after-school#edu-intake" class="btn btn-primary">Book a free class</a></div></div></section></div>
+<div class="panel" id="workshop" data-panel hidden><section class="section"><div class="container"><div class="lab-tag">For groups and events</div><h2>Two projects, one workshop.</h2><p class="lede">For troops, moms groups and family nights. Kids make a game while parents build a dashboard, then everyone shows what they made. About 90 minutes, no tech background needed. Your group leader has the date and place.</p><div class="two"><a href="#save" class="btn btn-primary">Save our spot</a></div><div class="opts"><div class="opt"><h3>Kids: make a game</h3><p>Teams start with a ready-made game. They use AI to change the character, the rules and the story, then play it for the room.</p></div><div class="opt"><h3>Parents: build a dashboard</h3><p>Start with a ready-made dashboard. Use AI to set it up for your pickups, appointments, work or business. Works on your phone.</p></div></div></div></section><section class="section section-dark" id="parents-make"><div class="container"><h2>What parents will make.</h2><div class="demo shots-one"><div><p>A dashboard for your own family, with a folder for each person. You pick the look, the names and what goes inside.</p><ul><li>Daily tasks to check off</li><li>Meals for the week and a grocery list</li><li>Appointments in one place</li><li>Small weekly steps toward your goals</li></ul><p>You start from a ready-made one, so nobody faces a blank screen.</p></div><figure><img src="assets/family-dashboard-example.webp" width="1400" height="1341" loading="lazy" alt="Example family dashboard: a patterned folder and daily task list for each person, plus meals, groceries, action steps and calendar folders"><figcaption>An example family, not a real one. Yours will look like you.</figcaption></figure></div></div></section><section class="section"><div class="container"><h2>What happens at the workshop.</h2><p class="lede">Everyone starts with something ready-made, so there is time to create and present.</p><ol class="ros"><li><span class="t">10 min</span><div><b>Start together.</b>A quick game for kids and parents: is it AI, or not?</div></li><li><span class="t">35 min</span><div><b>Build.</b>Kids make their game. Parents build their dashboard with Mrs. Brown.</div></li><li><span class="t">15 min</span><div><b>Show it.</b>Kids play their games for the parents. Then a few parents show their dashboards.</div></li><li><span class="t">30 min</span><div><b>What comes next.</b>Questions, a short survey, and sign-ups for your next session with Mrs. Brown: finish what you started one-on-one, or come build something new.</div></li></ol></div></section><section class="section section-dark"><div class="container"><h2>What to have ready.</h2><p class="lede">Parents build on their own Claude account, so the dashboard goes home with them.</p><div class="opts"><div class="opt"><h3>A Claude account</h3><p>You can start on the free plan. To get the most out of AI, plan on Claude Pro. It is $20 a month and gives you much more usage. You pay Claude directly, not us, and you can cancel.</p></div><div class="opt"><h3>One thing to fix</h3><p>Come with one job you are tired of doing by hand: the family calendar, meals, client follow-ups or your weekly posts. That is what you will build. Bring a laptop if you have one.</p></div></div></div></section></div>
+<section class="section" id="save" hidden><div class="container"><h2 id="fH">Save your seat.</h2><p class="lede" id="fP"></p><div class="two"><a id="fMail" class="btn btn-primary" href="mailto:creativemetrixbgcs@gmail.com">Email Mrs. Brown</a></div><p style="margin-top:18px;font-size:16px">Or write to <b style="color:#402E2A;overflow-wrap:anywhere">creativemetrixbgcs@gmail.com</b></p></div></section></main>
+<section class="section section-dark" id="student-work"><div class="container"><div class="eyebrow">Student work</div><h2>See what students built.</h2><p class="lede">Real websites and ideas from students who started where your child is.</p><div class="opts"><div class="opt"><h3>InspiHER 2026</h3><p>Girls in grades 5 through 12 invented a business and built its website.</p><a href="inspiher-showcase.html" class="btn btn-secondary">See their websites</a></div><div class="opt"><h3>Newton County STEAM Academy</h3><p>100 eighth graders, five sessions. Every team pitched a working idea.</p><a href="class-projects.html" class="btn btn-secondary">See their projects</a></div></div></div></section><section class="section" id="welcome"><div class="container"><h2>Hi, I'm Mrs. Brown.</h2><div class="hello"><p>I fell in love with tech in middle school, watching someone fix my mom's work computer. Today I have a master's in data science, I run The Brown Girls Creative Studio, and I've taught more than 180 students since August.</p><p>I'm a mom, too, so I know how full your days are. I'll show you what AI is, where it gets things wrong, and how to put it to work at home or in your business. You don't need a tech background. Bring your questions and your child.</p></div></div></section><section class="section section-dark student-access" id="student-access"><div class="container"><div class="eyebrow">Already a student?</div><h2>You built it. Now go see it.</h2><div class="access-buttons" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))"><a href="#student-work" class="access-card"><span>Event and Career Day students</span><strong>Find my class project →</strong></a><a href="notebook.html" class="access-card"><span>Saturday students</span><strong>Open my Founder Notebook →</strong></a></div></div></section><section class="final-cta"><div class="container"><h2>Ready to start?</h2><p>Save a Saturday seat, or bring us to your school.</p><div class="final-buttons"><a href="season2.html#book" class="btn btn-primary">Save my child's seat</a><a href="index.html?inquiry=after-school#edu-intake" class="btn btn-secondary">Book a free class for my school</a></div></div></section><div class="stick"><a id="stick" class="btn btn-primary" href="#save">Save a seat</a></div>
+<script>
+/* ONE page for everyone, no group versions. Tabs: sessions.html#workshop, #students, #adults, #schools.
+   Send every group the same #workshop link. That tab shows no class prices. */
+{
+const TABS=['students','parents','schools','workshop'],$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const LOOK={Blush:['#FFFDF8','#402E2A','#FFD7DB','#402E2A'],Espresso:['#F5EADC','#402E2A','#402E2A','#F5EADC'],Rose:['#FFD7DB','#402E2A','#E18498','#402E2A']};
+const KIND={'Baked goods':['Fresh every Saturday',[['Cookie box','$12'],['Cupcakes','$15'],['Birthday cake','$35']]],'Hair bows':['Made by hand, made to match',[['School bow','$6'],['Set of three','$15'],['Custom colors','$8']]],'Art':['Prints and portraits',[['Small print','$10'],['Pet portrait','$25'],['Greeting cards','$12']]],
+ 'Home':['Everybody knows the plan',[['School pickup','3:15 PM'],['Dentist','Wed, 4:00 PM'],['Dinner','Taco night'],['Chores','2 left']]],'Work':['Today, in order',[['Team meeting','9:30 AM'],['Report due','Noon'],['Call back','2 people'],['Leave by','4:45 PM']]],'My business':['Who needs you today',[['New leads','3'],['Follow up','2 clients'],['Unpaid invoice','$180'],['Post today','1 idea']]]};
+all('[data-demo]').forEach(d=>{const inp=d.querySelector('input'),scr=d.querySelector('.scr');
+ const draw=()=>{const v=s=>d.querySelector('[data-set='+s+'] [aria-pressed=true]').textContent,l=LOOK[v('look')],k=KIND[v('kind')];
+  ['--a','--b','--c','--d'].forEach((n,i)=>scr.style.setProperty(n,l[i]));scr.querySelector('.top b').textContent=inp.value.trim()||'Name it';scr.querySelector('.top span').textContent=k[0];
+  scr.querySelector('ul').replaceChildren(...k[1].map(r=>{const li=document.createElement('li'),b=document.createElement('b');li.append(r[0],b);b.textContent=r[1];return li}))};
+ inp.addEventListener('input',draw);all('.chips button',d).forEach(b=>b.addEventListener('click',()=>{all('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));draw()});
+let cur='';
+const STICK={students:["Save my child's seat",'season2.html#book'],parents:['Save my seat','#save'],schools:['Book a free class','index.html?inquiry=after-school#edu-intake'],workshop:['Save our spot','#save']};
+const ALIAS={adults:'parents',families:'students','adults-ways':'parents','schools-ways':'schools','students-ways':'students'};
+function show(t){cur=t;TABS.forEach(k=>$(k).hidden=k!==t);all('.lab-path[data-p]').forEach(c=>c.setAttribute('aria-current',c.dataset.p===t));
+ const g=t==='workshop',s=$('stick');$('save').hidden=!(g||t==='parents');all('.bgx-ribbon').forEach(r=>r.style.display=g?'none':'');
+ s.textContent=STICK[t][0];s.href=STICK[t][1];
+ $('fH').textContent=g?"Save your family's spot.":'Save your seat.';
+ $('fP').textContent=g?"Email us your group's name, your child's grade and whether you can bring a laptop. One adult stays and builds too.":'Class dates are to be announced. Email us what you want to build, and you will hear the dates first. For one-on-one, we will email you to set a time.';
+ $('fMail').href='mailto:creativemetrixbgcs@gmail.com?subject='+encodeURIComponent(g?'Save our workshop spot':'Save my AI class seat')+'&body='+encodeURIComponent(g?"My name:\nOur group or school:\nChild's grade:\nCan we bring a laptop?\nHow we heard about you:":'My name:\nWhat I want to build:\nOnline or in person:\nHow I heard about you:')}
+function go(h){h=ALIAS[h]||h;if(TABS.includes(h))show(h);else if(h==='save'&&cur!=='workshop'&&cur!=='parents')show('workshop');const e=h&&$(h);if(e)e.scrollIntoView()}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href').slice(1);history.replaceState(null,'','#'+h);go(h)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+show('students');if(location.hash)addEventListener('load',()=>go(location.hash.slice(1)));
+}
+</script>
 <script>/* Keep the AI Lab section bar right under the main header at every screen size. */
 (function(){function f(){var n=document.querySelector(".bgx-nav");if(n)document.documentElement.style.setProperty("--bgx-navh",n.offsetHeight+"px");}f();addEventListener("load",f);addEventListener("resize",f);})();</script>
-</body>
-</html>
+<script src="tracker.js" defer></script>
+</body></html>
