@@ -1,7 +1,7 @@
 {
   "version": 2,
   "generated": "2026-12-16",
-  "note": "Checked GA districts, AI education news, grants and funding shifts; no new district AI policy found. Two grants listed (Verizon, and a school-applied after-school grant). No new client leads.",
+  "note": "Verizon grant removed Dec 16: Verizon's own page says no grant is open and 2027 dates are not announced.",
   "items": [
     {
       "cat": "Grants",
@@ -15,19 +15,6 @@
       "amount": "At least $50,000 per grant, 3 to 5 years (state rule)",
       "who": "School systems, community groups, faith-based groups, for-profit companies and other public or private entities",
       "verify": "Read the FY28 application on GaDOE's Grant Opportunities page to confirm contracted providers can be paid and how partners must be named; that page's details would not load. Programs mainly serve students from high-poverty schools."
-    },
-    {
-      "cat": "Grants",
-      "kind": "apply",
-      "title": "Verizon Digital Ready $10,000 small business grant: last 2026 round",
-      "why": "Apply for your LLC: make the free Digital Ready account, finish two courses or events, then submit the roughly 30-minute application by Dec. 31.",
-      "url": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/",
-      "source": "LISC (Dec. 31 date from Tech.co)",
-      "date": "2026-12",
-      "deadline": "2026-12-31",
-      "amount": "$10,000",
-      "who": "For-profit U.S. businesses (nonprofits not eligible); owner 18 or older with a Digital Ready account",
-      "verify": "LISC shows it open with monthly reviews through December and no fee or video listed; Tech.co gives Dec. 31 as the last day. Confirm the cutoff inside your Digital Ready account. Have annual revenue and employee count ready; it must be done in one sitting."
     },
     {
       "cat": "GA schools",

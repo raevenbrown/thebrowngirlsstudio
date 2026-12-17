@@ -813,6 +813,14 @@
     "set": "2026-12-16",
     "note": "Text her. She answers texts faster than email.",
     "by": "2026-12-29"
+   },
+   "deal": {
+    "sort": "2",
+    "when": "Mon Mar 8, 2027 (church not confirmed)",
+    "what": "Girl Scout Week: two AI Lab sessions",
+    "said": "Wants a younger and an older session and will ask for RSVPs. The church holds 80 per session.",
+    "worth": "$0 for this first event. Each family who joins Saturdays after is $125 a month.",
+    "next": "Send the sign-up page and write-up by Jan 8."
    }
   },
   "204": {
@@ -950,12 +958,20 @@
     }
    ],
    "todo": [
-    "Add the call to your calendar if it did not auto-add.",
-    "Before the call: send her the Season 2 sign-up page so she sees what parents get."
+    "Send the Saturday family page before the call so she sees what parents get.",
+    "Ask what her families need and how a partnership would work."
    ],
    "flags": [],
    "related": [],
-   "gq": "from:hello@janelleajones.com OR to:hello@janelleajones.com"
+   "gq": "from:hello@janelleajones.com OR to:hello@janelleajones.com",
+   "deal": {
+    "sort": "6",
+    "when": "After the Jan 12 call",
+    "what": "Possible partnership with 4kiddos",
+    "said": "Booked an intro call. No offer discussed yet.",
+    "worth": "Not known yet.",
+    "next": "Send the family page before the Jan 12 call."
+   }
   },
   "205": {
    "headline": "Friendly. You declined Career Day (Nov 19). Ward wants to stay in touch. You followed up Nov 20 about Q1 2027 and there is no reply yet.",
@@ -1088,6 +1104,14 @@
     "note": "Reply in the same thread before winter break.",
     "by": "2026-12-18",
     "close": "2026-12-31"
+   },
+   "deal": {
+    "sort": "5",
+    "when": "Not set",
+    "what": "Spring visit or class",
+    "said": "Asked to keep in touch so it can happen in the future.",
+    "worth": "An event is $1,200. Not discussed yet.",
+    "next": "Follow up by Dec 18 with the InspiHER results."
    }
   },
   "206": {
@@ -2598,13 +2622,22 @@
     }
    ],
    "todo": [
-    "Accept the calendar invite from Ms. Falcó for Tue Feb 2, 2027, 11:00 AM (it shows attendance optional and is not on your calendar yet)."
+    "Bring the after-school offer, pricing and InspiHER results.",
+    "Ask how they choose and pay for outside programs for next school year."
    ],
    "flags": [
     "Your first email offered Spring 2027. Ms. Falcó said Ivy Prep cannot add more offerings this year, and the February meeting is about next school year."
    ],
    "related": [],
-   "gq": "from:efalco@ivyprepacademy.org OR to:efalco@ivyprepacademy.org"
+   "gq": "from:efalco@ivyprepacademy.org OR to:efalco@ivyprepacademy.org",
+   "deal": {
+    "sort": "4",
+    "when": "2027-28 school year",
+    "what": "After-school AI program",
+    "said": "No new offerings this year, but they will meet Feb 2 about next school year.",
+    "worth": "One class of 20 at $125 = $2,500 a month. An event is $1,200. Not discussed yet.",
+    "next": "Bring the offer, pricing and InspiHER results on Feb 2."
+   }
   },
   "314": {
    "headline": "Impact report sent to Dr. Williams Dec 15 for her Amazon meeting on Fri Dec 18. No award email or confirmed amount yet.",
@@ -2981,6 +3014,14 @@
     "set": "2026-12-16",
     "note": "One nudge on Instagram or email.",
     "by": "2026-12-18"
+   },
+   "deal": {
+    "sort": "1",
+    "when": "After the Jan 14 call",
+    "what": "Free first class, then a paid program",
+    "said": "Wants it under the nonprofit's entrepreneurship and financial literacy programming, open to the public.",
+    "worth": "$0 for the first class. If families then pay monthly, 20 seats x $125 = up to $2,500 a month. Not agreed yet.",
+    "next": "Confirm 6:00 PM on Jan 14, then ask how they usually pay for programs."
    }
   },
   "405": {
@@ -3086,6 +3127,14 @@
     "note": "Just emailed. One nudge if there is no reply.",
     "by": "2026-12-29",
     "close": "2026-12-31"
+   },
+   "deal": {
+    "sort": "3",
+    "when": "Spring 2027 (no date)",
+    "what": "One free AI session for 5th to 12th graders",
+    "said": "The editor passed it to the Program Director, who will reach out if it fits their spring programming.",
+    "worth": "$0 for the first session. Goal is families joining Saturday classes.",
+    "next": "Wait for the Program Director. One nudge by Dec 29."
    }
   },
   "406": {

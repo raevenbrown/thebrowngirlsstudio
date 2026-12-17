@@ -1,0 +1,167 @@
+/* Meeting Notes, Marketing Channels, pending deals and Coach ideas (asked by Raeven, Dec 16, 2026).
+   Loaded by pipeline.html after its main scripts. Meeting and deal facts come from account-log.json, coach ideas from coach-brief.json,
+   posts from Supabase (marketing_posts, owner only). Notes and lead sources save on the prospect card, so they sync with the pipeline. */
+(function () {
+  var E = function (t) { return exEsc(t); };
+  var IN = 'w-full rounded-xl bg-dark-700 border border-dark-600 p-2.5 text-sm text-slate-200';
+  var B1 = 'px-4 py-2.5 rounded-xl bg-amber-500 text-dark-900 font-bold text-xs', B2 = 'px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 font-semibold text-xs';
+  var BOX = 'bg-dark-800 border border-dark-600 p-5 rounded-2xl space-y-3';
+  function day(d) { return new Date(d + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
+  function pill(t, ok) { return '<span style="display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;' + (ok ? 'background:#2F6B4F;color:#fff' : 'border:1.5px dashed #9C4A5B;color:#9C4A5B') + '">' + t + '</span>'; }
+  function getP(id) { return financialProspects.find(function (p) { return String(p.id) === String(id); }); }
+  function accounts() { try { return JSON.parse(localStorage.getItem('bgcs_trail_cache') || '{}').accounts || {}; } catch (e) { return {}; }  }
+  function stale(u) { return /^Closed/.test(u || ''); }
+  function saveP() { saveFinancialProspects(); try { refreshAllViews(); } catch (e) {} }
+  /* account-log.json is normally loaded by the home page; load it here too so a tab opened first still works. */
+  function withTrail(fn) { fn(); fetch('account-log.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { var s = JSON.stringify(j); if (s !== localStorage.getItem('bgcs_trail_cache')) { localStorage.setItem('bgcs_trail_cache', s); if (!busy()) fn(); } } }).catch(function () {}); }
+  function busy() { var a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); }
+
+  /* ---------- Meeting Notes ---------- */
+  function meetings() {
+    var A = accounts(), t = todayStr(), out = [];
+    Object.keys(A).forEach(function (id) {
+      var p = getP(id); if (!p || p.stage === 'Closed Lost') return;
+      (A[id].schedule || []).forEach(function (s, i) { if (s.status === 'confirmed' || s.status === 'pending') out.push({ id: id, i: i, p: p, s: s, a: A[id], past: s.d < t && !s.approx }); });
+    });
+    return out.sort(function (a, b) { return a.s.d < b.s.d ? -1 : a.s.d > b.s.d ? 1 : 0; });
+  }
+  function noteRows(p) {
+    var n = (p.activities || []).filter(function (a) { return a.type === 'Meeting' && !/^Calendar invite/i.test(a.message || ''); });
+    return n.length ? '<div class="space-y-2">' + n.map(function (a) { return '<div class="rounded-xl bg-dark-700 border border-dark-600 p-3 text-xs text-slate-300"><b class="text-slate-100">' + E(day(String(a.date).slice(0, 10))) + '</b><p class="mt-1 whitespace-pre-line">' + E(a.message) + '</p>' + (a.nextSteps ? '<p class="mt-1"><b class="text-slate-100">Next:</b> ' + E(a.nextSteps) + '</p>' : '') + '</div>'; }).join('') + '</div>' : '';
+  }
+  function meetCard(m) {
+    var s = m.s, ok = s.status === 'confirmed', k = m.id + '_' + m.i;
+    return '<div class="' + BOX + '"' + (ok ? ' style="border-left:4px solid #2F6B4F"' : '') + '><div class="flex flex-wrap items-center gap-2">' + pill(ok ? 'Set' : 'Pending', ok) + '<b class="text-sm" style="color:#9C4A5B">' + E(s.approx ? s.t : day(s.d)) + '</b>' + (s.approx ? '' : '<span class="text-xs text-slate-400">' + E(s.t) + '</span>') + '</div>' +
+      '<div><h3 class="font-bold text-slate-100">' + E(s.title) + '</h3><p class="text-xs text-slate-400">' + E(m.p.org) + '</p><p class="text-xs text-slate-300 mt-1">' + E(s.detail || '') + '</p>' + (!ok && s.wait ? '<p class="text-xs font-bold mt-1" style="color:#9C4A5B">' + E(s.wait) + '</p>' : '') + '</div>' +
+      ((m.a.todo || []).length ? '<details class="text-xs text-slate-300"><summary class="cursor-pointer font-bold text-slate-100 py-1">Before the meeting (' + m.a.todo.length + ')</summary><ul class="list-disc pl-5 mt-1 space-y-1">' + m.a.todo.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></details>' : '') +
+      noteRows(m.p) +
+      '<label class="block text-xs font-semibold text-slate-400">Notes<textarea id="mn_' + k + '" rows="3" class="' + IN + ' mt-1" placeholder="What was said, what they need, what you agreed to"></textarea></label>' +
+      '<div class="grid sm:grid-cols-3 gap-2"><label class="sm:col-span-2 text-xs font-semibold text-slate-400">Next step<input id="mx_' + k + '" class="' + IN + ' mt-1" placeholder="e.g. Send the sign-up page"></label><label class="text-xs font-semibold text-slate-400">Due<input id="md_' + k + '" type="date" class="' + IN + ' mt-1"></label></div>' +
+      '<div class="flex flex-wrap gap-2"><button type="button" class="' + B1 + '" onclick="stMeetSave(\'' + m.id + '\',' + m.i + ')">Save to their card</button><button type="button" class="' + B2 + '" onclick="homeOpen(' + m.id + ',\'trail\')">Open card</button></div></div>';
+  }
+  window.stMeetings = function () {
+    withTrail(function () {
+      var el = document.getElementById('mtgBoard'); if (!el) return;
+      var all = meetings(), ev = all.filter(function (m) { return !m.past && m.s.kind === 'event'; }), M = all.filter(function (m) { return m.past || m.s.kind !== 'event'; }), set = M.filter(function (m) { return !m.past && m.s.status === 'confirmed'; }), pen = M.filter(function (m) { return !m.past && m.s.status === 'pending'; }), past = M.filter(function (m) { return m.past; });
+      var sec = function (t, a, none) { return '<h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 pt-2">' + t + ' (' + a.length + ')</h2>' + (a.length ? '<div class="grid lg:grid-cols-2 gap-4">' + a.map(meetCard).join('') + '</div>' : '<p class="text-sm text-slate-500">' + none + '</p>'); };
+      el.innerHTML = sec('Meetings set', set, 'No meetings set yet.') + sec('Pending meetings', pen, 'Nothing waiting on a reply.') + (ev.length ? sec('Events to plan', ev, '') : '') + (past.length ? sec('Past meetings', past, '') : '');
+    });
+  };
+  window.stMeetSave = function (id, i) {
+    var k = id + '_' + i, v = function (x) { return (document.getElementById(x + k) || {}).value || ''; }, notes = v('mn_').trim(), next = v('mx_').trim(), due = v('md_');
+    if (!notes && !next) { alert('Type a note or a next step first.'); return; }
+    var p = getP(id), m = meetings().filter(function (x) { return x.id === String(id) && x.i === i; })[0]; if (!p) return;
+    askWho(true).then(function () {
+      (p.activities = p.activities || []).unshift({ type: 'Meeting', date: todayStr(), person: '', title: 'Meeting notes: ' + (m ? m.s.title : p.org), phone: '', email: '', message: notes || 'Next step added.', nextSteps: next, followUpDone: false });
+      if (next) { if (!due) { var d = new Date(); d.setDate(d.getDate() + 3); due = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+        (p.clientTasks = p.clientTasks || []).push({ title: next, desc: 'From meeting notes' + (m ? ': ' + m.s.title : ''), date: due, assignee: 'Raeven Brown', urgency: 'Medium', done: false, active: true }); }
+      logActivity(p.id, 'meeting', 'Meeting notes saved' + (next ? '. Next: ' + next : ''));
+      saveP(); stMeetings();
+    }).catch(function () {});
+  };
+
+  /* ---------- Pending deals (Classes & Events) ---------- */
+  window.stDeals = function () {
+    var el = document.getElementById('evDeals'); if (!el) return;
+    withTrail(function () {
+      var A = accounts(), L = Object.keys(A).filter(function (id) { var p = getP(id); return A[id].deal && p && !stale(p.stage); }).map(function (id) { return { id: id, p: getP(id), d: A[id].deal }; });
+      L.sort(function (a, b) { return (a.d.sort || '9') < (b.d.sort || '9') ? -1 : 1; });
+      el.innerHTML = '<h2 class="text-sm font-bold uppercase tracking-wider text-slate-400">Pending deals (' + L.length + ')</h2><p class="text-xs text-slate-400">From your conversations with leads. Nothing here is booked or counted as money yet.</p><div class="grid lg:grid-cols-2 gap-3">' + L.map(function (x) {
+        return '<div class="' + BOX + '" style="border-style:dashed"><div class="flex flex-wrap items-center gap-2">' + pill('Pending') + '<b class="text-sm" style="color:#9C4A5B">' + E(x.d.when) + '</b></div><div><h3 class="font-bold text-slate-100">' + E(x.d.what) + '</h3><p class="text-xs text-slate-400">' + E(x.p.org) + '</p></div>' +
+          '<p class="text-xs text-slate-300"><b class="text-slate-100">What they said:</b> ' + E(x.d.said) + '</p><p class="text-xs text-slate-300"><b class="text-slate-100">Worth:</b> ' + E(x.d.worth) + '</p><p class="text-xs text-slate-300"><b class="text-slate-100">Next:</b> ' + E(x.d.next) + '</p><button type="button" class="' + B2 + '" onclick="homeOpen(' + x.id + ',\'trail\')">Open card</button></div>';
+      }).join('') + '</div>';
+    });
+  };
+
+  /* ---------- Coach ideas ---------- */
+  window.stCoach = function () {
+    var el = document.getElementById('coBrief'); if (!el) return;
+    fetch('coach-brief.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
+      if (!b) { el.innerHTML = ''; return; }
+      var old = (new Date(todayStr()) - new Date(b.generated)) / 864e5;
+      el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Grow revenue with what you have</div><h3 class="text-lg font-bold text-slate-100">' + E(b.headline) + '</h3><p class="text-xs text-slate-400">Updated ' + E(day(b.generated)) + (old > 7 ? '. This is over a week old.' : '') + '</p>' +
+        (b.ideas || []).map(function (x, i) { return '<div class="rounded-xl bg-dark-700 border border-dark-600 p-3 space-y-1"><p class="text-sm font-bold text-slate-100">' + (i + 1) + '. ' + E(x.title) + '</p><p class="text-xs text-slate-300">' + E(x.why) + '</p><p class="text-xs text-slate-300"><b class="text-slate-100">Do this:</b> ' + E(x.do) + '</p><p class="text-xs font-bold" style="color:#9C4A5B">' + E(x.money) + '</p></div>'; }).join('') +
+        (b.pause ? '<p class="text-xs text-slate-300"><b class="text-slate-100">Pause for now:</b> ' + E(b.pause) + '</p>' : '') + (b.note ? '<p class="text-xs text-slate-400">' + E(b.note) + '</p>' : '') + '</div>';
+    }).catch(function () { el.innerHTML = ''; });
+  };
+
+  /* ---------- Marketing Channels ---------- */
+  var CH = ['Email', 'Instagram', 'TikTok', 'Word of mouth', 'Event', 'Website or Google', 'Other'];
+  var KNOWN = { 201: 'Event', 314: 'Word of mouth', 404: 'Instagram', 407: 'Instagram' };
+  window.stSource = function (p) { if (p.source) return p.source; if (KNOWN[p.id]) return KNOWN[p.id]; if (/Cohort 1 family/i.test(p.org || '')) return 'Event'; return p.emailSentDate || (p.activities || []).some(function (a) { return a.type === 'Email'; }) ? 'Email' : ''; };
+  window.stSetSource = function (id, v) { var p = getP(id); if (!p) return; p.source = v; logActivity(p.id, 'ticket', 'Lead source set to ' + v); saveFinancialProspects(); stMarketing(); };
+  var MK = { posts: null, books: [], visits: {}, err: '', edit: null };
+  function num(x) { return x == null || x === '' ? '' : Number(x).toLocaleString(); }
+  function igEmbed(u) { var m = /instagram\.com\/(?:[^\/]+\/)?(reel|p|tv)\/([\w-]+)/.exec(u || ''); return m ? 'https://www.instagram.com/' + (m[1] === 'tv' ? 'p' : m[1]) + '/' + m[2] + '/embed' : ''; }
+  function scoreboard() {
+    var R = {}; CH.forEach(function (c) { R[c] = { n: 0, r: 0, w: 0, m: 0 }; });
+    financialProspects.forEach(function (p) {
+      if (p.stage === 'Prospect' || p.stage === 'Email Drafted' || /Cohort 1 family/i.test(p.org || '')) return;
+      var s = stSource(p); if (!s) return; var r = R[s] || R.Other, rep = FP_REPLIED[p.stage] || !!(accounts()[p.id] || {}).lastReply;
+      r.n++; if (rep) r.r++; if (p.stage === 'Closed Won') { r.w++; r.m += fpBase(p); }
+    });
+    MK.books.forEach(function (b) { if (b.status === 'cancelled') return; var r = R[b.heard_from] || R.Other; r.n++; r.r++; if (b.status === 'paid') r.w++; });
+    var max = Math.max.apply(null, CH.map(function (c) { return R[c].n; }).concat([1]));
+    return '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Which channel brings people in</h3><p class="text-xs text-slate-400">Counts organizations you contacted or that found you, plus Saturday families.</p>' + CH.map(function (c) { var r = R[c], v = MK.visits[c];
+      return '<div class="py-2 border-b border-dark-600"><div class="flex flex-wrap justify-between gap-2 text-sm"><b class="text-slate-100">' + c + '</b><span class="text-xs text-slate-300">' + r.n + ' contact' + (r.n === 1 ? '' : 's') + ' &middot; ' + r.r + ' replied &middot; ' + r.w + ' paid' + (r.m ? ' (' + fpMoney(r.m) + ')' : '') + (v ? ' &middot; ' + v + ' site visit' + (v === 1 ? '' : 's') : '') + '</span></div><div style="height:7px;border-radius:7px;background:rgba(225,132,152,0.18);margin-top:6px"><div style="height:7px;border-radius:7px;background:#E18498;width:' + Math.round(r.n / max * 100) + '%"></div></div></div>'; }).join('') + '</div>';
+  }
+  function leadList() {
+    var P = financialProspects.filter(function (p) { return p.stage !== 'Prospect' && p.stage !== 'Email Drafted'; });
+    return '<details class="' + BOX + '"><summary class="cursor-pointer font-bold text-slate-100">How each lead found you (' + P.length + '). Tap to fix any of them</summary><p class="text-xs text-slate-400 mt-2">Email was filled in for anyone you emailed first.</p><div class="mt-2">' + P.map(function (p) { var s = stSource(p);
+      return '<div class="flex flex-wrap items-center justify-between gap-2 py-2 border-b border-dark-600"><span class="text-xs text-slate-200" style="flex:1 1 180px">' + E(p.org) + '</span><select aria-label="Lead source for ' + E(p.org) + '" onchange="stSetSource(' + p.id + ',this.value)" class="rounded-lg bg-dark-700 border border-dark-600 p-2 text-xs text-slate-200"><option value="">Not set</option>' + CH.map(function (c) { return '<option' + (c === s ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></div>'; }).join('') + '</div></details>';
+  }
+  var F = [['platform', 'Platform'], ['title', 'What the post is'], ['url', 'Post link'], ['caption', 'Caption'], ['posted_on', 'Date posted'], ['status', 'Status'], ['views', 'Views'], ['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saves'], ['shares', 'Shares'], ['leads', 'Leads it brought'], ['notes', 'What to change next time']];
+  var NUMS = ['views', 'likes', 'comments', 'saves', 'shares', 'leads'];
+  function form(x) {
+    var opt = function (a, v) { return a.map(function (o) { return '<option value="' + o + '"' + (o === v ? ' selected' : '') + '>' + o.charAt(0).toUpperCase() + o.slice(1) + '</option>'; }).join(''); };
+    return '<form onsubmit="return stPostSave(event)" class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-xl border border-dark-600 bg-dark-700 p-4">' + F.map(function (f) { var k = f[0], v = x[k] == null ? '' : x[k], wide = /title|url|caption|notes/.test(k) ? ' col-span-2' : '', el;
+      if (k === 'platform') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1">' + opt(['Instagram', 'TikTok', 'YouTube', 'Facebook'], v || 'Instagram') + '</select>';
+      else if (k === 'status') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1">' + opt(['idea', 'editing', 'scheduled', 'posted'], v || 'posted') + '</select>';
+      else if (k === 'caption' || k === 'notes') el = '<textarea id="mk_' + k + '" rows="3" class="' + IN + ' mt-1">' + E(v) + '</textarea>';
+      else el = '<input id="mk_' + k + '" type="' + (k === 'posted_on' ? 'date' : NUMS.indexOf(k) >= 0 ? 'number" min="0' : k === 'url' ? 'url' : 'text') + '"' + (k === 'title' ? ' required maxlength="160"' : '') + ' value="' + E(v) + '" class="' + IN + ' mt-1">';
+      return '<label class="text-xs font-semibold text-slate-400' + wide + '">' + f[1] + el + '</label>'; }).join('') +
+      '<div class="col-span-2 sm:col-span-4 flex flex-wrap gap-2 items-center"><button class="' + B1 + '">Save post</button><button type="button" class="' + B2 + '" onclick="stPostEdit(null)">Cancel</button><span id="mkMsg" class="text-xs text-rose-400"></span></div></form>';
+  }
+  function postCard(x) {
+    var emb = igEmbed(x.url), safe = /^https:\/\//i.test(x.url || '') ? x.url : '', eng = x.views ? Math.round(((x.likes || 0) + (x.comments || 0) + (x.saves || 0) + (x.shares || 0)) / x.views * 1000) / 10 : null;
+    return '<div class="rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-2"><div class="flex flex-wrap justify-between gap-2"><div><b class="text-sm text-slate-100">' + E(x.title) + '</b><p class="text-xs text-slate-400">' + E(x.platform) + (x.posted_on ? ' &middot; ' + day(x.posted_on) : '') + ' &middot; ' + E(x.status) + '</p></div>' + (eng != null ? '<span class="text-xs font-bold" style="color:#9C4A5B">' + eng + '% engaged</span>' : '') + '</div>' +
+      '<p class="text-xs text-slate-300">' + ['views', 'likes', 'comments', 'saves', 'shares', 'leads'].filter(function (k) { return x[k] != null; }).map(function (k) { return '<b class="text-slate-100">' + num(x[k]) + '</b> ' + (x[k] === 1 ? k.replace(/s$/, '') : k); }).join(' &middot; ') + '</p>' + (x.caption ? '<p class="text-xs text-slate-300 whitespace-pre-line">' + E(x.caption) + '</p>' : '') + (x.notes ? '<p class="text-xs text-slate-400"><b class="text-slate-100">Next time:</b> ' + E(x.notes) + '</p>' : '') +
+      (emb ? '<details ontoggle="if(this.open&&!this.querySelector(\'iframe\')){var f=document.createElement(\'iframe\');f.src=this.dataset.u;f.title=\'Instagram post\';f.style.cssText=\'width:100%;max-width:400px;height:560px;border:0;border-radius:12px;margin-top:8px\';this.appendChild(f)}" data-u="' + emb + '"><summary class="cursor-pointer text-xs font-bold text-slate-100 py-1">Watch it here</summary></details>' : '') +
+      '<div class="flex flex-wrap gap-2">' + (safe ? '<a class="' + B2 + '" href="' + E(safe) + '" target="_blank" rel="noopener">Open on ' + E(x.platform) + '</a>' : '') + '<button type="button" class="' + B2 + '" onclick="stPostEdit(' + x.id + ')">Edit</button><button type="button" class="' + B2 + '" onclick="stPostDel(' + x.id + ')">Delete</button></div></div>';
+  }
+  function posts() {
+    var h = '<div class="' + BOX + '"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-bold text-slate-100">Your videos and posts</h3><p class="text-xs text-slate-400">Paste the link, then type the numbers from Instagram Insights. Check them 48 hours and 7 days after you post.</p></div><button type="button" class="' + B1 + '" onclick="stPostEdit(0)">+ Add a post</button></div>';
+    if (MK.err === 'signin') return h + '<p class="text-sm text-slate-300">Open the <a href="#view=grants" onclick="switchMainView(\'grants\')" class="underline font-bold">Grants tab</a> and sign in once. Your posts will load here after that.</p></div>';
+    if (MK.err) return h + '<p class="text-sm text-rose-400">Could not load posts: ' + E(MK.err) + '</p></div>';
+    if (!MK.posts) return h + '<p class="text-sm text-slate-400">Loading posts...</p></div>';
+    if (MK.edit === 0) h += form({}); 
+    return h + (MK.posts.length ? MK.posts.map(function (x) { return MK.edit === x.id ? form(x) : postCard(x); }).join('') : '<p class="text-sm text-slate-400">No posts yet. Add your first one.</p>') + '</div>';
+  }
+  function draw() {
+    var el = document.getElementById('mkPage'); if (!el) return;
+    el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">How people find you, and what brings in money</h2><p class="text-sm text-slate-300">Email, social media, word of mouth, events and your website, side by side.</p></div>' + posts() + scoreboard() + leadList();
+  }
+  window.stMarketing = function () { draw(); load(); };
+  async function load() {
+    try {
+      MK.posts = await galFetch('marketing_posts?select=*&order=posted_on.desc.nullsfirst,id.desc') || []; MK.err = '';
+      MK.books = await galFetch('class_bookings?select=status,heard_from&archived_at=is.null') || [];
+      var v = await galFetch('site_visits?select=ref&ref=neq.&limit=5000') || [], o = {};
+      v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o;
+    } catch (e) { MK.err = e && e.signin ? 'signin' : (e.message || 'try again'); }
+    if (!busy() && MK.edit == null) draw();
+  }
+  window.stPostEdit = function (id) { MK.edit = id; draw(); if (id != null) { var t = document.getElementById('mk_title'); if (t) t.focus(); } };
+  window.stPostSave = function (ev) {
+    ev.preventDefault(); var b = { updated_at: new Date().toISOString() };
+    F.forEach(function (f) { var v = document.getElementById('mk_' + f[0]).value.trim(); b[f[0]] = v === '' ? null : NUMS.indexOf(f[0]) >= 0 ? Math.round(+v) : v; });
+    if (b.url && !/^https:\/\//i.test(b.url)) { document.getElementById('mkMsg').textContent = 'The link should start with https://'; return false; }
+    var id = MK.edit;
+    galFetch('marketing_posts' + (id ? '?id=eq.' + id : ''), { method: id ? 'PATCH' : 'POST', body: JSON.stringify(b), headers: { Prefer: 'return=minimal' } }).then(function () { MK.edit = null; if (document.activeElement) document.activeElement.blur(); load(); }).catch(function (e) { document.getElementById('mkMsg').textContent = 'Could not save: ' + (e.signin ? 'please sign in on the Grants tab.' : e.message); });
+    return false;
+  };
+  window.stPostDel = function (id) { if (!confirm('Delete this post from your list? It stays on Instagram.')) return; galFetch('marketing_posts?id=eq.' + id, { method: 'DELETE' }).then(load).catch(function (e) { alert('Could not delete: ' + e.message); }); };
+
+  /* If one of these tabs is already open when this file loads, draw it now. */
+  [['mainView-agenda', stMeetings], ['mainView-events', stDeals], ['mainView-clipping', stMarketing], ['mainView-advisor', stCoach]].forEach(function (x) { var e = document.getElementById(x[0]); if (e && !e.classList.contains('hidden')) x[1](); });
+})();

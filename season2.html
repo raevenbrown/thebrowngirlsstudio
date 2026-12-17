@@ -223,6 +223,8 @@
         <label>Phone<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
         <label>Student name<input name="sname" required maxlength="120"></label>
         <label>Student grade<input name="grade" maxlength="20" placeholder="e.g. 5th"></label>
+        <label>How did you hear about us?<select name="heard" required><option value="">Pick one</option><option>Word of mouth</option><option value="Event">School or event</option><option>Instagram</option><option>TikTok</option><option>Email</option><option>Website or Google</option><option>Other</option></select></label>
+        <label>Who or what told you? (optional)<input name="heard_detail" maxlength="160" placeholder="e.g. a friend, InspiHER"></label>
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
       <h3 style="margin-top:18px">4. Discount codes</h3>
@@ -445,6 +447,7 @@
     if(isTrial()){ if(!free){msg.textContent="Enter your free-class code in step 4 to book a free class first.";return;} trialPick(); total(); }
     if(!picked().length){msg.textContent="Pick at least one Saturday.";return;}
     if(!f.pname.value.trim()||!f.sname.value.trim()||!f.email.checkValidity()||!f.email.value){msg.textContent="Please add your name, a valid email and your student's name.";return;}
+    if(!f.heard.value){msg.textContent="Please tell us how you heard about us.";f.heard.focus();return;}
     if(!f.final_sale.checked){msg.textContent="Please check the box confirming payments are final and non-refundable.";return;}
     if(!f.ai_consent.checked){msg.textContent="Please check the box giving permission for your child to use AI tools in class.";return;}
     b.disabled=true; msg.textContent="Saving your seat...";
@@ -452,6 +455,8 @@
       p_parent_name:f.pname.value,p_parent_email:f.email.value,p_parent_phone:f.phone.value,
       p_student_name:f.sname.value,p_student_grade:f.grade.value,p_format:fm.value,p_promo:f.promo.value,p_dates:picked(),p_early:f.early.value,p_plan:(window.BK||{}).plan||"full"})})
     .then(function(r){if(!r.ok) throw 0; return r.json();}).then(function(bookingId){
+      /* How they heard about us. Separate from booking so it can never block a seat. */
+      fetch(SB+"/rest/v1/rpc/record_heard_from",{method:"POST",headers:H,body:JSON.stringify({p_booking_id:bookingId,p_email:f.email.value,p_source:f.heard.value,p_detail:f.heard_detail.value})}).catch(function(){});
       /* Keep a dated record of what the parent agreed to. Separate from booking so it can never block a seat. */
       fetch(SB+"/rest/v1/rpc/record_consent",{method:"POST",headers:H,body:JSON.stringify({
         p_parent_name:f.pname.value,p_parent_email:f.email.value,p_student_name:f.sname.value,

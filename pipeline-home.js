@@ -676,7 +676,7 @@
   };
   function fallbackCopy(t) { var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
   function newsSection(cat, title, empty) {
-    var n = S.news, items = n && n.items ? n.items.filter(function (i) { return nCat(i) === cat; }) : [];
+    var n = S.news, items = n && n.items ? n.items.filter(function (i) { return nCat(i) === cat && !(/Verizon/i.test(i.title || '') && cat === 'Grants' && dayKey(new Date()) < '2027-02-01'); /* Verizon's page says closed, checked Dec 16, 2026 */ }) : [];
     var head = '<div class="hx-k">' + E(title) + (n && n.generated ? ' &middot; checked ' + fmtD(n.generated) : '') + '</div>';
     if (!n) return '<div class="hx-card fx-tilt hx-in">' + head + '<p class="hx-mu">' + (S.newsErr ? 'Could not load this section. Tap refresh.' : 'Loading...') + '</p></div>';
     items.sort(function (a, b) {
@@ -1066,7 +1066,7 @@
     else renderHome();
   }
   window.hxClipPage = function () { var pg = document.getElementById('clipPage'); if (pg) pg.innerHTML = clipCard(true); };
-  window.hxClipGo = function () { buzz(8); if (isMobile() && pipelineVisible()) window.hxTab('clips'); else if (typeof switchMainView === 'function') switchMainView('clipping'); };
+  window.hxClipGo = function () { buzz(8); if (typeof switchMainView === 'function') switchMainView('clipping'); };
 
   /* ---------- render ---------- */
   var mq = null; try { mq = window.matchMedia('(max-width:1023px)'); } catch (e) {}
@@ -1103,7 +1103,7 @@
     var strip = '<div class="hx-strip"><div class="hx-hi"><div class="hx-hello">' + greeting() + ', Raeven</div><div class="hx-sub">' + dateTxt.replace(/ &middot; $/, '') + '</div></div>' +
       '<div class="hx-sr">' +
       '<button class="hx-rf hx-lkbtn" onclick="hxLinksGo()" aria-label="Open all your links" title="All your links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>' +
-      '<button class="hx-rf hx-clbtn" onclick="hxClipGo()" aria-label="Open clipping for pay" title="Clipping for pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></button>' +
+      '<button class="hx-rf hx-clbtn" onclick="hxClipGo()" aria-label="Open Marketing Channels" title="Marketing Channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></button>' +
       '<button class="hx-rf hx-cz' + (S.edit ? ' on' : '') + '" onclick="hxEdit()" aria-label="Customize your dashboard" title="Customize: move, resize, hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M19 6h1M4 12h3M13 12h7M4 18h11M21 18h-1"/><circle cx="16" cy="6" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="18" r="2.2"/></svg></button>' +
       '<button class="hx-rf' + (upd.busy ? ' spin' : '') + '" onclick="hxRefresh()" aria-label="Refresh the app" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></div></div>';
 
@@ -1494,7 +1494,7 @@
   var TABS = [
     ['today', 'Today', '<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>'],
     ['board', 'Board', '<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>'],
-    ['clips', 'Clipping', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>'],
+    ['clips', 'Marketing', '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>'],
     ['links', 'Files', '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'],
     ['intel', 'Intel', '<path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/>'],
     ['coach', 'Ask', '<path d="M4 5h16v10H9l-5 4z"/>']
@@ -1514,6 +1514,7 @@
   }
   window.hxTab = function (t) {
     if (t === 'coach') { window.hxToggle(); return; }
+    if (t === 'clips') { buzz(8); switchMainView('clipping'); return; }
     S.tab = t; ls.set('bgcs_home_tab', t); buzz(8);
     var p = document.getElementById('hxPanel'); if (p) p.classList.remove('open');
     renderHome(); try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
