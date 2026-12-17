@@ -512,7 +512,7 @@
   function eventsCard(m) {
     var today = m.today, ev = [];
     if (S.trail && S.trail.accounts) Object.keys(S.trail.accounts).forEach(function (id) {
-      (S.trail.accounts[id].schedule || []).forEach(function (s) { if (s.d && s.d >= today) { var q = m.P.find(function (x) { return String(x.id) === id; }); ev.push({ d: s.d, approx: s.approx, t: s.t, title: s.title, org: q ? q.org : '', id: id }); } });
+      (S.trail.accounts[id].schedule || []).forEach(function (s) { if (s.d && s.d >= today) { var q = m.P.find(function (x) { return String(x.id) === id; }); ev.push({ d: s.d, approx: s.approx, t: s.t, title: s.title, org: q ? q.org : '', id: id, st: s.status || 'pending', wait: s.wait || '', stage: q ? q.stage : '' }); } });
     });
     C1_MILESTONES.forEach(function (c) { if (c.d >= today) ev.push({ d: c.d, t: c.t, title: c.title, org: c.org, cal: 1 }); });
     /* Classes & Events (InspiHER, etc.) also show here, Nov 30, 2026 */
@@ -528,7 +528,35 @@
     } catch (e) {}
     ev.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
     function inDays(d) { var n = Math.round((new Date(d + 'T00:00:00') - new Date(today + 'T00:00:00')) / 864e5); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days'; }
-    var list = ev.slice(0, 6).map(function (e) { return '<div class="hx-row" onclick="' + (e.cal ? 'switchMainView(\'calendar\')' : e.ev ? 'switchMainView(\'events\')' : 'homeOpen(' + e.id + ',\'trail\')') + '" style="cursor:pointer"><div class="ev-d"><b>' + E(e.approx ? e.t : fmtD(e.d)) + '</b>' + (e.approx ? '' : '<small>' + inDays(e.d) + '</small>') + '</div><div style="min-width:0"><b style="color:#F5EADC">' + E(e.title) + '</b><div class="hx-mu" style="font-size:12px">' + E(e.org) + (e.t && !e.approx ? ' &middot; ' + E(e.t) : '') + '</div></div></div>'; }).join('') || '<p class="hx-mu">Nothing dated yet.</p>';
+    /* Dec 16, 2026 (Raeven): meetings that are set, meetings to follow up on, then prospects to follow up on until Dec 31 and close out.
+       A date with no status counts as pending, never as set. Follow-up dates live in account-log.json ("follow"). */
+    function fol(id) { var a = trailAcct(id), f = a && a.follow; if (!f) return null;
+      var last = ''; (a.phases || []).forEach(function (ph) { (ph.items || []).forEach(function (i) { if (i.dir === 'out' && i.d > last) last = i.d; }); });
+      return { by: f.by || '', note: f.note || '', close: f.close || '', last: last, did: last > f.set, over: !!(f.close && today > f.close) }; }
+    function folLine(f) { if (!f) return '';
+      var s = f.over ? 'No answer. Time to close out.' : f.did ? 'You followed up ' + fmtD(f.last) + '. Waiting on them.' : f.by ? (f.by < today ? 'Follow-up was due ' : 'Follow up by ') + fmtD(f.by) : 'No nudge needed yet';
+      return '<div class="ev-w">' + E(s) + (f.close && !f.over ? ' &middot; close out ' + fmtD(f.close) : '') + '</div>'; }
+    function closeBtn(id, f) { return f && f.over ? '<button class="hx-btn" style="font-size:12px;padding:8px 12px;margin-top:6px" onclick="event.stopPropagation();updateFinancialProspectStage(' + id + ',\'Closed Lost\')">Close out</button>' : ''; }
+    function evRow(e) { var f = e.st === 'pending' && e.id ? fol(e.id) : null;
+      return '<div class="hx-row" onclick="' + (e.cal ? 'switchMainView(\'calendar\')' : e.ev ? 'switchMainView(\'events\')' : 'homeOpen(' + e.id + ',\'trail\')') + '" style="cursor:pointer"><div class="ev-d"><b>' + E(e.approx ? e.t : fmtD(e.d)) + '</b>' + (e.approx ? '' : '<small>' + inDays(e.d) + '</small>') + '</div><div style="min-width:0"><b style="color:#F5EADC">' + E(e.title) + '</b><div class="hx-mu" style="font-size:12px">' + E(e.org) + (e.t && !e.approx ? ' &middot; ' + E(e.t) : '') + '</div>' +
+        (e.st === 'pending' && e.wait ? '<div class="hx-mu" style="font-size:12px">' + E(e.wait) + '</div>' : '') + folLine(f) + closeBtn(e.id, f) + '</div></div>'; }
+    function evGroup(label, cls, n, body) { return '<div class="ev-g ' + cls + '"><div class="ev-gh"><span class="ev-pill">' + label + '</span><small>' + n + '</small></div>' + body + '</div>'; }
+    function none(x) { return '<p class="hx-mu" style="font-size:12px;margin:4px 0">' + x + '</p>'; }
+    var live = function (e) { return e.stage !== 'Closed Lost'; };
+    var setM = ev.filter(function (e) { return e.st === 'confirmed' && live(e); }), pend = ev.filter(function (e) { return e.st === 'pending' && live(e); });
+    var other = ev.filter(function (e) { return !e.st || e.st === 'info'; }).slice(0, 4);
+    var wait = m.P.filter(function (p) { return p.stage === 'First Touch Sent' && !p.hold && fol(p.id); }).map(function (p) { return { p: p, f: fol(p.id) }; });
+    wait.sort(function (a, b) { return (a.f.by || '9') < (b.f.by || '9') ? -1 : (a.f.by || '9') > (b.f.by || '9') ? 1 : 0; });
+    function wRow(x) { return '<div class="hx-row" onclick="homeOpen(' + x.p.id + ',\'trail\')" style="cursor:pointer"><div style="min-width:0"><b style="color:#F5EADC">' + E(x.p.org) + '</b><div class="hx-mu" style="font-size:12px">Last emailed ' + (x.f.last ? fmtD(x.f.last) : 'not logged') + '. ' + E(x.f.did || x.f.over ? '' : x.f.note) + '</div>' + (x.f.over || x.f.did ? folLine({ over: x.f.over, did: x.f.did, by: x.f.by, last: x.f.last }) : '') + closeBtn(x.p.id, x.f) + '</div></div>'; }
+    function wSec(title, arr, open) { return arr.length ? '<details class="ev-det"' + (open ? ' open' : '') + '><summary>' + title + ' (' + arr.length + ')</summary>' + arr.map(wRow).join('') + '</details>' : ''; }
+    var over = wait.filter(function (x) { return x.f.over; }), todo = wait.filter(function (x) { return !x.f.over && !x.f.did; }), did = wait.filter(function (x) { return !x.f.over && x.f.did; });
+    var bys = []; todo.forEach(function (x) { if (bys.indexOf(x.f.by) < 0) bys.push(x.f.by); });
+    var list = evGroup('Meetings set', 'ev-ok', setM.length, setM.map(evRow).join('') || none('No meetings set yet.')) +
+      evGroup('Meetings to follow up on', 'ev-pd', pend.length, pend.map(evRow).join('') || none('Nothing waiting on a reply.')) +
+      (wait.length ? evGroup(over.length ? 'Prospects to close out' : 'Prospects to follow up on', 'ev-pd', wait.length,
+        '<p class="hx-mu" style="font-size:12px;margin:2px 0 6px">' + (over.length ? 'Dec 31 has passed. Close out anyone who has not answered.' : 'Follow up until Dec 31, then close out anyone who has not answered.') + '</p>' +
+        wSec('No answer, close out', over, true) + bys.map(function (b, i) { return wSec(b ? (b < today ? 'Overdue from ' : 'By ') + fmtD(b) : 'Just emailed', todo.filter(function (x) { return x.f.by === b; }), i === 0); }).join('') + wSec('Followed up, waiting', did, false)) : '') +
+      (other.length ? evGroup('Other dates', 'ev-ot', other.length, other.map(evRow).join('')) : '');
     var pr = prepGet(), done = 0; PREP.forEach(function (_, i) { if (pr[i]) done++; });
     /* Dec 12, 2026 (Raeven): checked items drop off the list. "Show done" brings them back in case of a mis-tap. */
     var prep = PREP.map(function (t, i) { if (pr[i] && !S.prepShowDone) return ''; return '<label class="tr-todo' + (pr[i] ? ' on' : '') + '"><input type="checkbox" ' + (pr[i] ? 'checked ' : '') + 'onchange="hxPrep(' + i + ')"><span>' + E(t) + '</span></label>'; }).join('') +
@@ -553,7 +581,12 @@
       '.co-bar{height:8px;border-radius:99px;background:rgba(225,132,152,0.16);overflow:hidden}.co-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E18498,#FFD7DB)}',
       '.co-mv{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(225,132,152,0.14)}.co-mv:last-of-type{border-bottom:0}',
       '.co-n{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(225,132,152,0.22);color:#9C4A5B;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}',
-      '.ev-d{flex:none;min-width:70px;color:#9C4A5B}.ev-d small{display:block;color:rgba(64,46,42,0.8);font-size:11px}',
+      '.ev-g{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(225,132,152,0.25)}.ev-gh{display:flex;align-items:center;gap:8px;margin-bottom:2px}.ev-gh small{font-size:12px;font-weight:700;color:rgba(64,46,42,0.8)}',
+      '.ev-pill{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;border:1.5px solid transparent}.ev-g .hx-row:last-child{border-bottom:0}',
+      '.ev-ok{border-left:4px solid #2F6B4F}.ev-ok .ev-pill{background:#2F6B4F;color:#fff}',
+      '.ev-pd{border:1.5px dashed #9C4A5B}.ev-pd .ev-pill{border-color:#9C4A5B;color:#9C4A5B}.ev-w{font-size:12px;font-weight:700;color:#9C4A5B;margin-top:2px}',
+      '.ev-ot .ev-pill{background:rgba(225,132,152,0.16);color:#402E2A}.ev-det summary{cursor:pointer;font-size:13px;font-weight:800;color:#402E2A;padding:10px 0;min-height:24px}',
+      '.ev-g .ev-d{width:92px;font-size:14px;line-height:1.35}','.ev-d{flex:none;min-width:70px;color:#9C4A5B}.ev-d small{display:block;color:rgba(64,46,42,0.8);font-size:11px}',
       '.ev-qr{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:10px;border-radius:12px;background:rgba(255,253,248,0.18);border:1px solid rgba(225,132,152,0.2)}.ev-qr img{border-radius:8px;background:#F5EADC;padding:5px;flex:none}',
       '.tr-hero,.tr-card{border:1px solid rgba(225,132,152,0.25);background:rgba(255,253,248,0.7);border-radius:14px;padding:14px 16px;margin-bottom:12px;color:#402E2A}',
       '.tr-hero{border-left:4px solid #E18498;background:linear-gradient(135deg,rgba(225,132,152,0.14),rgba(255,253,248,0.8))}',

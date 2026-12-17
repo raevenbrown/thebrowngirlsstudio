@@ -685,13 +685,16 @@
      "d": "2027-01-11",
      "t": "Monday",
      "title": "Kathy's Girl Scout leader meeting",
-     "detail": "She shares the event with leaders. Sign-up page and write-up due to her before this."
+     "detail": "She shares the event with leaders. Sign-up page and write-up due to her before this.",
+     "status": "info"
     },
     {
      "d": "2027-03-08",
      "t": "Monday evening",
      "title": "Girl Scout Week AI Lab sessions (free first event)",
-     "detail": "Church not confirmed yet. Proposed 5:00 to 6:30 younger, 6:45 to 8:15 older. Backup: Tue Mar 9."
+     "detail": "Church not confirmed yet. Proposed 5:00 to 6:30 younger, 6:45 to 8:15 older. Backup: Tue Mar 9.",
+     "status": "pending",
+     "wait": "Waiting on Kathy to get the church"
     }
    ],
    "contacts": [
@@ -804,7 +807,12 @@
     "Texts with Kathy do not show up in the nightly Gmail check. Tell Claude when she answers so it gets logged."
    ],
    "related": [],
-   "gq": "from:kathynealy@charter.net OR to:kathynealy@charter.net"
+   "gq": "from:kathynealy@charter.net OR to:kathynealy@charter.net",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Text her. She answers texts faster than email.",
+    "by": "2026-12-29"
+   }
   },
   "204": {
    "headline": "Call is booked: Tue Jan 12, 2027, 9:30-10:00 AM. Janelle sent the calendar invite.",
@@ -823,7 +831,8 @@
      "d": "2027-01-12",
      "t": "9:30-10:00 AM",
      "title": "Intro call with Janelle Jones (4kiddos)",
-     "detail": "Invite \"Raeven / Janelle\" received Nov 13."
+     "detail": "Invite \"Raeven / Janelle\" received Nov 13.",
+     "status": "confirmed"
     }
    ],
    "contacts": [
@@ -965,7 +974,9 @@
      "approx": true,
      "t": "Week of Jan 11 or Jan 18",
      "title": "Proposed call with Ms. Ward",
-     "detail": "You asked on Nov 12. No answer yet."
+     "detail": "You asked on Nov 12. No answer yet.",
+     "status": "pending",
+     "wait": "Waiting on Ms. Ward to pick a day"
     }
    ],
    "contacts": [
@@ -1070,7 +1081,13 @@
      "why": "Newton County Schools"
     }
    ],
-   "gq": "from:ward.dwayaa@newton.k12.ga.us OR to:ward.dwayaa@newton.k12.ga.us"
+   "gq": "from:ward.dwayaa@newton.k12.ga.us OR to:ward.dwayaa@newton.k12.ga.us",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Reply in the same thread before winter break.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "206": {
    "headline": "No reply. Tim Schmitt retired Nov 1 and is now at the Georgia Department of Education. Email went to John Pritchett instead.",
@@ -1168,7 +1185,13 @@
      "why": "Dr. Williams, district"
     }
    ],
-   "gq": "from:newton.k12.ga.us OR to:schmitt.tim@newton.k12.ga.us"
+   "gq": "from:newton.k12.ga.us OR to:schmitt.tim@newton.k12.ga.us",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "207": {
    "headline": "First email sent Nov 13; no reply as of Dec 15. Follow-up due.",
@@ -1226,7 +1249,13 @@
     "EdWeek (Jun 2026): Gwinnett identified $18M in admin costs it could cut. Pitch as low-cost and grant-fundable."
    ],
    "related": [],
-   "gq": "from:dustin.davis-austin@gcpsk12.org OR to:dustin.davis-austin@gcpsk12.org"
+   "gq": "from:dustin.davis-austin@gcpsk12.org OR to:dustin.davis-austin@gcpsk12.org",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "208": {
    "headline": "First email sent Nov 13; no reply as of Dec 15. Follow-up due.",
@@ -1282,7 +1311,13 @@
    ],
    "flags": [],
    "related": [],
-   "gq": "from:beverly.holyfield@clayton.k12.ga.us OR to:beverly.holyfield@clayton.k12.ga.us"
+   "gq": "from:beverly.holyfield@clayton.k12.ga.us OR to:beverly.holyfield@clayton.k12.ga.us",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "209": {
    "headline": "Follow-up sent Tue Dec 1, 9:00 AM ET. No reply yet; asked for 15 minutes the week of December 7 or in early January.",
@@ -1422,7 +1457,13 @@
    ],
    "flags": [],
    "related": [],
-   "gq": "from:shockley.linsey@newton.k12.ga.us OR to:shockley.linsey@newton.k12.ga.us"
+   "gq": "from:shockley.linsey@newton.k12.ga.us OR to:shockley.linsey@newton.k12.ga.us",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "211": {
    "headline": "Follow-up sent Dec 8 offering a Wednesday-evening session or family tech night; no reply yet.",
@@ -1485,7 +1526,13 @@
    "todo": [],
    "flags": [],
    "related": [],
-   "gq": "from:ldawkins@hhbcga.org OR to:ldawkins@hhbcga.org"
+   "gq": "from:ldawkins@hhbcga.org OR to:ldawkins@hhbcga.org",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "212": {
    "headline": "Real conversation. You answered their 6 questions on Nov 16 and resent them numbered on Nov 23 with a request for a call in the second week of January. Waiting on their reply.",
@@ -1505,7 +1552,9 @@
      "approx": true,
      "t": "Second week of January",
      "title": "Proposed meeting with PSI",
-     "detail": "You proposed it on Nov 16. Not confirmed."
+     "detail": "You proposed it on Nov 16. Not confirmed.",
+     "status": "pending",
+     "wait": "Waiting on PSI to pick a day"
     }
    ],
    "contacts": [
@@ -1584,7 +1633,13 @@
     "Their reply is a good sign but they have not offered a date yet."
    ],
    "related": [],
-   "gq": "from:progressivestepsinc.org OR to:progressivestepsinc.org"
+   "gq": "from:progressivestepsinc.org OR to:progressivestepsinc.org",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Reply in the same thread and offer a day.",
+    "by": "2026-12-21",
+    "close": "2026-12-31"
+   }
   },
   "301": {
    "headline": "First email sent Dec 8 asking for 15 minutes before the holidays or in the second week of January; no reply yet.",
@@ -1630,7 +1685,13 @@
    "todo": [],
    "flags": [],
    "related": [],
-   "gq": "from:cscott@uga.edu OR to:cscott@uga.edu"
+   "gq": "from:cscott@uga.edu OR to:cscott@uga.edu",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "302": {
    "headline": "Emailed Ms. Silva on Dec 15 (cc Mr. Schie, Mr. Rotjan) after the Dec 8 note to the district inbox; no reply yet.",
@@ -1690,7 +1751,12 @@
     "The three Dec 15 addresses follow the district pattern and are not published, so watch for a bounce."
    ],
    "related": [],
-   "gq": "from:rockdale.k12.ga.us OR to:rockdale.k12.ga.us"
+   "gq": "from:rockdale.k12.ga.us OR to:rockdale.k12.ga.us",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Just emailed. Schools are out Dec 21 to Jan 1.",
+    "close": "2026-12-31"
+   }
   },
   "303": {
    "headline": "Nothing sent. The Dec 15 draft is no longer in Gmail (checked Dec 16).",
@@ -1979,7 +2045,13 @@
     "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
    ],
    "related": [],
-   "gq": "from:info@team3asp.com OR to:info@team3asp.com"
+   "gq": "from:info@team3asp.com OR to:info@team3asp.com",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Just emailed. One nudge if there is no reply.",
+    "by": "2026-12-29",
+    "close": "2026-12-31"
+   }
   },
   "309": {
    "headline": "Not contacted yet. The old draft is no longer in Gmail, and no sent email was found (checked Dec 15).",
@@ -2263,7 +2335,13 @@
     "A Bold Journey interview (Oct 22, 2025) calls him Founder and Lead Instructor of Coding with Culture and says he is growing partnerships with schools and community programs in several places. It mentions Black and Brown students and identity, and does not mention girls or women. Do not bring up his past employment in any email."
    ],
    "related": [],
-   "gq": "codingwithculture OR \"Coding with Culture\" OR \"Coach Hicks\""
+   "gq": "codingwithculture OR \"Coding with Culture\" OR \"Coach Hicks\"",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "215": {
    "headline": "Not contacted yet.",
@@ -2358,7 +2436,13 @@
    ],
    "flags": [],
    "related": [],
-   "gq": "from:homeschoolhavencollective.com OR to:homeschoolhavencollective.com"
+   "gq": "from:homeschoolhavencollective.com OR to:homeschoolhavencollective.com",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One short follow-up in the same thread.",
+    "by": "2026-12-18",
+    "close": "2026-12-31"
+   }
   },
   "313": {
    "headline": "Ms. Falcó replied Nov 30: no new offerings this year, but she will meet in February about next school year. Meeting confirmed Tue Feb 2, 2027, 11:00-11:30 AM ET, in person at Ivy Preparatory Academy (calendar invite received Dec 1).",
@@ -2377,7 +2461,8 @@
      "d": "2027-02-02",
      "t": "Tue Feb 2, 11:00-11:30 AM",
      "title": "Meeting with Ms. Falcó (30 min, in person on campus)",
-     "detail": "Confirmed by Tiffany Day on Dec 1 and by calendar invite from Ms. Falcó. Location: Ivy Preparatory Academy, 1807 Memorial Dr SE, Atlanta, GA 30317."
+     "detail": "Confirmed by Tiffany Day on Dec 1 and by calendar invite from Ms. Falcó. Location: Ivy Preparatory Academy, 1807 Memorial Dr SE, Atlanta, GA 30317.",
+     "status": "confirmed"
     }
    ],
    "contacts": [
@@ -2679,7 +2764,12 @@
     "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
    ],
    "related": [],
-   "gq": "from:cgreene@henry.k12.ga.us OR to:cgreene@henry.k12.ga.us"
+   "gq": "from:cgreene@henry.k12.ga.us OR to:cgreene@henry.k12.ga.us",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Just emailed. Schools are out Dec 21 to Jan 1.",
+    "close": "2026-12-31"
+   }
   },
   "402": {
    "headline": "First email sent Dec 15 about a Spring 2027 AI workshop; no reply yet.",
@@ -2729,7 +2819,12 @@
     "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
    ],
    "related": [],
-   "gq": "from:peachtreeacademy.com OR to:peachtreeacademy.com"
+   "gq": "from:peachtreeacademy.com OR to:peachtreeacademy.com",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Just emailed. Schools are out Dec 21 to Jan 1.",
+    "close": "2026-12-31"
+   }
   },
   "403": {
    "headline": "First email sent Dec 15 to Ms. Cobb-Williams about 21st CCLC after-school; no reply yet.",
@@ -2779,7 +2874,12 @@
     "The Dec 15 email says you were invited back to Newton County in February. That event is off, so leave it out of the follow-up."
    ],
    "related": [],
-   "gq": "from:dcobb@walton.k12.ga.us OR to:dcobb@walton.k12.ga.us"
+   "gq": "from:dcobb@walton.k12.ga.us OR to:dcobb@walton.k12.ga.us",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Just emailed. Schools are out Dec 21 to Jan 1.",
+    "close": "2026-12-31"
+   }
   },
   "404": {
    "headline": "Partnership video call proposed for Thu Jan 14 at 6:00 PM. Emailed Dec 16; waiting for Ashlei to confirm the time.",
@@ -2796,9 +2896,11 @@
    "schedule": [
     {
      "d": "2027-01-14",
-     "t": "6:00 PM (pending)",
+     "t": "6:00 PM",
      "title": "Partnership video call with Ashlei (Bawse Mom)",
-     "detail": "Proposed by email Dec 16. Ashlei has not confirmed the time yet."
+     "detail": "Proposed by email Dec 16. Ashlei has not confirmed the time yet.",
+     "status": "pending",
+     "wait": "Waiting on Ashlei to confirm 6:00 PM"
     }
    ],
    "contacts": [
@@ -2873,7 +2975,12 @@
     "Counts $0 until a paid program is agreed."
    ],
    "related": [],
-   "gq": "from:bawsemomexperience.com OR to:bawsemomexperience.com"
+   "gq": "from:bawsemomexperience.com OR to:bawsemomexperience.com",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "One nudge on Instagram or email.",
+    "by": "2026-12-18"
+   }
   },
   "405": {
    "headline": "Forwarded to the Program Director Dec 16. You replied the same day. Waiting to hear if it fits their spring programming.",
@@ -2963,7 +3070,13 @@
     "Goal is a partnership so families use your services. Not a grant request."
    ],
    "related": [],
-   "gq": "from:jjstnmtneditor@gmail.com OR to:jjstnmtneditor@gmail.com"
+   "gq": "from:jjstnmtneditor@gmail.com OR to:jjstnmtneditor@gmail.com",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Just emailed. One nudge if there is no reply.",
+    "by": "2026-12-29",
+    "close": "2026-12-31"
+   }
   },
   "406": {
    "headline": "Emailed Dec 16; no reply yet.",
@@ -3022,7 +3135,13 @@
     "Free first session, so this card counts $0."
    ],
    "related": [],
-   "gq": "from:jjesacpr@gmail.com OR to:jjesacpr@gmail.com"
+   "gq": "from:jjesacpr@gmail.com OR to:jjesacpr@gmail.com",
+   "follow": {
+    "set": "2026-12-16",
+    "note": "Just emailed. One nudge if there is no reply.",
+    "by": "2026-12-29",
+    "close": "2026-12-31"
+   }
   }
  }
 }
