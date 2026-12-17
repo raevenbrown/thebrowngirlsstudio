@@ -5528,7 +5528,7 @@ function coSet(k, v) { var c = coCfg(); c[k] = (k === 'deadline') ? v : (parseFl
 function coWeekdays(to) { var d = new Date(); d.setHours(0, 0, 0, 0); var e = new Date(to + 'T00:00:00'); var n = 0; while (d < e) { var w = d.getDay(); if (w > 0 && w < 6) n++; d.setDate(d.getDate() + 1); } return Math.max(n, 1); }
 function coFmt(n) { return '$' + Math.round(n).toLocaleString(); }
 function coModel() {
-  var c = coCfg(), P = financialProspects || [], today = new Date().toISOString().slice(0, 10);
+  var c = coCfg(), P = financialProspects || [], today = todayStr();
   var isEvent = function (p) { return (p.price || 0) >= 500; };
   var won = P.filter(function (p) { return p.stage === 'Closed Won' && !isEvent(p); });
   var slots = won.reduce(function (a, p) { return a + (p.classes || 0); }, 0);
@@ -6763,10 +6763,10 @@ function planTag(item) {
   if (!item || /^Closed/.test(item.stage || '')) return '';
   var a = planAcct(item.id); if (!a) return '';
   var t = todayStr(), up = (a.schedule || []).filter(function (x) { return x.d >= t && x.status && x.status !== 'info'; })[0], f = a.follow || {}, txt = '', ok = false;
-  if (up && up.status === 'confirmed') { ok = true; txt = 'Meeting set: ' + planDay(up.d); }
+  if (up && up.status === 'confirmed') { ok = true; txt = (up.kind === 'event' ? 'Event' : 'Meeting') + ' set: ' + planDay(up.d); }
   else if (up || (f.set && item.stage === 'First Touch Sent')) {
     var last = ''; (a.phases || []).forEach(function (ph) { (ph.items || []).forEach(function (i) { if (i.dir === 'out' && i.d > last) last = i.d; }); });
-    txt = (up ? 'Meeting not confirmed. ' : '') + (f.close && t > f.close ? 'No answer: close out' : last > (f.set || '9') ? 'Followed up ' + planDay(last) : f.by ? 'Follow up by ' + planDay(f.by) : f.close ? 'Close out ' + planDay(f.close) : '');
+    txt = (up ? (up.kind === 'event' ? 'Event' : 'Meeting') + ' not confirmed. ' : '') + (f.close && t > f.close ? 'No answer: close out' : last > (f.set || '9') ? 'Followed up ' + planDay(last) : f.by ? 'Follow up by ' + planDay(f.by) : f.close ? 'Close out ' + planDay(f.close) : '');
   }
   return txt ? '<p class="text-[11px] font-bold" style="color:' + (ok ? '#2F6B4F' : '#9C4A5B') + '">' + escHtml(txt) + '</p>' : '';
 }
@@ -7191,7 +7191,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.16-1"></script>
+<script src="pipeline-home.js?b=2026.12.16-2"></script>
 <script src="notebook-roadmap.js?b=2026.12.11-2"></script>
 <script src="notebook-teacher.js?b=2026.12.11-6"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
@@ -7646,7 +7646,11 @@ async function calLoad(from, to) {
 /* Dec 16, 2026: meeting and follow-up labels come from account-log.json so the calendar and prospect cards match the home card. */
 function calStatus(pid, day) {
   var a = planAcct(pid), s = a && (a.schedule || []).filter(function (x) { return x.d === day && x.status && x.status !== 'info'; })[0];
-  return s ? (s.status === 'confirmed' ? 'Meeting set' : 'Not confirmed yet') : 'To do';
+  return s ? (s.status === 'confirmed' ? (s.kind === 'event' ? 'Event set' : 'Meeting set') : 'Not confirmed yet') : 'To do';
+}
+function calKind(pid, day) {
+  var a = planAcct(pid);
+  return a && (a.schedule || []).some(function (x) { return x.d === day && x.kind === 'event'; }) ? 'event' : 'meeting';
 }
 function calItems(data, from, to) {
   var items = [], add = function (d, o) { if (d >= from && d <= to) { o.d = d; items.push(o); } };
@@ -7665,7 +7669,7 @@ function calItems(data, from, to) {
       (p.clientTasks || []).forEach(function (t) {
         if (!t || t.done || !t.date) return;
         var tm = /(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i.exec(t.title || ''), hh = tm ? (+tm[1] % 12) + (/pm/i.test(tm[3]) ? 12 : 0) : 0;
-        add(String(t.date).slice(0, 10), { k: 'meeting', time: tm ? tm[0].toUpperCase() : '', sort: tm ? String(hh).padStart(2, '0') + ':' + (tm[2] || '00') : '00:03', title: (t.title || 'Meeting').replace(/,?\s*\d{1,2}(:\d{2})?\s*(AM|PM)/i, ''), sub: p.org + ' · ' + calStatus(p.id, String(t.date).slice(0, 10)), pid: p.id });
+        add(String(t.date).slice(0, 10), { k: calKind(p.id, String(t.date).slice(0, 10)), time: tm ? tm[0].toUpperCase() : '', sort: tm ? String(hh).padStart(2, '0') + ':' + (tm[2] || '00') : '00:03', title: (t.title || 'Meeting').replace(/,?\s*\d{1,2}(:\d{2})?\s*(AM|PM)/i, ''), sub: p.org + ' · ' + calStatus(p.id, String(t.date).slice(0, 10)), pid: p.id });
       });
     });
   } catch (e) {}

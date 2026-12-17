@@ -171,7 +171,8 @@
   function money(n) { return '$' + Math.round(n).toLocaleString(); }
   function greeting() { var h = new Date().getHours(); return h < 5 ? 'Still up' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; }
   function winsGet() { try { return JSON.parse(ls.get('bgcs_home_wins', '{}')) || {}; } catch (e) { return {}; } }
-  function dayKey(d) { return d.toISOString().slice(0, 10); }
+  /* Local date, not UTC. UTC rolls over to tomorrow at 7 PM Eastern (fixed Dec 16, 2026). */
+  function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function winsAdd() { var w = winsGet(), k = dayKey(new Date()); w[k] = (w[k] || 0) + 1; ls.set('bgcs_home_wins', JSON.stringify(w)); }
   function streak() { var w = winsGet(), n = 0, d = new Date(); if (!w[dayKey(d)]) d.setDate(d.getDate() - 1); while (w[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
   function confetti(x, y) {
@@ -512,9 +513,12 @@
   function eventsCard(m) {
     var today = m.today, ev = [];
     if (S.trail && S.trail.accounts) Object.keys(S.trail.accounts).forEach(function (id) {
-      (S.trail.accounts[id].schedule || []).forEach(function (s) { if (s.d && s.d >= today) { var q = m.P.find(function (x) { return String(x.id) === id; }); ev.push({ d: s.d, approx: s.approx, t: s.t, title: s.title, org: q ? q.org : '', id: id, st: s.status || 'pending', wait: s.wait || '', stage: q ? q.stage : '' }); } });
+      (S.trail.accounts[id].schedule || []).forEach(function (s) { if (s.d && s.d >= today) { var q = m.P.find(function (x) { return String(x.id) === id; }); ev.push({ d: s.d, approx: s.approx, t: s.t, title: s.title, org: q ? q.org : '', id: id, st: s.status || 'pending', wait: s.wait || '', kind: s.kind || 'meeting', stage: q ? q.stage : '' }); } });
     });
-    C1_MILESTONES.forEach(function (c) { if (c.d >= today) ev.push({ d: c.d, t: c.t, title: c.title, org: c.org, cal: 1 }); });
+    /* Saturday classes are events: the next one, plus the first and last of the cohort. */
+    var nextSat = typeof calSaturdays === 'function' ? calSaturdays().filter(function (d) { return d >= today; })[0] : '';
+    if (nextSat && !C1_MILESTONES.some(function (c) { return c.d === nextSat; })) ev.push({ d: nextSat, t: '2:30-3:30 PM', title: 'Next Saturday AI Lab class', org: 'Cohort 1', cal: 1, kind: 'event', st: 'confirmed' });
+    C1_MILESTONES.forEach(function (c) { if (c.d >= today) ev.push({ d: c.d, t: c.t, title: c.title, org: c.org, cal: 1, kind: 'event', st: 'confirmed' }); });
     /* Classes & Events (InspiHER, etc.) also show here, Nov 30, 2026 */
     try {
       if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
@@ -523,7 +527,7 @@
         var last = v.dates[v.dates.length - 1], next = v.dates.filter(function (d) { return d >= today; })[0];
         if (!next || last < today) return;
         if (ev.some(function (x) { return x.d === next && /inspiher/i.test((x.title || '') + (x.org || '')) && /inspiher/i.test(v.name || ''); })) return;
-        ev.push({ d: next, t: '', title: v.name + (v.dates.length > 1 ? ' (' + v.dates.length + ' days)' : ''), org: v.sessions || v.org || '', ev: 1 });
+        ev.push({ d: next, t: '', title: v.name + (v.dates.length > 1 ? ' (' + v.dates.length + ' days)' : ''), org: v.sessions || v.org || '', ev: 1, kind: 'event', st: 'confirmed' });
       });
     } catch (e) {}
     ev.sort(function (a, b) { return a.d < b.d ? -1 : 1; });
@@ -543,7 +547,11 @@
     function evGroup(label, cls, n, body) { return '<div class="ev-g ' + cls + '"><div class="ev-gh"><span class="ev-pill">' + label + '</span><small>' + n + '</small></div>' + body + '</div>'; }
     function none(x) { return '<p class="hx-mu" style="font-size:12px;margin:4px 0">' + x + '</p>'; }
     var live = function (e) { return e.stage !== 'Closed Lost'; };
-    var setM = ev.filter(function (e) { return e.st === 'confirmed' && live(e); }), pend = ev.filter(function (e) { return e.st === 'pending' && live(e); });
+    /* Dec 16, 2026 (Raeven): meetings (calls and sit-downs) and events (she teaches) are separate. In account-log.json, kind: "event" marks an event; no kind = meeting. */
+    function pick(kind, st) { return ev.filter(function (e) { return e.kind === kind && e.st === st && live(e); }); }
+    function evHead(x, sub) { return '<div class="ev-hd"><b>' + x + '</b><span>' + sub + '</span></div>'; }
+    function evPair(kind, noSet, noPend) { var a = pick(kind, 'confirmed'), b = pick(kind, 'pending');
+      return evGroup('Set', 'ev-ok', a.length, a.map(evRow).join('') || none(noSet)) + evGroup('To follow up on', 'ev-pd', b.length, b.map(evRow).join('') || none(noPend)); }
     var other = ev.filter(function (e) { return !e.st || e.st === 'info'; }).slice(0, 4);
     var wait = m.P.filter(function (p) { return p.stage === 'First Touch Sent' && !p.hold && fol(p.id); }).map(function (p) { return { p: p, f: fol(p.id) }; });
     wait.sort(function (a, b) { return (a.f.by || '9') < (b.f.by || '9') ? -1 : (a.f.by || '9') > (b.f.by || '9') ? 1 : 0; });
@@ -551,8 +559,9 @@
     function wSec(title, arr, open) { return arr.length ? '<details class="ev-det"' + (open ? ' open' : '') + '><summary>' + title + ' (' + arr.length + ')</summary>' + arr.map(wRow).join('') + '</details>' : ''; }
     var over = wait.filter(function (x) { return x.f.over; }), todo = wait.filter(function (x) { return !x.f.over && !x.f.did; }), did = wait.filter(function (x) { return !x.f.over && x.f.did; });
     var bys = []; todo.forEach(function (x) { if (bys.indexOf(x.f.by) < 0) bys.push(x.f.by); });
-    var list = evGroup('Meetings set', 'ev-ok', setM.length, setM.map(evRow).join('') || none('No meetings set yet.')) +
-      evGroup('Meetings to follow up on', 'ev-pd', pend.length, pend.map(evRow).join('') || none('Nothing waiting on a reply.')) +
+    var list = evHead('Meetings', 'Calls and sit-downs') + evPair('meeting', 'No meetings set yet.', 'Nothing waiting on a reply.') +
+      evHead('Events', 'Days you teach') + evPair('event', 'No events set yet.', 'Nothing waiting on a reply.') +
+      (wait.length || other.length ? evHead('Everything else', 'Prospects and dates to know') : '') +
       (wait.length ? evGroup(over.length ? 'Prospects to close out' : 'Prospects to follow up on', 'ev-pd', wait.length,
         '<p class="hx-mu" style="font-size:12px;margin:2px 0 6px">' + (over.length ? 'Dec 31 has passed. Close out anyone who has not answered.' : 'Follow up until Dec 31, then close out anyone who has not answered.') + '</p>' +
         wSec('No answer, close out', over, true) + bys.map(function (b, i) { return wSec(b ? (b < today ? 'Overdue from ' : 'By ') + fmtD(b) : 'Just emailed', todo.filter(function (x) { return x.f.by === b; }), i === 0); }).join('') + wSec('Followed up, waiting', did, false)) : '') +
@@ -583,6 +592,7 @@
       '.co-n{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(225,132,152,0.22);color:#9C4A5B;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}',
       '.ev-g{margin-top:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(225,132,152,0.25)}.ev-gh{display:flex;align-items:center;gap:8px;margin-bottom:2px}.ev-gh small{font-size:12px;font-weight:700;color:rgba(64,46,42,0.8)}',
       '.ev-pill{font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;border:1.5px solid transparent}.ev-g .hx-row:last-child{border-bottom:0}',
+      '.ev-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:18px}.ev-hd b{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.25;color:#402E2A}.ev-hd span{font-size:12px;color:rgba(64,46,42,0.8)}.hx-k+.ev-hd{margin-top:4px}',
       '.ev-ok{border-left:4px solid #2F6B4F}.ev-ok .ev-pill{background:#2F6B4F;color:#fff}',
       '.ev-pd{border:1.5px dashed #9C4A5B}.ev-pd .ev-pill{border-color:#9C4A5B;color:#9C4A5B}.ev-w{font-size:12px;font-weight:700;color:#9C4A5B;margin-top:2px}',
       '.ev-ot .ev-pill{background:rgba(225,132,152,0.16);color:#402E2A}.ev-det summary{cursor:pointer;font-size:13px;font-weight:800;color:#402E2A;padding:10px 0;min-height:24px}',
@@ -657,7 +667,7 @@
   /* ---------- news, split into separate sections ---------- */
   var OLDCAT = { 'AI news': 'AI in education', 'Funding': 'Grants', 'Market': 'Radar', 'Competitor': 'Radar' };
   function nCat(i) { return OLDCAT[i.cat] || i.cat; }
-  function daysTo(ds) { return Math.round((new Date(ds + 'T00:00:00') - new Date(new Date().toISOString().slice(0, 10) + 'T00:00:00')) / 864e5); }
+  function daysTo(ds) { return Math.round((new Date(ds + 'T00:00:00') - new Date(dayKey(new Date()) + 'T00:00:00')) / 864e5); }
   window.hxCopyN = function (i) {
     var x = S.cb && S.cb[i]; if (!x) return;
     var t = x.title + '\n' + (x.why || '') + '\nSource: ' + (x.source || '') + (x.date ? ', ' + fmtD(x.date) : '') + (x.url ? '\n' + x.url : '');
@@ -1118,7 +1128,7 @@
       STAGES.map(function (s) { return '<div class="hx-stage" onclick="hxToKanban()"><div class="hx-n" data-count="' + cnt(s) + '">' + cnt(s) + '</div><div style="font-size:12px;font-weight:800;color:#F5EADC;margin-top:6px">' + E(s) + '</div><div style="font-size:11px;color:#F5EADCCC">' + E(STAGE_HINT[s]) + '</div></div>'; }).join('') + '</div></div>';
 
     function tasksCardFn(limit) {
-      var wk = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+      var wk = dayKey(new Date(Date.now() + 7 * 86400000));
       var due = m.tasks.filter(function (x) { return x.t.date <= wk; });
       var shown = S.showAll ? m.tasks.slice(0, 40) : due.slice(0, limit);
       var tl = shown.length ? shown.map(function (x) {
@@ -1547,7 +1557,7 @@
   window.hxSheetClose = sheetClose;
   window.hxSent = function (pid) {
     var p = (financialProspects || []).find(function (x) { return x.id === pid; }); if (!p) return;
-    var d = new Date(), iso = dayKey(d), fu = new Date(d.getTime() + 6 * 86400000).toISOString().slice(0, 10);
+    var d = new Date(), iso = dayKey(d), fu = dayKey(new Date(d.getTime() + 6 * 86400000));
     p.stage = 'First Touch Sent'; p.emailSentDate = iso;
     (p.activities = p.activities || []).unshift({ type: 'Email', date: iso, person: '', title: 'Emailed (marked sent from phone)', phone: '', email: p.email || '', message: 'First email sent.', nextSteps: 'Follow up in 5-7 days if no reply.', followUpDone: false });
     (p.clientTasks = p.clientTasks || []).push({ title: 'Follow up with ' + p.org, desc: 'No reply yet. Make it specific to them.', date: fu, assignee: 'Raeven Brown', urgency: 'Medium', done: false, active: true });
