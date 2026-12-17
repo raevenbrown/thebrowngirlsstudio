@@ -34,6 +34,8 @@
     return '<div class="' + BOX + '"' + (ok ? ' style="border-left:4px solid #2F6B4F"' : '') + '><div class="flex flex-wrap items-center gap-2">' + pill(ok ? 'Set' : 'Pending', ok) + '<b class="text-sm" style="color:#9C4A5B">' + E(s.approx ? s.t : day(s.d)) + '</b>' + (s.approx ? '' : '<span class="text-xs text-slate-400">' + E(s.t) + '</span>') + '</div>' +
       '<div><h3 class="font-bold text-slate-100">' + E(s.title) + '</h3><p class="text-xs text-slate-400">' + E(m.p.org) + '</p><p class="text-xs text-slate-300 mt-1">' + E(s.detail || '') + '</p>' + (!ok && s.wait ? '<p class="text-xs font-bold mt-1" style="color:#9C4A5B">' + E(s.wait) + '</p>' : '') + '</div>' +
       ((m.a.todo || []).length ? '<details class="text-xs text-slate-300"><summary class="cursor-pointer font-bold text-slate-100 py-1">Before the meeting (' + m.a.todo.length + ')</summary><ul class="list-disc pl-5 mt-1 space-y-1">' + m.a.todo.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ul></details>' : '') +
+      (m.a.ask ? '<details class="text-xs text-slate-300" open><summary class="cursor-pointer font-bold text-slate-100 py-1">Questions to ask them (' + m.a.ask.length + ')</summary><ol class="list-decimal pl-5 mt-1 space-y-1">' + m.a.ask.map(function (x) { return '<li>' + E(x) + '</li>'; }).join('') + '</ol></details>' : '') +
+      (m.a.ready ? '<details class="text-xs text-slate-300"><summary class="cursor-pointer font-bold text-slate-100 py-1">Answers to have ready (' + m.a.ready.length + ')</summary><div class="space-y-2 mt-1">' + m.a.ready.map(function (x) { return '<div><b class="text-slate-100">' + E(x.q) + '</b><br>' + (x.a ? E(x.a) : '<span class="font-bold" style="color:#9C4A5B">You still need to decide this one.</span>') + '</div>'; }).join('') + '</div></details>' : '') +
       noteRows(m.p) +
       '<label class="block text-xs font-semibold text-slate-400">Notes<textarea id="mn_' + k + '" rows="3" class="' + IN + ' mt-1" placeholder="What was said, what they need, what you agreed to"></textarea></label>' +
       '<div class="grid sm:grid-cols-3 gap-2"><label class="sm:col-span-2 text-xs font-semibold text-slate-400">Next step<input id="mx_' + k + '" class="' + IN + ' mt-1" placeholder="e.g. Send the sign-up page"></label><label class="text-xs font-semibold text-slate-400">Due<input id="md_' + k + '" type="date" class="' + IN + ' mt-1"></label></div>' +
@@ -137,17 +139,31 @@
     if (MK.edit === 0) h += form({}); 
     return h + (MK.posts.length ? MK.posts.map(function (x) { return MK.edit === x.id ? form(x) : postCard(x); }).join('') : '<p class="text-sm text-slate-400">No posts yet. Add your first one.</p>') + '</div>';
   }
+  function sources() {
+    var row = function (n, ok, d) { return '<div class="py-2 border-b border-dark-600"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-sm text-slate-100">' + n + '</b>' + pill(ok, ok === 'Automatic') + '</div><p class="text-xs text-slate-300 mt-1">' + d + '</p></div>'; };
+    return '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Where these numbers come from</h3>' +
+      row('Website visits', 'Automatic', 'Your own site counts visits: page, city and device. No names.') + row('Email', 'Automatic', 'Emails and replies on your prospect cards, read from your business Gmail. There is no newsletter tool yet.') +
+      row('How families heard about you', 'Automatic', 'From the question on your booking form.') + row('Business Instagram', 'Typed in by you', 'Not connected.') + row('TikTok', 'Typed in by you', 'Not connected.') + row('Personal Instagram', 'Not used', 'Kept private on purpose.') + '</div>';
+  }
+  var PN = { 'index.html': 'Main site', 'season2.html': 'Booking page', 'labs.html': 'The AI Lab page', 'class-projects.html': 'Class projects', 'showcase.html': 'Student work' };
+  function traffic() {
+    if (MK.err || !MK.vis) return '';
+    var V = MK.vis, ppl = function (a) { var o = {}; a.forEach(function (x) { o[x.vid] = 1; }); return Object.keys(o).length; }, all = ppl(V), bk = ppl(V.filter(function (x) { return x.page === 'season2.html'; })), b = MK.books.filter(function (x) { return x.status !== 'cancelled'; }), paid = b.filter(function (x) { return x.status === 'paid'; }).length;
+    var step = [['People who visited your site', all], ['Opened the booking page', bk], ['Booked (all time)', b.length], ['Paid (all time)', paid]], P = {}; V.forEach(function (x) { (P[x.page] = P[x.page] || []).push(x); });
+    return '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Is anyone coming in? Last 30 days</h3><div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' + step.map(function (s) { return '<div class="rounded-xl bg-dark-700 border border-dark-600 p-3"><p class="text-2xl font-extrabold text-slate-100">' + s[1] + '</p><p class="text-xs text-slate-300">' + s[0] + '</p></div>'; }).join('') + '</div>' +
+      '<p class="text-xs font-bold text-slate-100 pt-1">Pages they opened</p>' + Object.keys(P).sort(function (a, c) { return ppl(P[c]) - ppl(P[a]); }).slice(0, 6).map(function (k) { return '<div class="flex justify-between gap-3 text-xs text-slate-300 py-1 border-b border-dark-600"><span>' + E(PN[k] || k) + '</span><b class="text-slate-100">' + ppl(P[k]) + ' ' + (ppl(P[k]) === 1 ? 'person' : 'people') + '</b></div>'; }).join('') + '<p class="text-xs text-slate-400">People are counted by device, so one person on a phone and a laptop counts twice.</p></div>';
+  }
   function draw() {
     var el = document.getElementById('mkPage'); if (!el) return;
-    el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">How people find you, and what brings in money</h2><p class="text-sm text-slate-300">Email, social media, word of mouth, events and your website, side by side.</p></div>' + posts() + scoreboard() + leadList();
+    el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">How people find you, and what brings in money</h2><p class="text-sm text-slate-300">Email, social media, word of mouth, events and your website, side by side.</p></div>' + sources() + traffic() + posts() + scoreboard() + leadList();
   }
   window.stMarketing = function () { draw(); load(); };
   async function load() {
     try {
       MK.posts = await galFetch('marketing_posts?select=*&order=posted_on.desc.nullsfirst,id.desc') || []; MK.err = '';
       MK.books = await galFetch('class_bookings?select=status,heard_from&archived_at=is.null') || [];
-      var v = await galFetch('site_visits?select=ref&ref=neq.&limit=5000') || [], o = {};
-      v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o;
+      var v = await galFetch('site_visits?select=ref,page,vid&t=gte.' + (Date.now() - 30 * 864e5) + '&limit=5000') || [], o = {};
+      v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o; MK.vis = v;
     } catch (e) { MK.err = e && e.signin ? 'signin' : (e.message || 'try again'); }
     if (!busy() && MK.edit == null) draw();
   }

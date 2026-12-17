@@ -1,0 +1,3587 @@
+{
+"note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
+"entries": [
+{
+"id": "c1216-09",
+"at": "2026-12-16T22:29:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Activity Log now keeps the full history on every device, including changes Claude makes."
+},
+{
+"id": "c1216-08",
+"at": "2026-12-16T22:28:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Funnel & Dashboard: all boxes and text lined up, same widths on phone and computer."
+},
+{
+"id": "c1216-07",
+"at": "2026-12-16T22:27:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Home: removed the Cohort 1 launch prep list. Saturdays show only after a student books."
+},
+{
+"id": "c1216-06",
+"at": "2026-12-16T22:26:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "Saturday AI Lab",
+"type": "change",
+"text": "Sat Dec 19 class marked pending. December payment not received yet."
+},
+{
+"id": "c1216-05",
+"at": "2026-12-16T22:25:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "Grants",
+"type": "change",
+"text": "Removed the two grants with application fees (Honeycomb $5, Startup Accelerator $15) from the Grants page."
+},
+{
+"id": "c1216-04",
+"at": "2026-12-16T22:24:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Meeting Notes: added questions to ask and answers to have ready for every meeting."
+},
+{
+"id": "c1216-03",
+"at": "2026-12-16T22:23:00-05:00",
+"who": "Claude",
+"pid": 203,
+"org": "Girl Scouts of Greater Atlanta (Kathy Nealy)",
+"type": "note",
+"text": "Plan updated: parents and girls build together, both present, last 30 minutes for sign-ups."
+},
+{
+"id": "c1216-02",
+"at": "2026-12-16T22:22:00-05:00",
+"who": "Claude",
+"pid": 404,
+"org": "The Bawse Mom Movement",
+"type": "note",
+"text": "Plan updated: free mom and kid session with sign-up time at the end."
+},
+{
+"id": "c1216-01",
+"at": "2026-12-16T22:21:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Coach",
+"type": "change",
+"text": "Ideas rewritten for the season: close out December, earn in Q1."
+},
+{
+"id": "c1216-00",
+"at": "2026-12-16T22:20:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "Marketing Channels",
+"type": "change",
+"text": "Shows which numbers are automatic and which are typed in, plus site visits, booking page visits and bookings."
+},
+{
+"id": "git-017c757",
+"at": "2026-12-16T21:16:19-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Meeting Notes, Marketing Channels, pending deals, Coach ideas, real mileage, lead source on forms"
+},
+{
+"id": "git-ebdbc28",
+"at": "2026-12-16T21:10:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Coming up: separate meetings and events, fix evening date"
+},
+{
+"id": "git-7eb7274",
+"at": "2026-12-16T20:12:41-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: add Aliyah B. Gibbs social media segment, pending, $0"
+},
+{
+"id": "git-ed53e37",
+"at": "2026-12-16T19:14:31-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Coming up: meetings set, meetings to follow up on, prospects to follow up on until Dec 31 then close out"
+},
+{
+"id": "git-4566a12",
+"at": "2026-12-16T14:08:12-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Funnel: Amazon grant is a flat $10,000 (not x 20), 9 cards with no draft back to Prospect"
+},
+{
+"id": "git-ac5a32e",
+"at": "2026-12-16T13:55:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline cards: Bawse Mom 6 PM proposal, YWCA and Queen Academy drafts gone"
+},
+{
+"id": "git-e194355",
+"at": "2026-12-16T11:53:56-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Girl Scouts moving to Mar 8; add Stone Mountain and East Suburban Jack and Jill"
+},
+{
+"id": "git-752c8a2",
+"at": "2026-12-16T10:38:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Bawse Mom Movement replied, moved to Lead, Jan 14 call pending"
+},
+{
+"id": "git-86d468b",
+"at": "2026-12-15T22:02:36-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: add The Bawse Mom Movement (messaged on Instagram Dec 15)"
+},
+{
+"id": "git-45e27cd",
+"at": "2026-12-15T15:21:40-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Phone layout for every public page"
+},
+{
+"id": "git-72c8cc8",
+"at": "2026-12-15T14:38:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Newton County February AI event moved to Closed Lost"
+},
+{
+"id": "git-4ea6328",
+"at": "2026-12-15T14:35:41-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: remove Girl Scouts record reminder at Raeven's request"
+},
+{
+"id": "git-d02b998",
+"at": "2026-12-15T14:34:41-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: Kathy's Dec 15 reply and Raeven's questions added to the Girl Scouts card"
+},
+{
+"id": "git-acd16e2",
+"at": "2026-12-15T14:32:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Lab timeline: add the four class videos with Watch buttons"
+},
+{
+"id": "git-91cc827",
+"at": "2026-12-15T14:24:36-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: Girl Scouts locked for Mar 9, 2027 (free first event)"
+},
+{
+"id": "git-e1798d4",
+"at": "2026-12-15T14:22:56-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Lab page: class timeline (Sept to Dec 12), 180+ students; Instagram link in site footers"
+},
+{
+"id": "git-dd20fae",
+"at": "2026-12-15T12:11:01-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: Kathy texts logged, outdated card statuses corrected (Dec 15)"
+},
+{
+"id": "git-95a76b1",
+"at": "2026-12-15T10:44:14-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: outreach sent Dec 15 and Dr. Williams reply"
+},
+{
+"id": "git-a4fdfed",
+"at": "2026-12-15T00:56:06-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add optional research consent, data-use note, and consent records (#81)"
+},
+{
+"id": "git-817a804",
+"at": "2026-12-12T05:16:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: coach pop-up off, done prep items drop off, fix stuck update banner"
+},
+{
+"id": "git-bc1378d",
+"at": "2026-12-11T21:01:43-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1: Bolanle on the start screen, cards and quiz"
+},
+{
+"id": "git-ee49649",
+"at": "2026-12-11T20:57:19-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1: Bolanle reads the Meet your AI helper screen"
+},
+{
+"id": "git-7e32835",
+"at": "2026-12-11T20:51:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 comic: Bolanle narration on panels 2-6"
+},
+{
+"id": "git-9d8a8a1",
+"at": "2026-12-11T20:44:55-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Expenses: ElevenLabs Starter $1 (Dec 11)"
+},
+{
+"id": "git-4d90a9e",
+"at": "2026-12-11T17:58:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline Links: add the living school pitch deck"
+},
+{
+"id": "git-d4af516",
+"at": "2026-12-11T17:05:09-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook: Teacher view / Student view switch for demos"
+},
+{
+"id": "git-d479ae2",
+"at": "2026-12-11T15:11:52-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Parent Portal review card (Day 1 + monthly) and fix Day 1 check-in save"
+},
+{
+"id": "git-f3a60ff",
+"at": "2026-12-11T14:46:58-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook color: 🎨 My own color swatch with a readability nudge for too-light/too-dark picks"
+},
+{
+"id": "git-d626577",
+"at": "2026-12-11T14:38:49-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1: teacher talking points (Say/Do/Ask/Look for/Answers), personalized per business; sample always, real students only with ?teach=1"
+},
+{
+"id": "git-842c183",
+"at": "2026-12-11T14:35:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 start screen: Mrs. Brown's animated picture replaces the drawn helper"
+},
+{
+"id": "git-3f30c00",
+"at": "2026-12-11T14:19:57-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook opens on Overview after sign-in/refresh; #parent link works once then clears"
+},
+{
+"id": "git-e03caec",
+"at": "2026-12-11T14:18:55-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Overview back to this morning's look + teach mode on the sample"
+},
+{
+"id": "git-31f6b68",
+"at": "2026-12-11T13:58:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Students pick their notebook color on Day 1 (+1 change later via 🎨 My color)"
+},
+{
+"id": "git-41298aa",
+"at": "2026-12-11T13:54:26-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook: founder summary in My Notes, My Progress moves to Overview, My SOPs tab waits for the first SOP"
+},
+{
+"id": "git-6c89777",
+"at": "2026-12-11T13:51:14-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: crisp rose action buttons (no soft pink glow)"
+},
+{
+"id": "git-a3c9abd",
+"at": "2026-12-11T13:48:08-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Parent Portal order + tuition status; notebook colors follow the student's color everywhere"
+},
+{
+"id": "git-8c1dc4e",
+"at": "2026-12-11T13:42:38-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook: affirmation banner + name highlight follow the student's color"
+},
+{
+"id": "git-bded273",
+"at": "2026-12-11T13:41:33-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook header: one Home pill + a ⋯ menu for Refresh / Close notebook / My pipeline"
+},
+{
+"id": "git-7e876aa",
+"at": "2026-12-11T13:38:27-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Expenses: printing receipts + business miles (estimated)"
+},
+{
+"id": "git-0cd22e6",
+"at": "2026-12-11T13:23:44-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Parent Portal: one report per FINISHED session, dated by the real finish day"
+},
+{
+"id": "git-a85d39c",
+"at": "2026-12-11T13:19:05-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Move the Parent Portal inside the student notebook"
+},
+{
+"id": "git-debe3d3",
+"at": "2026-12-11T13:17:10-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Parent Portal: pay monthly + high-level Saturday report"
+},
+{
+"id": "git-920bc05",
+"at": "2026-12-11T13:14:25-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 check-ins: 3-tap student check-in + 30-second grown-up check-in"
+},
+{
+"id": "git-774fa7f",
+"at": "2026-12-11T12:07:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "For Grown-ups tab (parent view) + #parent link + teacher 'Parent view' button"
+},
+{
+"id": "git-ba90c2e",
+"at": "2026-12-11T12:06:10-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "After Day 1: Book Saturday classes box for grown-ups; teacher 'Enrolled' toggle hides it"
+},
+{
+"id": "git-40f16a1",
+"at": "2026-12-11T11:58:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Summary: use the student's name"
+},
+{
+"id": "git-6b4e824",
+"at": "2026-12-11T11:58:10-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Grown-up Day 1 summary card in My Progress + tracker link; tracker matches 5-card Day 1"
+},
+{
+"id": "git-8b38022",
+"at": "2026-12-11T11:53:57-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Share with home + copy blocks: show the question above each note answer"
+},
+{
+"id": "git-23d3f82",
+"at": "2026-12-11T11:38:44-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1: 5 cards (1, 2, 5, 6, 8); goal moves to finish screen; founder notes for 3+4 off"
+},
+{
+"id": "git-a5132c9",
+"at": "2026-12-11T11:37:13-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Card 2: word bank allows 3-8 words and stays tappable after saving"
+},
+{
+"id": "git-453c1e8",
+"at": "2026-12-11T11:31:44-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Card 2 word bank v2: stronger brand words in 4 groups + tap-to-see meaning"
+},
+{
+"id": "git-041804a",
+"at": "2026-12-11T11:26:25-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Card 2: teach CORPUS before the word bank (founder note asks about it)"
+},
+{
+"id": "git-589f7c5",
+"at": "2026-12-11T11:25:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Card 2: tappable word bank built from her business details"
+},
+{
+"id": "git-f3fc53b",
+"at": "2026-12-11T11:22:37-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Card 1 Spot the AI: first-try streak, defend-a-pick before Check, bonus round; shown in teacher view"
+},
+{
+"id": "git-64ebf7e",
+"at": "2026-12-11T11:18:41-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Show comic brain-rolling notes in My Notes, Share with home, teacher view, and both copy blocks"
+},
+{
+"id": "git-532c3c1",
+"at": "2026-12-11T11:15:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 panel 6: Mrs. Brown's 'When AI Sounds Super Sure' story + animated meadow"
+},
+{
+"id": "git-fd35835",
+"at": "2026-12-11T11:04:52-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 panel 5: Mrs. Brown's 'One Word Guess at a Time' story + animated meadow"
+},
+{
+"id": "git-0a76ab3",
+"at": "2026-12-11T10:51:29-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 panel 4: Mrs. Brown's 'Turning Lots of Reading Into Fresh Ideas' story + animated meadow"
+},
+{
+"id": "git-0dfe301",
+"at": "2026-12-11T10:43:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 panel 3: Mrs. Brown's 'Pip's Practice Meadow' story + animated meadow video"
+},
+{
+"id": "git-ea6d9d5",
+"at": "2026-12-11T08:51:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Panel 2: longer Dartmouth story (what they worked on, found, what kicked off, what came next) + spark-spreads picture inside the story"
+},
+{
+"id": "git-58a2b12",
+"at": "2026-12-11T08:37:27-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 panel 2: Mrs. Brown's Dartmouth 1956 story + picture; lock Next until brain box is done"
+},
+{
+"id": "git-1bd0cbd",
+"at": "2026-12-11T08:22:22-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook home: affirmations at the top, a different set per student"
+},
+{
+"id": "git-f89d9e8",
+"at": "2026-12-11T08:14:11-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Fix: lesson + SOP saves silently blocked by privacy check"
+},
+{
+"id": "git-9234af4",
+"at": "2026-12-11T08:12:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Helper check: judge each idea, catch big AI mistakes, send long answers to Mrs. Brown"
+},
+{
+"id": "git-d3ad408",
+"at": "2026-12-11T08:11:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Expenses: Dec 11 Claude $20, Business miles log, fix starter entries"
+},
+{
+"id": "git-a16df0e",
+"at": "2026-12-11T08:05:15-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Brain box: \"Check my idea\" helper check (rule-based, labeled not AI)"
+},
+{
+"id": "git-3141c7e",
+"at": "2026-12-11T07:57:50-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Comic: \"Get your brain rolling\" box with ideas + her own notes"
+},
+{
+"id": "git-a4710e7",
+"at": "2026-12-11T07:44:52-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Make clear Pip is a story character, not her named helper"
+},
+{
+"id": "git-2a31df7",
+"at": "2026-12-11T07:43:55-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add panel 1 narration (Bolanle voice, take 1, 1 min 57 s)"
+},
+{
+"id": "git-b1b216f",
+"at": "2026-12-11T07:38:34-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 panel 1: Mrs. Brown's story, animated meadow, recorded narration"
+},
+{
+"id": "git-04d4336",
+"at": "2026-12-11T06:06:16-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Staff view button on notebook sign-in; solid, non-blurry headers"
+},
+{
+"id": "git-f429412",
+"at": "2026-12-10T21:26:50-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 comic: read-and-learn panels with Wild but true facts instead of chat bubbles"
+},
+{
+"id": "git-22ce43e",
+"at": "2026-12-10T21:23:51-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Layout: space out pilot results boxes; move notebook refresh link below the card"
+},
+{
+"id": "git-05206bd",
+"at": "2026-12-10T20:41:32-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Expenses: add MacBook payoff, $139.14 on the 1st, 7 payments"
+},
+{
+"id": "git-36daa01",
+"at": "2026-12-10T15:46:04-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Today card: add 5 tasks for moving a student to monthly tuition"
+},
+{
+"id": "git-2941e56",
+"at": "2026-12-10T13:30:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Remove tracker-test.html (public debug page that wrote fake visits)"
+},
+{
+"id": "git-c80d42c",
+"at": "2026-12-10T12:43:17-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Remove the cafe game from the site; pipeline in the light school-vibe look"
+},
+{
+"id": "git-680195b",
+"at": "2026-12-10T12:29:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Revert cafe.html to main (retired game) and point pipeline student links to the Founder Notebook"
+},
+{
+"id": "git-d60547b",
+"at": "2026-12-10T12:22:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Raeven's feedback: photo inside the arch and filling it, no emojis, bigger readable logo everywhere, light cafe, equal-width stacked buttons"
+},
+{
+"id": "git-2940c79",
+"at": "2026-12-10T12:15:36-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Logo in the student-page ribbons, phone fix for the name tag, school-vibe.css v4"
+},
+{
+"id": "git-7ad7214",
+"at": "2026-12-10T12:14:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Thin 'Back to The AI Lab' ribbon on cafe, inspiher-game, inspiher-class"
+},
+{
+"id": "git-e465248",
+"at": "2026-12-10T12:13:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "School-vibe on lab-projects, class-projects and the studio home (lighter touch, red-glasses cut-out)"
+},
+{
+"id": "git-3a233a8",
+"at": "2026-12-10T12:12:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Real logo on every page + school-vibe on the small parent/school pages"
+},
+{
+"id": "git-f63c53c",
+"at": "2026-12-10T12:05:36-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Mrs. Brown cut-outs (B&W with a pop of color) + hero pop-out on the AI Lab home"
+},
+{
+"id": "git-32f90c7",
+"at": "2026-12-10T11:36:43-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "School-vibe kit (school-vibe.css) + AI Lab home restyle (preview branch)"
+},
+{
+"id": "git-b393308",
+"at": "2026-12-10T07:48:19-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Top of each section page shows the next class date + section instead of 'Divider N'"
+},
+{
+"id": "git-6dc82a6",
+"at": "2026-12-10T07:47:13-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Planner layout: Home page in 3 sections, pink page layers, top section tabs, layered divider tabs on the page edge, sample-only pipeline button"
+},
+{
+"id": "git-fb3c87f",
+"at": "2026-12-10T07:39:52-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "3D notebook: stacked page edges, back cover, tabs tucked between the pages"
+},
+{
+"id": "git-5d3149b",
+"at": "2026-12-10T07:35:57-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Comic art, Home button, iPad safe area, Day 1 step tracker"
+},
+{
+"id": "git-411bbdc",
+"at": "2026-12-10T02:47:11-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1: comic first (student names her AI helper), new 5-question quiz, session complete only after teacher check"
+},
+{
+"id": "git-1e76e01",
+"at": "2026-12-09T21:28:21-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Founder notes: Mrs. Brown marks right / fix it; students see them in My Notes"
+},
+{
+"id": "git-115783b",
+"at": "2026-12-09T21:15:01-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook dividers: My Saturdays (opens with, learn, with Claude, you build)"
+},
+{
+"id": "git-a7d0894",
+"at": "2026-12-09T20:57:25-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Cache bump so the teacher panel and roadmap scripts reload (version 2026.12.09-9)"
+},
+{
+"id": "git-04ef379",
+"at": "2026-12-09T20:57:04-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Faster help replies: student checks every 4s while waiting, teacher panel every 10s"
+},
+{
+"id": "git-655ef2f",
+"at": "2026-12-09T19:59:22-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 lesson: kid-friendly wording, founder notes, quiz, share with home, read aloud"
+},
+{
+"id": "git-ef66e7f",
+"at": "2026-12-09T19:50:24-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Notebook: Refresh button (top bar + sign-in screen)"
+},
+{
+"id": "git-569ad2e",
+"at": "2026-12-09T19:46:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Founder Notebook opens like an app with the studio logo"
+},
+{
+"id": "git-28a82eb",
+"at": "2026-12-09T19:40:45-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Jordan sample starts blank; Reset Jordan to blank button"
+},
+{
+"id": "git-2590ef7",
+"at": "2026-12-09T19:14:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Session: past students drop off, work kept in a Past students section"
+},
+{
+"id": "git-a4103c9",
+"at": "2026-12-09T19:12:39-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Enrollment: Move to past students + Restore"
+},
+{
+"id": "git-7f154fc",
+"at": "2026-12-09T19:11:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Enrollment cards: labeled rows, date chips, buttons, status pill, Open notebook"
+},
+{
+"id": "git-829ec55",
+"at": "2026-12-09T19:00:54-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Combine into one Saturday AI Lab sidebar item with Enrollment | Session tabs"
+},
+{
+"id": "git-102ec57",
+"at": "2026-12-09T18:54:58-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add Sign in with GitHub to every Supabase sign-in box; return to the same tab"
+},
+{
+"id": "git-9746509",
+"at": "2026-12-09T18:46:03-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Rename pipeline tabs: Group Enrollment, Saturday Session"
+},
+{
+"id": "git-db20414",
+"at": "2026-12-09T18:34:47-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Founder Notebook live: student notebook + teacher panel"
+},
+{
+"id": "git-9c8586f",
+"at": "2026-12-08T09:36:10-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Replace main-page intake forms with email buttons"
+},
+{
+"id": "git-7411a7a",
+"at": "2026-12-07T18:24:08-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Café Dec 12: comic Learn pages, character designer, 15 questions per skill A.1–A.4, Try-it-with-Mrs.-Brown cards"
+},
+{
+"id": "git-4540b59",
+"at": "2026-12-07T16:24:07-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "IXL-style SmartScore per skill + Student Progress tab"
+},
+{
+"id": "git-9724707",
+"at": "2026-12-07T17:01:34-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Links page: add AI Café Tycoon game and Student Progress"
+},
+{
+"id": "git-3aa1137",
+"at": "2026-12-07T16:51:29-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Game always starts at the student code page, then Create your account"
+},
+{
+"id": "git-6d7668f",
+"at": "2026-12-07T16:18:14-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Café Tycoon game + live class panel on Cohort 1"
+},
+{
+"id": "git-70f891a",
+"at": "2026-12-07T10:39:39-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Saturday AI Lab moves to 2:30-3:30 PM (arrive 2:20, pick-up 3:30)"
+},
+{
+"id": "git-663cafa",
+"at": "2026-12-07T09:17:54-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking page: level tree restyled to match the packet (numbers, compact, clean pathway branch)"
+},
+{
+"id": "git-c02876a",
+"at": "2026-12-07T09:12:37-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Class projects: drop outdated 4-week wording"
+},
+{
+"id": "git-570f557",
+"at": "2026-12-07T09:12:22-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Match site to Dec 7 packet: early bird Dec 25, flat $125 FAQ, what to bring, parents on site, new AI Lab description"
+},
+{
+"id": "git-f0c9ad6",
+"at": "2026-12-07T08:58:56-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking page: early-bird message matches the Jan-Mar rule"
+},
+{
+"id": "git-16e5a74",
+"at": "2026-12-07T08:54:21-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Saturday classes: no class Mar 27 (Easter weekend), flat $125 per month pricing"
+},
+{
+"id": "git-b3d23c6",
+"at": "2026-12-07T08:48:28-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Saturday classes: Dec 25 early bird, rolling enrollment, Mar 27 class, level tree, monthly check-in form"
+},
+{
+"id": "git-2aeb6ce",
+"at": "2026-12-04T13:47:50-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: flat amount on deals (events, grants, one family); Newton Feb and Ivy Prep at 1200, first Cohort 1 family at 300 (no student names in code)"
+},
+{
+"id": "git-a54f050",
+"at": "2026-12-04T13:41:45-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline calendar: show pending prospect meetings (highlighted) and date-TBD items; add Newton Feb event as Lead"
+},
+{
+"id": "git-11aebbf",
+"at": "2026-12-04T13:38:23-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: fix update banner loop (script build tag matches version.json)"
+},
+{
+"id": "git-a054a7d",
+"at": "2026-12-04T13:37:09-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: one-time data fix - Bunting/STEAM Academy to Closed Lost, add Ivy Prep as Lead"
+},
+{
+"id": "git-27caa0f",
+"at": "2026-12-04T13:31:12-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: click funnel boxes and cards to see the files behind each number; rename Cohort 1 tab to Saturday Classes"
+},
+{
+"id": "git-c26de06",
+"at": "2026-12-04T13:25:50-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: potential counts only prospects who replied (Lead, Invoice Pending, Closed Won)"
+},
+{
+"id": "git-f33c94e",
+"at": "2026-12-04T13:25:18-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking page: sign-up deadlines (Tuesday before each Saturday, last day to join Cohort 1 Jan 5)"
+},
+{
+"id": "git-e207816",
+"at": "2026-12-04T13:13:29-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "InspiHER Closed Won, add pending Amazon grant, drop extra Funnel & Dashboard password"
+},
+{
+"id": "git-f952027",
+"at": "2026-12-04T13:10:52-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Home: update Parent QR card text for Saturday booking"
+},
+{
+"id": "git-ec37f1e",
+"at": "2026-12-04T13:09:28-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline data through Dec 4: InspiHER thank-yous, Dr. Williams tasks, hold school drafts until Amazon letter"
+},
+{
+"id": "git-892993c",
+"at": "2026-12-04T13:05:07-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Calendar page + Cohort 1 launch prep on Home"
+},
+{
+"id": "git-be54f43",
+"at": "2026-12-04T12:51:20-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: free-class-first option, in-person location pending, bring a laptop (not a Chromebook)"
+},
+{
+"id": "git-53bb020",
+"at": "2026-12-04T10:57:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Sign in with GitHub (Supabase OAuth, owner account only)"
+},
+{
+"id": "git-5e33288",
+"at": "2026-12-04T09:01:38-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Cohort 1 tab — live roster from class_bookings, seat count, next-class list, status/notes/format, editable location"
+},
+{
+"id": "git-a71ba6d",
+"at": "2026-12-04T08:56:50-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: free-class-only bookings show a clear 'You're booked' confirmation instead of a dead-end pay step"
+},
+{
+"id": "git-a384e4d",
+"at": "2026-12-04T08:26:25-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Grants tab (Supabase-backed, owner-only); Amazon $10K pending"
+},
+{
+"id": "git-cf96fe8",
+"at": "2026-12-04T08:16:16-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "InspiHER results: full two-day numbers (63 surveys, 4.7/5, 51 of 63 want to come back)"
+},
+{
+"id": "git-0fd322c",
+"at": "2026-12-04T08:05:26-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking intro: more breathing room under the Please read notice"
+},
+{
+"id": "git-e014a5f",
+"at": "2026-12-04T07:59:03-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking intro: even 16px spacing, matched padding, trimmed duplicate copy"
+},
+{
+"id": "git-e258243",
+"at": "2026-12-04T07:50:21-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: required parent permission for child to use AI tools in class"
+},
+{
+"id": "git-59393b8",
+"at": "2026-12-04T07:48:26-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: required final-sale / non-refundable checkbox before checkout"
+},
+{
+"id": "git-6c553ee",
+"at": "2026-12-04T07:47:38-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: 'Please read' notice — first come first served, 20 seats, next cohort opens April"
+},
+{
+"id": "git-3d2531b",
+"at": "2026-12-04T06:21:46-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: Stripe checkout shows each family's exact total (no quantity to type); falls back to Payment Link"
+},
+{
+"id": "git-e97bef3",
+"at": "2026-12-04T06:15:45-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: connect live Stripe Payment Link to the pay-now step"
+},
+{
+"id": "git-c4cf245",
+"at": "2026-12-03T21:32:19-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: Pay in full (seat guaranteed + early-bird) vs Pay monthly (no early-bird, seat not guaranteed); ?paid=1 thank-you after Stripe"
+},
+{
+"id": "git-0c56cd0",
+"at": "2026-12-03T21:27:04-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: replace 'seat is booked' with a Pay-now step (amount due, quantity, Stripe link slot PAY_LINK)"
+},
+{
+"id": "git-c875a97",
+"at": "2026-12-03T21:23:57-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Early-bird as code EARLYBIRD12 ($75 off full Cohort 1, valid until Dec 12), stacks with free-class code"
+},
+{
+"id": "git-5e423ef",
+"at": "2026-12-03T21:20:30-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Booking: 'Both' (in person + online) option and $75 early-bird for full Cohort 1 booked before Dec 12"
+},
+{
+"id": "git-7419417",
+"at": "2026-12-03T21:18:53-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Cohort 1 = Dec-Mar, new cohort each quarter; remove live seat counter (keep 20-seat urgency)"
+},
+{
+"id": "git-e9014b4",
+"at": "2026-12-03T21:12:09-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Book Saturday Classes: gender-neutral CTAs, audit-style booking (check Saturdays, total adds up)"
+},
+{
+"id": "git-91340d5",
+"at": "2026-12-03T21:03:41-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Nav: keep 'Book AI Lab' button visible on phones and tablets (not only in the menu)"
+},
+{
+"id": "git-262ff53",
+"at": "2026-12-03T21:01:34-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Home hero: replace 'How can we work together?' with Book Saturday AI Lab"
+},
+{
+"id": "git-d661e23",
+"at": "2026-12-03T20:59:22-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Make Saturday AI Lab booking the main family CTA"
+},
+{
+"id": "git-79a114a",
+"at": "2026-12-03T20:27:17-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: Saturday booking (Cohort 1, 20 seats) with Saturday picker, discount codes, receipt summary"
+},
+{
+"id": "git-1c8a1af",
+"at": "2026-12-03T09:45:32-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: match the students' Neocities version (same guide questions) + Dec 3 fixes (center, delete, start over, Next sends)"
+},
+{
+"id": "git-c063a81",
+"at": "2026-12-03T09:38:03-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Next step moves on even when the sent sentence changes nothing"
+},
+{
+"id": "git-b3ffbb8",
+"at": "2026-12-03T09:32:29-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Next step sends a filled-in guide sentence first so the site changes"
+},
+{
+"id": "git-5bdad28",
+"at": "2026-12-03T09:28:12-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: ⋯ menu 'Start over at step 1' (fresh site, guide back to prompt 1)"
+},
+{
+"id": "git-68dd153",
+"at": "2026-12-03T09:11:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Center everything resets dragged blocks; double-click deletes stickers/shapes; delete product from icon picker (min 3)"
+},
+{
+"id": "git-d32494c",
+"at": "2026-12-02T19:50:11-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "season2: free-class signup for the 11 AM class"
+},
+{
+"id": "git-c8d7598",
+"at": "2026-12-02T14:44:20-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Day 1 survey results on showcase + family page; What is The AI Lab section"
+},
+{
+"id": "git-67b4b35",
+"at": "2026-12-02T14:12:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: describe demo as a recorded walkthrough"
+},
+{
+"id": "git-1723b1a",
+"at": "2026-12-02T14:10:30-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: 10 AM class gets demo video + rebuild-at-home steps (BGCS1 reopened)"
+},
+{
+"id": "git-09d9b76",
+"at": "2026-12-02T14:08:37-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: explain practice builder vs real AI; free class starts her business"
+},
+{
+"id": "git-6c66dc3",
+"at": "2026-12-02T14:07:21-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: 10 AM class gets two free class tokens instead of one"
+},
+{
+"id": "git-ab95cb1",
+"at": "2026-12-02T14:06:11-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: reword 10 AM class note (technical issue, backups now on)"
+},
+{
+"id": "git-a3aa535",
+"at": "2026-12-02T13:37:43-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: pick 10-11 AM or 11-12 class so only Session 1 sees the lost-site note"
+},
+{
+"id": "git-6fc6770",
+"at": "2026-12-02T13:37:29-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Gallery never deletes sites; Session 1 note on family page"
+},
+{
+"id": "git-c8e615d",
+"at": "2026-11-30T15:11:46-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Phones: fix sideways scroll in shared nav; Student Work links go to the all-schools showcase"
+},
+{
+"id": "git-cef9610",
+"at": "2026-11-30T14:55:30-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Showcase hub + InspiHER showcase page fed by approved class sites"
+},
+{
+"id": "git-0f9882d",
+"at": "2026-11-30T09:43:16-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: turn stickers/elements (↺ ↻ handles), Wix-style panels (top bar, banner, body, footer each pick a color + pattern)"
+},
+{
+"id": "git-47bb334",
+"at": "2026-11-30T09:36:26-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Elements use real colors (Safari ignores var() in SVG fill/stroke), so shapes show in the picker and on the page"
+},
+{
+"id": "git-1535027",
+"at": "2026-11-30T09:34:38-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: always highlight the next ____ blank after every word-bank tap (Safari-safe)"
+},
+{
+"id": "git-6a06144",
+"at": "2026-11-30T09:24:05-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Prompt Guide fill-in-the-blanks, whole-site vibes, change highlights, shop reset warning, Elements, finish + tell teacher"
+},
+{
+"id": "git-3a92b03",
+"at": "2026-11-30T08:49:47-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "version.json: match pipeline build 2026.11.30-3 (stops repeating New version banner)"
+},
+{
+"id": "git-2a883ea",
+"at": "2026-11-30T08:43:38-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: stickers from the picked shop (add up to 6, drag anywhere, remove), saved and exported"
+},
+{
+"id": "git-223441c",
+"at": "2026-11-30T08:40:36-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: stay signed in on refresh, Sign out + 10-min idle sign-out, pattern previews, up to 7 products, font menu in each font, shop-only illustrations, page grows when blocks are dragged lower"
+},
+{
+"id": "git-c89cf62",
+"at": "2026-11-30T08:19:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Discard printed Prompt Guide page + PDFs (guide lives in the Studio chat now)"
+},
+{
+"id": "git-cfe390b",
+"at": "2026-11-30T08:12:57-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: word banks per shop (buttons, vibes, promise, colors, hex) + Change shop button in the guide"
+},
+{
+"id": "git-5a90388",
+"at": "2026-11-30T08:08:02-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: hide old START HERE / Full Takeover strip (one CSS line, easy to undo)"
+},
+{
+"id": "git-e900dfc",
+"at": "2026-11-30T08:00:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: shop-matched background patterns + device frames in Preview"
+},
+{
+"id": "git-1b0eeb9",
+"at": "2026-11-30T07:41:09-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: tap a product icon to pick a new one (shop icons first, 7 new icons); big picture picker shows her shop's pictures first; '+ Add a product' (up to 6); 'Preview site' button; tips in the guide"
+},
+{
+"id": "git-6601cd7",
+"at": "2026-11-30T07:37:41-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: 'What they want to learn' report (welcome quiz Q7 answers by grade)"
+},
+{
+"id": "git-82bf3be",
+"at": "2026-11-30T07:37:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio guide: step 1, 'Add 3 more' and 9-12 brand step use the shop she picked in the quiz (its products, its customers, its example)"
+},
+{
+"id": "git-89919bd",
+"at": "2026-11-30T07:36:32-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio quiz Q7: 'What do you want to learn about AI today?' with AI/prompting choices + own; answers saved with the class site (state.learn)"
+},
+{
+"id": "git-7492ae8",
+"at": "2026-11-30T07:33:13-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Prompt Guide steps written for each grade (5th, 6-8, 9-12): one question, one sentence in the box, its own word bank; first message trimmed (no site code / Mrs. Brown list, 'Tap Help')"
+},
+{
+"id": "git-f29ef15",
+"at": "2026-11-30T07:21:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: tapping a second shop choice swaps the products instead of filling the 'for ____' blank"
+},
+{
+"id": "git-0ed552e",
+"at": "2026-11-30T07:15:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: each step's sentence is pre-typed in the box with the blank selected; one simple instruction per step; Keep my name / Change it on the name step; Tab jumps blanks; multi-prompt steps go part by part"
+},
+{
+"id": "git-6f75a82",
+"at": "2026-11-30T02:06:32-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio vibes: first vibe word typed wins; 'fancy' is a light pink elegant look (not dark brown); bright colors on a dark page switch it back to light; 'make it light' works"
+},
+{
+"id": "git-4affdfd",
+"at": "2026-11-30T02:04:25-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: short answers become the step's full sentence (pink cakes -> Call it pink cakes.); Send blocked while a ____ blank is left; soft-color changes count as a change"
+},
+{
+"id": "git-ed38523",
+"at": "2026-11-30T01:59:24-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: tapping a word-bank choice fills the step's whole sentence (audience goes after 'for'); instruction sits right above the choices"
+},
+{
+"id": "git-a830294",
+"at": "2026-11-30T01:40:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: no class-site pop-up after the quiz (came up blank in Safari); site code shown in the Studio Director's first message"
+},
+{
+"id": "git-82fa3c4",
+"at": "2026-11-30T01:36:11-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: each guide step shows its own Word Bank choices + 'type the whole sentence'; ALL-CAPS and 'AND' prompts split into separate products"
+},
+{
+"id": "git-3b284e0",
+"at": "2026-11-30T01:27:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: guide auto-advances after a prompt changes the site; step-10 'make it yours' message; 'I sell ...' updates the line under the headline; unknown prompts get a clear reply"
+},
+{
+"id": "git-6557e32",
+"at": "2026-11-30T01:15:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: threaded guide - each step stays above its answers and replies; next step appears at the bottom"
+},
+{
+"id": "git-b5f7aaa",
+"at": "2026-11-30T01:03:52-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Prompt Guide one step at a time (Step N of 10, Back/Next) under the latest reply; finish card: quiz pops up here, your Lab # is in the wheel"
+},
+{
+"id": "git-d9f0e48",
+"at": "2026-11-30T00:51:31-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Studio Director intro first ('follow the Prompt Guide below, type below, Send'), then the guide; same after the quiz"
+},
+{
+"id": "git-4451f8f",
+"at": "2026-11-30T00:46:41-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: a device saved to an old class now asks 'Join a new class' or 'Keep working' instead of reopening the old site"
+},
+{
+"id": "git-2561e23",
+"at": "2026-11-30T00:42:29-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: guide + chat in one scroll, compact guide (no extra text), random unique-ish name ideas with 🎲, detailed who-it's-for per shop"
+},
+{
+"id": "git-1da2629",
+"at": "2026-11-30T00:23:57-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Prompt Guide + Word Bank live inside the Studio Director chat (by grade); tap to fill the prompt box; old sample-prompt welcome cleared"
+},
+{
+"id": "git-62de208",
+"at": "2026-11-30T00:21:16-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio welcome quiz: Word Bank shops, tap-to-pick products and audiences, grade-based colors (hex 6-12, color wheel 9-12), questions for Mrs. Brown, no Not now"
+},
+{
+"id": "git-f96d047",
+"at": "2026-11-30T00:11:30-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Lab Studio: remove 'real AI separately' line and the approve-name checkbox from the welcome quiz"
+},
+{
+"id": "git-837b17a",
+"at": "2026-11-30T00:06:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feedback by school: Newton County STEAM Academy results + InspiHER from class quiz; InspiHER always in Coming up and Classes & Events"
+},
+{
+"id": "git-98649cd",
+"at": "2026-11-30T00:02:22-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Funnel: pending revenue bar in rose to match its legend"
+},
+{
+"id": "git-3e4ebd6",
+"at": "2026-11-30T00:02:07-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Offers & Pricing: full-width price list, roomier audience grid"
+},
+{
+"id": "git-feb5d7c",
+"at": "2026-11-29T23:59:52-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: coach chat uses Supabase sign-in, funnel boxes fixed, faded cards fixed, Offers & Pricing rebuilt with one price list"
+},
+{
+"id": "git-031aeb1",
+"at": "2026-11-29T22:36:12-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Links & Files: remove quick-button row; Open button on Main website, The AI Lab and Email/calendar/Drive section headers"
+},
+{
+"id": "git-8529321",
+"at": "2026-11-29T21:22:54-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: home ends at Version line, Links & Files merged and regrouped, Feedback tab retired, Newton County Career Day event, InspiHER deck v3 + wheel links"
+},
+{
+"id": "git-a6659fa",
+"at": "2026-11-29T20:49:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Final pass: Mrs. Brown, 4-color brand + one font/button, after-school redesign + FAQ, no stale dates, showcase count-up, trimmed pipeline home, Supabase sign-in (no passwords in code)"
+},
+{
+"id": "git-e31dd21",
+"at": "2026-11-29T19:37:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add 3 silent how-to videos (5th, 6-8, 9-12) to the teacher page and the InspiHER event"
+},
+{
+"id": "git-bb565ef",
+"at": "2026-11-29T19:32:30-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Classes & Events page (past/upcoming, deliverables, synced) + gold to hot pink re-color"
+},
+{
+"id": "git-fa5d739",
+"at": "2026-11-29T19:22:11-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Lab gallery: live Spin the wheel (Lab numbers in this class) + quiz report by grade"
+},
+{
+"id": "git-4cdcb9f",
+"at": "2026-11-29T17:59:55-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "On-screen Prompt Guide page + Studio button, hex cheat sheet"
+},
+{
+"id": "git-bc4cc7a",
+"at": "2026-11-29T17:48:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Prompt Guides by grade (5th, 6-8, 9-12), matched to the demo video's 10 steps"
+},
+{
+"id": "git-ae8fbef",
+"at": "2026-11-29T17:35:12-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Swap in demo video v6 (smooth voiceover, 3:29)"
+},
+{
+"id": "git-1472fa8",
+"at": "2026-11-29T15:51:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Swap in voiced demo video (Jamicia voiceover, 3:28)"
+},
+{
+"id": "git-2b39fd7",
+"at": "2026-11-29T14:37:45-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Demo v9: badge stays centered; intro cards (Mrs. Brown, AI, vibe coding, practice builder, good prompts); timed for voiceover"
+},
+{
+"id": "git-6b81c94",
+"at": "2026-11-29T14:23:19-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Practice shop in Preview: menu jumps, product pages, order, checkout stops; demo v8"
+},
+{
+"id": "git-b7c51a5",
+"at": "2026-11-29T14:08:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "More treats, practice checkout, bakery icons, tech shop words; demo v7"
+},
+{
+"id": "git-259ea50",
+"at": "2026-11-29T13:46:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Big product pictures + gummy bear and laptop icons; demo v6"
+},
+{
+"id": "git-34a51d7",
+"at": "2026-11-29T13:35:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: double-click edits any line; button prompts fixed; menu follows her section names. Demo v5."
+},
+{
+"id": "git-d3a025c",
+"at": "2026-11-29T13:20:38-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Demo v4: transformations from step 3 on (vibe, colors, center layout, font, drag blocks, palettes, new-vibe round)"
+},
+{
+"id": "git-8e62a55",
+"at": "2026-11-29T13:11:51-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Candyland demo v3 + donut, lollipop, ice cream and candy icons"
+},
+{
+"id": "git-595c99c",
+"at": "2026-11-29T13:04:07-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Candy-shop demo video (2 min, real prompts) + Studio fixes"
+},
+{
+"id": "git-62383ee",
+"at": "2026-11-29T12:13:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page + card: Mrs. Brown, waitlist (no dates), first session free then packages"
+},
+{
+"id": "git-96c403e",
+"at": "2026-11-29T11:55:44-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "class quiz SQL: match what was applied (no drop line)"
+},
+{
+"id": "git-b7b04bf",
+"at": "2026-11-29T11:51:54-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Class quiz inside the Studio, started by the teacher"
+},
+{
+"id": "git-c7d123a",
+"at": "2026-11-29T11:46:19-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio practice builder: understand more kid prompts"
+},
+{
+"id": "git-f3e3d62",
+"at": "2026-11-29T11:08:30-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Brand fonts (Fraunces + Public Sans) on card, guide and video; Prompt Guide v2 with examples, word bank and PDF; 92 s video"
+},
+{
+"id": "git-fcb0695",
+"at": "2026-11-29T11:01:43-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Prompt Guide (tested prompts) on the teacher guide; video follows the guide step by step"
+},
+{
+"id": "git-dddc49b",
+"at": "2026-11-29T10:57:11-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Guide: hour plan leaves the last 10 minutes for the class quiz"
+},
+{
+"id": "git-ae537f5",
+"at": "2026-11-29T10:57:02-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Elegant card back, 'Her idea. Her brand. Her website.' headline, 82 s video with vibe + exit quiz"
+},
+{
+"id": "git-5b10368",
+"at": "2026-11-29T10:48:58-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: accurate subhead (practice builder)"
+},
+{
+"id": "git-2ef9e84",
+"at": "2026-11-29T10:48:47-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Branded take-home card, 'She bossed it' family headline, longer demo video"
+},
+{
+"id": "git-a97b238",
+"at": "2026-11-29T10:37:20-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Family page: fix oversized bold text in steps"
+},
+{
+"id": "git-b752bd2",
+"at": "2026-11-29T10:36:46-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Demo video on teacher guide; After School first on AI Lab page; family page noindex"
+},
+{
+"id": "git-fe641c9",
+"at": "2026-11-29T10:24:36-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "InspiHER teacher guide, After School page, family page + take-home card"
+},
+{
+"id": "git-8e1037f",
+"at": "2026-11-28T23:38:05-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "studio-ai: room for thinking + drawings (6000 tokens), optional STUDIO_AI_EFFORT, 40s timeout"
+},
+{
+"id": "git-dcb3c98",
+"at": "2026-11-28T23:34:27-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI timeout 25s for drawings"
+},
+{
+"id": "git-9a896dc",
+"at": "2026-11-28T23:34:17-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI-drawn pictures (allowlisted SVG, checked on server and device), labels don't relabel old messages, kid placeholder"
+},
+{
+"id": "git-5f82de9",
+"at": "2026-11-28T23:30:41-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "studio-ai: no emojis on the site unless the student asks"
+},
+{
+"id": "git-8374999",
+"at": "2026-11-28T23:28:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Studio: Real AI path (studio-ai), kid mode for all grades, short welcome, quiz clears starter-shop words"
+},
+{
+"id": "git-5aa222a",
+"at": "2026-11-28T22:46:14-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Chat: short fun replies + Undo for every grade, not just 5th"
+},
+{
+"id": "git-b1bf387",
+"at": "2026-11-28T22:13:15-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Chat: no more 'Nice! changed' + 'nothing changed' in one reply"
+},
+{
+"id": "git-f9d3aa6",
+"at": "2026-11-28T22:02:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Better first draft from the quiz + calmer 5th-grade chat"
+},
+{
+"id": "git-9869cd4",
+"at": "2026-11-28T21:48:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Fix quiz crash: make every TECH_PATH_MAP examples entry a list"
+},
+{
+"id": "git-19c1d83",
+"at": "2026-11-28T21:33:48-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Return quiz examples as arrays"
+},
+{
+"id": "git-6c56a82",
+"at": "2026-11-28T20:34:31-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Guide student site creation and mock-site controls"
+},
+{
+"id": "git-c42a7d8",
+"at": "2026-11-28T12:25:31-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Lab: Show to class screen (code, in-page QR, short link), Studio class-code front door + ?code= links, remove old submissions panel from teacher view"
+},
+{
+"id": "git-1c15a1e",
+"at": "2026-11-28T11:33:27-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: load the class gallery when the page opens straight on AI Lab (after Refresh); fold old submissions into 'Older: Student Site Submissions'"
+},
+{
+"id": "git-5567a4c",
+"at": "2026-11-28T11:28:44-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Refresh button on every pipeline view and in the Studio (saves first); bump version to 2026.11.28-1"
+},
+{
+"id": "git-4af3a68",
+"at": "2026-11-28T11:23:56-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Lab: one class code per session, student picks grade, Lab numbers + help glow"
+},
+{
+"id": "git-45d6733",
+"at": "2026-11-28T10:49:12-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Lab: Save to Class, Help chat, class-code grade lock, Live Class Gallery"
+},
+{
+"id": "git-63f5816",
+"at": "2026-11-28T09:29:34-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "The AI Lab Studio: split-screen vibe-coding studio with fixed chat, Studio Director onboarding, drag alignment guides, preview and export"
+},
+{
+"id": "git-652bcbf",
+"at": "2026-11-27T21:28:45-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Vibe City v8: build-your-business workshop street, Mrs. Brown lab teacher intro, vector logos and storefront signs, phone-fit fixes"
+},
+{
+"id": "git-0188280",
+"at": "2026-11-27T20:36:29-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Vibe City: builder understands hundreds of things, your own business type and city, Boss B's full face on the login card"
+},
+{
+"id": "git-257c3f9",
+"at": "2026-11-27T19:48:31-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Vibe City: Boss B pops in with a fanfare, your agent is your avatar, build-your-own-business path, training lessons and mission briefings"
+},
+{
+"id": "git-1a72933",
+"at": "2026-11-27T19:19:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: stop the tab bar floating after the keyboard closes; Drive and Docs links open in the studio account; Links and Files fold into groups"
+},
+{
+"id": "git-b888467",
+"at": "2026-11-27T18:51:28-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Vibe City: full-body coder creator with whole outfits, color wheel and phone fixes"
+},
+{
+"id": "git-1cd8661",
+"at": "2026-11-27T18:38:09-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Vibe City: interactive vibe-coding game for InspiHER sessions 1-4"
+},
+{
+"id": "git-6d3301a",
+"at": "2026-11-27T17:36:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Session plan: add the Prompt Showdown step to Session 3 and re-time the rest"
+},
+{
+"id": "git-ffe4e4c",
+"at": "2026-11-27T17:36:04-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "InspiHER class page: Class Prompt Wheel. Teams' own prompts go on the big-screen wheel, the wheel picks one, the AI runs it (or Copy prompt). Session 3 gets a Prompt Showdown step; Session 4 pitch gets a who-pitches-next wheel; session plan updated."
+},
+{
+"id": "git-db2d3ff",
+"at": "2026-11-27T16:42:10-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Links tab: add InspiHER week group (class page, agreement draft, Live AI setup links)"
+},
+{
+"id": "git-4ed85a3",
+"at": "2026-11-27T16:36:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "inspiher-live: database timeout falls back to memory counters"
+},
+{
+"id": "git-003c05d",
+"at": "2026-11-27T16:29:43-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "InspiHER page: point live AI at the site's own Supabase project"
+},
+{
+"id": "git-66bdd04",
+"at": "2026-11-27T16:17:39-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "InspiHER class page: live AI in the adult view"
+},
+{
+"id": "git-1897224",
+"at": "2026-11-27T13:38:14-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add InspiHER student class page (unlisted) and unapplied collection SQL"
+},
+{
+"id": "git-2d253e2",
+"at": "2026-11-27T13:07:15-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: Bowden follow-up task due today, call task Mon Nov 30"
+},
+{
+"id": "git-c3d8c50",
+"at": "2026-11-23T17:20:54-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Ivy Prep email rescheduled with corrected count and working links; close task"
+},
+{
+"id": "git-37fcf95",
+"at": "2026-11-23T17:17:25-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Ivy Prep: replace scheduled-email task with clean-draft task (links fixed)"
+},
+{
+"id": "git-ac1365d",
+"at": "2026-11-23T16:58:50-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Ivy Prep email unscheduled and corrected to 100 students over five sessions; add reschedule task"
+},
+{
+"id": "git-7f1fa5c",
+"at": "2026-11-23T16:53:40-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Student count is 100 until InspiHER; Files tab links to Drive copies; add reminders"
+},
+{
+"id": "git-6e4743e",
+"at": "2026-11-23T16:30:46-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add Files tab to the pipeline; match labs page offer to the emails"
+},
+{
+"id": "git-2b53e4b",
+"at": "2026-11-22T21:47:02-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Log scheduled emails: Progressive Steps follow-up (Mon Nov 23) and Ivy Prep (Mon Nov 30)"
+},
+{
+"id": "git-9c96431",
+"at": "2026-11-22T20:26:10-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Progressive Steps: show the follow-up draft on the email trail"
+},
+{
+"id": "git-8272328",
+"at": "2026-11-22T20:24:15-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Ivy Prep: address Ms. Falcó directly (address confirmed on the school's Board of Trustees page)"
+},
+{
+"id": "git-1a3536a",
+"at": "2026-11-22T20:22:38-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add Ivy Prep Academy lead (after-school AI Lab pitch) to the pipeline"
+},
+{
+"id": "git-8219738",
+"at": "2026-11-22T11:16:04-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Remove Brown HQ launcher files (family brand stays separate from the studio)"
+},
+{
+"id": "git-ca6f245",
+"at": "2026-11-22T11:12:54-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add Brown HQ home-screen launcher with CRB monogram icon"
+},
+{
+"id": "git-5eef033",
+"at": "2026-11-22T11:11:58-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Mark the rewritten first-email drafts ready (Rockdale, YWCA, Inspiredu, Real IMPACT, BGDE, Newton BGC)"
+},
+{
+"id": "git-990aef0",
+"at": "2026-11-22T10:52:48-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Today: held items leave the top 3 and sink to the bottom; ready drafts lead"
+},
+{
+"id": "git-5cc6773",
+"at": "2026-11-22T10:16:08-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Sync: settle task done-state per task so one device cannot undo another's checkmark"
+},
+{
+"id": "git-096b65f",
+"at": "2026-11-22T09:03:24-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Profile activities: add calendar invites, calls and call-time emails so Activities match the trail"
+},
+{
+"id": "git-71808de",
+"at": "2026-11-22T09:01:47-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Trail and profile activities: backfill every sent and received email, show scheduled sends"
+},
+{
+"id": "git-930b97b",
+"at": "2026-11-22T08:24:14-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Account log: add Bold Journey interview findings for Coding with Culture"
+},
+{
+"id": "git-8a7315b",
+"at": "2026-11-22T07:52:39-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Account log: add Coding with Culture schools page details"
+},
+{
+"id": "git-32620f8",
+"at": "2026-11-22T07:50:32-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Account log: confirm Coding with Culture email on their own site, add founder background and partner-pay finding"
+},
+{
+"id": "git-62b4bbf",
+"at": "2026-11-22T07:35:02-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Account log: Coding with Culture is a competitor that offers AI literacy; partner note due Nov 24"
+},
+{
+"id": "git-16442b5",
+"at": "2026-11-22T02:05:29-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Links tab, Digital Marketing clipping tab, news split into four sections, v2026.11.21-11"
+},
+{
+"id": "git-f9a96ac",
+"at": "2026-11-22T01:43:37-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: email trail per account, daily quote + live clock, Coach card with weekly pace, straight-talk pop-up, Coming up card, Season 2 parent page + QR, InspiHER plan, Move arrows on all screens, v2026.11.21-10"
+},
+{
+"id": "git-a55e435",
+"at": "2026-11-21T21:55:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: customizable dashboard (drag, resize, fold, hide, presets), gap-free packing, calmer headers, v2026.11.21-9"
+},
+{
+"id": "git-1642970",
+"at": "2026-11-21T21:36:54-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: stack home cards in two balanced columns on laptop/iPad landscape (no dead space), v2026.11.21-8"
+},
+{
+"id": "git-ef99d1a",
+"at": "2026-11-21T21:35:40-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: stack hero and goal cards on iPad landscape, v2026.11.21-7"
+},
+{
+"id": "git-9e60286",
+"at": "2026-11-21T21:32:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: fix desktop overflow pushing header buttons off screen (#mainDashboard min-width), sync chip opens connect window when token rejected, v2026.11.21-6"
+},
+{
+"id": "git-454ef60",
+"at": "2026-11-21T15:44:55-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: merge Revenue Coach + AI Advisor into one AI Coach page (Plan / Advisors / Ask Claude), rename Audience Map to Offers & Pricing, overflow guards, brand colors on audience map, v2026.11.21-5"
+},
+{
+"id": "git-1dc89bb",
+"at": "2026-11-21T15:35:45-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: header clears iPhone status bar (override py-4), clip sideways overflow, v2026.11.21-4"
+},
+{
+"id": "git-bd53407",
+"at": "2026-11-21T15:33:13-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: one brown/gold palette app-wide, phone board with stage chips, in-app refresh + new-version banner"
+},
+{
+"id": "git-51487f3",
+"at": "2026-11-21T15:17:51-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline mobile: tab bar (Today/Board/Clips/Intel/Coach), swipe-to-finish, quick 'I sent an email' log, win pips and streak, install-to-home-screen manifest"
+},
+{
+"id": "git-439b1ec",
+"at": "2026-11-21T15:09:58-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Site copy: limit partnership claim to Newton County Schools, drop portfolio-credit and Girls Who Code claims, label KSU demo as unaffiliated concept"
+},
+{
+"id": "git-1234583",
+"at": "2026-11-21T15:03:01-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline home redesign: next-action hero, money ring, stage river, marketing clip tracker, market digest card, coach chat dock"
+},
+{
+"id": "git-6a4118f",
+"at": "2026-11-21T14:55:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Site copy: label lab projects as demos built with sample data, not client systems; relabel placeholder reviews"
+},
+{
+"id": "git-f4ada90",
+"at": "2026-11-20T16:35:15-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add free family AI event landing page"
+},
+{
+"id": "git-e4b3b55",
+"at": "2026-11-20T11:09:04-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: add Newton County Boys & Girls Club prospect"
+},
+{
+"id": "git-15d9ab6",
+"at": "2026-11-17T23:29:14-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: add Black Girls Do Engineer prospect"
+},
+{
+"id": "git-c34d335",
+"at": "2026-11-16T20:58:21-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Remove watch list box from pipeline home"
+},
+{
+"id": "git-3d48e82",
+"at": "2026-11-16T20:49:48-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "LLC is not blocking W-9 (sole proprietor EIN); fix watch list and task"
+},
+{
+"id": "git-51da585",
+"at": "2026-11-16T20:45:31-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: completeTasks support; mark sent Molly holding reply and PSI reply done"
+},
+{
+"id": "git-60a95d3",
+"at": "2026-11-16T20:31:30-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: Progressive Steps reply sent Nov 16"
+},
+{
+"id": "git-4436fab",
+"at": "2026-11-16T20:19:27-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: correct Progressive Steps note (meals added to AI Lab classes, Q1)"
+},
+{
+"id": "git-c076228",
+"at": "2026-11-16T20:09:43-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline home: task list, goal, replies, outreach, competitors, money; log Progressive Steps reply"
+},
+{
+"id": "git-fe3d283",
+"at": "2026-11-16T19:30:10-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: active task list for this week"
+},
+{
+"id": "git-f498d28",
+"at": "2026-11-16T19:29:46-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: Molly follow-up due Nov 19"
+},
+{
+"id": "git-a485bed",
+"at": "2026-11-16T15:42:27-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: log Molly Bowden reply Nov 16"
+},
+{
+"id": "git-671d576",
+"at": "2026-11-16T14:47:32-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Feed: add 3 local after-school and girls STEM targets"
+},
+{
+"id": "git-5c2d0f2",
+"at": "2026-11-16T14:31:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: outreach feed auto-merge, add 6 drafted outreach targets"
+},
+{
+"id": "git-3e59d6f",
+"at": "2026-11-16T13:59:20-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: hold Deena Sams follow-up until after InspiHER"
+},
+{
+"id": "git-c3d5621",
+"at": "2026-11-16T13:53:51-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "AI Advisor: business history, program definition and Career Day Academy thesis from Gmail"
+},
+{
+"id": "git-0b2e301",
+"at": "2026-11-15T06:54:47-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: AI Advisor tab with department briefs and competitor snapshot"
+},
+{
+"id": "git-e9efe50",
+"at": "2026-11-15T00:40:07-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Invoice Pending stage, move InspiHER into it"
+},
+{
+"id": "git-648267c",
+"at": "2026-11-14T19:58:26-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: Revenue Coach view with daily email target"
+},
+{
+"id": "git-24df991",
+"at": "2026-11-14T19:57:47-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: reset to real contacted leads from Gmail, seed Claude expenses"
+},
+{
+"id": "git-6373e5e",
+"at": "2026-11-14T19:51:07-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: one-time reset to contacted leads, add Expenses tab"
+},
+{
+"id": "git-6301295",
+"at": "2026-11-10T17:41:38-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: bonus AI games - Teach the robot, Real or made up"
+},
+{
+"id": "git-d43c19d",
+"at": "2026-11-10T17:38:17-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: AI Basics mission 1 is now an interactive how-AI-works funnel"
+},
+{
+"id": "git-069eebc",
+"at": "2026-11-10T17:34:02-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: AI Basics as interactive missions - flip cards, prompt-battle, safe-or-private game"
+},
+{
+"id": "git-e28de61",
+"at": "2026-11-10T17:27:22-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: remove NCSA references from student-facing text"
+},
+{
+"id": "git-26ce0ec",
+"at": "2026-11-10T14:13:42-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: phone layout - smaller chat text, scaled live preview shows whole site top"
+},
+{
+"id": "git-ecfa0a5",
+"at": "2026-11-10T13:55:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: journey map home screen with checkpoints and traveling robot"
+},
+{
+"id": "git-230c22d",
+"at": "2026-11-10T13:36:24-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: one-next-step home screen, live preview pulse, larger text for 5th grade"
+},
+{
+"id": "git-914f796",
+"at": "2026-11-10T13:33:56-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: clear saved work and vote after 4 hours so reused Chromebooks start fresh"
+},
+{
+"id": "git-698b346",
+"at": "2026-11-10T13:20:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: all student-site looks, color words, and status accents use brand browns/gold"
+},
+{
+"id": "git-6a903c7",
+"at": "2026-11-10T13:17:51-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: typing-only chat, live preview as they type, brown preview"
+},
+{
+"id": "git-c7934a6",
+"at": "2026-11-10T13:11:56-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: restore brand brown and gold colors, keep new dashboard layout"
+},
+{
+"id": "git-37d1356",
+"at": "2026-11-10T13:09:16-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: futuristic dashboard redesign (blue HUD like reference), top nav tabs replace step-by-step flow, remove Cosmic Code Academy branding"
+},
+{
+"id": "git-094e19c",
+"at": "2026-11-10T13:01:25-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: progress dashboard home (progress ring, level, skills, voyage path, growth chart, coach, stats) under The AI Lab / Cosmic Code Academy"
+},
+{
+"id": "git-dd91f77",
+"at": "2026-11-10T12:55:57-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: auto-fit cockpit to laptop screens (no manual zoom-out needed)"
+},
+{
+"id": "git-d3ab165",
+"at": "2026-11-10T12:38:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: engine power-up sequence after the class code (ignition, rings, progress, liftoff flash, soft engine sound, tap to skip)"
+},
+{
+"id": "git-8f3e0b6",
+"at": "2026-11-10T12:16:23-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: harden phone fit (grid min-width, overflow clip, larger small text, 5-col rating)"
+},
+{
+"id": "git-43c1a85",
+"at": "2026-11-10T12:13:12-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: phone/tablet/laptop responsive tuning; live preview stays pinned while typing on phones"
+},
+{
+"id": "git-925e4ca",
+"at": "2026-11-10T12:10:20-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: use Cosmic Code Academy cockpit artwork as the code-entry screen and dimmed backdrop"
+},
+{
+"id": "git-43a887f",
+"at": "2026-11-10T10:53:39-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: Cosmic Code Academy cockpit layout (voyage map, glowing bezel viewport, mission control HUD, tool widgets, console)"
+},
+{
+"id": "git-34fab7f",
+"at": "2026-11-10T10:15:43-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: guided chat with Grace's robot that builds the prompt, fixes spelling, and takes tweaks"
+},
+{
+"id": "git-71fdab6",
+"at": "2026-11-10T10:12:40-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: students build their own concept business site like the NCSA showcase (name, pitch, audience, features, vibe, CTA)"
+},
+{
+"id": "git-b7c5ebb",
+"at": "2026-11-10T09:59:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: live site preview that updates as students type; distinct hero/board/landing experiences per grade level"
+},
+{
+"id": "git-4177945",
+"at": "2026-11-10T09:52:05-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Prompt Lab: understand 'make the headline bigger/smaller/shorter'"
+},
+{
+"id": "git-43e2651",
+"at": "2026-11-10T09:51:53-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Prompt Lab: vibe coding loop (describe, run, look, tweak) with plain-word tweaks in Practice AI"
+},
+{
+"id": "git-fb17c5f",
+"at": "2026-11-10T09:44:44-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Showcase: students preview, adjust and send their page for review; approved projects appear on the showcase page"
+},
+{
+"id": "git-7e639b3",
+"at": "2026-11-10T09:38:22-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: teach prompting, not coding. Practice AI simulator, better AI-basics lessons, no code editor"
+},
+{
+"id": "git-2dfddaa",
+"at": "2026-11-10T09:28:40-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: new class code"
+},
+{
+"id": "git-6ae96c9",
+"at": "2026-11-10T09:24:36-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: robot vote results hidden from students; teacher reveal link"
+},
+{
+"id": "git-562d360",
+"at": "2026-11-10T09:22:59-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: Name Grace's robot vote (Byte, Nova, Pixel, Zip)"
+},
+{
+"id": "git-999d7bc",
+"at": "2026-11-10T09:19:18-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: character is Grace, a Black girl with afro puffs"
+},
+{
+"id": "git-df559e9",
+"at": "2026-11-10T09:14:31-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: original girl-and-robot characters and two AI Tool Widgets (Prompt Practice, Code Peek)"
+},
+{
+"id": "git-a50e192",
+"at": "2026-11-10T09:10:39-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: Cosmic Code Academy space theme (brand colors), voyage names"
+},
+{
+"id": "git-21508fc",
+"at": "2026-11-10T08:41:06-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: fit a 60-minute session (3 lessons, time guides, session clock, example fill)"
+},
+{
+"id": "git-876e81c",
+"at": "2026-11-10T08:37:17-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: class-code gate, four AI and vibe-coding lessons with quick checks, then the build assignment"
+},
+{
+"id": "git-3d5e54c",
+"at": "2026-11-10T08:31:31-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: student workspace (group, mission, Prompt Lab, page builder, finish) replaces the form"
+},
+{
+"id": "git-0c2081a",
+"at": "2026-11-10T07:50:35-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "change",
+"text": "Pipeline: add Student Portal link to the menu"
+},
+{
+"id": "git-74fa613",
+"at": "2026-11-10T07:46:32-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: on-screen printable certificate (name stays local) and parent waitlist link"
+},
+{
+"id": "git-5c9a65a",
+"at": "2026-11-10T07:38:33-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Portal: anonymous, show each group's mission, add come-back question"
+},
+{
+"id": "git-6804685",
+"at": "2026-11-09T22:47:27-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Remove W9 and EIN PDFs from public site (moved to private Drive)"
+},
+{
+"id": "git-86887f7",
+"at": "2026-11-09T21:39:02-05:00",
+"who": "Claude",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Rebuild student portal on brand; submit to Supabase with real success/error handling"
+},
+{
+"id": "git-5db3c37",
+"at": "2026-11-09T20:53:51-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Create portal.html"
+},
+{
+"id": "git-2d336bf",
+"at": "2026-11-09T20:04:41-05:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update class-projects.html"
+},
+{
+"id": "git-3db565b",
+"at": "2026-10-12T10:29:12-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-5972c33",
+"at": "2026-10-12T00:49:06-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add tracker-test.html for Supabase visit testing"
+},
+{
+"id": "git-3147601",
+"at": "2026-10-12T00:01:32-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add files via upload"
+},
+{
+"id": "git-264961a",
+"at": "2026-10-11T23:52:10-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-80abef0",
+"at": "2026-10-11T23:33:27-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Revise HTML structure and styles for lab projects"
+},
+{
+"id": "git-4c0014d",
+"at": "2026-10-11T23:28:28-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update fmt.Println message from 'Hello' to 'Goodbye'"
+},
+{
+"id": "git-75e2b8f",
+"at": "2026-10-11T23:24:56-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update greeting from 'Hello' to 'Goodbye'"
+},
+{
+"id": "git-ff0fdbb",
+"at": "2026-10-11T23:18:24-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update index.html"
+},
+{
+"id": "git-faa6fac",
+"at": "2026-10-11T09:56:16-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-69dfd67",
+"at": "2026-10-09T05:12:01-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Refactor pipeline layout and add new prospect stages"
+},
+{
+"id": "git-e6ebcaf",
+"at": "2026-10-08T22:53:47-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update metric cards and sales funnel options"
+},
+{
+"id": "git-e759166",
+"at": "2026-10-08T22:44:59-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Remove First Touch Metric Card from pipeline.html"
+},
+{
+"id": "git-c2fdd0d",
+"at": "2026-10-08T22:33:40-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Add metric cards for First Touch, Lead, and Closed statuses"
+},
+{
+"id": "git-69cd13e",
+"at": "2026-10-08T22:17:40-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Modify sales funnel stage options and add input field"
+},
+{
+"id": "git-5f126f9",
+"at": "2026-10-08T04:32:18-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-d900525",
+"at": "2026-10-08T04:16:48-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Implement GitHub sync feature with modal"
+},
+{
+"id": "git-a84ab33",
+"at": "2026-10-07T21:24:30-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-cb47cff",
+"at": "2026-10-07T21:19:23-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-130e6f9",
+"at": "2026-10-07T20:58:49-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-b1a5faf",
+"at": "2026-10-07T07:55:29-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-fccc9aa",
+"at": "2026-10-07T04:16:15-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-ee8ed4a",
+"at": "2026-10-07T03:08:56-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-76deac3",
+"at": "2026-10-07T02:51:53-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-3cab407",
+"at": "2026-10-07T02:28:44-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-e3cb6a1",
+"at": "2026-10-07T02:14:03-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+},
+{
+"id": "git-cad0af6",
+"at": "2026-10-04T20:28:43-04:00",
+"who": "Raeven",
+"pid": null,
+"org": "",
+"type": "site",
+"text": "Update pipeline.html"
+}
+]
+}

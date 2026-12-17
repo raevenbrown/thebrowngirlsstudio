@@ -107,6 +107,11 @@ main { min-width: 0; }
 #funnelPage .rounded-2xl.border,#mainView-goals .rounded-2xl.border,#mainView-goals .rounded-xl.border{border-color:rgba(64,46,42,0.35)!important}
 </style>
 <link rel="stylesheet" href="pipeline-vibe.css?v=3">
+<style>/* Funnel & Dashboard alignment (Dec 16, 2026): same widths, same columns, same type sizes */
+.fp-row{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:12px;align-items:center;min-height:76px}.fp-num{text-align:left}.fp-legend{margin-top:40px}
+#funnelPage .grid{align-items:stretch}#funnelPage .grid>div{height:100%}
+@media(max-width:640px){.fp-row{grid-template-columns:minmax(0,1fr) 128px;min-height:84px}.fp-mark{display:none}.fp-legend{margin-top:14px;gap:10px 14px}}
+</style>
 </head>
 <body class="bg-dark-900 text-slate-100 min-h-screen font-sans flex antialiased">
 <!-- Password Gate Overlay -->
@@ -371,7 +376,7 @@ class="text-slate-400 hover:text-slate-200"><i data-lucide="x" class="w-4 h-4"><
 <div class="border-b border-dark-600 pb-4 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
 <div>
 <h2 class="text-xl font-bold text-slate-100">Activity Log</h2>
-<p class="text-xs text-slate-400 mt-1">Every edit to every ticket and profile, who made it, and who went in and out. Shared on every device.</p>
+<p class="text-xs text-slate-400 mt-1">Every card update, every change Claude makes for you, and every edit made in this browser.</p>
 </div>
 <select id="actFeedPerson" onchange="renderActivityFeed()" class="rounded-xl bg-dark-700 border border-dark-600 p-2 text-xs text-slate-200 font-semibold">
 <option value="">Everyone</option>
@@ -2321,37 +2326,37 @@ function renderFunnelPage() {
   var markers = GOAL_PHASES.map(function (ph) {
     var left = ph.amount / goal * 100;
     return '<div class="absolute top-0 h-full" style="left:' + left + '%;border-left:2px solid rgba(245,234,220,0.45)"></div>' +
-      '<div class="absolute text-[10px] font-bold text-slate-300" style="top:26px;left:' + left + '%;transform:translateX(' + (left > 95 ? '-100%' : '-50%') + ')">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '</div>';
+      '<div class="fp-mark absolute text-[10px] font-bold text-slate-300" style="top:26px;left:' + left + '%;white-space:nowrap;transform:translateX(' + (left > 95 ? '-100%' : '-50%') + ')">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '</div>';
   }).join('');
   var funnel = FUNNEL_STAGES.map(function (st, i) {
-    var w = 100 - i * 13, cnt = n.by[st.name], v = n.val[st.name], isOpen = FP_OPEN === st.name;
+    var w = 100, cnt = n.by[st.name], v = n.val[st.name], isOpen = FP_OPEN === st.name;
     var conv = '';
     if (i > 0) {
       var prev = n.reached[i - 1], cur = n.reached[i];
       conv = '<div class="text-center text-[11px] text-slate-300 py-1.5">&darr; ' + (prev ? Math.round(cur / prev * 100) + '% of those moved on' : 'no data yet') + '</div>';
     }
     var label = st.name === 'Lead' ? 'Lead / Pending revenue' : st.name;
-    return conv + '<div role="button" tabindex="0" aria-expanded="' + isOpen + '" title="Show who is in this stage" onclick="fpToggle(\'' + st.name + '\')" onkeydown="if(event.key===\'Enter\'){fpToggle(\'' + st.name + '\')}" class="mx-auto fp-keep rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 cursor-pointer hover:brightness-125 focus:outline-none focus:ring-2 focus:ring-rose-400" style="width:' + w + '%;min-width:260px;background:linear-gradient(90deg,' + st.color + '1F,' + st.color + '33);border:1.5px solid ' + st.color + (isOpen ? '' : 'B3') + ';box-shadow:0 6px 18px -10px rgba(0,0,0,0.6)">' +
+    return conv + '<div role="button" tabindex="0" aria-expanded="' + isOpen + '" title="Show who is in this stage" onclick="fpToggle(\'' + st.name + '\')" onkeydown="if(event.key===\'Enter\'){fpToggle(\'' + st.name + '\')}" class="fp-row fp-keep rounded-xl px-4 py-3 cursor-pointer hover:brightness-125 focus:outline-none focus:ring-2 focus:ring-rose-400" style="background:linear-gradient(90deg,' + st.color + '1F,' + st.color + '33);border:1.5px solid ' + st.color + (isOpen ? '' : 'B3') + ';box-shadow:0 6px 18px -10px rgba(0,0,0,0.6)">' +
       '<div><p class="text-sm font-bold" style="color:' + st.color + '">' + label + '</p><p class="text-[11px] text-slate-400">' + st.hint + '</p></div>' +
-      '<div class="text-right"><p class="text-lg font-extrabold text-slate-100">' + cnt + ' <span class="text-[11px] font-medium text-slate-400">now here</span></p><p class="text-[11px] text-slate-300">' + money(v) + ' potential &middot; ' + (isOpen ? 'hide &uarr;' : 'see who &darr;') + '</p></div></div>' +
+      '<div class="fp-num"><p class="text-lg font-extrabold text-slate-100">' + cnt + ' <span class="text-[11px] font-medium text-slate-400">now here</span></p><p class="text-[11px] text-slate-300">' + money(v) + ' potential &middot; ' + (isOpen ? 'hide &uarr;' : 'see who &darr;') + '</p></div></div>' +
       (isOpen ? fpWhoList(n.P, [st.name], w) : '');
   }).join('');
   var phases = GOAL_PHASES.map(function (ph) {
     var got = n.closed >= ph.amount, withPending = n.closed + n.pending >= ph.amount;
     var status = got ? 'Reached' : (withPending ? 'Reached once pending is paid' : fpMoney(Math.max(0, ph.amount - n.closed - n.pending)) + ' to go');
     var color = got ? '#FFD7DB' : (withPending ? '#FFD7DB' : '#F5EADCCC');
-    return '<div class="rounded-xl border border-dark-600 bg-dark-700/40 p-3 text-xs"><div class="flex justify-between items-center"><p class="font-bold text-slate-100">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '/mo</p><span class="font-semibold" style="color:' + color + '">' + status + '</span></div><p class="text-[11px] text-slate-400 mt-1 leading-snug">' + ph.note + '</p></div>';
+    return '<div class="rounded-xl border border-dark-600 bg-dark-700/40 p-4 text-xs"><div><p class="font-bold text-slate-100">' + ph.label + ' &middot; ' + fpMoney(ph.amount) + '/mo</p><span class="block font-semibold mt-0.5" style="color:' + color + '">' + status + '</span></div><p class="text-[11px] text-slate-400 mt-1 leading-snug">' + ph.note + '</p></div>';
   }).join('');
   el.innerHTML =
     '<div class="bg-dark-800 border border-dark-600 rounded-2xl p-5 sm:p-8 space-y-8">' +
     '<div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-[10px] uppercase tracking-widest font-bold text-rose-400">The Brown Girls Creative Studio &middot; Monthly goal</p>' +
     '<h2 class="text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">' + money(n.closed) + ' secured <span class="text-slate-400 font-semibold text-lg">of ' + fpMoney(goal) + ' a month</span></h2></div><p class="text-xs text-slate-400">As of ' + today + '</p></div>' +
-    '<div class="pb-8"><div class="relative h-5 rounded-full bg-dark-600 overflow-visible">' +
+    '<div class="fp-bar"><div class="relative h-5 rounded-full bg-dark-600 overflow-visible">' +
     '<div class="absolute left-0 top-0 h-full rounded-l-full fp-keep" style="width:' + pc + '%;background:#FFD7DB"></div>' +
     '<div class="absolute top-0 h-full fp-keep" style="left:' + pc + '%;width:' + pp + '%;background:#E18498"></div>' + markers + '</div>' +
-    '<div class="flex flex-wrap gap-4 mt-10 text-[11px] text-slate-400"><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#FFD7DB"></span> Closed / paid</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#E18498"></span> Pending revenue</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-dark-600"></span> Still to win</span></div></div>' +
+    '<div class="fp-legend flex flex-wrap gap-4 text-[11px] text-slate-400"><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#FFD7DB"></span> Closed / paid</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm fp-keep" style="background:#E18498"></span> Pending revenue</span><span><span class="inline-block w-2.5 h-2.5 rounded-sm bg-dark-600"></span> Still to win</span></div></div>' +
     '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
-    card('Closed / paid', n.closed, n.by['Closed Won'] + ' deals won', '#FFD7DB', 'card:won') +
+    card('Closed / paid', n.closed, n.by['Closed Won'] + ' deal' + (n.by['Closed Won'] === 1 ? '' : 's') + ' won', '#FFD7DB', 'card:won') +
     card('Pending revenue', n.pending, (n.by['Lead'] + n.by['Invoice Pending']) + ' deal' + ((n.by['Lead'] + n.by['Invoice Pending']) === 1 ? '' : 's') + ' waiting on payment or signature', '#FFD7DB', 'card:pending') +
     card('Open pipeline', n.open, (n.by['Prospect'] + n.by['Email Drafted'] + n.by['First Touch Sent']) + ' prospects being worked', '#E18498', 'card:open') +
     card('Gap to ' + fpMoney(goal), gap, 'after closed and pending', '#FFD7DB') + '</div>' +
@@ -2972,7 +2977,7 @@ var flagged = waiting.filter(function (p) { return stageDayInfo(p).tier >= 5; })
 var ds = []; P.forEach(function (p) { var d = responseDays(p); if (d !== null) ds.push(d); });
 var avg = ds.length ? (ds.reduce(function (a, b) { return a + b; }, 0) / ds.length).toFixed(1) + ' days' : 'n/a';
 var sites = bgcsSites.filter(function (s) { return !s.removed; });
-var week = Date.now() - 7 * 864e5, acts = activityLog.filter(function (a) { return Date.parse(a.at) > week; });
+var week = Date.now() - 7 * 864e5, acts = allActivity().filter(function (a) { return Date.parse(a.at) > week; });
 var who = {}; acts.forEach(function (a) { who[a.who] = (who[a.who] || 0) + 1; });
 var tiers = { 3: 0, 5: 0, 10: 0, 15: 0 }; waiting.forEach(function (p) { var t = stageDayInfo(p).tier; if (t) tiers[t]++; });
 el.innerHTML = '<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' +
@@ -4022,7 +4027,7 @@ proceed();
 }
 
 /* ---- activity screens ---- */
-var ACT_LABELS = { created: 'Added', deleted: 'Deleted', stage: 'Stage', name: 'Name', contact: 'Contact', note: 'Note', email: 'Email', call: 'Call', task: 'Task', comms: 'Communication', file: 'File', meeting: 'Meeting', ticket: 'Ticket', visit: 'Visit' };
+var ACT_LABELS = { created: 'Added', deleted: 'Deleted', stage: 'Stage', name: 'Name', contact: 'Contact', note: 'Note', email: 'Email', call: 'Call', task: 'Task', comms: 'Communication', file: 'File', meeting: 'Meeting', ticket: 'Ticket', visit: 'Visit', change: 'Pipeline update', site: 'Website update' };
 function fmtActTime(iso) {
 try { return new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return iso; }
 }
@@ -4042,7 +4047,7 @@ return '<div class="bg-dark-700/40 border border-dark-600 rounded-xl p-3 space-y
 '<div class="flex flex-wrap items-center gap-2 text-[11px]">' +
 '<span class="px-2 py-0.5 rounded font-bold border ' + toneClasses[tone] + '">' + escHtml(e.who || 'Unknown') + '</span>' +
 '<span class="px-2 py-0.5 rounded border border-dark-600 text-slate-300 uppercase tracking-wider text-[10px]">' + (ACT_LABELS[e.type] || 'Update') + '</span>' +
-'<span class="text-slate-400">' + fmtActTime(e.at) + '</span>' + orgHtml + '</div>' +
+'<span class="text-slate-400">' + (e.day ? fmtActTime(e.at).replace(/,? (at )?\d{1,2}:\d{2}.*$/, '') : fmtActTime(e.at)) + '</span>' + orgHtml + '</div>' +
 '<p class="text-xs text-slate-200 break-words">' + escHtml(e.text) + '</p></div>';
 }
 function fillPersonFilter(selId) {
@@ -4050,24 +4055,40 @@ const sel = document.getElementById(selId);
 if (!sel) return '';
 const keep = sel.value;
 const names = bgcsPeople.slice();
-activityLog.forEach(function (e) { if (e.who && names.indexOf(e.who) < 0) names.push(e.who); });
+allActivity().forEach(function (e) { if (e.who && names.indexOf(e.who) < 0) names.push(e.who); });
 sel.innerHTML = '<option value="">Everyone</option>' + names.map(function (n) { return '<option value="' + escHtml(n) + '">' + escHtml(n) + '</option>'; }).join('');
 sel.value = names.indexOf(keep) >= 0 ? keep : '';
 return sel.value;
+}
+/* Dec 16, 2026 (Raeven): the log used to show only what this browser recorded, so a private tab or a new device looked almost empty.
+   Now it also reads the shared history: every card update (outreach-feed.json) and every change Claude makes (change-log.json). */
+var ACT_SHARED = [], ACT_LOADED = 0;
+function allActivity() { var have = {}; activityLog.forEach(function (e) { have[e.id] = 1; }); return activityLog.concat(ACT_SHARED.filter(function (e) { return !have[e.id]; })).sort(function (a, b) { return a.at < b.at ? 1 : (a.at > b.at ? -1 : 0); }); }
+function loadSharedActivity() {
+  if (Date.now() - ACT_LOADED < 60000) return; ACT_LOADED = Date.now();
+  var get = function (f) { return fetch(f + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+  Promise.all([get('change-log.json'), get('outreach-feed.json')]).then(function (x) {
+    var out = ((x[0] || {}).entries || []).slice(), T = { Email: 'email', Text: 'comms', Note: 'note', Meeting: 'meeting' };
+    ((x[1] || {}).updates || []).forEach(function (u) { var a = u.activity; if (!a) return; var p = financialProspects.find(function (q) { return q.id === u.id; });
+      out.push({ id: 'feed-' + u.key, at: String(a.date).slice(0, 10) + 'T12:00:00', day: 1, who: 'Claude sync', pid: u.id, org: p ? p.org : '', type: T[a.type] || 'note', text: a.title + (a.message ? ': ' + String(a.message).slice(0, 220) : '') }); });
+    ACT_SHARED = out; refreshActivityViews();
+  });
 }
 function renderActivityTab() {
 const box = document.getElementById('activityTabList');
 if (!box) return;
 const who = fillPersonFilter('actTabPerson');
-const rows = activityLog.filter(function (e) { return e.pid === currentProfileId && (!who || e.who === who); });
+loadSharedActivity();
+const rows = allActivity().filter(function (e) { return e.pid === currentProfileId && (!who || e.who === who); });
 box.innerHTML = rows.length ? rows.slice(0, 300).map(function (e) { return actRowHtml(e, false); }).join('') : '<p class="text-xs text-slate-500 italic py-4 text-center">No activity recorded for this company yet.</p>';
 }
 function renderActivityFeed() {
 const box = document.getElementById('activityFeedList');
 if (!box) return;
 const who = fillPersonFilter('actFeedPerson');
-const rows = activityLog.filter(function (e) { return !who || e.who === who; });
-box.innerHTML = rows.length ? rows.slice(0, 300).map(function (e) { return actRowHtml(e, true); }).join('') : '<p class="text-xs text-slate-500 italic py-6 text-center">No activity recorded yet. Changes you save will show up here.</p>';
+loadSharedActivity();
+const rows = allActivity().filter(function (e) { return !who || e.who === who; });
+box.innerHTML = rows.length ? '<p class="text-xs text-slate-400">' + rows.length + ' entries, newest first</p>' + rows.slice(0, 600).map(function (e) { return actRowHtml(e, true); }).join('') : '<p class="text-xs text-slate-500 italic py-6 text-center">No activity recorded yet. Changes you save will show up here.</p>';
 }
 function refreshActivityViews() {
 const tab = document.getElementById('tabContent-activity');
@@ -7204,7 +7225,7 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.16-3"></script>
+<script src="pipeline-home.js?b=2026.12.16-5"></script>
 <script src="notebook-roadmap.js?b=2026.12.11-2"></script>
 <script src="notebook-teacher.js?b=2026.12.11-6"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
@@ -7433,7 +7454,7 @@ async function grRender() {
   var el = document.getElementById('grantsPage'); if (!el) return;
   el.innerHTML = '<p class="text-sm text-slate-400">Loading grants…</p>';
   var rows;
-  try { rows = await galFetch('grants?select=*&order=created_at.desc') || []; }
+  try { rows = (await galFetch('grants?select=*&order=created_at.desc') || []).filter(function (r) { return !/^NOT FREE/.test(r.notes || ''); }); /* free grants only (Raeven) */ }
   catch (e) {
     el.innerHTML = '<div class="rounded-2xl p-5" style="border:1px solid rgba(225,132,152,0.45)"><p class="text-sm text-slate-200">' + (e && e.signin ? 'Sign in to load your grants.' : 'Could not load grants: ' + grEsc(e.message)) + '</p>' + (e && e.signin ? '<div class="grid sm:grid-cols-3 gap-2 mt-3"><input id="grEm" type="email" placeholder="Your Supabase owner email" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><input id="grPw" type="password" placeholder="Password" class="bg-dark-700 border border-dark-600 rounded-lg px-3 py-2 text-sm text-slate-100"><button class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 font-bold text-sm" onclick="grSignIn()">Sign in</button></div>' + sbGhBtn() + '<p id="grErr" class="text-xs text-rose-400 mt-2"></p>' : '') + '</div>';
     return;
@@ -7669,8 +7690,9 @@ function calItems(data, from, to) {
   var items = [], add = function (d, o) { if (d >= from && d <= to) { o.d = d; items.push(o); } };
   var live = data.bookings.filter(function (b) { return b.status !== 'cancelled'; });
   calSaturdays().forEach(function (d) {
-    var kids = live.filter(function (b) { return (b.class_dates || []).indexOf(d) >= 0; });
-    add(d, { k: 'class', time: '2:30 PM', sort: '14:30', title: 'Saturday AI Lab · ' + kids.length + '/20', sub: kids.map(function (b) { return b.student_name + (b.format === 'online' ? ' (online)' : ''); }).join(', ') || 'No one booked yet', go: 'cohort1' });
+    var kids = live.filter(function (b) { return (b.class_dates || []).indexOf(d) >= 0; }), unpaid = kids.filter(function (b) { return b.status === 'new'; }).length;
+    if (!kids.length) return; /* only show a Saturday once a student books it */
+    add(d, { k: 'class', time: '2:30 PM', sort: '14:30', title: 'Saturday AI Lab · ' + kids.length + '/20' + (unpaid ? ' · PENDING payment' : ''), sub: kids.map(function (b) { return b.student_name + (b.format === 'online' ? ' (online)' : ''); }).join(', ') || 'No one booked yet', go: 'cohort1' });
   });
   try {
     if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
@@ -7767,6 +7789,6 @@ try { var _cal = document.getElementById('mainView-calendar'); if (_cal && !_cal
 try { var _cv = document.getElementById('mainView-cohort1'); if (_cv && !_cv.classList.contains('hidden')) c1Render(); } catch (e) {}
 function alertSafe(t) { var m = document.getElementById('grMsg'); if (m) m.textContent = t; else console.log(t); }
 </script>
-<script src="studio-tabs.js?b=2026.12.16-3"></script>
+<script src="studio-tabs.js?b=2026.12.16-5"></script>
 </body>
 </html>

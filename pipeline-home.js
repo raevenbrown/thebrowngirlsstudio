@@ -496,29 +496,20 @@
   }
 
   /* ---------- upcoming events ---------- */
-  /* Cohort 1 launch prep replaced the finished InspiHER list, Dec 4, 2026 (new storage key so old ticks don't carry over). */
-  var PREP = ['Call Porter Memorial Library Mon Dec 7 at 10 AM: room, Saturday closing time, fee, Wi-Fi (770) 787-3231', 'Put the class address on the booking page and in the 3 parent drafts', 'Send the Ariel, Isabell and Mackenzie emails', 'Test "Free class first" on the laptop with code INSPIHER, then delete the test booking', 'Follow up with the other InspiHER families so they book Dec 12', 'Set the Dec 12 lesson plan and the class code', 'Make a Google Meet link as the online backup for Dec 12', 'Pack laptop, adapters, hotspot and printed class code',
-    /* Ariel's mom: free class -> monthly, added Dec 10, 2026 (appended so existing ticks keep their spots) */
-    'Stripe: make the December link, $31.25 (Dec 19 class), due Dec 15', 'Stripe: confirm the Jan-Mar pay-in-full link, $375 with EARLYBIRD12 = $300, before Dec 25', 'Stripe: confirm the $125 monthly link, billing starts Jan 1', 'Write the 3:20 ask to Ms. Parker: lead with locking in January', 'Saturday evening: send Ariel\'s recap email with the 3 links and matching prices'];
-  var PREP_KEY = 'bgcs_home_prep_c1';
-  /* Cohort 1 dates that always show in Coming up */
-  var C1_MILESTONES = [
-    { d: '2026-12-07', t: '10:00 AM', title: 'Call the library + send parent emails', org: 'Porter Memorial (770) 787-3231' },
-    { d: '2026-12-12', t: '2:30-3:30 PM', title: 'Saturday AI Lab: first class', org: 'Cohort 1 · free classes + EARLYBIRD12 ends' },
-    { d: '2027-03-20', t: '2:30-3:30 PM', title: 'Cohort 1 last Saturday', org: 'Cohort 2 opens in April' }
-  ];
-  function prepGet() { try { return JSON.parse(ls.get(PREP_KEY, '{}')) || {}; } catch (e) { return {}; } }
-  window.hxPrepDone = function () { S.prepShowDone = !S.prepShowDone; renderHome(); };
-  window.hxPrep = function (i) { var t = prepGet(); if (t[i]) delete t[i]; else { t[i] = 1; winsAdd(); buzz(10); } ls.set(PREP_KEY, JSON.stringify(t)); renderHome(); };
+  /* Saturday classes show only when a student has booked that day (Raeven, Dec 16, 2026). Dates and payment status come from class_bookings;
+     the last copy is kept (dates and counts only, no names) so the card works before sign-in. */
+  function satBooked() { try { return JSON.parse(ls.get('bgcs_sat_booked', 'null')) || { '2026-12-19': { n: 1, paid: 0 } }; } catch (e) { return {}; } }
+  window.hxSatLoad = function () { if (S.satAsked || typeof galFetch !== 'function') return; S.satAsked = 1;
+    galFetch('class_bookings?select=status,class_dates&archived_at=is.null').then(function (rows) { var o = {}; (rows || []).forEach(function (b) { if (b.status === 'cancelled') return; (b.class_dates || []).forEach(function (d) { var x = o[d] = o[d] || { n: 0, paid: 0 }; x.n++; if (b.status !== 'new') x.paid++; }); });
+      var s = JSON.stringify(o); if (s !== ls.get('bgcs_sat_booked', '')) { ls.set('bgcs_sat_booked', s); renderHome(); } }).catch(function () {}); };
   function eventsCard(m) {
     var today = m.today, ev = [];
     if (S.trail && S.trail.accounts) Object.keys(S.trail.accounts).forEach(function (id) {
       (S.trail.accounts[id].schedule || []).forEach(function (s) { if (s.d && s.d >= today) { var q = m.P.find(function (x) { return String(x.id) === id; }); ev.push({ d: s.d, approx: s.approx, t: s.t, title: s.title, org: q ? q.org : '', id: id, st: s.status || 'pending', wait: s.wait || '', kind: s.kind || 'meeting', stage: q ? q.stage : '' }); } });
     });
-    /* Saturday classes are events: the next one, plus the first and last of the cohort. */
-    var nextSat = typeof calSaturdays === 'function' ? calSaturdays().filter(function (d) { return d >= today; })[0] : '';
-    if (nextSat && !C1_MILESTONES.some(function (c) { return c.d === nextSat; })) ev.push({ d: nextSat, t: '2:30-3:30 PM', title: 'Next Saturday AI Lab class', org: 'Cohort 1', cal: 1, kind: 'event', st: 'confirmed' });
-    C1_MILESTONES.forEach(function (c) { if (c.d >= today) ev.push({ d: c.d, t: c.t, title: c.title, org: c.org, cal: 1, kind: 'event', st: 'confirmed' }); });
+    try { hxSatLoad(); } catch (e) {}
+    var sb = satBooked(); Object.keys(sb).filter(function (d) { return d >= today; }).sort().slice(0, 2).forEach(function (d) { var x = sb[d], ok = x.paid === x.n;
+      ev.push({ d: d, t: '2:30-3:30 PM', title: 'Saturday AI Lab class', org: x.n + ' student' + (x.n === 1 ? '' : 's'), cal: 1, kind: 'event', st: ok ? 'confirmed' : 'pending', wait: ok ? '' : 'Pending: ' + (x.n - x.paid) + ' waiting on payment' }); });
     /* Classes & Events (InspiHER, etc.) also show here, Nov 30, 2026 */
     try {
       if (typeof evEnsureSeeds === 'function') evEnsureSeeds();
@@ -566,13 +557,7 @@
         '<p class="hx-mu" style="font-size:12px;margin:2px 0 6px">' + (over.length ? 'Dec 31 has passed. Close out anyone who has not answered.' : 'Follow up until Dec 31, then close out anyone who has not answered.') + '</p>' +
         wSec('No answer, close out', over, true) + bys.map(function (b, i) { return wSec(b ? (b < today ? 'Overdue from ' : 'By ') + fmtD(b) : 'Just emailed', todo.filter(function (x) { return x.f.by === b; }), i === 0); }).join('') + wSec('Followed up, waiting', did, false)) : '') +
       (other.length ? evGroup('Other dates', 'ev-ot', other.length, other.map(evRow).join('')) : '');
-    var pr = prepGet(), done = 0; PREP.forEach(function (_, i) { if (pr[i]) done++; });
-    /* Dec 12, 2026 (Raeven): checked items drop off the list. "Show done" brings them back in case of a mis-tap. */
-    var prep = PREP.map(function (t, i) { if (pr[i] && !S.prepShowDone) return ''; return '<label class="tr-todo' + (pr[i] ? ' on' : '') + '"><input type="checkbox" ' + (pr[i] ? 'checked ' : '') + 'onchange="hxPrep(' + i + ')"><span>' + E(t) + '</span></label>'; }).join('') +
-      (done ? '<button class="hx-btn" style="margin-top:6px;font-size:12px" onclick="hxPrepDone()">' + (S.prepShowDone ? 'Hide done' : 'Show ' + done + ' done') + '</button>' : '') +
-      (done === PREP.length && !S.prepShowDone ? '<p class="hx-mu" style="margin-top:6px">All done. Go teach!</p>' : '');
     return '<div class="hx-card fx-tilt hx-in"><div class="hx-k">Coming up &middot; plan for it</div>' + list + '<div class="hx-btnrow" style="margin-top:8px"><button class="hx-btn" onclick="switchMainView(\'calendar\')">Open full calendar</button></div>' +
-      '<div class="hx-k" style="margin-top:12px">Cohort 1 launch prep &middot; ' + done + ' of ' + PREP.length + ' done</div>' + bar(done, PREP.length) + prep +
       '<div class="ev-qr"><img src="inspiher-qr.png" alt="QR code to the Season 2 parent sign-up page" width="112" height="112"><div style="min-width:0;flex:1"><b style="color:#F5EADC">Parent QR code</b><p class="hx-mu" style="font-size:12px;margin:2px 0 8px">Scans to the Saturday AI Lab booking page. Share with families to book Saturday classes.</p><div class="hx-btnrow"><a class="hx-btn pri" href="season2.html?src=inspiher" target="_blank" rel="noopener">Open the page</a><a class="hx-btn" href="inspiher-qr.png" download="inspiher-season2-qr.png">Download QR</a><a class="hx-btn" href="parent-card.html" target="_blank" rel="noopener">Print card</a><a class="hx-btn" href="inspiher-plan.html" target="_blank" rel="noopener">Session plan</a></div></div></div></div>';
   }
 

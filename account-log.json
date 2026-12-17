@@ -693,7 +693,7 @@
      "t": "Monday evening",
      "title": "Girl Scout Week AI Lab sessions (free first event)",
      "kind": "event",
-     "detail": "Church not confirmed yet. Proposed 5:00 to 6:30 younger, 6:45 to 8:15 older. Backup: Tue Mar 9.",
+     "detail": "Parents and girls stay and build together. Girls present first, then parents present the planner they made. Last 30 minutes: sign-ups. Church not confirmed. Proposed 5:00 to 6:30 and 6:45 to 8:15, but 90 minutes is tight with the sign-up time. Backup: Tue Mar 9.",
      "status": "pending",
      "wait": "Waiting on Kathy to get the church"
     }
@@ -817,11 +817,36 @@
    "deal": {
     "sort": "2",
     "when": "Mon Mar 8, 2027 (church not confirmed)",
-    "what": "Girl Scout Week: two AI Lab sessions",
+    "what": "Girl Scout Week: two parent and girl AI Lab sessions",
     "said": "Wants a younger and an older session and will ask for RSVPs. The church holds 80 per session.",
-    "worth": "$0 for this first event. Each family who joins Saturdays after is $125 a month.",
+    "worth": "$0 for this event. Sign-ups in the last 30 minutes: each Saturday seat is $125 a month.",
     "next": "Send the sign-up page and write-up by Jan 8."
-   }
+   },
+   "ask": [
+    "Is the church booked, and for how long can we stay?",
+    "Which grades in each session?",
+    "Does the 80 include parents?",
+    "Can we have the last 30 minutes for parents to sign up?",
+    "Can leaders ask who can bring a laptop?"
+   ],
+   "ready": [
+    {
+     "q": "What will the kids actually do?",
+     "a": "They come up with a business idea, build a simple website for it and present it. They also learn how AI works and how to check it."
+    },
+    {
+     "q": "Is AI safe for kids?",
+     "a": "Students never put private information into AI, you guide every step, and parents give permission first. Faces are blurred in anything you post."
+    },
+    {
+     "q": "What do the parents do?",
+     "a": "They stay and build too. Girls present what they made to their parents. Then parents present the planner they made for daily tasks, work and appointments."
+    },
+    {
+     "q": "What is the same-day sign-up offer?",
+     "a": ""
+    }
+   ]
   },
   "204": {
    "headline": "Call is booked: Tue Jan 12, 2027, 9:30-10:00 AM. Janelle sent the calendar invite.",
@@ -971,7 +996,32 @@
     "said": "Booked an intro call. No offer discussed yet.",
     "worth": "Not known yet.",
     "next": "Send the family page before the Jan 12 call."
-   }
+   },
+   "ask": [
+    "What do your families ask for most?",
+    "How do you share programs with them: email, events or a listing?",
+    "Does it cost anything to be listed or to join an event?",
+    "Could we host one parent and child session together this spring?",
+    "What would you need from me to say yes?"
+   ],
+   "ready": [
+    {
+     "q": "What do you want from this partnership?",
+     "a": "A way to reach families who would join Saturday classes, starting with one free parent and child session."
+    },
+    {
+     "q": "What will the kids actually do?",
+     "a": "They come up with a business idea, build a simple website for it and present it. They also learn how AI works and how to check it."
+    },
+    {
+     "q": "How much does it cost?",
+     "a": "Your first event is free. After that, an event is $1,200, or $125 per student per month for classes of up to 20."
+    },
+    {
+     "q": "Have you done this before?",
+     "a": "Yes. 100 eighth graders at Newton County STEAM Academy and more than 80 girls at InspiHER, who rated it 4.7 out of 5."
+    }
+   ]
   },
   "205": {
    "headline": "Friendly. You declined Career Day (Nov 19). Ward wants to stay in touch. You followed up Nov 20 about Q1 2027 and there is no reply yet.",
@@ -1112,7 +1162,26 @@
     "said": "Asked to keep in touch so it can happen in the future.",
     "worth": "An event is $1,200. Not discussed yet.",
     "next": "Follow up by Dec 18 with the InspiHER results."
-   }
+   },
+   "ask": [
+    "Is there a day this spring that works for a visit?",
+    "Which grades and how many students?",
+    "Is there a budget, or should we start with one free session?"
+   ],
+   "ready": [
+    {
+     "q": "How much does it cost?",
+     "a": "Your first event is free. After that, an event is $1,200, or $125 per student per month for classes of up to 20."
+    },
+    {
+     "q": "What will the kids actually do?",
+     "a": "They come up with a business idea, build a simple website for it and present it. They also learn how AI works and how to check it."
+    },
+    {
+     "q": "Have you done this before?",
+     "a": "Yes. 100 eighth graders at Newton County STEAM Academy and more than 80 girls at InspiHER, who rated it 4.7 out of 5."
+    }
+   ]
   },
   "206": {
    "headline": "No reply. Tim Schmitt retired Nov 1 and is now at the Georgia Department of Education. Email went to John Pritchett instead.",
@@ -1664,7 +1733,23 @@
     "note": "Reply in the same thread and offer a day.",
     "by": "2026-12-21",
     "close": "2026-12-31"
-   }
+   },
+   "ask": [
+    "What does your program need at each site?",
+    "What ages and group sizes do you serve?",
+    "Who pays for the meals, and is that in writing?",
+    "What day and time would we start?"
+   ],
+   "ready": [
+    {
+     "q": "How many students and what hours?",
+     "a": "Up to 20 students for a one-hour class."
+    },
+    {
+     "q": "Where are the classes?",
+     "a": "Saturdays in Conyers now. New sites are not set yet."
+    }
+   ]
   },
   "301": {
    "headline": "First email sent Dec 8 asking for 15 minutes before the holidays or in the second week of January; no reply yet.",
@@ -2637,7 +2722,41 @@
     "said": "No new offerings this year, but they will meet Feb 2 about next school year.",
     "worth": "One class of 20 at $125 = $2,500 a month. An event is $1,200. Not discussed yet.",
     "next": "Bring the offer, pricing and InspiHER results on Feb 2."
-   }
+   },
+   "ask": [
+    "What do you want your students to be able to do by the end of the year?",
+    "Which grades and how many students?",
+    "How do you choose and pay for outside programs, and when is the deadline for 2027-28?",
+    "What is your rule on AI tools and student accounts?",
+    "Who else needs to say yes?",
+    "Could we start with one free session this spring?"
+   ],
+   "ready": [
+    {
+     "q": "How much does it cost?",
+     "a": "Your first event is free. After that, an event is $1,200, or $125 per student per month for classes of up to 20."
+    },
+    {
+     "q": "What will the kids actually do?",
+     "a": "They come up with a business idea, build a simple website for it and present it. They also learn how AI works and how to check it."
+    },
+    {
+     "q": "Have you done this before?",
+     "a": "Yes. 100 eighth graders at Newton County STEAM Academy and more than 80 girls at InspiHER, who rated it 4.7 out of 5."
+    },
+    {
+     "q": "Is AI safe for kids?",
+     "a": "Students never put private information into AI, you guide every step, and parents give permission first. Faces are blurred in anything you post."
+    },
+    {
+     "q": "What do you need from the school?",
+     "a": "A room, Wi-Fi, a screen and laptops. AI sites may need to be unblocked, or you can use your classroom practice builder."
+    },
+    {
+     "q": "Do you have insurance and a background check?",
+     "a": ""
+    }
+   ]
   },
   "314": {
    "headline": "Impact report sent to Dr. Williams Dec 15 for her Amazon meeting on Fri Dec 18. No award email or confirmed amount yet.",
@@ -3018,11 +3137,50 @@
    "deal": {
     "sort": "1",
     "when": "After the Jan 14 call",
-    "what": "Free first class, then a paid program",
+    "what": "Free mom and kid session, then a paid program",
     "said": "Wants it under the nonprofit's entrepreneurship and financial literacy programming, open to the public.",
     "worth": "$0 for the first class. If families then pay monthly, 20 seats x $125 = up to $2,500 a month. Not agreed yet.",
-    "next": "Confirm 6:00 PM on Jan 14, then ask how they usually pay for programs."
-   }
+    "next": "Confirm 6:00 PM on Jan 14. Ask for 30 minutes at the end for sign-ups, and how they pay for programs."
+   },
+   "ask": [
+    "What would make this a win for your moms?",
+    "How many families do you expect, and what ages are the kids?",
+    "Would you like moms and kids to build together and present to each other?",
+    "How do you usually pay for programs: your budget, a sponsor, or families?",
+    "Can I have 30 minutes at the end for parents to sign up?",
+    "Who handles the space, Wi-Fi and screen?",
+    "What date works for the first one?"
+   ],
+   "ready": [
+    {
+     "q": "What will the kids actually do?",
+     "a": "They come up with a business idea, build a simple website for it and present it. They also learn how AI works and how to check it."
+    },
+    {
+     "q": "How much does it cost?",
+     "a": "Your first event is free. After that, an event is $1,200, or $125 per student per month for classes of up to 20."
+    },
+    {
+     "q": "Have you done this before?",
+     "a": "Yes. 100 eighth graders at Newton County STEAM Academy and more than 80 girls at InspiHER, who rated it 4.7 out of 5."
+    },
+    {
+     "q": "What do the moms do?",
+     "a": "They make their own planner with AI for daily tasks, work and appointments, then present it to their kids."
+    },
+    {
+     "q": "What happens after the free class?",
+     "a": "Families can join monthly, $125 per student, up to 20 seats."
+    },
+    {
+     "q": "What is the same-day sign-up offer?",
+     "a": ""
+    },
+    {
+     "q": "Do you have insurance and a background check?",
+     "a": ""
+    }
+   ]
   },
   "405": {
    "headline": "Forwarded to the Program Director Dec 16. You replied the same day. Waiting to hear if it fits their spring programming.",
