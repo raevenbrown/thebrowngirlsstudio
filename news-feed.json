@@ -1,8 +1,21 @@
 {
   "version": 2,
   "generated": "2026-12-16",
-  "note": "Checked GA districts, state AI news, grants and funding shifts. One grant passed (Verizon); no school-applies vendor grant is open that I could confirm. No new client leads this run.",
+  "note": "Checked GA districts, AI education news, grants and funding shifts; no new district AI policy found. Two grants listed (Verizon, and a school-applied after-school grant). No new client leads.",
   "items": [
+    {
+      "cat": "Grants",
+      "kind": "vendor",
+      "title": "Georgia 21st Century after-school grants for 2027-28: applications due Feb. 10, 2027",
+      "why": "A school applies and pays you as the vendor: ask the principal and the district's federal programs or 21st CCLC coordinator to write your AI classes in as a contracted activity. Ask now; Boys & Girls Clubs of Metro Atlanta posted on Dec. 15 that it plans to apply with Slater Elementary and Price Middle programs.",
+      "url": "https://georgiainsights.gadoe.org/superintendents8/",
+      "source": "GaDOE Insights; eligibility from Ga. rule 160-1-4-.262; Boys & Girls Clubs notice at bgcma.org",
+      "date": "2026-12-08",
+      "deadline": "2027-02-10",
+      "amount": "At least $50,000 per grant, 3 to 5 years (state rule)",
+      "who": "School systems, community groups, faith-based groups, for-profit companies and other public or private entities",
+      "verify": "Read the FY28 application on GaDOE's Grant Opportunities page to confirm contracted providers can be paid and how partners must be named; that page's details would not load. Programs mainly serve students from high-poverty schools."
+    },
     {
       "cat": "Grants",
       "kind": "apply",
@@ -14,7 +27,7 @@
       "deadline": "2026-12-31",
       "amount": "$10,000",
       "who": "For-profit U.S. businesses (nonprofits not eligible); owner 18 or older with a Digital Ready account",
-      "verify": "Confirm the Dec. 31 cutoff at https://digitalready.verizonwireless.com/funding/details. The LISC page mentions no application fee or video; stop if either appears. Have annual revenue and employee count ready; it must be done in one sitting."
+      "verify": "LISC shows it open with monthly reviews through December and no fee or video listed; Tech.co gives Dec. 31 as the last day. Confirm the cutoff inside your Digital Ready account. Have annual revenue and employee count ready; it must be done in one sitting."
     },
     {
       "cat": "GA schools",
@@ -75,7 +88,7 @@
     },
     {
       "cat": "Radar",
-      "title": "DeKalb school board expected to decide the first redistricting plan tomorrow, Dec. 17",
+      "title": "DeKalb school board expected to vote on the first redistricting plan Dec. 17",
       "why": "Check the result before pitching DeKalb schools: the plan would move students across six overcrowded clusters over three school years and close Cary Reynolds Elementary. Ask a principal how it affects enrollment before you propose a multi-year program.",
       "url": "https://roughdraftatlanta.com/2026/12/14/dekalb-school-board-overcrowding-plan/",
       "source": "Rough Draft Atlanta",
