@@ -1,8 +1,17 @@
 {
   "version": 2,
-  "generated": "2026-12-16",
-  "note": "Verizon grant removed Dec 16: Verizon's own page says no grant is open and 2027 dates are not announced.",
+  "generated": "2026-12-17",
+  "note": "Checked Dec 17: added Google's school AI settlement. No new Georgia district AI decisions or new client leads found. No new grants passed the LLC/free/no-video rule; DeKalb's redistricting vote is expected today.",
   "items": [
+    {
+      "cat": "AI in education",
+      "title": "Google agrees to let schools turn off AI in Search, in a $1 billion FTC children's privacy settlement",
+      "why": "Tell a principal or tech director: Google says schools will be able to choose Search without AI Overviews or AI Mode, and Gemini stays off by default. Ask what their students will have, and say your class will use only tools the school approves and handles under-13 privacy with care.",
+      "url": "https://govtech.com/education/k-12/google-to-pay-record-1b-settlement-over-ai-in-schools",
+      "source": "Government Technology",
+      "date": "2026-12-16",
+      "verify": "The court order is described as preliminary. The AI-free school option is due 'in the coming months'. The FTC's claims about under-13 users are allegations."
+    },
     {
       "cat": "Grants",
       "kind": "vendor",
@@ -14,7 +23,7 @@
       "deadline": "2027-02-10",
       "amount": "At least $50,000 per grant, 3 to 5 years (state rule)",
       "who": "School systems, community groups, faith-based groups, for-profit companies and other public or private entities",
-      "verify": "Read the FY28 application on GaDOE's Grant Opportunities page to confirm contracted providers can be paid and how partners must be named; that page's details would not load. Programs mainly serve students from high-poverty schools."
+      "verify": "Applications are due at 5 p.m. on Feb. 10, 2027; questions go to 21stCCLC@doe.k12.ga.us. Read the FY28 application on GaDOE's Grant Opportunities page to confirm contracted providers can be paid and how partners must be named; that page's details would not load. Programs mainly serve students from high-poverty schools."
     },
     {
       "cat": "GA schools",
@@ -48,14 +57,6 @@
       "url": "https://stateline.org/2026/12/03/parents-across-8-states-sue-google-over-ai-in-schools/",
       "source": "Stateline",
       "date": "2026-12-03"
-    },
-    {
-      "cat": "AI in education",
-      "title": "More than 50 education groups ask Google to let schools keep search without AI for students",
-      "why": "Ask a principal or tech director: 'Which Google tools will your students have in early 2027?' Google plans to turn off Gemini and Search on K-12 student accounts unless an administrator enables them, and on Dec. 10 groups including National PTA and the superintendents association AASA objected. Plan your class around what the school allows.",
-      "url": "https://www.edweek.org/technology/google-ai-policy-has-eroded-trust-with-k-12-schools-more-than-50-education-groups-argue/2026/12",
-      "source": "Education Week",
-      "date": "2026-12-10"
     },
     {
       "cat": "AI in education",
@@ -114,7 +115,7 @@
     {
       "cat": "AI in education",
       "title": "White House school AI readiness seal: K-12 schools must register by December 18",
-      "why": "Email a principal at a public, charter, private or faith-based school today or tomorrow: schools register by this Friday, Dec. 18, and show milestone evidence by April 30, 2027, so offer your classes as hands-on student AI learning toward that plan. The program calls AI 'SI'; do not promise your class earns the seal.",
+      "why": "Email a principal at a public, charter, private or faith-based school today: schools register by tomorrow, Friday, Dec. 18, and show milestone evidence by April 30, 2027, so offer your classes as hands-on student AI learning toward that plan. The program calls AI 'SI'; do not promise your class earns the seal.",
       "url": "https://www.govtech.com/education/k-12/white-house-initiatives-challenge-schools-to-prove-ai-readiness",
       "source": "Government Technology",
       "date": "2026-12-03",
