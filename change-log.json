@@ -2,6 +2,24 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-s2",
+"at": "2026-12-17T12:36:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab Sites",
+"type": "site",
+"text": "Approved 32 more InspiHER student sites for the showcase page. Teacher samples left out."
+},
+{
+"id": "c1217-s1",
+"at": "2026-12-17T12:36:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab Sites",
+"type": "change",
+"text": "Closed all four InspiHER class codes and ended the two open quizzes. Every saved site is kept."
+},
+{
 "id": "c1217-p3",
 "at": "2026-12-17T11:05:00-05:00",
 "who": "Claude",
