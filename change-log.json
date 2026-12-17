@@ -2,6 +2,33 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-t3",
+"at": "2026-12-17T12:41:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "One AI Lab tab now holds School simulation, Parents and Saturday classes. Saturday AI Lab left the side menu."
+},
+{
+"id": "c1217-t2",
+"at": "2026-12-17T12:41:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "School sessions are grouped by school, fold up, and can be reopened. New sessions ask for the school name."
+},
+{
+"id": "c1217-t1",
+"at": "2026-12-17T12:41:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "Added the parent dashboard teaching guide with copy-and-paste prompts. Corrected one InspiHER class to grades 6 to 8."
+},
+{
 "id": "c1217-s2",
 "at": "2026-12-17T12:36:00-05:00",
 "who": "Claude",

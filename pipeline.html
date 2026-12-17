@@ -112,6 +112,14 @@ main { min-width: 0; }
 #funnelPage .grid{align-items:stretch}#funnelPage .grid>div{height:100%}
 @media(max-width:640px){.fp-row{grid-template-columns:minmax(0,1fr) 128px;min-height:84px}.fp-mark{display:none}.fp-legend{margin-top:14px;gap:10px 14px}}
 </style>
+<style>/* AI Lab tab (Dec 17, 2026) */
+.lab-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#402E2A;border-radius:16px;padding:6px}
+.lab-bar a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:6px 10px;border-radius:11px;color:#F5EADC;font-weight:700;font-size:15px;line-height:1.2;text-align:center;text-decoration:none}
+.lab-bar a[aria-current]{background:#FFD7DB;color:#402E2A}.lab-bar a:focus-visible{outline:3px solid #E18498;outline-offset:2px}
+.lab-txt{font-size:16px;line-height:1.55}.lab-txt p,.lab-txt li{font-size:inherit}#labParents .lab-off{display:none}
+#labParents.lab-big{margin:0!important;position:fixed;inset:0;z-index:97;overflow:auto;background:#F5EADC;padding:24px max(16px,calc(50vw - 560px)) 60px}.lab-big .lab-txt{font-size:22px}.lab-big summary{font-size:28px!important}.lab-big h2{font-size:34px!important}.lab-big b{font-size:inherit}#labParents.lab-big .lab-on{display:none}#labParents.lab-big .lab-off{display:block}
+@media(max-width:640px){.lab-bar a{font-size:13.5px;padding:6px 4px}.lab-big .lab-txt{font-size:18px}.lab-big summary{font-size:22px!important}}
+</style>
 </head>
 <body class="bg-dark-900 text-slate-100 min-h-screen font-sans flex antialiased">
 <!-- Password Gate Overlay -->
@@ -241,13 +249,10 @@ hover:bg-dark-700 transition">
 <i data-lucide="message-square" class="w-4 h-4 mr-3 text-emerald-400"></i> Feedback
 </a>
 <a href="#view=ailab" onclick="switchMainView('ailab')" id="nav-ailab" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="rocket" class="w-4 h-4 mr-3 text-amber-400"></i> AI Lab Sites
+<i data-lucide="rocket" class="w-4 h-4 mr-3 text-amber-400"></i> AI Lab
 </a>
 <a href="#view=events" onclick="switchMainView('events')" id="nav-events" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="calendar-check" class="w-4 h-4 mr-3 text-amber-400"></i> Classes &amp; Events
-</a>
-<a href="#view=cohort1" onclick="switchMainView('cohort1')" id="nav-cohort1" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
-<i data-lucide="users" class="w-4 h-4 mr-3 text-pink-300"></i> Saturday AI Lab
 </a>
 <a href="#view=grants" onclick="switchMainView('grants')" id="nav-grants" class="flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition">
 <i data-lucide="landmark" class="w-4 h-4 mr-3 text-amber-300"></i> Grants
@@ -563,8 +568,8 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="mainView-files" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"></div>
 <div id="mainView-clipping" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="mkPage" class="space-y-6"></div><details><summary class="cursor-pointer text-sm font-bold text-slate-100 py-2">Clipping for pay (separate side income)</summary><div id="clipPage"></div></details></div>
 <div id="mainView-calendar" class="p-4 sm:p-8 space-y-6 max-w-6xl mx-auto w-full hidden"><div id="calPage" class="space-y-4"></div></div>
-<div id="mainView-cohort1" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div class="flex gap-2 border-b border-dark-600 pb-3"><a href="#view=cohort1" onclick="switchMainView('cohort1')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-dark-700 text-white border border-dark-600">Enrollment</a><a href="#view=progress" onclick="switchMainView('progress')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-dark-700">Session</a></div><div id="cohortPage" class="space-y-4"></div></div>
-<div id="mainView-progress" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div class="flex gap-2 border-b border-dark-600 pb-3"><a href="#view=cohort1" onclick="switchMainView('cohort1')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-dark-700">Enrollment</a><a href="#view=progress" onclick="switchMainView('progress')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-dark-700 text-white border border-dark-600">Session</a></div><div id="nbTeacher" class="space-y-3"></div><div id="c1Live" class="space-y-3"></div></div>
+<div id="mainView-cohort1" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><nav class="lab-bar" aria-label="AI Lab sections"><a href="#view=ailab" onclick="switchMainView('ailab')">School simulation</a><a href="#view=labparents" onclick="switchMainView('labparents')">Parents</a><a href="#view=cohort1" onclick="switchMainView('cohort1')" aria-current="page">Saturday classes</a></nav><div class="flex gap-2 border-b border-dark-600 pb-3"><a href="#view=cohort1" onclick="switchMainView('cohort1')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-dark-700 text-white border border-dark-600">Enrollment</a><a href="#view=progress" onclick="switchMainView('progress')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-dark-700">Session</a></div><div id="cohortPage" class="space-y-4"></div></div>
+<div id="mainView-progress" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><nav class="lab-bar" aria-label="AI Lab sections"><a href="#view=ailab" onclick="switchMainView('ailab')">School simulation</a><a href="#view=labparents" onclick="switchMainView('labparents')">Parents</a><a href="#view=cohort1" onclick="switchMainView('cohort1')" aria-current="page">Saturday classes</a></nav><div class="flex gap-2 border-b border-dark-600 pb-3"><a href="#view=cohort1" onclick="switchMainView('cohort1')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:text-slate-200 hover:bg-dark-700">Enrollment</a><a href="#view=progress" onclick="switchMainView('progress')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-dark-700 text-white border border-dark-600">Session</a></div><div id="nbTeacher" class="space-y-3"></div><div id="c1Live" class="space-y-3"></div></div>
 <div id="mainView-grants" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><div id="grantsPage" class="space-y-4"></div></div>
 <div id="mainView-events" class="p-4 sm:p-8 space-y-4 max-w-5xl mx-auto w-full hidden">
 <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-xl font-bold text-slate-100">Classes &amp; Events</h2>
@@ -573,7 +578,8 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="evDeals" class="space-y-3"></div>
 <div id="evList" class="space-y-4"></div>
 </div>
-<div id="mainView-ailab" class="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto w-full hidden">
+<div id="mainView-labparents" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><nav class="lab-bar" aria-label="AI Lab sections"><a href="#view=ailab" onclick="switchMainView('ailab')">School simulation</a><a href="#view=labparents" onclick="switchMainView('labparents')" aria-current="page">Parents</a><a href="#view=cohort1" onclick="switchMainView('cohort1')">Saturday classes</a></nav><div id="labParents" class="space-y-4"></div></div>
+<div id="mainView-ailab" class="p-4 sm:p-8 space-y-6 max-w-7xl mx-auto w-full hidden"><nav class="lab-bar" aria-label="AI Lab sections"><a href="#view=ailab" onclick="switchMainView('ailab')" aria-current="page">School simulation</a><a href="#view=labparents" onclick="switchMainView('labparents')">Parents</a><a href="#view=cohort1" onclick="switchMainView('cohort1')">Saturday classes</a></nav>
 <!-- Live Class Gallery (Studio "Save to Class" -> Supabase class_sites / class_help) -->
 <div id="galCard" class="bg-dark-800 border border-amber-500/30 p-6 sm:p-8 rounded-2xl shadow-sm space-y-4">
 <div class="flex flex-wrap items-start justify-between gap-3 border-b border-dark-600 pb-4">
@@ -592,14 +598,15 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <div id="galAuth" class="hidden"></div>
 <div id="galCodes" class="hidden bg-dark-700/40 border border-dark-600 rounded-2xl p-4 space-y-3 text-xs">
 <div class="flex flex-wrap items-end gap-2">
-<p class="w-full font-bold text-slate-200 text-sm">Class codes <span class="font-normal text-slate-500">&middot; one code per session. Students pick their grade from the ones you check, and it locks when they save.</span></p>
+<p class="w-full font-bold text-slate-200 text-sm">Start a new session <span class="font-normal text-slate-500">&middot; same simulation, fresh and empty for each school. One code per class.</span></p>
+<label class="w-full text-slate-300 font-semibold">School or group<input id="galNewEvent" maxlength="35" oninput="this.dataset.slug=''" placeholder="Type the school name" class="mt-1 block w-full sm:max-w-sm rounded-xl bg-dark-700 border border-dark-600 px-3 py-2.5 text-slate-100" style="font-size:16px"></label>
 <span class="text-slate-400 py-2">Grades in this session:</span>
 <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 cursor-pointer"><input type="checkbox" class="galNewG accent-amber-500" value="5th Grade"> 5th Grade</label>
 <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 cursor-pointer"><input type="checkbox" class="galNewG accent-amber-500" value="6–8"> 6–8</label>
 <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-dark-700 border border-dark-600 text-slate-200 cursor-pointer"><input type="checkbox" class="galNewG accent-amber-500" value="9–12"> 9–12</label>
 <button type="button" id="galAddBtn" onclick="galAddCode()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-dark-900 font-bold">Create BGCS1</button>
 </div>
-<div id="galCodeList" class="flex flex-wrap gap-2"></div><p id="galCodeMsg" class="text-slate-500"></p>
+<div id="galCodeList" class="space-y-3"></div><p id="galCodeMsg" class="text-slate-500"></p>
 </div>
 <div id="galBox" class="text-xs text-slate-400">Open this tab to load the gallery.</div>
 </div>
@@ -1878,7 +1885,7 @@ function evSeedInspiher() {
     sessions: '5th grade x2, Grades 6-8, Grades 9-12', contactQuery: 'inspiher|jen', notes: 'Molly runs the room; Jen is the contact. Courtney captures photos/video.', _u: t,
     deliverables: [
       d('Class deck v3 (10 slides + speaker scripts)', 'https://claude.ai/artifact/BMhf9L2eq9Df32be9xzzMK', 'Slides'),
-      d('Spin the wheel (AI Lab Sites > Spin the wheel)', 'pipeline.html#view=ailab', 'Slides'),
+      d('Spin the wheel (AI Lab > Spin the wheel)', 'pipeline.html#view=ailab', 'Slides'),
       d('Teacher page (Molly)', EV_SITE + 'inspiher-plan.html', 'Teacher'),
       d('Class kit doc (script + Courtney shot list)', 'https://docs.google.com/document/d/1KeJaDxJViDFRN71yF3t2x', 'Teacher'),
       d('Session link', 'https://tinyurl.com/yc4dd6p3', 'Student page'),
@@ -1889,7 +1896,7 @@ function evSeedInspiher() {
       d('Family page (Season 2)', EV_SITE + 'season2.html', 'Family'),
       d('Season 2 waitlist form', 'https://forms.gle/EsHCzdzKTUwTjp7g8', 'Family'),
       d('Class showcase', EV_SITE + 'class-projects.html', 'Student page'),
-      d('Exit quiz (AI Lab Sites > Start quiz, then Quiz report by grade)', 'pipeline.html#view=ailab', 'Other'),
+      d('Exit quiz (AI Lab > Start quiz, then Quiz report by grade)', 'pipeline.html#view=ailab', 'Other'),
       d('Demo video', EV_SITE + 'inspiher-demo.mp4', 'Video'),
       d('How-to video: 5th grade', EV_SITE + 'inspiher-howto-5th.mp4', 'Video'),
       d('How-to video: Grades 6-8', EV_SITE + 'inspiher-howto-6-8.mp4', 'Video'),
@@ -1932,7 +1939,7 @@ if (!bgcsEvents.some(function (v) { return v.id === 'ev-inspiher-2026'; }) && !l
   var now = Date.now(), changed = false; ev.deliverables = ev.deliverables || [];
   ev.deliverables.forEach(function (x) {
     if (/4jz4HhCv453mjKWc1DkAoB/.test(x.u || '')) { x.n = 'Class deck v3 (10 slides + speaker scripts)'; x.u = 'https://claude.ai/artifact/BMhf9L2eq9Df32be9xzzMK'; x._u = now; changed = true; }
-    if (/VS71uAeQfRYcJpTL99L3fm/.test(x.u || '')) { x.n = 'Spin the wheel (AI Lab Sites > Spin the wheel)'; x.u = 'pipeline.html#view=ailab'; x.note = ''; x._u = now; changed = true; }
+    if (/VS71uAeQfRYcJpTL99L3fm/.test(x.u || '')) { x.n = 'Spin the wheel (AI Lab > Spin the wheel)'; x.u = 'pipeline.html#view=ailab'; x.note = ''; x._u = now; changed = true; }
   });
   [['Parent take-home card (print)', EV_SITE + 'parent-card.html', 'Family'],
    ['InspiHER QR code image', EV_SITE + 'inspiher-qr.png', 'Family'],
@@ -2779,7 +2786,7 @@ async function renderDashFeedback() {
     inspInner = '<div class="grid grid-cols-2 md:grid-cols-4 gap-2">' + stat('Quiz answers', quiz.length) + stat('Liked it (out of 5)', mean(quiz, 'liked') || 'n/a') + stat('Want to come back', Math.round(yes / quiz.length * 100) + '%') +
       stat('Grades', Array.from(new Set(quiz.map(function (r) { return r.grade; }).filter(Boolean))).join(', ') || 'n/a') + '</div>';
   }
-  h += block('InspiHER (Newton County)', 'Dec 2–3, 2026 · 4 sessions, grades 5–12', inspBadge, inspInner, 'class exit quiz (AI Lab Sites > Quiz report by grade), answers from Dec 2 on.');
+  h += block('InspiHER (Newton County)', 'Dec 2–3, 2026 · 4 sessions, grades 5–12', inspBadge, inspInner, 'class exit quiz (AI Lab > Quiz report by grade), answers from Dec 2 on.');
   var groups = {}; named.forEach(function (x) { (groups[x.school] = groups[x.school] || []).push(x); });
   Object.keys(groups).forEach(function (k) {
     var g = groups[k]; if (FB_FIXED.some(function (f) { return f.school === k; })) return;
@@ -5650,13 +5657,13 @@ document.getElementById('mobileSidebarOverlay').classList.add('hidden');
 }
 return;
 }
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'progress', 'calendar'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'progress', 'labparents', 'calendar'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
 document.getElementById('profileView').classList.add('hidden');
 document.getElementById('pipelineView').classList.add('hidden');
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'progress', 'calendar'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'progress', 'labparents', 'calendar'].forEach(v => {
 const btn = document.getElementById('nav-' + v);
 if (btn) btn.className = "flex items-center px-3.5 py-2.5 rounded-xl text-slate-400 hover:text-slate-200 hover:bg-dark-700 transition";
 });
@@ -5700,12 +5707,13 @@ try { calRender(); } catch (e) {}
 }
 if (viewName === 'progress') {
 document.getElementById('pageTitle').innerText = "Saturday AI Lab · Session (live)";
-try { document.getElementById('nav-cohort1').className = "flex items-center px-3.5 py-2.5 rounded-xl text-white bg-dark-700 border border-dark-600 shadow-sm transition"; } catch (e) {}
+try { document.getElementById('nav-ailab').className = "flex items-center px-3.5 py-2.5 rounded-xl text-white bg-dark-700 border border-dark-600 shadow-sm transition"; } catch (e) {}
 try { c1LiveRender(); } catch (e) {}
 try { nbtRender(); } catch (e) {}
 }
 if (viewName === 'cohort1') {
 document.getElementById('pageTitle').innerText = "Saturday AI Lab · Enrollment (Cohort 1)";
+try { document.getElementById('nav-ailab').className = "flex items-center px-3.5 py-2.5 rounded-xl text-white bg-dark-700 border border-dark-600 shadow-sm transition"; } catch (e) {}
 try { c1Render(); } catch (e) {}
 }
 if (viewName === 'grants') {
@@ -5730,8 +5738,13 @@ if (viewName === 'events') {
 document.getElementById('pageTitle').innerText = "Classes & Events";
 renderEventsPage();
 }
+if (viewName === 'labparents') {
+document.getElementById('pageTitle').innerText = "AI Lab · Parents";
+try { document.getElementById('nav-ailab').className = "flex items-center px-3.5 py-2.5 rounded-xl text-white bg-dark-700 border border-dark-600 shadow-sm transition"; } catch (e) {}
+try { labParents(); } catch (e) {}
+}
 if (viewName === 'ailab') {
-document.getElementById('pageTitle').innerText = "AI Lab Sites";
+document.getElementById('pageTitle').innerText = "AI Lab · School simulation";
 renderSiteSubmissions();
 try { galLoad(true); } catch (e) {}
 }
@@ -6593,7 +6606,7 @@ window.location.hash = `profile=${id}&tab=${tabToOpen}`;
 const lead = financialProspects.find(l => l.id === id);
 if(!lead) return;
 // Hide all views explicitly
-['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'progress', 'calendar'].forEach(v => {
+['pipeline', 'goals', 'agenda', 'activity', 'ailab', 'events', 'feedback', 'dashboard', 'expenses', 'coach', 'advisor', 'links', 'files', 'clipping', 'grants', 'cohort1', 'progress', 'labparents', 'calendar'].forEach(v => {
 const el = document.getElementById('mainView-' + v);
 if (el) el.classList.add('hidden');
 });
@@ -7225,9 +7238,9 @@ async function qrByGrade() {
   document.body.insertAdjacentHTML('beforeend', h);
 }
 </script>
-<script src="pipeline-home.js?b=2026.12.16-5"></script>
+<script src="pipeline-home.js?b=2026.12.17-1"></script>
 <script src="notebook-roadmap.js?b=2026.12.11-2"></script>
-<script src="notebook-teacher.js?b=2026.12.11-6"></script>
+<script src="notebook-teacher.js?b=2026.12.17-1"></script>
 <script src="qr.js?b=2026.11.28-2"></script>
 <script>
 /* Refresh button (every view): grab the newest version without closing the app. */
@@ -7247,16 +7260,17 @@ function galRenderCodes() {
   var box = sxEl('galCodeList'); if (!box) return;
   var ab = sxEl('galAddBtn'); if (ab) ab.textContent = 'Create ' + galNextCode();
   if (!GAL.codes.length) { box.innerHTML = '<p class="text-slate-500 italic">No class codes yet. Check the grades in your session, tap Create, and write the code on the board.</p>'; return; }
-  box.innerHTML = GAL.codes.map(function (c) {
+  var card = function (c) {
     var n = GAL.rows.filter(function (r) { return r.class_code === c.code; }).length;
-    return '<div class="flex items-center gap-2 rounded-xl border ' + (c.active ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-dark-600 opacity-60') + ' px-3 py-2">' +
+    return '<div class="flex flex-wrap items-center gap-2 rounded-xl border ' + (c.active ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-dark-600') + ' px-3 py-2">' +
       '<span class="font-mono font-bold text-slate-100">' + escHtml(c.code) + '</span><span class="text-slate-400">' + escHtml((c.grades || []).join(' + ')) + ' &middot; ' + n + ' group' + (n === 1 ? '' : 's') + '</span>' +
       '<button type="button" onclick="galShowClass(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold bg-amber-500 text-slate-950" title="Big screen with the code, QR and link to screen-share">Show to class</button>' +
       '<button type="button" onclick="galToggleCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.active ? 'bg-dark-600 text-slate-200' : 'bg-emerald-600 text-dark-900') + '">' + (c.active ? 'Close' : 'Reopen') + '</button>' +
       (c.active ? '<button type="button" onclick="galQuizToggle(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold ' + (c.quiz_open ? 'bg-rose-600 text-dark-900 animate-pulse' : 'bg-violet-600 text-dark-900') + '" title="Pops the class quiz up on every live Studio in this class within 10 seconds">' + (c.quiz_open ? 'End quiz' : 'Start quiz') + '</button>' : '') +
       '<button type="button" onclick="galQuizResults(\'' + c.code + '\')" class="px-2 py-1 rounded-lg font-semibold bg-dark-600 text-slate-200">Quiz results</button>' +
       (n ? '' : '<button type="button" onclick="galDelCode(\'' + c.code + '\')" class="px-2 py-1 rounded-lg text-rose-400" title="Delete code">&#10005;</button>') + '</div>';
-  }).join('');
+  };
+  box.innerHTML = window.labGroups ? labGroups(GAL.codes, GAL.rows, card) : GAL.codes.map(card).join('');
 }
 /* "Show to class": one click -> full-screen code, QR and short link to screen-share.
    The QR carries the code (Studio skips the typing); the short link opens the Studio's
@@ -7293,8 +7307,10 @@ document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && GA
 async function galAddCode() {
   var m = sxEl('galCodeMsg'), code = galNextCode(), grades = [];
   document.querySelectorAll('.galNewG').forEach(function (b) { if (b.checked) grades.push(b.value); });
+  var ne = sxEl('galNewEvent'), ev = ne.dataset.slug || labSlug(ne.value);
+  if (!ev || ev.length < 3) { m.textContent = 'Type the school or group name first.'; ne.focus(); return; }
   if (!grades.length) { m.textContent = 'Check at least one grade for this session.'; return; }
-  try { await galFetch('class_codes', { method: 'POST', body: { code: code, grades: grades }, headers: { Prefer: 'return=minimal' } }); document.querySelectorAll('.galNewG').forEach(function (b) { b.checked = false; }); m.textContent = code + ' is open for ' + grades.join(' + ') + '. Write it on the board.'; galLoad(true); }
+  try { await galFetch('class_codes', { method: 'POST', body: { code: code, grades: grades, showcase_event: ev }, headers: { Prefer: 'return=minimal' } }); document.querySelectorAll('.galNewG').forEach(function (b) { b.checked = false; }); ne.value = ''; ne.dataset.slug = ''; m.textContent = code + ' is open for ' + labEventName(ev) + ', ' + grades.join(' + ') + '. Write it on the board.'; galLoad(true); }
   catch (e) { m.textContent = /duplicate|23505|409/.test(e.message) ? 'That code already exists.' : 'Could not create: ' + e.message; }
 }
 async function galToggleCode(code) {
@@ -7349,7 +7365,7 @@ async function galLoad(force) {
   GAL.busy = true;
   try {
     GAL.rows = await galFetch('class_sites?select=id,updated_at,class_code,grade,lab_no,group_name,site_code,title,approved,needs_help&order=updated_at.desc&limit=200') || [];
-    GAL.codes = await galFetch('class_codes?select=code,grades,active,quiz_open,created_at&order=created_at.desc') || [];
+    GAL.codes = await galFetch('class_codes?select=code,grades,active,quiz_open,showcase_event,created_at&order=created_at.desc') || [];
     var stale = GAL.rows.filter(function (r) { return GAL.stamp[r.id] !== r.updated_at; }).map(function (r) { return r.id; });
     for (var i = 0; i < stale.length; i += 10) {
       var part = stale.slice(i, i + 10);
@@ -7368,13 +7384,16 @@ async function galLoad(force) {
 }
 function galClasses() {
   var sel = sxEl('galClass'), cur = sel.value;
-  if (!GAL.picked) { GAL.picked = true; var op = GAL.codes.filter(function (c) { return c.active; })[0]; if (op && !cur) cur = op.code; }
-  sel.innerHTML = '<option value="">All classes</option>' + GAL.codes.map(function (c) { return '<option value="' + escHtml(c.code) + '"' + (c.code === cur ? ' selected' : '') + '>' + escHtml(c.code + ' \u00B7 ' + (c.grades || []).join(' + ') + (c.active ? ' \u00B7 open' : ' \u00B7 closed')) + '</option>'; }).join('');
+  if (!GAL.picked) { GAL.picked = true; var op = GAL.codes.filter(function (c) { return c.active; })[0]; if (!cur) cur = op ? op.code : 'none'; }
+  var evs = {}; GAL.codes.forEach(function (c) { if (c.showcase_event) evs[c.showcase_event] = 1; });
+  sel.innerHTML = '<option value="none">Pick a session</option><option value="">All classes</option>' + Object.keys(evs).map(function (k) { return '<option value="ev:' + escHtml(k) + '">' + escHtml(window.labEventName ? labEventName(k) : k) + ' \u00B7 all</option>'; }).join('') + GAL.codes.map(function (c) { return '<option value="' + escHtml(c.code) + '"' + (c.code === cur ? ' selected' : '') + '>' + escHtml(c.code + ' \u00B7 ' + (c.grades || []).join(' + ') + (c.active ? ' \u00B7 open' : ' \u00B7 closed')) + '</option>'; }).join('');
   sel.value = cur;
 }
 function galRender() {
   var box = sxEl('galBox'), e = escHtml, cls = sxEl('galClass').value, grd = sxEl('galGrade').value, show = sxEl('galShow').value;
-  var rows = GAL.rows.filter(function (r) { var hid = !!GAL_HIDDEN[r.id]; return (!cls || r.class_code === cls) && (!grd || r.grade === grd) && (show === 'hidden' ? hid : !hid && (show === 'all' || (show === 'help' ? r.needs_help : r.approved))); });
+  if (cls === 'none') { box.innerHTML = '<p class="text-slate-400 text-center py-6">No session is open. Tap See their sites on a group above.</p>'; return; }
+  var evOf = {}; GAL.codes.forEach(function (c) { evOf[c.code] = 'ev:' + c.showcase_event; });
+  var rows = GAL.rows.filter(function (r) { var hid = !!GAL_HIDDEN[r.id]; return (!cls || r.class_code === cls || evOf[r.class_code] === cls) && (!grd || r.grade === grd) && (show === 'hidden' ? hid : !hid && (show === 'all' || (show === 'help' ? r.needs_help : r.approved))); });
   rows.sort(function (a, b) { return (b.needs_help - a.needs_help) || (a.updated_at < b.updated_at ? 1 : -1); });
   if (!rows.length) { box.innerHTML = '<p class="italic text-slate-500 py-6 text-center">' + (GAL.rows.length ? 'No groups match this filter.' : 'No groups yet. When students tap Save to Class, they show up here.') + '</p>'; return; }
   box.innerHTML = '<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">' + rows.map(function (r) {
@@ -7789,6 +7808,7 @@ try { var _cal = document.getElementById('mainView-calendar'); if (_cal && !_cal
 try { var _cv = document.getElementById('mainView-cohort1'); if (_cv && !_cv.classList.contains('hidden')) c1Render(); } catch (e) {}
 function alertSafe(t) { var m = document.getElementById('grMsg'); if (m) m.textContent = t; else console.log(t); }
 </script>
-<script src="studio-tabs.js?b=2026.12.16-5"></script>
+<script src="studio-tabs.js?b=2026.12.17-1"></script>
+<script src="lab-tabs.js?b=2026.12.17-1"></script>
 </body>
 </html>
