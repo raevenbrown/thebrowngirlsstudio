@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-ban",
+"at": "2026-12-17T19:35:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "Early bird line removed from the top banner on every page. Banner now says Cohort 1, December through March, only 20 seats."
+},
+{
 "id": "c1217-one7",
 "at": "2026-12-17T19:22:00-05:00",
 "who": "Claude",
