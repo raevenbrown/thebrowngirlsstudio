@@ -102,7 +102,7 @@ function secUnlock(r) {
   if (r.is_demo) return sec('Unlock', '<p class="text-xs text-slate-400">Sample account: everything is always unlocked.</p>');
   var h = R.dividers.map(function (d) {
     var on = R.isDividerOpen(rm, d.n, false);
-    var pages = d.pages.filter(function (p) { return p.type !== 'lesson'; }).map(function (p) {
+    var pages = d.pages.filter(function (p) { return p.type !== 'lesson' || p.gated; }).map(function (p) {
       var po = ((rm.unlocked && rm.unlocked.pages) || []).indexOf(p.id) >= 0;
       return '<label class="flex items-center gap-2 text-xs text-slate-300 pl-6"><input type="checkbox" class="accent-pink-400" ' + (po ? 'checked' : '') + (on ? '' : ' disabled') + ' onchange="nbtToggleKey(' + r.id + ',\'page\',\'' + p.id + '\',this.checked)"> ' + esc(p.title) + '</label>';
     }).join('');

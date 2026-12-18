@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="My Notebook">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#F5EADC;--blush:#FFD7DB;--pink:#E18498;--brown:#402E2A;--muted:#6B4F4A;--line:#E9DFD3;--edge:#E0D2C2;--accent:#E18498;--accent-soft:#FFD7DB;--ok:#1E5435;--okbg:#E7F4EC;--bad:#8C1D18;--badbg:#FBEAEA}
 *{box-sizing:border-box}
@@ -303,7 +303,8 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 /* Refresh button: reloads the newest version of the page (skips the saved copy). The student's code stays for this visit. */
 function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now(); location.replace(u); } /* no #hash: a refresh lands on Overview */
 </script>
-<script src="notebook-roadmap.js?b=2026.12.11-2"></script>
+<script src="notebook-roadmap.js?b=2026.12.17-2"></script>
+<script src="notebook-day2.js?b=2026.12.17-1"></script>
 <script>
 (function () {
 'use strict';
@@ -400,7 +401,8 @@ $('homeBtn').addEventListener('click', function () { go({ name: 'overview' }); }
 $('colorBtn').addEventListener('click', function () { go({ name: 'notes', to: 'myColor' }); });
 document.addEventListener('click', function (e) { var m = $('topMenu'); if (m && m.open && (!m.contains(e.target) || e.target.closest('.tmi'))) m.open = false; });
 $('viewBtn').addEventListener('click', function () { try { if (studentView()) sessionStorage.removeItem('nb_view'); else sessionStorage.setItem('nb_view', 'student'); } catch (e) {} applyTheme(); renderTabs();
-  if (view.name === 'page' && lesson && $('lessonBox')) { ['teachRow', 'teachBox'].forEach(function (id) { var x = $(id); if (x) x.remove(); }); drawLesson(); } /* keeps her place in the lesson */
+  if (view.name === 'page' && lesson && $('lessonBox')) { ['teachRow', 'teachBox'].forEach(function (id) { var x = $(id); if (x) x.remove(); }); drawLesson(); }
+  else if ($('d2')) D2.draw();
   else render(); });
 $('signOut').addEventListener('click', function () { try { sessionStorage.removeItem('nb_teach'); sessionStorage.removeItem('nb_view'); } catch (e) {} ['--accent', '--accent-soft', '--blush', '--pink'].forEach(function (v) { document.documentElement.style.removeProperty(v); }); flushAll(); forget(); code = null; data = null; clearInterval(polling); startGate('Notebook closed. See you next time!'); });
 
@@ -416,7 +418,7 @@ async function poll() {
     renderHelp();
     if (rmChanged) { applyTheme(); renderTabs(); }
     var typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-    if ((rmChanged || timelineChanged) && !typing && !lesson) render();
+    if ((rmChanged || timelineChanged) && !typing && !lesson && !$('d2')) render();
     if (rmChanged && lesson && lesson.s.done) drawLesson(); /* her ✓ shows up on the done screen */
   } catch (e) {}
 }
@@ -489,7 +491,7 @@ function tabClick(e) {
 $('topTabs').addEventListener('click', tabClick);
 $('tabs').addEventListener('click', tabClick);
 function go(v) {
-  stopNarration(); flushAll(); if (lesson && !(v.name === 'page' && pageById(v.id) && pageById(v.id).type === 'lesson')) lesson = null;
+  stopNarration(); flushAll(); D2.reset(); if (lesson && !(v.name === 'page' && pageById(v.id) && pageById(v.id).lesson === lesson.id)) lesson = null;
   view = v; renderTabs(); render(); $('page').focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: 'smooth' });
   if (v.to) setTimeout(function () { var tg = $(v.to); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
 }
@@ -876,6 +878,12 @@ function grownUpSummary(lid, forParent) {
     '<div><b>' + esc(first) + '\'s goal:</b> By March, build the ' + esc(c.name) + ' Operations Manual. <span class="muted">Next class: Sat Dec 19.</span></div></div>' + (s.done && !forParent ? '<div style="height:16px"></div>' + enrollCta() : '');
 }
 function trackerHtml() {
+  var p2 = pageById('d1-day2');
+  if (p2 && lessonDone('day1') && R.isPageOpen(rm(), p2, demo())) { /* Session 2 is open: show its steps */
+    var st2 = D2.steps(), n2 = st2.filter(function (x) { return x[1]; }).length;
+    return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div class="hand" style="font-size:26px">Sat Dec 19 · Day 2</div><b style="font-size:14px">' + n2 + ' of ' + st2.length + ' stops</b></div>' +
+      st2.map(function (x) { return '<div class="check"><div class="box' + (x[1] ? ' done' : '') + '" aria-hidden="true">' + (x[1] ? '✓' : '') + '</div><div style="font-weight:700;font-size:15px">' + esc(x[0]) + (x[1] ? '<span class="sr"> (done)</span>' : '') + '</div></div>'; }).join('') + '</div>';
+  }
   var pg = pageById('d1-day1'); if (!pg) return '';
   var steps = sessionSteps('day1'), n = steps.filter(function (x) { return x[2]; }).length;
   return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div class="hand" style="font-size:26px">Sat Dec 12 · Day 1</div><b style="font-size:14px">' + n + ' of 5 steps</b></div>' +
@@ -1028,7 +1036,7 @@ function vParents() {
   /* 2. Set up for next Saturday, with the caught-up check */
   if (next) h += '<div style="height:16px"></div><div class="card" style="display:flex;flex-direction:column;gap:8px;border-radius:16px;line-height:1.55"><div class="hand" style="font-size:26px">🗓️ Set up for next Saturday</div>' +
     '<div><b>' + esc(next.date) + ', 2:30 to 3:30 PM.</b> ' + esc(first) + ' will work on: ' + esc(next.build) + '.</div>' +
-    '<ul style="margin:0 0 0 18px"><li>Charge the laptop or tablet the night before</li><li>Bring ' + esc(first) + '\'s notebook code card</li><li>Check your class email for this week\'s location or online link. Be ready by 2:25</li><li>Ask ' + esc(first) + ' to tell you one thing AI got wrong this week</li></ul>' +
+    (next.online ? '<ul style="margin:0 0 0 18px"><li>Online on Google Meet. Use the link in Mrs. Brown\'s email.</li><li>Charge the iPad or laptop, and have paper and a pencil ready</li><li>Keep ' + esc(first) + '\'s notebook code handy</li><li>Join us at 3:20. ' + esc(first) + ' is going to teach you something!</li></ul>' : '<ul style="margin:0 0 0 18px"><li>Charge the laptop or tablet the night before</li><li>Bring ' + esc(first) + '\'s notebook code card</li><li>Check your class email for this week\'s location or online link. Be ready by 2:25</li><li>Ask ' + esc(first) + ' to tell you one thing AI got wrong this week</li></ul>') +
     (paid ? '<div class="fb ok" style="padding:10px 14px"><b>✓ Caught up: ' + esc(monthName) + ' tuition is paid. You\'re all set.</b></div>'
           : '<div class="fb no" style="padding:10px 14px"><b>' + esc(monthName) + ' tuition isn\'t marked paid yet.</b> See below to pay.</div>') + '</div>';
   /* 3. Payment box only when this month isn't paid */
@@ -1051,7 +1059,7 @@ function progressBlock() {
       body = (t.built ? '<div><b>Built:</b> ' + esc(t.built) + '</div>' : '') + (t.tested ? '<div><b>Tested:</b> ' + esc(t.tested) + '</div>' : '') + (t.next_step ? '<div><b>Next:</b> ' + esc(t.next_step) + '</div>' : '') + (t.home_mission ? '<div><b>Home mission:</b> ' + esc(t.home_mission) + '</div>' : '');
     } else if (t.kind === 'lesson') {
       head = '<b>Finished a lesson</b> · ' + esc(fmtDate(t.created_at));
-      body = '<div>' + esc(t.version === 'day1' ? 'Day 1: What is AI + my brand' : t.version) + ' ★</div>';
+      body = '<div>' + esc(t.version === 'day1' ? 'Day 1: What is AI + my brand' : t.version === 'day2' ? 'Day 2: Save Gadget City (AI or not AI)' : t.version) + ' ★</div>';
     } else {
       var f = (t.change && t.change.fields) || {};
       head = '<b>Business details changed</b> · ' + esc(fmtDate(t.created_at));
@@ -1088,7 +1096,7 @@ function renderPage(id) {
   ta.value = noteQueue[p.id] ? noteQueue[p.id].body : (n ? n.body : '');
   if (n && n.updated_at) $('noteState').textContent = 'Saved ' + fmtDate(n.updated_at, true);
   ta.addEventListener('input', function () { queueNote(p.divider, p.id, ta.value); });
-  if (p.type === 'lesson') startLesson(p);
+  if (p.lesson === 'day2') { lesson = null; D2.start(); } else if (p.type === 'lesson') startLesson(p);
   if (p.type === 'sop') startSop(p);
 }
 
@@ -1116,7 +1124,7 @@ async function flushNotes() {
     } catch (e) { if (st && view.id === pg) { st.textContent = 'No internet right now. Your note is kept here and saves when Wi-Fi is back.'; st.className = 'savestate bad'; } }
   }
 }
-function flushAll() { clearTimeout(noteTimer); if (Object.keys(noteQueue).length && code) flushNotes(); if (lesson) saveLesson(false, true); if (sopDirty) saveSop(false); }
+function flushAll() { clearTimeout(noteTimer); if (Object.keys(noteQueue).length && code) flushNotes(); if (lesson) saveLesson(false, true); D2.flush(); if (sopDirty) saveSop(false); }
 window.addEventListener('online', function () { flushNotes(); if (lesson) saveLesson(false); if (sopDirty) saveSop(false); });
 window.addEventListener('pagehide', flushAll);
 document.addEventListener('visibilitychange', function () { if (document.hidden) flushAll(); else poll(); });
@@ -1925,6 +1933,10 @@ $('helpForm').addEventListener('submit', async function (e) {
     renderHelp();
   } catch (x) { er.textContent = 'No internet right now. Your message is saved here. Tap Send again when Wi-Fi is back.'; }
 });
+
+/* ---------- Session 2 game (Dec 19, online): the code lives in notebook-day2.js ---------- */
+var D2 = window.NB_DAY2({ $: $, esc: esc, rpc: rpc, priv: privAny, errText: errText, timeNow: timeNow, toast: toast, biz: bizName, ctx: lessonCtx, demo: demo, teach: teacherView,
+  code: function () { return code; }, data: function () { return data; }, here: function () { return view.name === 'page' && view.id === 'd1-day2'; }, exit: function () { go({ name: 'overview' }); } });
 
 /* ---------- start ---------- */
 var saved = null; try { saved = sessionStorage.getItem('nb_code') || localStorage.getItem('nb_code'); } catch (e) {}

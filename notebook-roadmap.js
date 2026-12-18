@@ -7,11 +7,12 @@ window.NB_ROADMAP = {
       skill: 'AI skill: how AI learns from words and predicts what comes next.',
       goal: 'Business goal: know who you are, who you serve, and why.',
       peek: 'Brand words · who it\'s for · your mission · your first SOP',
-      sessions: [{"date": "Sat Dec 12", "lesson": "day1", "opens": "Comic: meet my AI helper", "learn": "What AI is, where it started, training, language models, and why it can be wrong", "claude": "Start your business's Claude project and ask it real business questions", "build": "Blueprint V1"}, {"date": "Sat Dec 19", "opens": "Recipe race", "learn": "Your mission, and how to write an SOP (a recipe for your business)", "claude": "Make your mission stronger, then let Claude ask you questions about your SOP", "build": "Mission + your first SOP"}],
+      sessions: [{"date": "Sat Dec 12", "lesson": "day1", "opens": "Comic: meet my AI helper", "learn": "What AI is, where it started, training, language models, and why it can be wrong", "claude": "Start your business's Claude project and ask it real business questions", "build": "Blueprint V1"}, {"date": "Sat Dec 19", "lesson": "day2", "online": true, "opens": "Glitch turns off Gadget City, live on Google Meet", "learn": "What AI is, how it learns and guesses, and how to tell what is not AI", "claude": "Claude explains AI, then you catch its fib and check it", "build": "Your own “AI or not AI” guide"}],
       pages: [
         { id: 'd1-day1', type: 'lesson', lesson: 'day1', tag: 'SAT DEC 12 · CLASS · BLUEPRINT V1', title: 'Day 1: What is AI + my brand', blurb: 'Comic + 8 hands-on cards + quiz' },
         { id: 'd1-home1', type: 'home', tag: 'HOME · WITH YOUR GROWN-UP', title: 'Home mission', blurb: 'Opens after class' },
-        { id: 'd1-day2', type: 'class', tag: 'SAT DEC 19 · CLASS', title: 'Day 2: Mission + my first SOP', blurb: 'Mrs. Brown opens this in class' },
+        { id: 'd1-day2', type: 'lesson', lesson: 'day2', gated: true, tag: 'SAT DEC 19 · ONLINE CLASS', title: 'Day 2: Save Gadget City', blurb: 'A game that teaches you what AI is' },
+        { id: 'd1-mission', type: 'class', tag: 'COMING UP · CLASS', title: 'My mission + my first SOP', blurb: 'Mrs. Brown opens this in class' },
         { id: 'd1-sop', type: 'sop', sop: 'd1-brand', tag: 'LAST PAGE · SOP', title: 'Write the SOP: How we describe our brand', hint: 'Use your brand words, who it\'s for, and your mission.' }
       ],
       checklist: [
@@ -86,7 +87,7 @@ window.NB_ROADMAP = {
   R.isPageOpen = function (rm, page, demo) {
     if (demo) return true;
     if (!R.isDividerOpen(rm, page.divider, false)) return false;
-    if (page.type === 'lesson') return true;
+    if (page.type === 'lesson' && !page.gated) return true; /* gated lessons open when Mrs. Brown unlocks the page */
     return ((rm && rm.unlocked && rm.unlocked.pages) || []).indexOf(page.id) >= 0;
   };
   R.progress = function (rm) {

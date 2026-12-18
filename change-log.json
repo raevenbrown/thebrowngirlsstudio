@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-day2",
+"at": "2026-12-17T21:50:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "Session 2 is now a full-screen game, Save Gadget City. It teaches what AI is first, then plays. Locked until Mrs. Brown opens it."
+},
+{
 "id": "c1217-one8",
 "at": "2026-12-17T19:46:00-05:00",
 "who": "Claude",
