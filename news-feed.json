@@ -1,7 +1,7 @@
 {
   "version": 2,
   "generated": "2026-12-17",
-  "note": "Checked Dec 17: added Google's school AI settlement. No new Georgia district AI decisions or new client leads found. No new grants passed the LLC/free/no-video rule; DeKalb's redistricting vote is expected today.",
+  "note": "Checked Dec 17: DeKalb's redistricting vote result updated. Nothing new from Georgia districts on AI policy and no new client leads found. No new grants passed the LLC/free/no-video rule this run (Business Freedom Grant and EMC Bright Ideas could not be confirmed, so left out).",
   "items": [
     {
       "cat": "AI in education",
@@ -76,12 +76,12 @@
     },
     {
       "cat": "Radar",
-      "title": "DeKalb school board expected to vote on the first redistricting plan Dec. 17",
-      "why": "Check the result before pitching DeKalb schools: the plan would move students across six overcrowded clusters over three school years and close Cary Reynolds Elementary. Ask a principal how it affects enrollment before you propose a multi-year program.",
-      "url": "https://roughdraftatlanta.com/2026/12/14/dekalb-school-board-overcrowding-plan/",
+      "title": "DeKalb school board approved phase one of its redistricting plan 4-3 on Dec. 17; Cary Reynolds Elementary closes after 2027-28",
+      "why": "Use before pitching DeKalb schools: boundaries change across the Chamblee, Cross Keys, Druid Hills, Dunwoody, Lakeside and Tucker clusters starting Fall 2027, and phase two (Cedar Grove, Columbia, McNair, Miller Grove, MLK Jr., Towers) begins in January. Ask a principal how enrollment shifts affect them before proposing a multi-year program, and lead with a short pilot.",
+      "url": "https://roughdraftatlanta.com/2026/12/17/dekalb-sap-phase-one-approved/",
       "source": "Rough Draft Atlanta",
-      "date": "2026-12-14",
-      "verify": "Nothing is final until the board votes, and some parent groups want the plan rejected. This is a school reassignment plan, not an announced after-school funding cut.",
+      "date": "2026-12-17",
+      "verify": "This is a school reassignment and closure plan, not an announced after-school funding cut. Confirm each school's timeline with its principal.",
       "kind": "funding-risk"
     },
     {
