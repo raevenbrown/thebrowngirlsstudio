@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1218-match",
+ "at": "2026-12-18T10:30:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Session 2 game: the whole notebook now goes black and gray at Lights out, for every account. The sample notebook's Student view now has the same locks as a real student, and its teacher notes have a Start this game over button."
+},
+{
  "id": "c1218-gadget",
  "at": "2026-12-18T10:05:00-05:00",
  "who": "Claude",

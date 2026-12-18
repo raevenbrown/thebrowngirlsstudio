@@ -71,7 +71,7 @@ function pickOf(l) { var c = {}; l.forEach(function (n) { var g = SHOWS[n][2]; c
 var SC = [
 { z: -1, time: '2:30', go: 'Wow! Show me!', say: function () { return 'Hey ' + first() + '! It\'s me, ' + pal() + '! Welcome to <b>Gadget City</b>. Every machine here works just right.'; }, art: function () { return pic('start'); },
   t: ['Say hello. Test sound and screen.', 'Don\'t quiz her on AI. Tell her: "You don\'t have to know anything yet. The game teaches you."'] },
-{ z: -1, go: 'Oh no!', who: 'glitch', say: function () { return 'Hee hee hee! I\'m <b>Glitch</b>! I mixed up ALL the machines. Now nobody knows which ones are AI. <b>Lights out!</b>'; }, art: function () { return '<div class="g2zap">' + pic('start', 'off') + '<div class="gl">' + glitch('', 'big') + '</div></div>'; }, t: ['Do a Glitch voice. Get silly.'] },
+{ z: -1, go: 'Oh no!', who: 'glitch', say: function () { return 'Hee hee hee! I\'m <b>Glitch</b>! I mixed up ALL the machines. Now nobody knows which ones are AI. <b>Lights out!</b>'; }, art: function () { return '<div class="g2zap">' + pic('start', 'off') + '<div class="gl">' + glitch('', 'big') + '</div></div>'; }, t: ['Do a Glitch voice. Get silly.', 'Her whole notebook goes black and gray here. The color comes back on the next screen.'] },
 { z: -1, go: 'I\'m ready!', say: function () { return 'Don\'t know what AI is yet? <b>Perfect. Nobody is born knowing!</b> I\'ll show you. Then we\'ll play. Each place we save gives you a gem 💎'; }, art: function () { return '<div class="g2hero">' + pic('gems') + '<div class="g2gemrow">' + STOPS.map(function () { return '<span>💎</span>'; }).join('') + '</div></div>'; }, t: ['Say: "Eight places, eight gems. Let\'s go get them."'] },
 
 { map: 0, z: 0, time: '2:33', say: function () { return 'First stop: the <b>Movie House</b>. This is where you find out <b>what AI is</b>.'; }, t: ['Let her tap. You just cheer.'] },
@@ -298,7 +298,7 @@ function tBox(q) {
   var z = Math.min(q.z, 7), m = marks(), c = cur(), tm = ''; for (var k = c.i; k >= 0 && !tm; k--) tm = SC[k].time || '';
   if (!showNotes) return '<button type="button" class="btn light g2sm" data-d2="notes">🍎 My notes</button>';
   var h = '<div class="teachbox g2t"><div class="r"><b>🍎 Teacher talking points · ' + tm + '</b><button type="button" class="tchip" data-d2="notes">Hide</button></div>';
-  if (X.demo()) h += '<small>Practice copy. Hide these notes before you share your screen.</small>';
+  if (X.demo()) h += '<small>Practice copy. Hide these notes before you share your screen.</small><div class="r"><button type="button" class="tchip" data-d2="over">↺ Start this game over</button></div>';
   else h += '<small>' + (play4 ? 'You\'re playing for the student. What you do saves.' : mine ? 'You\'re playing ahead. Their screen doesn\'t move. The student is at: ' + (SC[s.i].z < 0 ? 'the story' : SC[s.i].last ? 'the end' : STOPS[SC[s.i].z][1]) + '.' : 'You\'re watching live. It updates about every 5 seconds. Tap anything to play ahead.') + '</small><div class="r">' + (mine ? '<button type="button" class="tchip" data-d2="backto">Go to the student</button>' : '') + '<button type="button" class="tchip" data-d2="play4">' + (play4 ? '✓ Stop playing for them' : 'Play for student') + '</button></div>';
   h += (q.t || []).length ? '<ul>' + q.t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
   if (q.copy) h += '<div class="r"><button type="button" class="tchip" data-d2="copy:1">Copy prompt 1</button><button type="button" class="tchip" data-d2="copy:2">Copy prompt 2</button><button type="button" class="tchip" data-d2="copy:4">Copy prompt 3</button></div>' + (D('real').love ? '<small>All 3 prompts match her pick: <b>' + esc(love()) + '</b>.</small>' : '<small>Let her pick first. The prompts fill in with her pick.</small>');
@@ -323,13 +323,13 @@ function draw() {
     '<div class="g2in">' + (q.map != null ? pic(PLACE[q.map]) : q.art()) + '</div></div>' +
     (q.last && c.done ? '' : btn('next', q.last ? 'Finish! ⭐' : q.map != null ? 'Let\'s go!' : q.go || 'Next', 'go', ready(q) ? '' : ' disabled').replace('class="btn ', 'class="g2next btn ' + (fin && q.ok ? 'pulse ' : ''))) +
     (c.i ? '<button type="button" class="btn light g2sm" data-d2="back">← Back</button>' : '') + '</div><span id="d2save" class="savestate bad" role="status"></span></div>';
-  lastScr = scr; fx = ''; lights(q.z === 6 && !q.copy && boss().length > 0);
+  lastScr = scr; fx = ''; lights(c.i === 1 || (q.z === 6 && !q.copy && boss().length > 0));
   if (say !== lastSaid) { lastSaid = say; speak(say, who); }
   if (won) { yay(); party(60); touch(); }
   if (D('rec', { l: [] }).l.length > 2 && !c.d.rec.out && !think) think = setTimeout(function () { think = null; var r = cur() && cur().d.rec; if (!r || r.l.length < 3 || !on()) return; r.out = 1; fx = 'pop'; yay(); party(30); draw(); touch(); }, 1600);
 }
 
-/* Glitch Tower: the WHOLE notebook goes black and gray until she beats him, then her own color comes back (asked by Raeven, Dec 18, 2026).
+/* "Lights out!" in the story and Glitch Tower: the WHOLE notebook goes black and gray. In the tower it stays that way until she beats him, then her own color comes back (asked by Raeven, Dec 18, 2026).
    Nothing about her notebook's style is saved or changed. It also clears itself if she leaves the page. */
 var dark = null;
 function lights(off) {
@@ -365,6 +365,7 @@ function click(e) {
   if (k === 'notes') { showNotes = !showNotes; return draw(); }
   if (k === 'copy') return copy(n === 1 ? P1() : n === 2 ? P2() : n === 4 ? P3() : notes());
   if (k === 'mark') { var m = marks(); m[Math.min(SC[cur().i].z, 7)] = v; try { localStorage.setItem(mk(), JSON.stringify(m)); } catch (x) {} return draw(); }
+  if (k === 'over' && X.demo()) { var rv = s.rev; stopClock(); s = fresh(); s.rev = rv; mine = null; sel = ''; lastSaid = lastScr = ''; draw(); touch(); return; }
   if (k === 'play4') { if (play4 && dirty) save(false); play4 = !play4; mine = null; return draw(); }
   if (k === 'backto') { mine = null; return draw(); }
   startPlay(); var c = cur(), q = SC[c.i];

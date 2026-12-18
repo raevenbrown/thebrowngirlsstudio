@@ -304,8 +304,8 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now(); location.replace(u); } /* no #hash: a refresh lands on Overview */
 </script>
 <script src="notebook-roadmap.js?b=2026.12.17-2"></script>
-<script src="notebook-day2.js?b=2026.12.18-1"></script>
-<script src="notebook-talk.js?b=2026.12.18-1" defer></script>
+<script src="notebook-day2.js?b=2026.12.18-2"></script>
+<script src="notebook-talk.js?b=2026.12.18-2" defer></script>
 <script>
 (function () {
 'use strict';
@@ -355,13 +355,15 @@ function timeNow() { return new Date().toLocaleTimeString('en-US', { hour: 'nume
 function det() { return (data && data.roadmap && data.roadmap.details) || {}; }
 function rm() { return (data && data.roadmap) || {}; }
 function demo() { return !!(data && data.student && data.student.is_demo); }
+/* Dec 18, 2026: the sample opens everything only in Teacher view. In Student view its locks work exactly like a real student's. */
+function openAll() { return demo() && teacherView(); }
 function bizName() { return det().name || 'My business'; }
 function pageById(id) { return R.allPages().filter(function (p) { return p.id === id; })[0]; }
 function noteFor(page) { return (data.notes || []).filter(function (n) { return n.kind === 'note' && n.page === page; })[0]; }
 function sopFor(key) { return (data.sops || []).filter(function (s) { return s.sop_key === key; })[0]; }
 function lessonDone(id) { var l = data.lessons && data.lessons[id]; return !!(l && l.completed_at); }
 function pageStatus(p) {
-  if (!R.isPageOpen(rm(), p, demo())) return 'Locked';
+  if (!R.isPageOpen(rm(), p, openAll())) return 'Locked';
   if (p.type === 'lesson') { var ss = R.sessionStatus(rm(), data.lessons, p.lesson); return ss.key === 'complete' ? 'Done ✓' : ss.key === 'waiting' ? 'Waiting for Mrs. Brown ✓' : ss.key === 'started' ? 'Keep going' : 'Up next'; }
   if (p.type === 'sop') { var s = sopFor(p.sop); return s ? (s.status === 'final' ? 'Done ✓' : 'Draft') : 'Open'; }
   if (p.type === 'home') return 'Open';
@@ -468,13 +470,13 @@ function applyTheme() {
 
 /* ---------- tabs ---------- */
 /* Dec 11, 2026: My SOPs tab shows once her first SOP page is unlocked (or she already has a SOP). */
-function sopsOpen() { return (data.sops || []).length > 0 || R.allPages().some(function (p) { return p.type === 'sop' && R.isPageOpen(rm(), p, demo()); }); }
+function sopsOpen() { return (data.sops || []).length > 0 || R.allPages().some(function (p) { return p.type === 'sop' && R.isPageOpen(rm(), p, openAll()); }); }
 function renderTabs() {
   var h = '', v = view;
   var util = function (id, label) { var on = v.name === id; return '<button type="button" class="ttab' + (on ? ' on' : '') + '" data-go="' + id + '"' + (on ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
   $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + (sopsOpen() ? util('sops', 'My SOPs') : '') + util('parents', 'Parent Portal');
   R.dividers.forEach(function (d) {
-    var open = R.isDividerOpen(rm(), d.n, demo()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
+    var open = R.isDividerOpen(rm(), d.n, openAll()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
     var ck = rm().checklist || {}, cnt = d.checklist.filter(function (c) { return ck[c[0]]; }).length + '/' + d.checklist.length;
     h += '<button type="button" class="tab' + (on ? ' on' : '') + (open ? '' : ' locked') + '" data-div="' + d.n + '" style="background-color:' + d.color + ';color:' + d.ink + ';z-index:' + (10 - d.n) + '"' + (on ? ' aria-current="page"' : '') +
       ' aria-label="Divider ' + d.n + ', ' + esc(d.name) + (open ? ', ' + cnt + ' done' : ', locked') + '"><span>' + d.n + ' · ' + esc(d.name) + '</span>' +
@@ -486,7 +488,7 @@ function tabClick(e) {
   var b = e.target.closest('button'); if (!b) return;
   if (b.dataset.go) return go({ name: b.dataset.go });
   var n = +b.dataset.div; if (!n) return;
-  if (R.isDividerOpen(rm(), n, demo())) go({ name: 'divider', n: n });
+  if (R.isDividerOpen(rm(), n, openAll())) go({ name: 'divider', n: n });
   else { b.classList.remove('wig'); void b.offsetWidth; b.classList.add('wig'); go({ name: 'locked', n: n }); }
 }
 $('topTabs').addEventListener('click', tabClick);
@@ -536,10 +538,10 @@ function affirmationsFor(d, first) {
   return out;
 }
 function vOverview() {
-  var d = det(), first = data.student.first_name, pr = R.progress(rm()), cur = R.currentDivider(rm(), demo()), curD = R.dividers[cur - 1];
-  var pages = R.allPages(), open = pages.filter(function (p) { return R.isPageOpen(rm(), p, demo()); });
+  var d = det(), first = data.student.first_name, pr = R.progress(rm()), cur = R.currentDivider(rm(), openAll()), curD = R.dividers[cur - 1];
+  var pages = R.allPages(), open = pages.filter(function (p) { return R.isPageOpen(rm(), p, openAll()); });
   var next = open.filter(function (p) { var st = pageStatus(p); return st !== 'Done ✓' && st !== 'Waiting for Mrs. Brown ✓'; })[0];
-  var nextLocked = pages.filter(function (p) { return !R.isPageOpen(rm(), p, demo()); })[0];
+  var nextLocked = pages.filter(function (p) { return !R.isPageOpen(rm(), p, openAll()); })[0];
   var wod = WORDS[(new Date().getDate()) % WORDS.length];
   var myAff = affirmationsFor(d, first), aff = myAff.map(function (a) { return esc(a); }).join(' ♥ ') + ' ♥ ';
   var ck = rm().checklist || {};
@@ -880,7 +882,7 @@ function grownUpSummary(lid, forParent) {
 }
 function trackerHtml() {
   var p2 = pageById('d1-day2');
-  if (p2 && lessonDone('day1') && R.isPageOpen(rm(), p2, demo())) { /* Session 2 is open: show its steps */
+  if (p2 && lessonDone('day1') && R.isPageOpen(rm(), p2, openAll())) { /* Session 2 is open: show its steps */
     var st2 = D2.steps(), n2 = st2.filter(function (x) { return x[1]; }).length;
     return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap"><div class="hand" style="font-size:26px">Sat Dec 19 · Day 2</div><b style="font-size:14px">' + n2 + ' of ' + st2.length + ' stops</b></div>' +
       st2.map(function (x) { return '<div class="check"><div class="box' + (x[1] ? ' done' : '') + '" aria-hidden="true">' + (x[1] ? '✓' : '') + '</div><div style="font-weight:700;font-size:15px">' + esc(x[0]) + (x[1] ? '<span class="sr"> (done)</span>' : '') + '</div></div>'; }).join('') + '</div>';
@@ -1076,7 +1078,7 @@ function renderPage(id) {
   var p = pageById(id), el = $('view');
   if (!p) { view = { name: 'overview' }; return render(); }
   p = Object.assign({ divider: (R.allPages().filter(function (x) { return x.id === id; })[0] || {}).divider }, p);
-  if (!R.isPageOpen(rm(), p, demo())) { el.innerHTML = vLocked(p.divider); return; }
+  if (!R.isPageOpen(rm(), p, openAll())) { el.innerHTML = vLocked(p.divider); return; }
   var d = R.dividers[p.divider - 1];
   var h = '<div><button type="button" class="btn light" data-goto="divider:' + p.divider + '" style="min-height:40px;padding:6px 14px;font-size:14px">← ' + d.n + ' · ' + esc(d.name) + '</button></div>' +
     '<div class="kicker" style="margin-top:16px;line-height:32px">' + esc(p.tag) + '</div>';
