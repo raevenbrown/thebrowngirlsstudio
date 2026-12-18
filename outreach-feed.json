@@ -3699,6 +3699,57 @@
     "nextSteps": "Review the page, then send it to Kathy by Jan 8.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-404-20261217-1205",
+   "id": 404,
+   "emailSentDate": "2026-12-17",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-17",
+    "person": "Ashlei Delaney",
+    "title": "Emailed: Re: Bawse Mom x The AI Lab:",
+    "phone": "",
+    "email": "ashlei@bawsemomexperience.com",
+    "message": "Confirmed Thu Jan 14 at 6 PM and said you will send the invite with the Google Meet link. Offered to work out an affordable rate and described a hands-on workshop where moms build a household dashboard with AI (you will demo one), with a possible kids session, Saturday AI Lab classes and a recurring series shaped by exit surveys.",
+    "nextSteps": "Bring the dashboard demo to the Jan 14 call.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-404-20261217-1248",
+   "id": 404,
+   "stage": "Lead",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-17",
+    "person": "Ashlei Delaney",
+    "title": "Reply: accepted the Jan 14 calendar invite",
+    "phone": "",
+    "email": "ashlei@bawsemomexperience.com",
+    "message": "Ashlei accepted the calendar invite for the partnership call, Thu Jan 14, 6 to 7 PM ET on Google Meet.",
+    "nextSteps": "Hold the call Thu Jan 14 at 6 PM ET.",
+    "followUpDone": false
+   },
+   "completeTasks": [
+    "Send Ashlei the calendar invite and video link"
+   ]
+  },
+  {
+   "key": "reply-404-20261217-1719",
+   "id": 404,
+   "stage": "Lead",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-17",
+    "person": "Ashlei Delaney",
+    "title": "Reply: looking forward to the call",
+    "phone": "",
+    "email": "ashlei@bawsemomexperience.com",
+    "message": "Replied to your note: \"This is great, thank you! Looking forward to it. Happy holidays!\"",
+    "nextSteps": "No reply needed. Hold the call Thu Jan 14 at 6 PM ET.",
+    "followUpDone": false
+   }
   }
  ]
 }
