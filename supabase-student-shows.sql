@@ -1,0 +1,6 @@
+-- Record of migration student_shows_private_recordings, applied Dec 18, 2026 (project qlgnstoesdzmkcmyaqyw).
+-- Table student_shows (owner only, RLS) + private bucket student-shows (50 MB, mp4/webm).
+-- nb_show_start(code, lesson, mime, bytes, secs, promo, grown-up name, consent text): refuses without consent, returns a one-time file path.
+-- Storage insert policy: anon may add ONLY that path, within 30 minutes (nb__show_slot). nothing else. No public read.
+-- nb_show_done(code, id): marks it saved once the file is really there.
+-- Owner (nb__owner) can watch and delete in the pipeline: Saturday AI Lab > Session > student card > Show recordings.

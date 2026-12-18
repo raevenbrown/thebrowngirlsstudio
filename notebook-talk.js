@@ -10,7 +10,7 @@ wrap.style.cssText = 'position:absolute;z-index:60;display:flex;gap:8px;align-it
 note.setAttribute('role', 'status'); note.style.cssText = 'background:#FFFDF8;border-radius:10px;padding:4px 10px;font-size:14px;max-width:240px';
 wrap.appendChild(b); wrap.appendChild(note); document.body.appendChild(wrap);
 var f = null, rec = null, base = '', hide = null;
-function okField(e) { return e && !e.disabled && !e.readOnly && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && /^(text|search|)$/.test(e.getAttribute('type') || ''))) && !e.closest('#gate,.gatebox,.teachbox') && !/code|email|phone|pass/i.test((e.id || '') + (e.name || '') + (e.autocomplete || '')); }
+function okField(e) { return e && !e.disabled && !e.readOnly && (e.tagName === 'TEXTAREA' || (e.tagName === 'INPUT' && /^(text|search|)$/.test(e.getAttribute('type') || ''))) && !e.closest('#gate,.gatebox,.teachbox') && e.id !== 'd2yes' && !/code|email|phone|pass/i.test((e.id || '') + (e.name || '') + (e.autocomplete || '')); }
 function live() { if (f && !f.isConnected) { var n = f.id ? document.getElementById(f.id) : f.dataset.k ? document.querySelector('[data-k="' + f.dataset.k + '"]') : null; if (n) f = n; } return f && f.isConnected ? f : null; }
 function off() { wrap.hidden = true; wrap.style.display = 'none'; if (f) f.style.marginBottom = ''; }
 function place() { var e = live(); if (!e) { stop(); off(); return; } e.style.marginBottom = '56px'; var r = e.getBoundingClientRect(); wrap.hidden = false; wrap.style.display = 'flex'; wrap.style.left = Math.max(8, r.left + scrollX) + 'px'; wrap.style.top = r.bottom + scrollY + 6 + 'px'; }

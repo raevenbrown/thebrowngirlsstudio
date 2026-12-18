@@ -56,7 +56,7 @@ function student(r) {
     '<div class="grid lg:grid-cols-2 gap-4">' + secCode(r) + secHelp(r) + '</div>' +
     secHandoff(r) + '<div class="grid lg:grid-cols-2 gap-4">' + secUnlock(r) + secChecklist(r) + '</div>' +
     '<div class="grid lg:grid-cols-2 gap-4">' + secDetails(r, reqs) + secSops(r) + '</div>' +
-    secFounder(r) + secBrain(r) +
+    secShows(r) + secFounder(r) + secBrain(r) +
     '<div class="grid lg:grid-cols-2 gap-4">' + secNotes(r) + secTimeline(r) + '</div></div>';
 }
 /* Dec 11, 2026: her Day 1 check-in (3 taps saved in lesson state.review). */
@@ -184,6 +184,37 @@ function secTimeline(r) {
     return '<p class="text-xs text-slate-300"><b class="text-slate-100">' + esc(x.version) + '</b> · ' + esc(x.session_date || '') + ' · ' + esc(x.where_at) + '<br>Built: ' + esc(x.built) + '<br>Tested: ' + esc(x.tested) + '<br>Next: ' + esc(x.next_step) + '</p>';
   }).join('') || '<p class="text-xs text-slate-500">Nothing yet. Use End-of-day hand-off after class.</p>') + '</div>');
 }
+/* Show recordings (Dec 18, 2026): private videos from the Big Stage. Owner sign-in only. Faces are not blurred yet. */
+var shows = {}, showsBusy = {};
+async function loadShows(id) {
+  if (showsBusy[id]) return; showsBusy[id] = true;
+  try { shows[id] = await galFetch('student_shows?student_id=eq.' + id + '&status=eq.saved&order=created_at.desc&select=id,path,mime,bytes,secs,promo_ok,consent_name,consent_text,consent_at,created_at') || []; } catch (e) { shows[id] = { err: e.message }; }
+  showsBusy[id] = false; var b = el('nbtShows' + id); if (b) b.innerHTML = showList(id);
+}
+function showList(id) {
+  var l = shows[id]; if (!l) return '<p class="text-xs text-slate-400">Loading…</p>'; if (l.err) return '<p class="text-xs text-slate-300">Could not load the recordings: ' + esc(l.err) + '</p>';
+  if (!l.length) return '<p class="text-xs text-slate-400">No shows yet. When a student saves one at the Big Stage, it shows up here.</p>';
+  return l.map(function (v) {
+    return '<div class="rounded-lg p-3 space-y-2" style="border:1px solid rgba(148,163,184,0.25)"><div class="flex flex-wrap items-center gap-2"><b class="text-sm text-slate-100">' + esc(tm(v.created_at)) + '</b><span class="text-xs text-slate-400">' + Math.floor(v.secs / 60) + ':' + ('0' + v.secs % 60).slice(-2) + ' · ' + (v.bytes / 1048576).toFixed(1) + ' MB</span>' +
+      (v.promo_ok ? '<span class="text-[11px] font-bold px-2 py-1 rounded-full" style="background:#E7F4EC;color:#1E5435">Okay to promote. Blur every face first.</span>' : '<span class="text-[11px] font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">Private. Do not post.</span>') + '</div>' +
+      '<p class="text-xs text-slate-300">Permission from ' + esc(v.consent_name) + ', ' + esc(tm(v.consent_at)) + '</p><details class="text-xs text-slate-400"><summary class="cursor-pointer">What they agreed to</summary><p class="mt-1">' + esc(v.consent_text) + '</p></details>' +
+      '<div class="flex flex-wrap gap-2"><button class="' + B1 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'play\')">▶ Watch</button><button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'down\')">⬇ Download</button>' + (v.promo_ok ? '<button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'private\')">Parent changed their mind</button>' : '') + '<button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'del\')">Delete</button></div></div>';
+  }).join('');
+}
+function secShows(r) { setTimeout(function () { loadShows(r.id); }, 0); return sec('🎥 Show recordings', '<p class="text-[11px] text-slate-400">Private. Only you can watch these.</p><div id="nbtShows' + r.id + '" class="space-y-2">' + showList(r.id) + '</div>'); }
+async function showApi(path, opt) { var tok = await sbToken(); if (!tok) throw new Error('Sign in again.'); var q = await fetch(SB_URL + '/storage/v1/object/' + path, Object.assign({}, opt, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' } })); if (!q.ok) throw new Error('Storage said ' + q.status); return q.json(); }
+window.nbtShow = async function (sid, id, act) {
+  var v = (shows[sid] || []).filter(function (x) { return x.id === id; })[0]; if (!v) return;
+  try {
+    if (act === 'private') { if (!window.confirm('Mark this show private? It can\'t be used for promotion after this.')) return; await galFetch('student_shows?id=eq.' + id, { method: 'PATCH', body: { promo_ok: false } }); return loadShows(sid); }
+    if (act === 'del') { if (!window.confirm('Delete this video forever? This can\'t be undone.')) return; await showApi('student-shows/' + v.path, { method: 'DELETE' }); await galFetch('student_shows?id=eq.' + id, { method: 'DELETE' }); return loadShows(sid); }
+    var tab = act === 'down' && window.open('', '_blank'), g = await showApi('sign/student-shows/' + v.path, { method: 'POST', body: JSON.stringify({ expiresIn: 3600 }) }), url = SB_URL + '/storage/v1' + (g.signedURL || g.signedUrl);
+    if (act === 'down') { url += '&download=' + encodeURIComponent('AI Lab show ' + v.created_at.slice(0, 10) + (v.promo_ok ? ' BLUR FACES' : ' PRIVATE') + (/mp4/.test(v.mime) ? '.mp4' : '.webm')); if (tab) tab.location = url; else location.href = url; return; }
+    var o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Show recording'); o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,12,10,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px';
+    var m = document.createElement('video'); m.controls = true; m.playsInline = true; m.src = url; m.style.cssText = 'max-width:100%;max-height:80vh;border-radius:12px'; var c = document.createElement('button'); c.textContent = 'Close'; c.style.cssText = 'background:#E18498;color:#402E2A;font-weight:700;border-radius:12px;padding:10px 24px';
+    var shut = function () { m.pause(); o.remove(); document.removeEventListener('keydown', ek); }, ek = function (e) { if (e.key === 'Escape') shut(); }; c.onclick = shut; document.addEventListener('keydown', ek); o.appendChild(m); o.appendChild(c); document.body.appendChild(o); c.focus(); m.play().catch(function () {});
+  } catch (e) { window.alert('That didn\'t work: ' + e.message); }
+};
 function secHandoff(r) {
   var n = ((r.timeline || []).filter(function (x) { return x.kind === 'session'; }).length) + 1;
   var homes = []; R.dividers.forEach(function (d) { d.pages.forEach(function (p) { if (p.type === 'home') homes.push(p); }); });

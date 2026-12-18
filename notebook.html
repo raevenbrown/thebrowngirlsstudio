@@ -304,8 +304,8 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now(); location.replace(u); } /* no #hash: a refresh lands on Overview */
 </script>
 <script src="notebook-roadmap.js?b=2026.12.17-2"></script>
-<script src="notebook-day2.js?b=2026.12.18-2"></script>
-<script src="notebook-talk.js?b=2026.12.18-2" defer></script>
+<script src="notebook-day2.js?b=2026.12.18-3"></script>
+<script src="notebook-talk.js?b=2026.12.18-3" defer></script>
 <script>
 (function () {
 'use strict';
@@ -1938,7 +1938,7 @@ $('helpForm').addEventListener('submit', async function (e) {
 });
 
 /* ---------- Session 2 game (Dec 19, online): the code lives in notebook-day2.js ---------- */
-var D2 = window.NB_DAY2({ $: $, esc: esc, rpc: rpc, priv: privAny, errText: errText, timeNow: timeNow, toast: toast, biz: bizName, ctx: lessonCtx, demo: demo, teach: teacherView,
+var D2 = window.NB_DAY2({ store: { url: SB_URL, key: SB_KEY }, $: $, esc: esc, rpc: rpc, priv: privAny, errText: errText, timeNow: timeNow, toast: toast, biz: bizName, ctx: lessonCtx, demo: demo, teach: teacherView,
   code: function () { return code; }, data: function () { return data; }, here: function () { return view.name === 'page' && view.id === 'd1-day2'; }, exit: function () { go({ name: 'overview' }); } });
 
 /* ---------- start ---------- */
