@@ -3750,6 +3750,31 @@
     "nextSteps": "No reply needed. Hold the call Thu Jan 14 at 6 PM ET.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-203-20261217-1719",
+   "id": 203,
+   "emailSentDate": "2026-12-17",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-17",
+    "person": "Tony",
+    "title": "Emailed Tony: teaching AI animation on Mar 8",
+    "phone": "",
+    "email": "",
+    "message": "Thanked Tony for saying yes to volunteering and invited him as a special guest, first for the Mar 8 Girl Scouts event, teaching animation or gaming while you run a parent activity. Asked him to come to a January meeting with his plan and which day works. Suggested about 45 minutes of class time and the last 20 minutes to showcase to parents.",
+    "nextSteps": "Get his confirmation, then a contract and date.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Confirm Tony for Mar 8 (contract and date)",
+    "desc": "He has not confirmed Mar 8 yet. Once he does, line up a contract and the January meeting date.",
+    "date": "2026-12-23",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
   }
  ]
 }

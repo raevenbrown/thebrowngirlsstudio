@@ -669,7 +669,7 @@
    "gq": "from:sams.deena@newton.k12.ga.us OR to:sams.deena@newton.k12.ga.us"
   },
   "203": {
-   "headline": "Moving to Mon Mar 8, 2027, Girl Scout Week. Two sessions, parents invited to stay. Kathy is asking the church. Free first event.",
+   "headline": "Moving to Mon Mar 8, 2027, Girl Scout Week. Two sessions, parents invited to stay. Kathy is asking the church. Free first event. Tony is invited to teach; not confirmed yet.",
    "lastReply": {
     "d": "2026-12-16",
     "who": "Kathy Nealy (by text)",
@@ -705,6 +705,14 @@
      "email": "kathynealy@charter.net",
      "phone": "",
      "note": "Prefers texts over email. She first answered by text on Oct 21, so those messages are not in Gmail.",
+     "linked": []
+    },
+    {
+     "name": "Tony",
+     "role": "Volunteer guest teacher (AI animation), invited for the Mar 8 event",
+     "email": "",
+     "phone": "",
+     "note": "Not confirmed for Mar 8 yet. Needs a contract and a January meeting date.",
      "linked": []
     }
    ],
@@ -794,11 +802,21 @@
        "who": "You to Kathy Nealy",
        "sub": "Text message",
        "sum": "Picked Tue Mar 9 in the evening, backup Wed Mar 10. Free first event, with a short survey at the end and the results shared with her. One-hour sessions, more than one if the group is big. Space needs: Wi-Fi, tables, outlets, TV or projector if available. Asked how many girls and what ages, whether parents stay, and whether the girls can bring laptops. Sent the AI Lab preview video to share with troop families."
+      },
+      {
+       "d": "2026-12-17",
+       "dir": "out",
+       "who": "You to Tony",
+       "sub": "Teaching my students AI animation + our January meeting",
+       "sum": "Thanked Tony for saying yes to volunteering and invited him as a special guest, first for the Mar 8 Girl Scouts event, teaching animation or gaming while you run a parent activity. Asked him to come to a January meeting with his plan and which day works. Suggested about 45 minutes of class time and the last 20 minutes to showcase to parents.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884839922087404318",
+       "mid": "1a286170a0d41502"
       }
      ]
     }
    ],
    "todo": [
+    "Get Tony to confirm he will teach on Mar 8, then line up his contract and the January meeting date.",
     "By Jan 8: send Kathy the sign-up page and write-up, before her Jan 11 leader meeting. The page is drafted and waiting on your review.",
     "Week of Jan 4: confirm the church, times, grades per session, and whether 80 includes parents.",
     "Line up at least one helper for the event.",
