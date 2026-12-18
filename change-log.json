@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1217-one8",
+"at": "2026-12-17T19:46:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "Shorter AI Lab page is live: smaller and centered, numbers count up, a try-it activity for each group, details in fold-outs."
+},
+{
 "id": "c1217-ban",
 "at": "2026-12-17T19:35:00-05:00",
 "who": "Claude",
