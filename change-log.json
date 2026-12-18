@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1218-igcover",
+ "at": "2026-12-18T05:02:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Marketing Channels",
+ "type": "change",
+ "text": "Instagram phone view updated: the newest reel now shows the brown A day in my life cover, matching the live page."
+},
+{
  "id": "c1217-igph",
  "at": "2026-12-17T21:50:00-05:00",
  "who": "Claude",
