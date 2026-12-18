@@ -136,14 +136,14 @@
     if (MK.err === 'signin') return h + '<p class="text-sm text-slate-300">Open the <a href="#view=grants" onclick="switchMainView(\'grants\')" class="underline font-bold">Grants tab</a> and sign in once. Your posts will load here after that.</p></div>';
     if (MK.err) return h + '<p class="text-sm text-rose-400">Could not load posts: ' + E(MK.err) + '</p></div>';
     if (!MK.posts) return h + '<p class="text-sm text-slate-400">Loading posts...</p></div>';
-    if (MK.edit === 0) h += form({}); 
+    if (MK.edit === 0) h += form(MK.pre || {}); 
     return h + (MK.posts.length ? MK.posts.map(function (x) { return MK.edit === x.id ? form(x) : postCard(x); }).join('') : '<p class="text-sm text-slate-400">No posts yet. Add your first one.</p>') + '</div>';
   }
   function sources() {
     var row = function (n, ok, d) { return '<div class="py-2 border-b border-dark-600"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-sm text-slate-100">' + n + '</b>' + pill(ok, ok === 'Automatic') + '</div><p class="text-xs text-slate-300 mt-1">' + d + '</p></div>'; };
     return '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Where these numbers come from</h3>' +
       row('Website visits', 'Automatic', 'Your own site counts visits: page, city and device. No names.') + row('Email', 'Automatic', 'Emails and replies on your prospect cards, read from your business Gmail. There is no newsletter tool yet.') +
-      row('How families heard about you', 'Automatic', 'From the question on your booking form.') + row('Business Instagram', 'Typed in by you', 'Not connected.') + row('TikTok', 'Typed in by you', 'Not connected.') + row('Personal Instagram', 'Not used', 'Kept private on purpose.') + '</div>';
+      row('How families heard about you', 'Automatic', 'From the question on your booking form.') + row('Business Instagram', 'Typed in by you', 'Not connected. The phone above is a copy that gets updated by hand.') + row('TikTok', 'Typed in by you', 'Not connected.') + row('Personal Instagram', 'Not used', 'Kept private on purpose.') + '</div>';
   }
   var PN = { 'index.html': 'Main site', 'season2.html': 'Booking page', 'labs.html': 'The AI Lab page', 'class-projects.html': 'Class projects', 'showcase.html': 'Student work' };
   function traffic() {
@@ -153,11 +153,33 @@
     return '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Is anyone coming in? Last 30 days</h3><div class="grid grid-cols-2 lg:grid-cols-4 gap-3">' + step.map(function (s) { return '<div class="rounded-xl bg-dark-700 border border-dark-600 p-3"><p class="text-2xl font-extrabold text-slate-100">' + s[1] + '</p><p class="text-xs text-slate-300">' + s[0] + '</p></div>'; }).join('') + '</div>' +
       '<p class="text-xs font-bold text-slate-100 pt-1">Pages they opened</p>' + Object.keys(P).sort(function (a, c) { return ppl(P[c]) - ppl(P[a]); }).slice(0, 6).map(function (k) { return '<div class="flex justify-between gap-3 text-xs text-slate-300 py-1 border-b border-dark-600"><span>' + E(PN[k] || k) + '</span><b class="text-slate-100">' + ppl(P[k]) + ' ' + (ppl(P[k]) === 1 ? 'person' : 'people') + '</b></div>'; }).join('') + '<p class="text-xs text-slate-400">People are counted by device, so one person on a phone and a laptop counts twice.</p></div>';
   }
+  /* Phone copy of the studio Instagram (asked by Raeven, Dec 17, 2026). Covers and profile numbers come from ig-feed.json; nothing is connected to Instagram. */
+  function igPost(g) { return (MK.posts || []).filter(function (x) { return x.title === g.title; })[0]; }
+  function phone() {
+    var G = MK.ig; if (!G) return '';
+    var n = function (v, t) { return '<span style="text-align:center;font-size:11px;color:#f5f5f5"><b style="display:block;font-size:15px;color:#fff">' + num(v) + '</b>' + t + '</span>'; };
+    var cells = G.grid.map(function (g, i) { var x = igPost(g);
+      return '<button type="button" onclick="stIgPick(' + i + ')" aria-label="' + E(g.title) + '" aria-pressed="' + (MK.pick === i) + '" style="position:relative;display:block;padding:0;border:0;background:#222;aspect-ratio:3/4;overflow:hidden;cursor:pointer' + (MK.pick === i ? ';outline:3px solid #E8A0B4;outline-offset:-3px' : '') + '"><img src="' + E(g.img) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block">' +
+        (x && x.views != null ? '<span style="position:absolute;left:5px;bottom:5px;background:rgba(0,0,0,.7);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px">' + num(x.views) + ' views</span>' : '') + '</button>'; }).join('');
+    var g = G.grid[MK.pick], x = g && igPost(g), side;
+    if (!g) side = '<p class="text-sm text-slate-300">Tap a post to see its numbers or add them.</p>';
+    else side = '<div class="rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-2"><b class="text-sm text-slate-100">' + E(g.title) + '</b><p class="text-xs text-slate-400">' + E(g.type) + '</p><p class="text-sm text-slate-300">' +
+      (x ? ['views', 'likes', 'comments', 'saves', 'shares'].filter(function (k) { return x[k] != null; }).map(function (k) { return '<b class="text-slate-100">' + num(x[k]) + '</b> ' + k; }).join(' &middot; ') || 'No numbers typed in yet.' : 'No numbers typed in yet.') + '</p><button type="button" class="' + B1 + '" onclick="stIgLog(' + MK.pick + ')">' + (x ? 'Update its numbers' : 'Add its numbers') + '</button></div>';
+    return '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Your Instagram right now</h3><p class="text-xs text-slate-400">Your seven newest posts, as of ' + day(G.asOf) + '. This is a copy, not a live connection. Send Claude your new posts and numbers to update it.</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start"><div style="width:100%;max-width:320px;margin:0 auto;background:#000;border:9px solid #1c1c1e;border-radius:42px;overflow:hidden;color:#fff;font-family:-apple-system,system-ui,sans-serif">' +
+      '<div style="width:84px;height:22px;border-radius:99px;background:#1c1c1e;margin:8px auto 4px"></div><div style="text-align:center;font-weight:700;font-size:13px;padding:6px 10px;color:#fff">' + E(G.handle) + '</div>' +
+      '<div style="display:flex;gap:14px;align-items:center;padding:8px 14px"><img src="assets/ig/av.jpg" alt="The Brown Girls logo" style="width:70px;height:70px;border-radius:50%;flex:none"><div style="flex:1;display:flex;justify-content:space-between">' + n(G.posts, 'posts') + n(G.followers, 'followers') + n(G.following, 'following') + '</div></div>' +
+      '<div style="padding:2px 14px 12px;font-size:12px;line-height:1.45;color:#f5f5f5"><b style="color:#fff">The Brown Girls Creative Studio</b><br><span style="color:#a4a8b0">Digital creator</span><br>Home of The AI Lab, K-12 &#129294;<br>Your child builds something real with AI<br>AI + systems for small business</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding-bottom:26px">' + cells + '</div></div>' +
+      '<div style="flex:1 1 240px;min-width:0" class="space-y-3">' + side + '<div class="flex flex-wrap gap-2"><a class="' + B2 + '" href="https://www.instagram.com/' + E(G.handle) + '" target="_blank" rel="noopener">Open my Instagram</a><a class="' + B2 + '" href="' + E(G.preview) + '" target="_blank" rel="noopener">Try out an upcoming post</a></div></div></div></div>';
+  }
+  window.stIgPick = function (i) { MK.pick = MK.pick === i ? null : i; draw(); };
+  window.stIgLog = function (i) { var g = MK.ig.grid[i], x = igPost(g); MK.pre = { title: g.title, platform: 'Instagram', status: 'posted' }; MK.edit = x ? x.id : 0; draw(); var v = document.getElementById('mk_views') || document.getElementById('mkPosts'); if (v) { v.scrollIntoView({ block: 'center' }); if (v.focus) v.focus(); } };
   function draw() {
     var el = document.getElementById('mkPage'); if (!el) return;
-    el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">How people find you, and what brings in money</h2><p class="text-sm text-slate-300">Email, social media, word of mouth, events and your website, side by side.</p></div>' + sources() + traffic() + posts() + scoreboard() + leadList();
+    el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">How people find you, and what brings in money</h2><p class="text-sm text-slate-300">Email, social media, word of mouth, events and your website, side by side.</p></div>' + phone() + '<div id="mkPosts" tabindex="-1">' + posts() + '</div>' + traffic() + sources() + scoreboard() + leadList();
   }
-  window.stMarketing = function () { draw(); load(); };
+  window.stMarketing = function () { draw(); load(); if (!MK.ig) fetch('ig-feed.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { MK.ig = j; if (!busy() && MK.edit == null) draw(); }).catch(function () {}); };
   async function load() {
     try {
       MK.posts = await galFetch('marketing_posts?select=*&order=posted_on.desc.nullsfirst,id.desc') || []; MK.err = '';
@@ -167,7 +189,7 @@
     } catch (e) { MK.err = e && e.signin ? 'signin' : (e.message || 'try again'); }
     if (!busy() && MK.edit == null) draw();
   }
-  window.stPostEdit = function (id) { MK.edit = id; draw(); if (id != null) { var t = document.getElementById('mk_title'); if (t) t.focus(); } };
+  window.stPostEdit = function (id) { MK.pre = null; MK.edit = id; draw(); if (id != null) { var t = document.getElementById('mk_title'); if (t) t.focus(); } };
   window.stPostSave = function (ev) {
     ev.preventDefault(); var b = { updated_at: new Date().toISOString() };
     F.forEach(function (f) { var v = document.getElementById('mk_' + f[0]).value.trim(); b[f[0]] = v === '' ? null : NUMS.indexOf(f[0]) >= 0 ? Math.round(+v) : v; });

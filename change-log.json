@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1217-igph",
+ "at": "2026-12-17T21:50:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Marketing Channels",
+ "type": "change",
+ "text": "Marketing Channels tab now shows the studio Instagram on a phone: seven newest posts, with a button to add each post's numbers."
+},
+{
 "id": "c1217-day2",
 "at": "2026-12-17T21:50:00-05:00",
 "who": "Claude",
