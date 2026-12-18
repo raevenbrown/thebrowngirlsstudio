@@ -49,7 +49,7 @@ function student(r) {
     '<span><span class="text-base font-bold text-slate-100">' + esc(r.student_name) + '</span> ' + (r.is_demo ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background:#FFD7DB;color:#402E2A">SAMPLE</span>' : '') +
     '<span class="block text-xs text-slate-400">' + esc(biz(r)) + ' · ' + esc(r.grade || '') + ' · Divider ' + cur + ' · ' + R.dividers[cur - 1].name + (lastAct ? ' · active ' + ago(lastAct) : '') + '</span></span></span>' +
     '<span class="flex items-center gap-3"><span class="text-xs text-slate-300">' + pr.pct + '%</span><span style="width:110px;height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden;display:inline-block"><span style="display:block;height:100%;width:' + pr.pct + '%;background:#E18498"></span></span>' +
-    dayBadge(r) + reviewBadge(r) + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#C62828">needs help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
+    dayBadge(r) + reviewBadge(r) + (asks(r).length ? '<span class="text-xs font-bold text-amber-300">' + asks(r).length + ' to approve</span>' : '') + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#C62828">needs help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
     '<span class="text-slate-400">' + (open ? '▲' : '▼') + '</span></span></button>';
   if (!open) return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600">' + head + '</div>';
   return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600 space-y-4">' + head + (flash[r.id] ? '<p class="text-xs font-bold" style="color:#3fbf9b">' + esc(flash[r.id]) + '</p>' : '') +
@@ -110,11 +110,13 @@ function secUnlock(r) {
   }).join('');
   return sec('Unlock dividers + pages', '<div class="space-y-3">' + h + '</div><p class="text-[11px] text-slate-500">Lessons open with their divider. Class pages, home missions and SOP pages open when you check them.</p>');
 }
+/* What a student checked off that Mrs. Brown hasn't approved yet (Dec 18, 2026) */
+function asks(r) { var q = r.roadmap || {}, ck = q.checklist || {}, a = q.check_ask || {}; return R.allChecks().filter(function (c) { return a[c.key] && !ck[c.key]; }); }
 function secChecklist(r) {
-  var ck = (r.roadmap && r.roadmap.checklist) || {};
-  return sec('Business checklist', '<label class="flex items-center gap-2 text-sm font-bold text-slate-100 pb-2 mb-1" style="border-bottom:1px solid rgba(148,163,184,0.2)"><input type="checkbox" class="accent-pink-400" ' + (ck.enrolled ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'enrolled\',this.checked)"> Enrolled in Saturday classes <span class="text-xs font-normal text-slate-400">(hides the Book Saturday classes box for her family)</span></label>' + (function () { var d = new Date(), k = 'paid_' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2), mn = d.toLocaleDateString('en-US', { month: 'long' }); return '<label class="flex items-center gap-2 text-sm font-bold text-slate-100 pb-2 mb-1" style="border-bottom:1px solid rgba(148,163,184,0.2)"><input type="checkbox" class="accent-pink-400" ' + (ck[k] ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'' + k + '\',this.checked)"> Paid for ' + mn + ' <span class="text-xs font-normal text-slate-400">(Parent Portal shows caught up and hides the pay box)</span></label>'; })() + R.dividers.map(function (d) {
+  var ck = (r.roadmap && r.roadmap.checklist) || {}, ask = (r.roadmap && r.roadmap.check_ask) || {}, wait = asks(r);
+  return sec('Business checklist', (wait.length ? '<div class="rounded-lg p-3 space-y-2 mb-2" style="border:1px solid rgba(225,132,152,0.6)"><p class="text-sm font-bold text-slate-100">Pending: waiting for your review (' + wait.length + ')</p>' + wait.map(function (c) { return '<div class="flex flex-wrap items-center gap-2 text-xs text-slate-300"><span><b class="text-slate-100">' + esc(c.label) + '</b> · checked off ' + esc(tm(ask[c.key])) + '</span><button class="' + B1 + '" onclick="nbtToggleKey(' + r.id + ',\'check\',\'' + c.key + '\',true)">✓ Approve</button><button class="' + B2 + '" onclick="nbtToggleKey(' + r.id + ',\'check\',\'' + c.key + '\',false)">Not yet</button></div>'; }).join('') + '</div>' : '') + '<label class="flex items-center gap-2 text-sm font-bold text-slate-100 pb-2 mb-1" style="border-bottom:1px solid rgba(148,163,184,0.2)"><input type="checkbox" class="accent-pink-400" ' + (ck.enrolled ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'enrolled\',this.checked)"> Enrolled in Saturday classes <span class="text-xs font-normal text-slate-400">(hides the Book Saturday classes box for her family)</span></label>' + (function () { var d = new Date(), k = 'paid_' + d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2), mn = d.toLocaleDateString('en-US', { month: 'long' }); return '<label class="flex items-center gap-2 text-sm font-bold text-slate-100 pb-2 mb-1" style="border-bottom:1px solid rgba(148,163,184,0.2)"><input type="checkbox" class="accent-pink-400" ' + (ck[k] ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'' + k + '\',this.checked)"> Paid for ' + mn + ' <span class="text-xs font-normal text-slate-400">(Parent Portal shows caught up and hides the pay box)</span></label>'; })() + R.dividers.map(function (d) {
     return '<p class="text-[11px] uppercase tracking-wider text-slate-500 mt-2">' + d.n + ' · ' + esc(d.name) + '</p>' + d.checklist.map(function (c) {
-      return '<label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" class="accent-pink-400" ' + (ck[c[0]] ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'' + c[0] + '\',this.checked)"> ' + esc(c[1]) + ' <span class="text-slate-500">· ' + esc(c[2]) + '</span></label>';
+      return '<label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" class="accent-pink-400" ' + (ck[c[0]] ? 'checked' : '') + ' onchange="nbtToggleKey(' + r.id + ',\'check\',\'' + c[0] + '\',this.checked)"> ' + esc(c[1]) + ' <span class="text-slate-500">· ' + esc(c[2]) + '</span>' + (ask[c[0]] && !ck[c[0]] ? ' <span class="text-amber-300 font-bold">Pending review</span>' : '') + '</label>';
     }).join('');
   }).join(''));
 }
@@ -184,32 +186,65 @@ function secTimeline(r) {
     return '<p class="text-xs text-slate-300"><b class="text-slate-100">' + esc(x.version) + '</b> · ' + esc(x.session_date || '') + ' · ' + esc(x.where_at) + '<br>Built: ' + esc(x.built) + '<br>Tested: ' + esc(x.tested) + '<br>Next: ' + esc(x.next_step) + '</p>';
   }).join('') || '<p class="text-xs text-slate-500">Nothing yet. Use End-of-day hand-off after class.</p>') + '</div>');
 }
-/* Show recordings (Dec 18, 2026): private videos from the Big Stage. Owner sign-in only. Faces are not blurred yet. */
+/* Show recordings (Dec 18, 2026): private videos from the Big Stage. Owner sign-in only. show-blur.js makes the blurred, stacked copy. */
 var shows = {}, showsBusy = {};
 async function loadShows(id) {
   if (showsBusy[id]) return; showsBusy[id] = true;
-  try { shows[id] = await galFetch('student_shows?student_id=eq.' + id + '&status=eq.saved&order=created_at.desc&select=id,path,mime,bytes,secs,promo_ok,consent_name,consent_text,consent_at,created_at') || []; } catch (e) { shows[id] = { err: e.message }; }
+  try { shows[id] = await galFetch('student_shows?student_id=eq.' + id + '&status=eq.saved&order=created_at.desc&select=id,path,mime,bytes,secs,promo_ok,consent_name,consent_text,consent_at,created_at,blur_path,blur_mime') || []; } catch (e) { shows[id] = { err: e.message }; }
   showsBusy[id] = false; var b = el('nbtShows' + id); if (b) b.innerHTML = showList(id);
 }
+function showBtn(id, v, cls, a, label) { return '<button class="' + cls + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'' + a + '\')">' + label + '</button>'; }
 function showList(id) {
   var l = shows[id]; if (!l) return '<p class="text-xs text-slate-400">Loading…</p>'; if (l.err) return '<p class="text-xs text-slate-300">Could not load the recordings: ' + esc(l.err) + '</p>';
   if (!l.length) return '<p class="text-xs text-slate-400">No shows yet. When a student saves one at the Big Stage, it shows up here.</p>';
   return l.map(function (v) {
     return '<div class="rounded-lg p-3 space-y-2" style="border:1px solid rgba(148,163,184,0.25)"><div class="flex flex-wrap items-center gap-2"><b class="text-sm text-slate-100">' + esc(tm(v.created_at)) + '</b><span class="text-xs text-slate-400">' + Math.floor(v.secs / 60) + ':' + ('0' + v.secs % 60).slice(-2) + ' · ' + (v.bytes / 1048576).toFixed(1) + ' MB</span>' +
-      (v.promo_ok ? '<span class="text-[11px] font-bold px-2 py-1 rounded-full" style="background:#E7F4EC;color:#1E5435">Okay to promote. Blur every face first.</span>' : '<span class="text-[11px] font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">Private. Do not post.</span>') + '</div>' +
+      (v.promo_ok ? '<span class="text-[11px] font-bold px-2 py-1 rounded-full" style="background:#E7F4EC;color:#1E5435">' + (v.blur_path ? 'Post is ready. Watch it all the way first.' : 'Okay to promote. Make the post first.') + '</span>' : '<span class="text-[11px] font-bold px-2 py-1 rounded-full" style="background:#C62828;color:#fff">Private. Do not post.</span>') + '</div>' +
       '<p class="text-xs text-slate-300">Permission from ' + esc(v.consent_name) + ', ' + esc(tm(v.consent_at)) + '</p><details class="text-xs text-slate-400"><summary class="cursor-pointer">What they agreed to</summary><p class="mt-1">' + esc(v.consent_text) + '</p></details>' +
-      '<div class="flex flex-wrap gap-2"><button class="' + B1 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'play\')">▶ Watch</button><button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'down\')">⬇ Download</button>' + (v.promo_ok ? '<button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'private\')">Parent changed their mind</button>' : '') + '<button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'del\')">Delete</button></div></div>';
+      '<div class="flex flex-wrap gap-2">' + (!v.promo_ok ? '' : v.blur_path ? showBtn(id, v, B1, 'playb', '▶ Watch the post') + showBtn(id, v, B1, 'downb', '⬇ Download the post') : showBtn(id, v, B1, 'blur', '✨ Make it ready to post')) + showBtn(id, v, B2, 'play', v.promo_ok ? '▶ Watch original' : '▶ Watch') + showBtn(id, v, B2, 'down', v.promo_ok ? '⬇ Original (NOT blurred)' : '⬇ Download') + (v.blur_path && v.promo_ok ? showBtn(id, v, B2, 'blur', '↺ Make it again') : '') + (v.promo_ok ? '<button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'private\')">Parent changed their mind</button>' : '') + '<button class="' + B2 + '" onclick="nbtShow(' + id + ',\'' + v.id + '\',\'del\')">Delete</button></div></div>';
   }).join('');
 }
 function secShows(r) { setTimeout(function () { loadShows(r.id); }, 0); return sec('🎥 Show recordings', '<p class="text-[11px] text-slate-400">Private. Only you can watch these.</p><div id="nbtShows' + r.id + '" class="space-y-2">' + showList(r.id) + '</div>'); }
 async function showApi(path, opt) { var tok = await sbToken(); if (!tok) throw new Error('Sign in again.'); var q = await fetch(SB_URL + '/storage/v1/object/' + path, Object.assign({}, opt, { headers: { apikey: SB_KEY, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' } })); if (!q.ok) throw new Error('Storage said ' + q.status); return q.json(); }
+/* Blurs every face and keeps the copy next to the original. Runs on this computer, about as long as the video is. */
+var blurring = false;
+async function makeBlur(sid, v) {
+  if (blurring) return; blurring = true;
+  var o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Blurring faces'); o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,12,10,.92);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center';
+  var opt = await new Promise(function (go) {
+    var f = 'display:block;width:100%;margin-top:6px;padding:10px;border-radius:8px;background:#fff;color:#402E2A;font-size:16px';
+    o.innerHTML = '<form style="max-width:440px;color:#FFF8F0;text-align:left"><p style="font-size:22px;font-weight:800">Make it ready to post</p><p style="margin:8px 0 14px;font-size:14px">A tall video for Reels and TikTok. Top half: you. Bottom half: the student, face blurred. Long pauses get cut.</p>' +
+      '<label style="display:block;font-size:14px;font-weight:700">Your video for the top (optional)<input name="top" type="file" accept="video/*" style="' + f + '"></label><p style="font-size:12px;margin:4px 0 12px">Faces in this one are NOT blurred, so use a clip with only you in it. Its sound is off. No video? A picture of the Big Stage goes on top.</p>' +
+      '<label style="display:block;font-size:14px;font-weight:700">Words in the middle<input name="title" maxlength="40" value="Live from The AI Lab" style="' + f + '"></label>' +
+      '<label style="display:block;font-size:14px;font-weight:700;margin-top:12px">Longest it can be<select name="max" style="' + f + '"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">1 minute</option><option value="120">The whole show</option></select></label>' +
+      '<div class="flex flex-wrap gap-2" style="margin-top:16px"><button type="submit" class="' + B1 + '">Make my post</button><button type="button" class="' + B2 + '" data-x>Cancel</button></div></form>';
+    document.body.appendChild(o); var fm = o.querySelector('form'); o.querySelector('[data-x]').onclick = function () { go(null); };
+    fm.onsubmit = function (e) { e.preventDefault(); var q = fm.elements; go({ top: q.top.files[0] || null, title: q.title.value, max: +q.max.value }); };
+  });
+  if (!opt) { o.remove(); blurring = false; return; }
+  o.innerHTML = '<div style="max-width:420px;color:#FFF8F0"><p style="font-size:22px;font-weight:800">Getting it ready to post</p><p role="status" style="margin:12px 0;font-size:16px">Starting…</p><div style="height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden"><div style="height:100%;width:0;background:#E18498"></div></div><p style="margin-top:12px;font-size:13px">This takes about as long as the video. Keep this tab open and in front.</p></div>';
+  var msg = o.querySelector('[role=status]'), bar = o.querySelector('div div div');
+  var step = function (n, t) { msg.textContent = t + (n ? ' ' + n + '%' : ''); bar.style.width = n + '%'; };
+  try {
+    if (!window.blurShow) throw new Error('Refresh the pipeline page and try again.');
+    step(0, 'Opening the video…'); var g = await showApi('sign/student-shows/' + v.path, { method: 'POST', body: JSON.stringify({ expiresIn: 600 }) }), q = await fetch(SB_URL + '/storage/v1' + (g.signedURL || g.signedUrl)); if (!q.ok) throw new Error('The video did not open.');
+    var r = await window.blurShow(await q.blob(), step, opt); step(100, 'Saving your post…');
+    if (r.blob.size > 52428800) throw new Error('The post is too big to save. Pick a shorter length.');
+    var np = sid + '/' + v.id + '-blurred-' + Date.now() + (r.blob.type === 'video/mp4' ? '.mp4' : '.webm'), up = await fetch(SB_URL + '/storage/v1/object/student-shows/' + np, { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + await sbToken(), 'Content-Type': r.blob.type }, body: r.blob }); if (!up.ok) throw new Error('The copy did not save (' + up.status + ').');
+    var old = v.blur_path; await galFetch('student_shows?id=eq.' + v.id, { method: 'PATCH', body: { blur_path: np, blur_mime: r.blob.type, blur_at: new Date().toISOString() } });
+    if (old) try { await showApi('student-shows/' + old, { method: 'DELETE' }); } catch (e) {}
+    await loadShows(sid); o.remove(); blurring = false; return window.nbtShow(sid, v.id, 'playb');
+  } catch (e) { blurring = false; o.remove(); window.alert('It didn\'t finish: ' + e.message); }
+}
 window.nbtShow = async function (sid, id, act) {
   var v = (shows[sid] || []).filter(function (x) { return x.id === id; })[0]; if (!v) return;
   try {
     if (act === 'private') { if (!window.confirm('Mark this show private? It can\'t be used for promotion after this.')) return; await galFetch('student_shows?id=eq.' + id, { method: 'PATCH', body: { promo_ok: false } }); return loadShows(sid); }
-    if (act === 'del') { if (!window.confirm('Delete this video forever? This can\'t be undone.')) return; await showApi('student-shows/' + v.path, { method: 'DELETE' }); await galFetch('student_shows?id=eq.' + id, { method: 'DELETE' }); return loadShows(sid); }
-    var tab = act === 'down' && window.open('', '_blank'), g = await showApi('sign/student-shows/' + v.path, { method: 'POST', body: JSON.stringify({ expiresIn: 3600 }) }), url = SB_URL + '/storage/v1' + (g.signedURL || g.signedUrl);
-    if (act === 'down') { url += '&download=' + encodeURIComponent('AI Lab show ' + v.created_at.slice(0, 10) + (v.promo_ok ? ' BLUR FACES' : ' PRIVATE') + (/mp4/.test(v.mime) ? '.mp4' : '.webm')); if (tab) tab.location = url; else location.href = url; return; }
+    if (act === 'del') { if (!window.confirm('Delete this video forever? This can\'t be undone.')) return; if (v.blur_path) await showApi('student-shows/' + v.blur_path, { method: 'DELETE' }); await showApi('student-shows/' + v.path, { method: 'DELETE' }); await galFetch('student_shows?id=eq.' + id, { method: 'DELETE' }); return loadShows(sid); }
+    if (act === 'blur') return makeBlur(sid, v);
+    var bl = /b$/.test(act), pa = bl ? v.blur_path : v.path, mi = bl ? v.blur_mime : v.mime; if (bl) act = act.slice(0, -1);
+    var tab = act === 'down' && window.open('', '_blank'), g = await showApi('sign/student-shows/' + pa, { method: 'POST', body: JSON.stringify({ expiresIn: 3600 }) }), url = SB_URL + '/storage/v1' + (g.signedURL || g.signedUrl);
+    if (act === 'down') { url += '&download=' + encodeURIComponent('AI Lab show ' + v.created_at.slice(0, 10) + (bl ? ' POST' : v.promo_ok ? ' ORIGINAL not blurred' : ' PRIVATE') + (/mp4/.test(mi) ? '.mp4' : '.webm')); if (tab) tab.location = url; else location.href = url; return; }
     var o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Show recording'); o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,12,10,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px';
     var m = document.createElement('video'); m.controls = true; m.playsInline = true; m.src = url; m.style.cssText = 'max-width:100%;max-height:80vh;border-radius:12px'; var c = document.createElement('button'); c.textContent = 'Close'; c.style.cssText = 'background:#E18498;color:#402E2A;font-weight:700;border-radius:12px;padding:10px 24px';
     var shut = function () { m.pause(); o.remove(); document.removeEventListener('keydown', ek); }, ek = function (e) { if (e.key === 'Escape') shut(); }; c.onclick = shut; document.addEventListener('keydown', ek); o.appendChild(m); o.appendChild(c); document.body.appendChild(o); c.focus(); m.play().catch(function () {});

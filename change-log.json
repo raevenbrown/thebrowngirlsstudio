@@ -2,6 +2,24 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1218-post",
+ "at": "2026-12-18T14:50:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Show recordings has a Make it ready to post button: blurs every face with a small soft blur, cuts long pauses, stacks a tall video (Mrs. Brown on top, student below) and adds an end card. Runs on her own computer. The grown-up sign-off now repeats the face blur promise right above the buttons."
+},
+{
+ "id": "c1218-checkoff",
+ "at": "2026-12-18T14:50:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Students can check off Business checklist items. It says Pending: under review until Mrs. Brown taps Approve or Not yet in the pipeline student card."
+},
+{
  "id": "c1218-camera",
  "at": "2026-12-18T11:05:00-05:00",
  "who": "Claude",

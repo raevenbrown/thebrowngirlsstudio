@@ -124,6 +124,7 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 .marq{background:var(--accent-soft);border-radius:8px;overflow:hidden;white-space:nowrap}
 .marq>div{display:inline-block;padding:12px 0;font-size:18px;font-weight:700;animation:marq 28s linear infinite}
 .check{display:flex;gap:12px;align-items:flex-start}
+.checktap{width:100%;min-height:44px;padding:4px 0;margin:-4px 0;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .box{width:24px;height:24px;flex:0 0 24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:22px;font-weight:700;border:2px solid #C9B7A6}
 .box.done{background:var(--blush);border-color:var(--accent)}
 .pagelink{width:100%;text-align:left;background:#fff;border:1px solid var(--edge);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:64px}
@@ -304,8 +305,8 @@ label.lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:1
 function nbHardRefresh() { var u = location.pathname + '?r=' + Date.now(); location.replace(u); } /* no #hash: a refresh lands on Overview */
 </script>
 <script src="notebook-roadmap.js?b=2026.12.17-2"></script>
-<script src="notebook-day2.js?b=2026.12.18-3"></script>
-<script src="notebook-talk.js?b=2026.12.18-3" defer></script>
+<script src="notebook-day2.js?b=2026.12.18-4"></script>
+<script src="notebook-talk.js?b=2026.12.18-4" defer></script>
 <script>
 (function () {
 'use strict';
@@ -499,6 +500,7 @@ function go(v) {
   if (v.to) setTimeout(function () { var tg = $(v.to); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
 }
 $('view').addEventListener('click', function (e) {
+  var ak = e.target.closest('[data-ask]'); if (ak) { askCheck(ak); return; }
   var b = e.target.closest('[data-open]'); if (b) { go({ name: 'page', id: b.dataset.open }); return; }
   var t = e.target.closest('[data-goto]'); if (t) { var p = t.dataset.goto.split(':'); go(p[0] === 'divider' || p[0] === 'locked' ? { name: p[0], n: +p[1] } : { name: p[0] }); }
 });
@@ -544,8 +546,7 @@ function vOverview() {
   var nextLocked = pages.filter(function (p) { return !R.isPageOpen(rm(), p, openAll()); })[0];
   var wod = WORDS[(new Date().getDate()) % WORDS.length];
   var myAff = affirmationsFor(d, first), aff = myAff.map(function (a) { return esc(a); }).join(' ♥ ') + ' ♥ ';
-  var ck = rm().checklist || {};
-  var ckHtml = curD.checklist.map(function (c) { var dn = !!ck[c[0]]; return '<div class="check"><div class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : '') + '</div><div><div style="font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:12px" class="muted">' + esc(c[2]) + '</div></div></div>'; }).join('');
+  var ckHtml = curD.checklist.map(function (c) { return checkRow(c); }).join('');
   var h = '<div style="display:flex;flex-direction:column;gap:28px">' +
     /* 0. her affirmations, at the top (Dec 11) */
     '<div class="marq" role="marquee" aria-label="My affirmations: ' + esc(myAff.join(' ')) + '"><div aria-hidden="true">' + aff + aff + '&nbsp;</div></div>' +
@@ -577,6 +578,18 @@ function vOverview() {
   return h + progressBlock();
 }
 function stat(l, v, s) { return '<div class="card stat"><div class="hand" style="font-size:22px">' + esc(l) + '</div><div class="v">' + esc(v) + '</div><div style="font-size:13px" class="muted">' + esc(s) + '</div></div>'; }
+/* One checklist line (Dec 18, 2026). The student taps to check it off, then it says Pending until Mrs. Brown approves it. SOP lines check themselves when the SOP is finished. */
+function checkRow(c) {
+  var dn = !!(rm().checklist || {})[c[0]], wait = !dn && !!(rm().check_ask || {})[c[0]], tap = !dn && !/^sop_/.test(c[0]);
+  var inner = '<span class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : wait ? '…' : '') + '</span><span><span style="display:block;font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</span><span style="display:block;font-size:12px" class="muted">' + (wait ? '<b>Pending: under review by Mrs. Brown</b>' : esc(c[2])) + '</span></span>';
+  return tap ? '<button type="button" class="check checktap" data-ask="' + c[0] + '" aria-pressed="' + wait + '">' + inner + '</button>' : '<div class="check">' + inner + '</div>';
+}
+async function askCheck(b) {
+  var k = b.dataset.ask, on = b.getAttribute('aria-pressed') !== 'true'; b.disabled = true;
+  try { var r = await rpc('nb_check_ask', { p_code: code, p_key: k, p_on: on }); if (!r.ok) throw r; data.roadmap = data.roadmap || {}; data.roadmap.check_ask = r.check_ask; toast(on ? 'Sent to Mrs. Brown to review ✓' : 'Unchecked'); }
+  catch (e) { toast(e && e.error ? errText(e) : 'That didn\'t save. Check the Wi-Fi and try again.'); b.disabled = false; return; }
+  var row = R.allChecks().filter(function (x) { return x.key === k; })[0], d = document.createElement('div'); d.innerHTML = checkRow([row.key, row.label, row.who]); var nb = d.firstChild; b.replaceWith(nb); if (nb.focus) nb.focus({ preventScroll: true });
+}
 function pageLink(p, isNext) {
   var st = pageStatus(p), locked = st === 'Locked';
   var inner = '<div style="min-width:0"><div class="kicker">' + esc(p.tag) + '</div><div style="font-size:17px;font-weight:700">' + esc(p.title) + '</div>' + (p.blurb ? '<div style="font-size:14px">' + esc(p.blurb) + '</div>' : '') + '</div>';
@@ -584,7 +597,7 @@ function pageLink(p, isNext) {
   return '<button type="button" class="pagelink' + (isNext ? ' next pulse' : '') + '" data-open="' + p.id + '">' + inner + '<span style="font-weight:700;font-size:14px;white-space:nowrap">' + (isNext && st !== 'Done ✓' ? '<span class="btn" style="min-height:44px;padding:10px 18px;display:inline-flex;align-items:center">' + (st === 'Draft' ? 'Keep going' : 'Start') + '</span>' : esc(st)) + '</span></button>';
 }
 function vDivider(n) {
-  var d = R.dividers[n - 1], ck = rm().checklist || {};
+  var d = R.dividers[n - 1];
   var pages = d.pages.map(function (p) { return Object.assign({ divider: n }, p); });
   return '<div class="hand" style="font-size:26px;line-height:32px">' + esc(topLine(d)) + '</div>' +
     '<h2 style="font-size:38px;line-height:64px">' + esc(d.name) + ': <span class="hl">' + esc(d.sub) + '</span></h2>' +
@@ -592,7 +605,7 @@ function vDivider(n) {
     sessionsHtml(d) +
     '<div style="display:flex;flex-direction:column;gap:14px">' + pages.map(function (p) { return pageLink(p, false); }).join('') + '</div>' +
     '<div class="card" style="margin-top:32px;display:flex;flex-direction:column;gap:12px"><div class="hand" style="font-size:24px">Checklist for this divider</div>' +
-    d.checklist.map(function (c) { var dn = !!ck[c[0]]; return '<div class="check"><div class="box' + (dn ? ' done' : '') + '" aria-hidden="true">' + (dn ? '✓' : '') + '</div><div><div style="font-weight:600;font-size:15px">' + esc(c[1]) + (dn ? '<span class="sr"> (done)</span>' : '') + '</div><div style="font-size:12px" class="muted">' + esc(c[2]) + '</div></div></div>'; }).join('') + '</div>';
+    d.checklist.map(function (c) { return checkRow(c); }).join('') + '</div>';
 }
 /* Top of the paper: the next class date in this section + the section, e.g. "Sat Dec 12 · Section 1" */
 function topLine(d) {
