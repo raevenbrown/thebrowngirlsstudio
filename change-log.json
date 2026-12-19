@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-gh",
+ "at": "2026-12-19T16:38:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Studio",
+ "type": "change",
+ "text": "Marketing Channels sign-in now uses the GitHub button first. The password is a backup."
+},
+{
  "id": "c1219-story",
  "at": "2026-12-19T16:40:00-05:00",
  "who": "Claude",
