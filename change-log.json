@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-media2",
+ "at": "2026-12-19T16:20:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Saturday class videos now wait in one private section called Saturday AI Lab classes. A student folder stays empty until a video is approved and sent, and it shows exactly what the family can see."
+},
+{
  "id": "c1219-media",
  "at": "2026-12-19T15:50:00-05:00",
  "who": "Claude",
