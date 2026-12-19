@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-fix400",
+ "at": "2026-12-19T16:54:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Fixed class videos not opening for Mrs. Brown (error 400). The same fix covers Show recordings. Other people still cannot open them."
+},
+{
  "id": "c1219-load",
  "at": "2026-12-19T16:50:00-05:00",
  "who": "Claude",
