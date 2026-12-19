@@ -77,3 +77,13 @@ alter table public.marketing_posts add column if not exists story text check (st
 
 -- Dec 19, 2026 (fix): the signed-in role must be able to run the owner check that these rules use.
 grant execute on function public.nb__owner() to authenticated;
+
+-- Dec 19, 2026: post calendar. Planned date, kind, hashtags and private pictures for each post (asked by Raeven).
+alter table public.marketing_posts
+  add column if not exists plan_on date,
+  add column if not exists kind text check (kind in ('photo','video','carousel')),
+  add column if not exists hashtags text,
+  add column if not exists pics text[];
+update storage.buckets set allowed_mime_types = array['video/mp4','video/webm','video/quicktime','image/png','image/jpeg'] where id = 'class-media';
+alter policy "owner adds class media" on storage.objects with check (bucket_id = 'class-media' and (select nb__owner()) and name ~ '^([0-9]+|art)/[0-9a-f-]{36}\.(mp4|webm|mov|png|jpg)$');
+-- class_media_upload_passes_path_check now allows the same names.

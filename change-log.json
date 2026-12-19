@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-postcal",
+ "at": "2026-12-19T18:20:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Marketing Channels",
+ "type": "change",
+ "text": "Added the Post calendar as Chapter 1 of Marketing Channels: the phone and a calendar side by side. Tap a day to see that post, its caption and hashtags, save the photo or video, copy the words, move the date, or mark it posted. Planned Dec 19 to Jan 8, with Christmas Eve, Christmas and New Year's posts. Private."
+},
+{
  "id": "c1219-autosend",
  "at": "2026-12-19T17:05:00-05:00",
  "who": "Claude",
