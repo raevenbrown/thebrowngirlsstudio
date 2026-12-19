@@ -1,0 +1,4 @@
+-- Record of migration teacher_open_notebook_tickets, applied Dec 19, 2026 (project qlgnstoesdzmkcmyaqyw).
+-- Table nb_teacher_tickets (RLS on, no policies, no anon/authenticated access): hashed pass, student, expires after 8 hours.
+-- nb_t_open(student id): owner only (nb__owner). Returns a one-visit pass for notebook.html?teach=1#t=<pass>.
+-- nb__student(code): also accepts a live pass. Student codes work exactly as before.

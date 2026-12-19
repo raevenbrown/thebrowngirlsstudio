@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-open",
+ "at": "2026-12-19T14:20:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Every student card has an Open live session button. One click opens that student's notebook in Teacher view with no code. It works only from the signed-in pipeline and times out after 8 hours. Student codes work the same as before."
+},
+{
  "id": "c1218-post",
  "at": "2026-12-18T14:50:00-05:00",
  "who": "Claude",

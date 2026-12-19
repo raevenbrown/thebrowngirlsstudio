@@ -51,6 +51,7 @@ function student(r) {
     '<span class="flex items-center gap-3"><span class="text-xs text-slate-300">' + pr.pct + '%</span><span style="width:110px;height:8px;border-radius:4px;background:rgba(148,163,184,0.2);overflow:hidden;display:inline-block"><span style="display:block;height:100%;width:' + pr.pct + '%;background:#E18498"></span></span>' +
     dayBadge(r) + reviewBadge(r) + (asks(r).length ? '<span class="text-xs font-bold text-amber-300">' + asks(r).length + ' to approve</span>' : '') + (r.help && r.help.messages && r.needs_help ? '<span class="text-xs font-bold" style="color:#C62828">needs help</span>' : '') + (reqs.length ? '<span class="text-xs font-bold" style="color:#FFD7DB">' + reqs.length + ' request' + (reqs.length > 1 ? 's' : '') + '</span>' : '') +
     '<span class="text-slate-400">' + (open ? '▲' : '▼') + '</span></span></button>';
+  head += '<div class="mt-3"><button type="button" class="' + B1 + '" onclick="nbtOpen(' + r.id + ')">Open live session</button></div>';
   if (!open) return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600">' + head + '</div>';
   return '<div class="rounded-xl p-4 bg-dark-800 border border-dark-600 space-y-4">' + head + (flash[r.id] ? '<p class="text-xs font-bold" style="color:#3fbf9b">' + esc(flash[r.id]) + '</p>' : '') +
     '<div class="grid lg:grid-cols-2 gap-4">' + secCode(r) + secHelp(r) + '</div>' +
@@ -277,6 +278,12 @@ window.nbtResetCode = async function (id, had) {
   if (had && !window.confirm('Make a new code? The old code stops working right away, on every device.')) return;
   try { var c = await call('nb_t_reset_code', { p_id: id }); shownCode[id] = c; openIds[id] = true; nbtRender(); }
   catch (e) { window.alert('Could not make a code: ' + e.message); }
+};
+/* One click into a student's live notebook, Teacher view, no code. The tab opens first so the browser doesn't block it. */
+window.nbtOpen = async function (id) {
+  var w = window.open('', '_blank'); if (w) { try { w.opener = null; w.document.body.textContent = 'Opening the notebook…'; } catch (e) {} }
+  try { var t = await call('nb_t_open', { p_id: id }), u = NB_URL + '?teach=1#t=' + t; if (w) w.location.replace(u); else window.location.href = u; }
+  catch (e) { if (w) w.close(); window.alert(e.signin ? 'Please sign in to your pipeline again, then tap the button.' : 'Could not open it: ' + e.message); }
 };
 window.nbtToggleKey = function (id, what, key, on) { act(id, 'nb_t_toggle', { p_id: id, p_what: what, p_key: key, p_on: on }, 'Saved. Her notebook updates within 20 seconds.'); };
 window.nbtReply = function (id) { var i = el('nbtReply' + id), t = i && i.value.trim(); if (!t) return; act(id, 'nb_t_help_reply', { p_id: id, p_message: t }, 'Reply sent.'); };

@@ -388,19 +388,24 @@ $('gateForm').addEventListener('submit', async function (ev) {
 });
 async function openNotebook(c, keep) {
   var d = await rpc('nb_open', { p_code: c });
-  if (!d.ok) { $('gateMsg').textContent = errText(d); forget(); if ($('gate').style.display === 'none') startGate(errText(d)); return false; }
+  if (!d.ok) { var late = isPass(c); $('gateMsg').textContent = late ? PASS_OVER : errText(d); forget(); if (late) { startGate(PASS_OVER); return false; } if ($('gate').style.display === 'none') startGate(errText(d)); return false; }
   code = c; data = d;
-  try { sessionStorage.setItem('nb_code', c); if (keep) localStorage.setItem('nb_code', c); } catch (e) {}
+  try { sessionStorage.setItem('nb_code', c); if (keep && !isPass(c)) localStorage.setItem('nb_code', c); } catch (e) {}
   $('gate').style.display = 'none'; $('app').style.display = 'block'; $('helpBtn').style.display = 'flex';
   /* notebook.html#parent opens the grown-up page ONCE (e.g. from the parent check-in link). Dec 11, 2026: the #parent is then
      cleared from the address so the next sign-in or refresh opens Overview, not the Parent Portal. */
   if (/parent/i.test(location.hash)) { view = { name: 'parents' }; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-  else view = { name: 'overview' };
+  else { var lp = isPass(c) ? livePage() : null; view = lp ? { name: 'page', id: lp } : { name: 'overview' }; }
   applyTheme(); renderTabs(); render(); renderHelp();
   clearInterval(polling); polling = setInterval(poll, 20000); helpPollLoop();
   return true;
 }
-function forget() { try { sessionStorage.removeItem('nb_code'); localStorage.removeItem('nb_code'); } catch (e) {} }
+/* Dec 19, 2026: Mrs. Brown's "Open live session" button in the pipeline opens notebook.html?teach=1#t=<pass>. The pass is made only for her
+   signed-in pipeline, works 8 hours, stays in this tab, and is never saved as the student's code. */
+var PASS_OVER = 'This visit timed out. Open it again from your pipeline.';
+function isPass(c) { return /^T[0-9a-f]{64}$/.test(c || ''); }
+function livePage() { var ids = (data.roadmap && data.roadmap.unlocked && data.roadmap.unlocked.pages) || [], hit = null; ids.forEach(function (id) { var p = pageById(id); if (p && p.type === 'lesson') hit = id; }); return hit; }
+function forget() { try { var pass = isPass(sessionStorage.getItem('nb_code')); sessionStorage.removeItem('nb_code'); if (!pass) localStorage.removeItem('nb_code'); } catch (e) {} }
 $('homeBtn').addEventListener('click', function () { go({ name: 'overview' }); });
 $('colorBtn').addEventListener('click', function () { go({ name: 'notes', to: 'myColor' }); });
 document.addEventListener('click', function (e) { var m = $('topMenu'); if (m && m.open && (!m.contains(e.target) || e.target.closest('.tmi'))) m.open = false; });
@@ -414,7 +419,7 @@ async function poll() {
   if (!code || document.hidden) return;
   try {
     var d = await rpc('nb_open', { p_code: code });
-    if (!d.ok) { if (d.error === 'bad_code') { forget(); startGate('Your code changed. Ask Mrs. Brown for your new card.'); } return; }
+    if (!d.ok) { if (d.error === 'bad_code') { var late = isPass(code); forget(); startGate(late ? PASS_OVER : 'Your code changed. Ask Mrs. Brown for your new card.'); } return; }
     var rmChanged = JSON.stringify(d.roadmap) !== JSON.stringify(data.roadmap);
     var timelineChanged = (d.timeline || []).length !== (data.timeline || []).length;
     var keepNotes = data.notes, keepSops = data.sops, keepLessons = data.lessons;
@@ -1955,7 +1960,8 @@ var D2 = window.NB_DAY2({ store: { url: SB_URL, key: SB_KEY }, $: $, esc: esc, r
   code: function () { return code; }, data: function () { return data; }, here: function () { return view.name === 'page' && view.id === 'd1-day2'; }, exit: function () { go({ name: 'overview' }); } });
 
 /* ---------- start ---------- */
-var saved = null; try { saved = sessionStorage.getItem('nb_code') || localStorage.getItem('nb_code'); } catch (e) {}
+var saved = null; try { var ps = /^#t=(T[0-9a-f]{64})$/.exec(location.hash); if (ps) { sessionStorage.setItem('nb_code', ps[1]); sessionStorage.removeItem('nb_view'); history.replaceState(null, '', location.pathname + location.search); } } catch (e) {}
+try { saved = sessionStorage.getItem('nb_code') || localStorage.getItem('nb_code'); } catch (e) {}
 if (saved) openNotebook(saved, !!(function () { try { return localStorage.getItem('nb_code'); } catch (e) { return null; } })()).catch(function () { startGate('No internet right now. Check Wi-Fi and try again.'); });
 else startGate();
 })();
