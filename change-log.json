@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-media",
+ "at": "2026-12-19T15:50:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Marketing Channels has a Saturday class media section: one folder for each student, split into For parents and For social media. Class clips stay out of the posts list until they are marked posted."
+},
+{
  "id": "c1219-open",
  "at": "2026-12-19T14:20:00-05:00",
  "who": "Claude",

@@ -92,7 +92,7 @@
   var KNOWN = { 201: 'Event', 314: 'Word of mouth', 404: 'Instagram', 407: 'Instagram' };
   window.stSource = function (p) { if (p.source) return p.source; if (KNOWN[p.id]) return KNOWN[p.id]; if (/Cohort 1 family/i.test(p.org || '')) return 'Event'; return p.emailSentDate || (p.activities || []).some(function (a) { return a.type === 'Email'; }) ? 'Email' : ''; };
   window.stSetSource = function (id, v) { var p = getP(id); if (!p) return; p.source = v; logActivity(p.id, 'ticket', 'Lead source set to ' + v); saveFinancialProspects(); stMarketing(); };
-  var MK = { posts: null, books: [], visits: {}, err: '', edit: null };
+  var MK = { posts: null, books: [], visits: {}, err: '', edit: null, studs: null, open: {} };
   function num(x) { return x == null || x === '' ? '' : Number(x).toLocaleString(); }
   function igEmbed(u) { var m = /instagram\.com\/(?:[^\/]+\/)?(reel|p|tv)\/([\w-]+)/.exec(u || ''); return m ? 'https://www.instagram.com/' + (m[1] === 'tv' ? 'p' : m[1]) + '/' + m[2] + '/embed' : ''; }
   function scoreboard() {
@@ -131,13 +131,42 @@
       (emb ? '<details ontoggle="if(this.open&&!this.querySelector(\'iframe\')){var f=document.createElement(\'iframe\');f.src=this.dataset.u;f.title=\'Instagram post\';f.style.cssText=\'width:100%;max-width:400px;height:560px;border:0;border-radius:12px;margin-top:8px\';this.appendChild(f)}" data-u="' + emb + '"><summary class="cursor-pointer text-xs font-bold text-slate-100 py-1">Watch it here</summary></details>' : '') +
       '<div class="flex flex-wrap gap-2">' + (safe ? '<a class="' + B2 + '" href="' + E(safe) + '" target="_blank" rel="noopener">Open on ' + E(x.platform) + '</a>' : '') + '<button type="button" class="' + B2 + '" onclick="stPostEdit(' + x.id + ')">Edit</button><button type="button" class="' + B2 + '" onclick="stPostDel(' + x.id + ')">Delete</button></div></div>';
   }
+  /* Saturday class media: one folder per student, split into parents and social (asked by Raeven, Dec 19, 2026).
+     Student names come from the private database, never from this public file. */
+  function isClip(x) { return !!(x.student_id && x.audience); }
+  function inPosts(x) { return !isClip(x) || (x.audience === 'social' && x.status === 'posted'); }
+  var AUD = [['parents', 'For parents', 'Private. Only send these to this family.'], ['social', 'For social media', 'Face blurred and no name. Post only after the parent says yes.']];
+  function clipCard(x) {
+    var other = x.audience === 'parents' ? 'social' : 'parents';
+    return '<div class="rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-2"><b class="text-sm text-slate-100">' + E(x.title) + '</b><p class="text-xs text-slate-400">' + E(x.status) + (x.audience === 'social' ? ' &middot; ' + E(x.platform) : '') + (x.posted_on ? ' &middot; ' + day(x.posted_on) : '') + '</p>' + (x.caption ? '<p class="text-xs text-slate-300 whitespace-pre-line">' + E(x.caption) + '</p>' : '') + (x.notes ? '<p class="text-xs text-slate-400" style="overflow-wrap:anywhere">' + E(x.notes) + '</p>' : '') +
+      '<div class="flex flex-wrap gap-2"><button type="button" class="' + B2 + '" onclick="stPostEdit(' + x.id + ')">Edit</button>' + (x.status === 'posted' ? '' : '<button type="button" class="' + B2 + '" onclick="stClipMove(' + x.id + ',\'' + other + '\')">Move to ' + (other === 'parents' ? 'parents' : 'social media') + '</button>') + '<button type="button" class="' + B2 + '" onclick="stPostDel(' + x.id + ')">Delete</button></div></div>';
+  }
+  function classMedia() {
+    if (MK.err || !MK.posts || !MK.studs) return '';
+    var fold = function (key, label, n, inner, deep) { return '<details' + (MK.open[key] ? ' open' : '') + ' ontoggle="stFold(\'' + key + '\',this.open)" class="rounded-xl border border-dark-600 p-3"' + (deep ? ' style="background:rgba(225,132,152,0.08)"' : '') + '><summary class="cursor-pointer text-sm font-bold text-slate-100 py-1">' + (deep ? '' : '&#128193; ') + label + ' <span class="text-xs font-normal text-slate-400">' + n + ' clip' + (n === 1 ? '' : 's') + '</span></summary><div class="mt-3 space-y-3">' + inner + '</div></details>'; };
+    return '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">The AI Lab</div><h3 class="font-bold text-slate-100">Saturday class media</h3><p class="text-xs text-slate-400">One folder for each student. A new student gets a folder automatically.</p>' +
+      (MK.studs.length ? MK.studs.map(function (s) {
+        var mine = MK.posts.filter(function (x) { return isClip(x) && x.student_id === s.id; });
+        return fold('s' + s.id, E(s.student_name), mine.length, '<p class="text-xs text-slate-300"><b class="text-slate-100">Photo and video release:</b> ' + E(s.photo_release || 'Not on file. Do not post.') + '</p>' + AUD.map(function (a) {
+          var c = mine.filter(function (x) { return x.audience === a[0]; });
+          return fold('s' + s.id + a[0], a[1], c.length, '<p class="text-xs text-slate-400">' + a[2] + '</p>' + (c.length ? c.map(function (x) { return MK.edit === x.id ? form(x) : clipCard(x); }).join('') : '<p class="text-sm text-slate-400">No clips yet.</p>') + (MK.edit === 0 && MK.pre && MK.pre.student_id === s.id && MK.pre.audience === a[0] ? form(MK.pre) : '<button type="button" class="' + B1 + '" onclick="stClipAdd(' + s.id + ',\'' + a[0] + '\')">+ Add a clip</button>'), true);
+        }).join(''));
+      }).join('') : '<p class="text-sm text-slate-400">No Saturday students yet.</p>') + '</div>';
+  }
+  window.stFold = function (k, o) { MK.open[k] = o; };
+  window.stClipAdd = function (sid, a) { MK.pre = { student_id: sid, audience: a, status: 'editing' }; MK.edit = 0; draw(); var t = document.getElementById('mk_title'); if (t) t.focus(); };
+  window.stClipMove = function (id, a) {
+    if (a === 'social' && !confirm('Move this to social media? Check that the face is blurred and no name is seen or heard.')) return;
+    galFetch('marketing_posts?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ audience: a, updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }).then(load).catch(function (e) { alert('Could not move it: ' + e.message); });
+  };
   function posts() {
+    var L = (MK.posts || []).filter(inPosts);
     var h = '<div class="' + BOX + '"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="font-bold text-slate-100">Your videos and posts</h3><p class="text-xs text-slate-400">Paste the link, then type the numbers from Instagram Insights. Check them 48 hours and 7 days after you post.</p></div><button type="button" class="' + B1 + '" onclick="stPostEdit(0)">+ Add a post</button></div>';
     if (MK.err === 'signin') return h + '<p class="text-sm text-slate-300">Open the <a href="#view=grants" onclick="switchMainView(\'grants\')" class="underline font-bold">Grants tab</a> and sign in once. Your posts will load here after that.</p></div>';
     if (MK.err) return h + '<p class="text-sm text-rose-400">Could not load posts: ' + E(MK.err) + '</p></div>';
     if (!MK.posts) return h + '<p class="text-sm text-slate-400">Loading posts...</p></div>';
-    if (MK.edit === 0) h += form(MK.pre || {}); 
-    return h + (MK.posts.length ? MK.posts.map(function (x) { return MK.edit === x.id ? form(x) : postCard(x); }).join('') : '<p class="text-sm text-slate-400">No posts yet. Add your first one.</p>') + '</div>';
+    if (MK.edit === 0 && !(MK.pre && MK.pre.student_id)) h += form(MK.pre || {}); 
+    return h + (L.length ? L.map(function (x) { return MK.edit === x.id && !isClip(x) ? form(x) : postCard(x); }).join('') : '<p class="text-sm text-slate-400">No posts yet. Add your first one.</p>') + '</div>';
   }
   function sources() {
     var row = function (n, ok, d) { return '<div class="py-2 border-b border-dark-600"><div class="flex flex-wrap items-center justify-between gap-2"><b class="text-sm text-slate-100">' + n + '</b>' + pill(ok, ok === 'Automatic') + '</div><p class="text-xs text-slate-300 mt-1">' + d + '</p></div>'; };
@@ -177,12 +206,13 @@
   window.stIgLog = function (i) { var g = MK.ig.grid[i], x = igPost(g); MK.pre = { title: g.title, platform: 'Instagram', status: 'posted' }; MK.edit = x ? x.id : 0; draw(); var v = document.getElementById('mk_views') || document.getElementById('mkPosts'); if (v) { v.scrollIntoView({ block: 'center' }); if (v.focus) v.focus(); } };
   function draw() {
     var el = document.getElementById('mkPage'); if (!el) return;
-    el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">How people find you, and what brings in money</h2><p class="text-sm text-slate-300">Email, social media, word of mouth, events and your website, side by side.</p></div>' + phone() + '<div id="mkPosts" tabindex="-1">' + posts() + '</div>' + traffic() + sources() + scoreboard() + leadList();
+    el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">How people find you, and what brings in money</h2><p class="text-sm text-slate-300">Email, social media, word of mouth, events and your website, side by side.</p></div>' + phone() + classMedia() + '<div id="mkPosts" tabindex="-1">' + posts() + '</div>' + traffic() + sources() + scoreboard() + leadList();
   }
   window.stMarketing = function () { draw(); load(); if (!MK.ig) fetch('ig-feed.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { MK.ig = j; if (!busy() && MK.edit == null) draw(); }).catch(function () {}); };
   async function load() {
     try {
       MK.posts = await galFetch('marketing_posts?select=*&order=posted_on.desc.nullsfirst,id.desc') || []; MK.err = '';
+      MK.studs = await galFetch('student_profiles?select=id,student_name,photo_release&is_demo=is.false&order=student_name') || [];
       MK.books = await galFetch('class_bookings?select=status,heard_from&archived_at=is.null') || [];
       var v = await galFetch('site_visits?select=ref,page,vid&t=gte.' + (Date.now() - 30 * 864e5) + '&limit=5000') || [], o = {};
       v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o; MK.vis = v;
@@ -194,7 +224,7 @@
     ev.preventDefault(); var b = { updated_at: new Date().toISOString() };
     F.forEach(function (f) { var v = document.getElementById('mk_' + f[0]).value.trim(); b[f[0]] = v === '' ? null : NUMS.indexOf(f[0]) >= 0 ? Math.round(+v) : v; });
     if (b.url && !/^https:\/\//i.test(b.url)) { document.getElementById('mkMsg').textContent = 'The link should start with https://'; return false; }
-    var id = MK.edit;
+    var id = MK.edit; if (!id && MK.pre && MK.pre.student_id) { b.student_id = MK.pre.student_id; b.audience = MK.pre.audience; }
     galFetch('marketing_posts' + (id ? '?id=eq.' + id : ''), { method: id ? 'PATCH' : 'POST', body: JSON.stringify(b), headers: { Prefer: 'return=minimal' } }).then(function () { MK.edit = null; if (document.activeElement) document.activeElement.blur(); load(); }).catch(function (e) { document.getElementById('mkMsg').textContent = 'Could not save: ' + (e.signin ? 'please sign in on the Grants tab.' : e.message); });
     return false;
   };
