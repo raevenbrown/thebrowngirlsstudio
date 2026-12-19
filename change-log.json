@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-story",
+ "at": "2026-12-19T16:40:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Studio",
+ "type": "change",
+ "text": "Marketing Channels is now four chapters: In the classroom, Getting it ready, Out in the world, Who it reached. Class clips are laid out as a story: the question, the lesson, the proof, the heart. You can sign in right on the page."
+},
+{
  "id": "c1219-media3",
  "at": "2026-12-19T16:24:00-05:00",
  "who": "Claude",
