@@ -396,7 +396,7 @@ async function openNotebook(c, keep) {
      cleared from the address so the next sign-in or refresh opens Overview, not the Parent Portal. */
   if (/parent/i.test(location.hash)) { view = { name: 'parents' }; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
   else { var lp = isPass(c) ? livePage() : null; view = lp ? { name: 'page', id: lp } : { name: 'overview' }; }
-  applyTheme(); renderTabs(); render(); renderHelp();
+  applyTheme(); renderTabs(); render(); renderHelp(); loadMedia(c);
   clearInterval(polling); polling = setInterval(poll, 20000); helpPollLoop();
   return true;
 }
@@ -474,13 +474,39 @@ function applyTheme() {
   vb.setAttribute('aria-label', (teacherView() ? 'Teacher view is on' : 'Student view is on') + '. Tap to switch.'); /* only on the sample: Mrs. Brown's way back to her pipeline */
 }
 
+/* ---------- media: clips Mrs. Brown switched on for this student (Dec 19, 2026). The tab is hidden until there is one. ---------- */
+var media = [];
+async function loadMedia(c) {
+  media = [];
+  try { var r = await rpc('nb_media', { p_code: c }); if (r.ok && c === code) media = r.clips || []; } catch (e) {}
+  if (c === code) renderTabs();
+}
+function vMedia() {
+  return '<div class="hand" style="font-size:26px;line-height:32px">From Mrs. Brown</div><h2 style="font-size:38px;line-height:64px">Media</h2><p style="line-height:32px">Watch each video, then tap “We reviewed it” so Mrs. Brown knows.</p>' + media.map(function (m) {
+    return '<div class="card" style="margin-top:20px;display:flex;flex-direction:column;gap:12px"><div class="kicker">' + esc(fmtDate(m.at)) + '</div><h3 style="margin:0;font-size:22px;line-height:1.3">' + esc(m.title) + '</h3><div data-slot="' + m.id + '"></div><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn" data-clip="' + m.id + '" data-do="watch">▶ Watch</button>' +
+      (m.reviewed_at ? '<span style="align-self:center;font-weight:700">Reviewed ' + esc(fmtDate(m.reviewed_at)) + ' ✓</span>' : '<button type="button" class="btn light" data-clip="' + m.id + '" data-do="review">We reviewed it</button>') + '</div></div>'; }).join('');
+}
+async function mediaTap(b) {
+  var id = +b.dataset.clip, m = media.filter(function (x) { return x.id === id; })[0]; if (!m) return; b.disabled = true;
+  try {
+    var r = await rpc(b.dataset.do === 'watch' ? 'nb_media_pass' : 'nb_media_reviewed', { p_code: code, p_id: id });
+    if (!r.ok) { if (r.error === 'not_shared') { toast('Mrs. Brown took this video down.'); await loadMedia(code); if (view.name === 'media') render(); } else toast(errText(r)); }
+    else if (b.dataset.do === 'review') { m.reviewed_at = r.reviewed_at; b.outerHTML = '<span role="status" style="align-self:center;font-weight:700">Reviewed ' + esc(fmtDate(m.reviewed_at)) + ' ✓</span>'; return; }
+    else {
+      var q = await fetch(SB_URL + '/functions/v1/class-media', { method: 'POST', headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ pass: r.pass }) }); if (!q.ok) throw new Error('net');
+      var slot = document.querySelector('[data-slot="' + id + '"]'), v = document.createElement('video'); v.controls = true; v.playsInline = true; v.autoplay = true; v.style.cssText = 'display:block;margin:0 auto;max-width:100%;max-height:75vh;border-radius:12px;background:#000'; v.setAttribute('aria-label', m.title); v.src = (await q.json()).url; if (slot) slot.replaceChildren(v);
+    }
+  } catch (e) { toast('The video did not open. Check Wi-Fi and try again.'); }
+  b.disabled = false;
+}
+
 /* ---------- tabs ---------- */
 /* Dec 11, 2026: My SOPs tab shows once her first SOP page is unlocked (or she already has a SOP). */
 function sopsOpen() { return (data.sops || []).length > 0 || R.allPages().some(function (p) { return p.type === 'sop' && R.isPageOpen(rm(), p, openAll()); }); }
 function renderTabs() {
   var h = '', v = view;
   var util = function (id, label) { var on = v.name === id; return '<button type="button" class="ttab' + (on ? ' on' : '') + '" data-go="' + id + '"' + (on ? ' aria-current="page"' : '') + '>' + label + '</button>'; };
-  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + (sopsOpen() ? util('sops', 'My SOPs') : '') + util('parents', 'Parent Portal');
+  $('topTabs').innerHTML = util('overview', 'Overview') + util('notes', 'My Notes') + (sopsOpen() ? util('sops', 'My SOPs') : '') + (media.length ? util('media', 'Media') : '') + util('parents', 'Parent Portal');
   R.dividers.forEach(function (d) {
     var open = R.isDividerOpen(rm(), d.n, openAll()), on = (v.name === 'divider' || v.name === 'locked') && v.n === d.n || (v.name === 'page' && pageById(v.id) && pageById(v.id).divider === d.n);
     var ck = rm().checklist || {}, cnt = d.checklist.filter(function (c) { return ck[c[0]]; }).length + '/' + d.checklist.length;
@@ -505,6 +531,7 @@ function go(v) {
   if (v.to) setTimeout(function () { var tg = $(v.to); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
 }
 $('view').addEventListener('click', function (e) {
+  var mb = e.target.closest('[data-clip]'); if (mb) { mediaTap(mb); return; }
   var ak = e.target.closest('[data-ask]'); if (ak) { askCheck(ak); return; }
   var b = e.target.closest('[data-open]'); if (b) { go({ name: 'page', id: b.dataset.open }); return; }
   var t = e.target.closest('[data-goto]'); if (t) { var p = t.dataset.goto.split(':'); go(p[0] === 'divider' || p[0] === 'locked' ? { name: p[0], n: +p[1] } : { name: p[0] }); }
@@ -518,6 +545,7 @@ function render() {
   else if (v.name === 'locked') el.innerHTML = vLocked(v.n);
   else if (v.name === 'notes') { el.innerHTML = vNotes(); wireRequest(); wireColorPicker('cpNotes', 'cpNotesMsg', function () { setTimeout(function () { if (view.name === 'notes' && !colorChangesLeft()) { var mc = $('myColor'); if (mc) mc.outerHTML = myColorCard(); } }, 2500); }); }
   else if (v.name === 'sops') el.innerHTML = vSops();
+  else if (v.name === 'media') el.innerHTML = media.length ? vMedia() : vOverview();
   else if (v.name === 'progress') el.innerHTML = vOverview(); /* My Progress now lives on Overview (Dec 11, 2026) */
   else if (v.name === 'parents') { el.innerHTML = vParents(); wirePR(); }
   else if (v.name === 'page') renderPage(v.id);

@@ -92,7 +92,7 @@
   var KNOWN = { 201: 'Event', 314: 'Word of mouth', 404: 'Instagram', 407: 'Instagram' };
   window.stSource = function (p) { if (p.source) return p.source; if (KNOWN[p.id]) return KNOWN[p.id]; if (/Cohort 1 family/i.test(p.org || '')) return 'Event'; return p.emailSentDate || (p.activities || []).some(function (a) { return a.type === 'Email'; }) ? 'Email' : ''; };
   window.stSetSource = function (id, v) { var p = getP(id); if (!p) return; p.source = v; logActivity(p.id, 'ticket', 'Lead source set to ' + v); saveFinancialProspects(); stMarketing(); };
-  var MK = { posts: null, books: [], visits: {}, err: '', edit: null, studs: null, open: {} };
+  var MK = { posts: null, books: [], visits: {}, err: '', edit: null, studs: null, open: {}, urls: {} };
   function num(x) { return x == null || x === '' ? '' : Number(x).toLocaleString(); }
   function igEmbed(u) { var m = /instagram\.com\/(?:[^\/]+\/)?(reel|p|tv)\/([\w-]+)/.exec(u || ''); return m ? 'https://www.instagram.com/' + (m[1] === 'tv' ? 'p' : m[1]) + '/' + m[2] + '/embed' : ''; }
   function scoreboard() {
@@ -135,29 +135,72 @@
      Student names come from the private database, never from this public file. */
   function isClip(x) { return !!(x.student_id && x.audience); }
   function inPosts(x) { return !isClip(x) || (x.audience === 'social' && x.status === 'posted'); }
-  var AUD = [['parents', 'For parents', 'Private. Only send these to this family.'], ['social', 'For social media', 'Face blurred and no name. Post only after the parent says yes.']];
+  var AUD = [['parents', 'For parents', 'Private. You email these to this family yourself.'], ['social', 'For social media', 'Face blurred and no name. Post only after the parent says yes.']];
+  var FAM = function (x) { return x.on_profile_at ? pill('On the profile' + (x.reviewed_at ? '. Family reviewed it ' + day(x.reviewed_at.slice(0, 10)) : ''), true) : pill('Only you can see this', false); };
   function clipCard(x) {
-    var other = x.audience === 'parents' ? 'social' : 'parents';
-    return '<div class="rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-2"><b class="text-sm text-slate-100">' + E(x.title) + '</b><p class="text-xs text-slate-400">' + E(x.status) + (x.audience === 'social' ? ' &middot; ' + E(x.platform) : '') + (x.posted_on ? ' &middot; ' + day(x.posted_on) : '') + '</p>' + (x.caption ? '<p class="text-xs text-slate-300 whitespace-pre-line">' + E(x.caption) + '</p>' : '') + (x.notes ? '<p class="text-xs text-slate-400" style="overflow-wrap:anywhere">' + E(x.notes) + '</p>' : '') +
-      '<div class="flex flex-wrap gap-2"><button type="button" class="' + B2 + '" onclick="stPostEdit(' + x.id + ')">Edit</button>' + (x.status === 'posted' ? '' : '<button type="button" class="' + B2 + '" onclick="stClipMove(' + x.id + ',\'' + other + '\')">Move to ' + (other === 'parents' ? 'parents' : 'social media') + '</button>') + '<button type="button" class="' + B2 + '" onclick="stPostDel(' + x.id + ')">Delete</button></div></div>';
+    var other = x.audience === 'parents' ? 'social' : 'parents', b = function (f, t, c) { return '<button type="button" class="' + (c || B2) + '" onclick="' + f + '">' + t + '</button>'; };
+    return '<div class="rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-2"><b class="text-sm text-slate-100">' + E(x.title) + '</b><p class="text-xs text-slate-400">' + E(x.status) + (x.audience === 'social' ? ' &middot; ' + E(x.platform) : '') + (x.posted_on ? ' &middot; ' + day(x.posted_on) : '') + '</p><p>' + (x.media_path ? FAM(x) : pill('Needs its video. Use Add videos below.', false)) + '</p>' + (x.caption ? '<p class="text-xs text-slate-300 whitespace-pre-line">' + E(x.caption) + '</p>' : '') + (x.notes ? '<p class="text-xs text-slate-400" style="overflow-wrap:anywhere">' + E(x.notes) + '</p>' : '') +
+      '<div class="flex flex-wrap gap-2">' + (x.media_path ? b('stClipWatch(' + x.id + ')', '&#9654; Watch', B1) + b('stClipGet(' + x.id + ')', 'Download to email') + b('stClipShow(' + x.id + ')', x.on_profile_at ? 'Take off the profile' : 'Show on the profile') : '') + b('stPostEdit(' + x.id + ')', 'Edit') + (x.status === 'posted' ? '' : b('stClipMove(' + x.id + ",'" + other + "')", 'Move to ' + (other === 'parents' ? 'parents' : 'social media'))) + b('stPostDel(' + x.id + ')', 'Delete') + '</div></div>';
+  }
+  function wall() {
+    var V = MK.posts.filter(function (x) { return x.media_path; }), nm = {}; MK.studs.forEach(function (s) { nm[s.id] = s.student_name; });
+    return '<h4 class="text-sm font-bold text-slate-100">All my edited videos (' + V.length + ')</h4>' + (V.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">' + V.map(function (x) { var u = MK.urls[x.media_path];
+      return '<button type="button" onclick="stClipWatch(' + x.id + ')" aria-label="Watch ' + E(x.title) + '" style="text-align:left;display:flex;flex-direction:column;gap:6px"><span style="position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#402E2A">' + (u ? '<video src="' + E(u) + '#t=1" preload="metadata" muted playsinline tabindex="-1" style="width:100%;height:100%;object-fit:cover;pointer-events:none"></video>' : '') + '<span aria-hidden="true" style="position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:rgba(64,46,42,.8);color:#fff;display:flex;align-items:center;justify-content:center">&#9654;</span></span><b class="text-xs text-slate-100">' + E(x.title) + '</b><span class="text-xs text-slate-400">' + E(nm[x.student_id] || '') + (x.audience === 'parents' ? ' &middot; parents' : ' &middot; social') + '</span><span>' + (x.on_profile_at ? pill('On the profile', true) : pill('Only you', false)) + '</span></button>'; }).join('') + '</div>' : '<p class="text-sm text-slate-400">No videos added yet. Open a student\'s folder and tap Add videos.</p>');
   }
   function classMedia() {
     if (MK.err || !MK.posts || !MK.studs) return '';
     var fold = function (key, label, n, inner, deep) { return '<details' + (MK.open[key] ? ' open' : '') + ' ontoggle="stFold(\'' + key + '\',this.open)" class="rounded-xl border border-dark-600 p-3"' + (deep ? ' style="background:rgba(225,132,152,0.08)"' : '') + '><summary class="cursor-pointer text-sm font-bold text-slate-100 py-1">' + (deep ? '' : '&#128193; ') + label + ' <span class="text-xs font-normal text-slate-400">' + n + ' clip' + (n === 1 ? '' : 's') + '</span></summary><div class="mt-3 space-y-3">' + inner + '</div></details>'; };
-    return '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">The AI Lab</div><h3 class="font-bold text-slate-100">Saturday class media</h3><p class="text-xs text-slate-400">One folder for each student. A new student gets a folder automatically.</p>' +
+    return '<div class="' + BOX + '" id="mkMedia"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">The AI Lab</div><h3 class="font-bold text-slate-100">Saturday class media</h3><p class="text-xs text-slate-400">Families see nothing here. You email a video yourself, or turn on Show on the profile for one clip.</p>' + wall() + '<h4 class="text-sm font-bold text-slate-100 pt-2">Student folders</h4>' +
       (MK.studs.length ? MK.studs.map(function (s) {
         var mine = MK.posts.filter(function (x) { return isClip(x) && x.student_id === s.id; });
         return fold('s' + s.id, E(s.student_name), mine.length, '<p class="text-xs text-slate-300"><b class="text-slate-100">Photo and video release:</b> ' + E(s.photo_release || 'Not on file. Do not post.') + '</p>' + AUD.map(function (a) {
           var c = mine.filter(function (x) { return x.audience === a[0]; });
-          return fold('s' + s.id + a[0], a[1], c.length, '<p class="text-xs text-slate-400">' + a[2] + '</p>' + (c.length ? c.map(function (x) { return MK.edit === x.id ? form(x) : clipCard(x); }).join('') : '<p class="text-sm text-slate-400">No clips yet.</p>') + (MK.edit === 0 && MK.pre && MK.pre.student_id === s.id && MK.pre.audience === a[0] ? form(MK.pre) : '<button type="button" class="' + B1 + '" onclick="stClipAdd(' + s.id + ',\'' + a[0] + '\')">+ Add a clip</button>'), true);
+          return fold('s' + s.id + a[0], a[1], c.length, '<p class="text-xs text-slate-400">' + a[2] + '</p>' + (c.length ? c.map(function (x) { return MK.edit === x.id ? form(x) : clipCard(x); }).join('') : '<p class="text-sm text-slate-400">No clips yet.</p>') +
+            '<label class="' + B1 + '" style="display:inline-block;cursor:pointer">+ Add videos<input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mov" style="position:absolute;width:1px;height:1px;opacity:0" onchange="stClipAdd(' + s.id + ',\'' + a[0] + '\',this.files)"></label>', true);
         }).join(''));
-      }).join('') : '<p class="text-sm text-slate-400">No Saturday students yet.</p>') + '</div>';
+      }).join('') : '<p class="text-sm text-slate-400">No Saturday students yet.</p>') + '<p id="mkUp" role="status" class="text-sm font-bold text-slate-100"></p></div>';
   }
+  function clip(id) { return (MK.posts || []).filter(function (x) { return x.id === id; })[0]; }
+  function patch(id, b) { b.updated_at = new Date().toISOString(); return galFetch('marketing_posts?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(b), headers: { Prefer: 'return=minimal' } }); }
+  async function store(path, opt) { var t = await sbToken(); if (!t) throw new Error('please sign in on the Grants tab.'); var r = await fetch(SB_URL + '/storage/v1/object/' + path, Object.assign({}, opt, { headers: Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + t }, opt.headers) })); if (!r.ok) throw new Error('the video storage said ' + r.status); return r.json(); }
+  async function links() {
+    var P = (MK.posts || []).map(function (x) { return x.media_path; }).filter(Boolean), need = P.some(function (p) { return !MK.urls[p]; }) || Date.now() - (MK.urlAt || 0) > 3e6; if (!P.length || !need) return;
+    var r = await store('sign/class-media', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600, paths: P }) }); MK.urls = {}; MK.urlAt = Date.now();
+    r.forEach(function (x) { var u = x.signedURL || x.signedUrl; if (u) MK.urls[x.path] = SB_URL + '/storage/v1' + u; });
+  }
+  window.stClipWatch = async function (id) {
+    var x = clip(id); if (!x) return; try { await links(); } catch (e) { alert('Could not open it: ' + e.message); return; }
+    var back = document.activeElement, o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', x.title); o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,12,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px';
+    o.innerHTML = '<video controls playsinline autoplay style="max-width:100%;max-height:80vh;border-radius:12px;background:#000"></video><button type="button" class="' + B1 + '">Close</button>';
+    var close = function () { document.removeEventListener('keydown', key); o.remove(); if (back && back.focus) back.focus(); }, key = function (e) { if (e.key === 'Escape') close(); };
+    o.onclick = function (e) { if (e.target === o) close(); }; o.querySelector('button').onclick = close; document.addEventListener('keydown', key); document.body.appendChild(o); o.querySelector('video').src = MK.urls[x.media_path] || ''; o.querySelector('button').focus();
+  };
+  window.stClipGet = async function (id) { var x = clip(id); try { await links(); location.href = MK.urls[x.media_path] + '&download=' + encodeURIComponent(x.title.replace(/[^\w ()-]/g, '') + x.media_path.slice(x.media_path.lastIndexOf('.'))); } catch (e) { alert('Could not download it: ' + e.message); } };
+  window.stClipShow = function (id) {
+    var x = clip(id), on = !x.on_profile_at;
+    if (!confirm(on ? 'Show "' + x.title + '" on this student\'s profile? Anyone with the notebook code can watch it under the Media tab.' : 'Take it off the profile? The family stops seeing it.')) return;
+    patch(id, { on_profile_at: on ? new Date().toISOString() : null, reviewed_at: null }).then(load).catch(function (e) { alert('Could not change it: ' + e.message); });
+  };
+  window.stClipAdd = async function (sid, a, files) {
+    files = [].slice.call(files); var say = function (t) { var m = document.getElementById('mkUp'); if (m) m.textContent = t; }, bad = [];
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i], ext = (/\.(mp4|webm|mov)$/i.exec(f.name) || [])[1]; say('Adding ' + (i + 1) + ' of ' + files.length + ': ' + f.name + '. Keep this page open.');
+      if (!ext) { bad.push(f.name + ' is not a video this page can use.'); continue; } if (f.size > 52428800) { bad.push(f.name + ' is over 50 MB.'); continue; }
+      ext = ext.toLowerCase(); var mime = { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime' }[ext], path = sid + '/' + crypto.randomUUID() + '.' + ext, up = false;
+      try {
+        await store('class-media/' + path, { method: 'POST', headers: { 'Content-Type': mime }, body: f }); up = true;
+        /* A card whose note names this file gets the video. Anything else becomes a new card in this folder. */
+        var x = MK.posts.filter(function (p) { return p.student_id === sid && !p.media_path && (p.notes || '').split('/').pop().trim() === f.name; })[0];
+        if (x) { await patch(x.id, { media_path: path, media_mime: mime }); x.media_path = path; }
+        else await galFetch('marketing_posts', { method: 'POST', body: JSON.stringify({ student_id: sid, audience: a, platform: a === 'social' ? 'Instagram' : 'Email', title: f.name.replace(/\.\w+$/, '').replace(/[_-]+/g, ' ').slice(0, 160), status: 'editing', media_path: path, media_mime: mime }), headers: { Prefer: 'return=minimal' } });
+      } catch (e) { bad.push(f.name + ' did not save: ' + e.message); if (up) try { await store('class-media/' + path, { method: 'DELETE' }); } catch (_) {} }
+    }
+    if (document.activeElement) document.activeElement.blur(); await load(); say(bad.length ? bad.join(' ') : files.length + (files.length === 1 ? ' video added.' : ' videos added.') + ' Only you can see ' + (files.length === 1 ? 'it.' : 'them.'));
+  };
   window.stFold = function (k, o) { MK.open[k] = o; };
-  window.stClipAdd = function (sid, a) { MK.pre = { student_id: sid, audience: a, status: 'editing' }; MK.edit = 0; draw(); var t = document.getElementById('mk_title'); if (t) t.focus(); };
   window.stClipMove = function (id, a) {
     if (a === 'social' && !confirm('Move this to social media? Check that the face is blurred and no name is seen or heard.')) return;
-    galFetch('marketing_posts?id=eq.' + id, { method: 'PATCH', body: JSON.stringify({ audience: a, updated_at: new Date().toISOString() }), headers: { Prefer: 'return=minimal' } }).then(load).catch(function (e) { alert('Could not move it: ' + e.message); });
+    patch(id, { audience: a }).then(load).catch(function (e) { alert('Could not move it: ' + e.message); });
   };
   function posts() {
     var L = (MK.posts || []).filter(inPosts);
@@ -165,7 +208,7 @@
     if (MK.err === 'signin') return h + '<p class="text-sm text-slate-300">Open the <a href="#view=grants" onclick="switchMainView(\'grants\')" class="underline font-bold">Grants tab</a> and sign in once. Your posts will load here after that.</p></div>';
     if (MK.err) return h + '<p class="text-sm text-rose-400">Could not load posts: ' + E(MK.err) + '</p></div>';
     if (!MK.posts) return h + '<p class="text-sm text-slate-400">Loading posts...</p></div>';
-    if (MK.edit === 0 && !(MK.pre && MK.pre.student_id)) h += form(MK.pre || {}); 
+    if (MK.edit === 0) h += form(MK.pre || {}); 
     return h + (L.length ? L.map(function (x) { return MK.edit === x.id && !isClip(x) ? form(x) : postCard(x); }).join('') : '<p class="text-sm text-slate-400">No posts yet. Add your first one.</p>') + '</div>';
   }
   function sources() {
@@ -215,7 +258,7 @@
       MK.studs = await galFetch('student_profiles?select=id,student_name,photo_release&is_demo=is.false&order=student_name') || [];
       MK.books = await galFetch('class_bookings?select=status,heard_from&archived_at=is.null') || [];
       var v = await galFetch('site_visits?select=ref,page,vid&t=gte.' + (Date.now() - 30 * 864e5) + '&limit=5000') || [], o = {};
-      v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o; MK.vis = v;
+      v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o; MK.vis = v; await links().catch(function () {});
     } catch (e) { MK.err = e && e.signin ? 'signin' : (e.message || 'try again'); }
     if (!busy() && MK.edit == null) draw();
   }
@@ -224,11 +267,11 @@
     ev.preventDefault(); var b = { updated_at: new Date().toISOString() };
     F.forEach(function (f) { var v = document.getElementById('mk_' + f[0]).value.trim(); b[f[0]] = v === '' ? null : NUMS.indexOf(f[0]) >= 0 ? Math.round(+v) : v; });
     if (b.url && !/^https:\/\//i.test(b.url)) { document.getElementById('mkMsg').textContent = 'The link should start with https://'; return false; }
-    var id = MK.edit; if (!id && MK.pre && MK.pre.student_id) { b.student_id = MK.pre.student_id; b.audience = MK.pre.audience; }
+    var id = MK.edit;
     galFetch('marketing_posts' + (id ? '?id=eq.' + id : ''), { method: id ? 'PATCH' : 'POST', body: JSON.stringify(b), headers: { Prefer: 'return=minimal' } }).then(function () { MK.edit = null; if (document.activeElement) document.activeElement.blur(); load(); }).catch(function (e) { document.getElementById('mkMsg').textContent = 'Could not save: ' + (e.signin ? 'please sign in on the Grants tab.' : e.message); });
     return false;
   };
-  window.stPostDel = function (id) { if (!confirm('Delete this post from your list? It stays on Instagram.')) return; galFetch('marketing_posts?id=eq.' + id, { method: 'DELETE' }).then(load).catch(function (e) { alert('Could not delete: ' + e.message); }); };
+  window.stPostDel = function (id) { var x = clip(id), v = x && x.media_path; if (!confirm(v ? 'Delete this clip and its video from the pipeline? The file on your Desktop and anything already posted stay.' : 'Delete this post from your list? It stays on Instagram.')) return; (v ? store('class-media/' + v, { method: 'DELETE' }) : Promise.resolve()).then(function () { return galFetch('marketing_posts?id=eq.' + id, { method: 'DELETE' }); }).then(load).catch(function (e) { alert('Could not delete: ' + e.message); }); };
 
   /* If one of these tabs is already open when this file loads, draw it now. */
   [['mainView-agenda', stMeetings], ['mainView-events', stDeals], ['mainView-clipping', stMarketing], ['mainView-advisor', stCoach]].forEach(function (x) { var e = document.getElementById(x[0]); if (e && !e.classList.contains('hidden')) x[1](); });
