@@ -70,3 +70,7 @@ grant execute on function public.nb__media_path(text) to service_role;
 
 -- Dec 19, 2026 (later): which part of the story a clip or post tells
 alter table public.marketing_posts add column if not exists story text check (story in ('hook','lesson','proof','heart'));
+
+-- Dec 19, 2026 (later): one-time passes so Claude can load edited class videos for Raeven.
+-- Table class_media_upload_passes (RLS on, no browser access): hash of the pass, the one file path it may add, 30-minute expiry, used once.
+-- nb__upload_slot(pass): server only. The class-media-upload function trades a pass for a single upload link. It cannot read, replace or delete videos.

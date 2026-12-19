@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-load",
+ "at": "2026-12-19T16:50:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Eight edited class videos loaded into Marketing Channels, private to Mrs. Brown. Claude can now load new videos directly, so no more adding them by hand."
+},
+{
  "id": "c1219-gh",
  "at": "2026-12-19T16:38:00-05:00",
  "who": "Claude",
