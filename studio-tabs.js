@@ -169,13 +169,24 @@
     var who = S.length > 1 ? '<label class="text-xs font-semibold text-slate-400">Student<select id="mkWho" class="' + IN + ' mt-1">' + S.map(function (s) { return '<option value="' + s.id + '">' + E(s.student_name) + '</option>'; }).join('') + '</select></label>' : '';
     return '<div class="' + BOX + '" id="mkMedia"><h3 class="font-bold text-slate-100">Saturday AI Lab classes</h3><p class="text-xs text-slate-400">Only you can see this. Tap a video to watch it and decide where it goes.</p>' +
       (S.length ? '<div class="flex flex-wrap items-end gap-3"><label class="text-xs font-semibold text-slate-400">New videos are for<select id="mkFor" class="' + IN + ' mt-1"><option value="social">Social media</option><option value="parents">Parents</option></select></label>' + who + '<label class="' + B1 + '" style="display:inline-block;cursor:pointer">+ Add videos<input type="file" multiple accept="video/mp4,video/webm,video/quicktime,.mov" style="position:absolute;width:1px;height:1px;opacity:0" onchange="stClipAdd(+((document.getElementById(\'mkWho\')||{}).value||' + S[0].id + '),document.getElementById(\'mkFor\').value,this.files)"></label></div>' : '') +
-      '<p id="mkUp" role="status" class="text-sm font-bold text-slate-100"></p>' + board(C) + '</div>' +
+      fresh() + '<p id="mkUp" role="status" class="text-sm font-bold text-slate-100"></p>' + board(C) + '</div>' +
       '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Captions and details</h3>' + AUD.map(function (a) { var c = C.filter(function (x) { return x.audience === a[0]; });
         return fold('a' + a[0], a[1], c.length, '<p class="text-xs text-slate-400">' + a[2] + '</p>' + (c.map(function (x) { return MK.edit === x.id ? form(x) : clipCard(x); }).join('') || '<p class="text-sm text-slate-400">No clips yet.</p>'), true); }).join('') + '</div>' +
       '<div class="' + BOX + '"><h3 class="font-bold text-slate-100">Student folders</h3><p class="text-xs text-slate-400">Only what you sent. This is exactly what the student and parent can see.</p>' +
       (S.map(function (s) { var m = C.filter(function (x) { return x.student_id === s.id && x.on_profile_at; });
         return fold('s' + s.id, E(s.student_name), m.length, '<p class="text-xs text-slate-300"><b class="text-slate-100">Photo and video release:</b> ' + E(s.photo_release || 'Not on file. Do not post.') + '</p>' + (m.map(function (x) { return '<div class="rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-2"><b class="text-sm text-slate-100">' + E(x.title) + '</b><p>' + FAM(x) + '</p><div class="flex flex-wrap gap-2"><button type="button" class="' + B1 + '" onclick="stClipWatch(' + x.id + ')">&#9654; Watch</button><button type="button" class="' + B2 + '" onclick="stClipShow(' + x.id + ')">Take it back</button></div></div>'; }).join('') || '<p class="text-sm text-slate-400">Empty. You have not sent anything.</p>')); }).join('') || '<p class="text-sm text-slate-400">No Saturday students yet.</p>') + '</div>';
   }
+  /* Shows students record in their notebook land here by themselves (Dec 19, 2026). Originals: faces are NOT blurred. */
+  function fresh() {
+    var L = MK.shows || []; if (!L.length) return '';
+    return '<div class="rounded-xl border border-dark-600 p-4 space-y-3" style="background:rgba(225,132,152,0.08)"><b class="text-sm text-slate-100">Just recorded by your students (' + L.length + ')</b><p class="text-xs text-slate-400">Straight from the iPad. Private, and faces are NOT blurred yet.</p>' + L.map(function (v, i) { var st = (MK.studs || []).filter(function (y) { return y.id === v.student_id; })[0];
+      return '<div class="flex flex-wrap items-center gap-2"><span class="text-sm text-slate-200" style="flex:1 1 180px">' + (st ? first(v.student_id) : 'Sample student') + ', ' + day(v.created_at.slice(0, 10)) + ' (' + v.secs + 's)<br><span class="text-xs text-slate-400">' + (v.promo_ok ? 'Parent said yes to sharing, face blurred' : 'Private. Do not post.') + '</span></span><button type="button" class="' + B1 + '" onclick="stShowWatch(' + i + ')">&#9654; Watch</button><button type="button" class="' + B2 + '" onclick="stShowWatch(' + i + ',1)">Download</button></div>'; }).join('') + '</div>';
+  }
+  window.stShowWatch = async function (i, dl) {
+    var v = MK.shows[i], g; try { g = await store('sign/student-shows/' + v.path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600 }) }); } catch (e) { alert('Could not open it: ' + e.message); return; }
+    var u = SB_URL + '/storage/v1' + (g.signedURL || g.signedUrl); if (dl) { location.href = u + '&download=' + encodeURIComponent('AI Lab show ' + v.created_at.slice(0, 10) + ' NOT BLURRED' + v.path.slice(v.path.lastIndexOf('.'))); return; }
+    player({ title: 'Student show' }, u);
+  };
   function clip(id) { return (MK.posts || []).filter(function (x) { return x.id === id; })[0]; }
   function patch(id, b) { b.updated_at = new Date().toISOString(); return galFetch('marketing_posts?id=eq.' + id, { method: 'PATCH', body: JSON.stringify(b), headers: { Prefer: 'return=minimal' } }); }
   async function store(path, opt) { var t = await sbToken(); if (!t) throw new Error('please sign in on the Grants tab.'); var r = await fetch(SB_URL + '/storage/v1/object/' + path, Object.assign({}, opt, { headers: Object.assign({ apikey: SB_KEY, Authorization: 'Bearer ' + t }, opt.headers) })); if (!r.ok) throw new Error('the video storage said ' + r.status); return r.json(); }
@@ -184,12 +195,15 @@
     var r = await store('sign/class-media', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expiresIn: 3600, paths: P }) }); MK.urls = {}; MK.urlAt = Date.now();
     r.forEach(function (x) { var u = x.signedURL || x.signedUrl; if (u) MK.urls[x.path] = SB_URL + '/storage/v1' + u; });
   }
-  window.stClipWatch = async function (id) {
-    var x = clip(id); if (!x) return; try { await links(); } catch (e) { alert('Could not open it: ' + e.message); return; }
+  function player(x, u) {
     var back = document.activeElement, o = document.createElement('div'); o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', x.title); o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,12,10,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px';
     o.innerHTML = '<video controls playsinline autoplay style="max-width:100%;max-height:72vh;border-radius:12px;background:#000"></video><div class="flex flex-wrap gap-2 justify-center">' + (isClip(x) ? '<button type="button" class="' + B1 + '" data-a="show">' + (x.on_profile_at ? 'Take it back' : 'Approve and send to ' + first(x.student_id)) + '</button><button type="button" class="' + B2 + '" style="background:#FFFDF8 !important;color:#402E2A !important" data-a="get">Download to email</button><button type="button" class="' + B2 + '" style="background:#FFFDF8 !important;color:#402E2A !important" data-a="edit">Edit</button>' : '') + '<button type="button" class="' + B2 + '" style="background:#FFFDF8 !important;color:#402E2A !important" data-a="close">Close</button></div>';
     var close = function () { document.removeEventListener('keydown', key); o.remove(); if (back && back.focus) back.focus(); }, key = function (e) { if (e.key === 'Escape') close(); };
-    o.onclick = function (e) { if (e.target === o) close(); }; [].forEach.call(o.querySelectorAll('[data-a]'), function (b) { b.onclick = function () { var a = b.dataset.a; if (a === 'get') return stClipGet(id); close(); if (a === 'show') stClipShow(id); if (a === 'edit') { MK.open['a' + x.audience] = true; stPostEdit(id); } }; }); document.addEventListener('keydown', key); document.body.appendChild(o); o.querySelector('video').src = MK.urls[x.media_path] || ''; o.querySelector('[data-a=close]').focus();
+    o.onclick = function (e) { if (e.target === o) close(); }; [].forEach.call(o.querySelectorAll('[data-a]'), function (b) { b.onclick = function () { var a = b.dataset.a; if (a === 'get') return stClipGet(x.id); close(); if (a === 'show') stClipShow(x.id); if (a === 'edit') { MK.open['a' + x.audience] = true; stPostEdit(x.id); } }; }); document.addEventListener('keydown', key); document.body.appendChild(o); o.querySelector('video').src = u; o.querySelector('[data-a=close]').focus();
+  }
+  window.stClipWatch = async function (id) {
+    var x = clip(id); if (!x) return; try { await links(); } catch (e) { alert('Could not open it: ' + e.message); return; }
+player(x, MK.urls[x.media_path] || '');
   };
   window.stClipGet = async function (id) { var x = clip(id); try { await links(); location.href = MK.urls[x.media_path] + '&download=' + encodeURIComponent(x.title.replace(/[^\w ()-]/g, '') + x.media_path.slice(x.media_path.lastIndexOf('.'))); } catch (e) { alert('Could not download it: ' + e.message); } };
   window.stClipShow = function (id) {
@@ -287,7 +301,7 @@
       MK.studs = await galFetch('student_profiles?select=id,student_name,photo_release&is_demo=is.false&order=student_name') || [];
       MK.books = await galFetch('class_bookings?select=status,heard_from&archived_at=is.null') || [];
       var v = await galFetch('site_visits?select=ref,page,vid&t=gte.' + (Date.now() - 30 * 864e5) + '&limit=5000') || [], o = {};
-      v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o; MK.vis = v; await links().catch(function () {});
+      v.forEach(function (x) { var r = String(x.ref || '').toLowerCase(), c = /instagram/.test(r) ? 'Instagram' : /tiktok/.test(r) ? 'TikTok' : /google|bing|yahoo|duckduckgo/.test(r) ? 'Website or Google' : /mail|outlook/.test(r) ? 'Email' : ''; if (c) o[c] = (o[c] || 0) + 1; }); MK.visits = o; MK.vis = v; await links().catch(function () {}); MK.shows = await galFetch('student_shows?select=id,student_id,path,secs,promo_ok,created_at&status=eq.saved&order=created_at.desc&limit=20').catch(function () { return []; }) || [];
     } catch (e) { MK.err = e && e.signin ? 'signin' : (e.message || 'try again'); }
     if (!busy() && MK.edit == null) draw();
   }

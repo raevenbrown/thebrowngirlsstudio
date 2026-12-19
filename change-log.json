@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1219-autosend",
+ "at": "2026-12-19T17:05:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "When a student records a show, it now sends itself to Mrs. Brown as soon as recording stops. No Save button. A copy waits on the iPad until it arrives, even if the page closes or Wi-Fi drops. New recordings show up in Marketing Channels, Chapter 1. All student accounts."
+},
+{
  "id": "c1219-fix400",
  "at": "2026-12-19T16:54:00-05:00",
  "who": "Claude",

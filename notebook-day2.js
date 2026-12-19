@@ -148,9 +148,8 @@ var SC = [
     if (ph === 'ready') return box('YOU LOOK GREAT!', 0, C + cue + btn('roll', '🎬 Start my show!', 'hot') + btn('camoff', 'Turn the camera off', 'lite'));
     if (ph === 'count') return box('GET READY', 0, C + cue);
     if (ph === 'rec') return box('● RECORDING <span id="d2clock">' + mmss() + '</span>', 1, C + cue + btn('cut', '⏹ I\'m done!', 'hot'));
-    if (ph === 'review') return box('WATCH YOUR SHOW', 0, C + (cam.msg ? '<p role="alert" ' + P + '><b>' + cam.msg + '</b></p>' : '') + '<div class="g2stamp">' + btn('keep', '💾 Save my show', 'hot') + btn('camon', '↺ Record it again', 'lite') + '</div><small>Nothing is saved until you press Save.</small>');
-    if (ph === 'up') return box('SAVING', 0, '<p ' + P + '><b id="d2up">Saving your show… ' + cam.pct + '%</b><br>Keep this page open.</p>');
-    if (ph === 'saved') return box('SAVED ✓', 0, '<b>🏆</b><p ' + P + '>Your show is saved for Mrs. Brown!' + (D('air').rec === 'y' ? '<br>Grown-ups: faces get blurred before anything is posted.' : '') + '</p>' + btn('camon', '↺ Record another one', 'lite')) + own;
+    if (ph === 'review') return box('WATCH YOUR SHOW', 0, C + (cam.msg ? '<p role="alert" ' + P + '><b>' + cam.msg + '</b></p>' : '') + '<div class="g2stamp">' + btn('keep', '👍 I love it', 'hot') + btn('camon', '↺ Record another one', 'lite') + '</div><small id="d2sent" role="status">' + sentText() + '</small>');
+    if (ph === 'saved') return box('SAVED ✓', 0, '<b>🏆</b><p ' + P + '><span id="d2sent" role="status">' + sentText() + '</span>' + (D('air').rec === 'y' ? '<br>Grown-ups: faces get blurred before anything is posted.' : '') + '</p>' + btn('camon', '↺ Record another one', 'lite')) + own;
     if (ph === 'err') return box('CAMERA', 0, '<p role="alert" ' + P + '>' + cam.msg + '</p><div class="g2stamp">' + btn('camon', 'Try again', 'hot') + btn('yes:n', 'Do the show without recording', 'lite') + '</div>');
     return box(d.rec === 'y' ? 'OKAY TO RECORD' : 'PRIVATE RECORDING', 0, '<b>🎥</b>' + cue + btn('camon', '📷 Turn on my camera', 'hot')) + own; },
   ok: function () { return !!D('air').n; }, t: ['Wait for the grown-up. The grown-up types a name and picks yes, private, or no. The camera can\'t turn on without it.', 'The student\'s own camera records the show. Saved shows land in your pipeline, in the student\'s card under Show recordings.', 'If another app is using the camera, like Google Meet on the same iPad, it may not turn on. Put Meet on a different phone or laptop.', 'Let her open it: "Hey! Are you ready for my show?" Then don\'t talk. Count to five before you help.', 'In the pipeline, tap "Make it ready to post" to blur every face. Watch the blurred copy all the way through before you post.', 'After, ask the grown-up: "What did she teach you?"'] },
@@ -338,7 +337,7 @@ function draw() {
     (c.i ? '<button type="button" class="btn light g2sm" data-d2="back">← Back</button>' : '') + '</div><span id="d2save" class="savestate bad" role="status"></span></div>';
   lastScr = scr; fx = ''; lights(c.i === 1 || (q.z === 6 && !q.copy && boss().length > 0));
   camMount();
-  if (say !== lastSaid) { lastSaid = say; if (!/^(ask|count|rec|up|err)$/.test(cam.phase)) speak(say, who); } /* never talk over a recording */
+  if (say !== lastSaid) { lastSaid = say; if (!/^(ask|count|rec|err)$/.test(cam.phase)) speak(say, who); } /* never talk over a recording */
   if (won) { yay(); party(60); touch(); }
   if (D('rec', { l: [] }).l.length > 2 && !c.d.rec.out && !think) think = setTimeout(function () { think = null; var r = cur() && cur().d.rec; if (!r || r.l.length < 3 || !on()) return; r.out = 1; fx = 'pop'; yay(); party(30); draw(); touch(); }, 1600);
 }
@@ -353,14 +352,19 @@ function lights(off) {
 }
 
 /* ---------- show camera (asked by Raeven, Dec 18, 2026) ----------
-   The grown-up says yes FIRST, every time the page opens. Nothing leaves this device until "Save my show".
+   The grown-up says yes FIRST, every time the page opens. Dec 19, 2026: a show is sent by itself the moment recording stops (nobody has to press
+   Save), a copy waits on this device until Mrs. Brown has it, and anything left over is sent the next time any notebook opens here.
    Saved shows go to a private folder (student-shows). Only Mrs. Brown can watch them, in the pipeline. */
 var cam = { phase: 'off', msg: '', pct: 0, stream: null, rec: null, parts: [], blob: null, url: '', el: null, secs: 0 }, yes = { name: '', kind: '', at: '' }, SHOWMAX = 120;
 function needYes() { var d = D('air'); return !locked() && !yes.kind && (cam.ask || (!d.n && (d.rec === 'y' || d.rec === 'p'))); }
-function yesText() { var f = esc(first()); return 'I\'m ' + f + '\'s parent or guardian. Mrs. Brown may record this show and use it to <b>promote The AI Lab</b> on her website, social media and materials for schools. <b>' + f + '\'s face will always be blurred</b>, and so will mine if I\'m in it. Our voices may be heard. ' + f + '\'s full name and school will never be shown. I can change my mind any time by telling Mrs. Brown.'; }
-function privText() { return 'I\'m ' + first() + '\'s parent or guardian. Mrs. Brown may record this show and keep it private for class. It may NOT be shared or used to promote The AI Lab.'; }
+function yesText() { var f = esc(first()); return 'I\'m ' + f + '\'s parent or guardian. Mrs. Brown may record this show and use it to <b>promote The AI Lab</b> on her website, social media and materials for schools. <b>' + f + '\'s face will always be blurred</b>, and so will mine if I\'m in it. Our voices may be heard. ' + f + '\'s full name and school will never be shown. The video goes to Mrs. Brown as soon as recording stops. I can change my mind any time by telling Mrs. Brown.'; }
+function privText() { return 'I\'m ' + first() + '\'s parent or guardian. Mrs. Brown may record this show and keep it private for class. It may NOT be shared or used to promote The AI Lab. The video goes to Mrs. Brown as soon as recording stops.'; }
 function camStop() { if (cam.timer) { clearInterval(cam.timer); cam.timer = null; } if (cam.rec && cam.rec.state !== 'inactive') { cam.rec.onstop = null; try { cam.rec.stop(); } catch (e) {} } cam.rec = null; if (cam.stream) cam.stream.getTracks().forEach(function (x) { x.stop(); }); cam.stream = null; }
-function camClear(ph) { camStop(); cam.run = (cam.run || 0) + 1; if (cam.url) URL.revokeObjectURL(cam.url); cam.url = ''; cam.blob = null; cam.parts = []; cam.msg = ''; cam.pct = 0; cam.el = null; cam.phase = ph || 'off'; }
+function camClear(ph) {
+  if (cam.phase === 'rec' && cam.rec && cam.rec.state !== 'inactive') { /* leaving mid-show: finish the file and send what was filmed */
+    var R = cam.rec, P = cam.parts, w = who(), sec = cam.secs, id = cam.sid; cam.rec = null; cam.sid = ''; R.onstop = function () { mail(new Blob(P, { type: /webm/.test(R.mimeType || '') ? 'video/webm' : 'video/mp4' }), sec, w, id); }; try { R.stop(); } catch (e) {}
+  }
+  camStop(); cam.run = (cam.run || 0) + 1; if (cam.url) URL.revokeObjectURL(cam.url); cam.url = ''; cam.blob = null; cam.parts = []; cam.msg = ''; cam.pct = 0; cam.el = null; cam.phase = ph || 'off'; }
 function camBusy() { return cam.phase !== 'off' && cam.phase !== 'saved'; }
 function camMount() { var b = $('d2cam'); if (!b || !cam.el) return; if (cam.el.parentNode !== b) b.appendChild(cam.el); if (!cam.el.controls) { var p = cam.el.play(); if (p && p.catch) p.catch(function () {}); } }
 function camEl(live) { var v = document.createElement('video'); v.setAttribute('playsinline', ''); v.playsInline = true; v.className = 'g2cam' + (live ? ' mir' : ''); if (live) { v.muted = true; v.autoplay = true; v.srcObject = cam.stream; } else { v.controls = true; v.preload = 'metadata'; v.src = cam.url; } v.setAttribute('aria-label', live ? 'Your camera' : 'Your show'); return v; }
@@ -385,28 +389,57 @@ function camRoll() {
 function camRec() {
   var ty = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(function (x) { try { return MediaRecorder.isTypeSupported(x); } catch (e) { return false; } })[0], me = cam.run;
   try { cam.rec = new MediaRecorder(cam.stream, Object.assign({ videoBitsPerSecond: 2500000, audioBitsPerSecond: 128000 }, ty ? { mimeType: ty } : {})); } catch (e) { return camFail('This browser can\'t record here. Open the notebook in Safari or Chrome.'); }
-  cam.parts = []; cam.rec.ondataavailable = function (e) { if (e.data && e.data.size) cam.parts.push(e.data); };
+  var bits = cam.parts = []; cam.rec.ondataavailable = function (e) { if (e.data && e.data.size) { bits.push(e.data); if (cam.parts === bits && cam.phase === 'rec' && cam.parts.length % 4 === 0) keepPart(); } };
   cam.rec.onstop = function () {
     if (me !== cam.run) return; var kind = /webm/.test(cam.rec.mimeType || ty || '') ? 'video/webm' : 'video/mp4', b = new Blob(cam.parts, { type: kind }); cam.rec = null; camStop();
     if (!b.size) return camFail('That one didn\'t record. Let\'s try again.');
-    cam.blob = b; cam.url = URL.createObjectURL(b); cam.el = camEl(false); cam.phase = 'review'; cam.msg = ''; D('air').n = 1; draw(); touch();
+    cam.blob = b; cam.url = URL.createObjectURL(b); cam.el = camEl(false); cam.phase = 'review'; cam.msg = ''; D('air').n = 1; mail(b, cam.secs); draw(); touch();
   };
   if (cam.stream.getTracks().some(function (x) { return x.readyState === 'ended'; })) return camFail('The camera turned off. Let\'s try again.');
   cam.stream.getTracks().forEach(function (x) { x.onended = camCut; });
-  left = 0; cam.phase = 'rec'; cam.t0 = Date.now(); cam.rec.start(1000); draw();
+  cam.sid = newId(); left = 0; cam.phase = 'rec'; cam.t0 = Date.now(); cam.rec.start(1000); draw();
   cam.timer = setInterval(function () { if (me !== cam.run) return; if (!on()) return camClear('off'); left = cam.secs = Math.round((Date.now() - cam.t0) / 1000); var x = $('d2clock'); if (x) x.textContent = mmss(); if (left >= SHOWMAX) camCut(); }, 500);
 }
 function camCut() { if (cam.phase !== 'rec' || !cam.rec) return; cam.secs = Math.max(1, Math.round((Date.now() - cam.t0) / 1000)); clearInterval(cam.timer); cam.timer = null; if (cam.rec.state !== 'inactive') cam.rec.stop(); }
-function camPut(path, blob) { return new Promise(function (ok, no) { var q = new XMLHttpRequest(); q.open('POST', X.store.url + '/storage/v1/object/student-shows/' + path); q.setRequestHeader('apikey', X.store.key); q.setRequestHeader('Authorization', 'Bearer ' + X.store.key); q.setRequestHeader('Content-Type', blob.type); q.upload.onprogress = function (e) { if (e.lengthComputable) { cam.pct = Math.min(99, Math.round(e.loaded / e.total * 100)); var u = $('d2up'); if (u) u.textContent = 'Saving your show… ' + cam.pct + '%'; } }; q.onload = function () { q.status < 300 ? ok() : no(new Error('up ' + q.status)); }; q.onerror = function () { no(new Error('net')); }; q.send(blob); }); }
-async function camSave() {
-  if (cam.phase !== 'review' || !cam.blob || !yes.kind) return; var me = cam.run; if (cam.el) try { cam.el.pause(); } catch (e) {}
-  cam.phase = 'up'; cam.pct = 0; draw();
-  try {
-    var r = await X.rpc('nb_show_start', { p_code: X.code(), p_lesson: 'day2', p_mime: cam.blob.type, p_bytes: cam.blob.size, p_secs: cam.secs, p_promo: yes.kind === 'y', p_name: yes.name, p_text: yes.kind === 'y' ? plainText(yesText()) : privText() });
-    if (!r.ok) throw new Error(r.error); await camPut(r.path, cam.blob); r = await X.rpc('nb_show_done', { p_code: X.code(), p_id: r.id }); if (!r.ok) throw new Error(r.error);
-    if (me !== cam.run) return; camClear('saved'); D('air').saved = 1; yay(); party(60); draw(); touch();
-  } catch (e) { if (me !== cam.run) return; cam.phase = 'review'; cam.msg = e.message === 'too_many' ? 'That\'s a lot of shows today! Ask Mrs. Brown for help.' : 'It didn\'t save yet. Check the Wi-Fi, then press Save again. Your show is still here.'; draw(); }
+/* The outbox. Each show is written to this device first, then sent, then cleared. No internet, a closed page or a refresh can't lose it. */
+var out = { last: '', pct: 0, busy: false, mem: [], t: null };
+function sentText() { return out.last === 'ok' ? 'Mrs. Brown has your show ✓' : out.last === 'wait' ? 'Your show is safe on this device. It sends by itself when the Wi-Fi is back.' : 'Sending your show to Mrs. Brown… ' + out.pct + '%'; }
+function sentShow() { var e = $('d2sent'); if (e) e.textContent = sentText(); }
+function box0(mode, fn) { return new Promise(function (ok, no) { var q; try { q = indexedDB.open('ailab-shows', 1); } catch (e) { return no(e); } q.onupgradeneeded = function () { q.result.createObjectStore('out', { keyPath: 'id' }); }; q.onerror = function () { no(q.error); }; q.onsuccess = function () { var db = q.result, t, g; try { t = db.transaction('out', mode); g = fn(t.objectStore('out')); } catch (e) { db.close(); return no(e); } t.oncomplete = function () { db.close(); ok(g && g.result); }; t.onerror = t.onabort = function () { db.close(); no(t.error); }; }; }); }
+function newId() { return Date.now() + '-' + Math.random().toString(36).slice(2, 8); }
+/* Every few seconds while the camera rolls, so even a closed page leaves Mrs. Brown what was filmed so far. */
+async function keepPart() {
+  var id = cam.sid, ty = /webm/.test((cam.rec && cam.rec.mimeType) || '') ? 'video/webm' : 'video/mp4', b = new Blob(cam.parts, { type: ty }), row = { id: id, code: X.code(), type: ty, secs: Math.max(1, cam.secs), promo: yes.kind === 'y', name: yes.name, text: yes.kind === 'y' ? plainText(yesText()) : privText(), at: Date.now() };
+  try { row.buf = await b.arrayBuffer(); if (cam.sid === id && cam.phase === 'rec') await box0('readwrite', function (o) { return o.put(row); }); } catch (e) {}
 }
+function who() { return { code: X.code(), promo: yes.kind === 'y', name: yes.name, text: yes.kind === 'y' ? plainText(yesText()) : privText(), ok: !!yes.kind }; }
+async function mail(blob, secs, w, id) {
+  w = w || who(); if (!w.ok || !blob || !blob.size) return;
+  var it = { id: id || cam.sid || newId(), code: w.code, type: /webm/.test(blob.type) ? 'video/webm' : 'video/mp4', secs: Math.max(1, secs || 1), promo: w.promo, name: w.name, text: w.text, at: Date.now() };
+  if (!id) cam.sid = ''; out.last = ''; out.pct = 0; out.now = it.id; it.blob = blob; out.mem.push(it);
+  try { var buf = await blob.arrayBuffer(); await box0('readwrite', function (o) { return o.put({ id: it.id, code: it.code, type: it.type, secs: it.secs, promo: it.promo, name: it.name, text: it.text, at: it.at, buf: buf }); }); } catch (e) {}
+  post();
+}
+async function post() {
+  if (out.busy) return; out.busy = true; clearTimeout(out.t); var left = 0, seen = {};
+  try {
+    var L = out.mem.slice(), D1 = []; try { D1 = await box0('readonly', function (o) { return o.getAll(); }) || []; } catch (e) {}
+    L.forEach(function (x) { seen[x.id] = 1; }); D1.forEach(function (x) { if (!seen[x.id] && x.id !== cam.sid) { x.blob = new Blob([x.buf], { type: x.type }); L.push(x); } });
+    for (var i = 0; i < L.length; i++) {
+      var x = L[i], mine1 = x.id === out.now;
+      try {
+        var r = await X.rpc('nb_show_start', { p_code: x.code, p_lesson: 'day2', p_mime: x.type, p_bytes: x.blob.size, p_secs: x.secs, p_promo: x.promo, p_name: x.name, p_text: x.text });
+        if (!r.ok) throw new Error(r.error); await camPut(r.path, x.blob, mine1); r = await X.rpc('nb_show_done', { p_code: x.code, p_id: r.id }); if (!r.ok) throw new Error(r.error);
+        out.mem = out.mem.filter(function (m) { return m.id !== x.id; }); try { await box0('readwrite', function (o) { return o.delete(x.id); }); } catch (e) {}
+        if (mine1) { out.last = 'ok'; sentShow(); if (on()) { D('air').saved = 1; touch(); } }
+      } catch (e) { left++; if (mine1) { out.last = 'wait'; sentShow(); } }
+    }
+  } finally { out.busy = false; }
+  if (left || out.mem.length) out.t = setTimeout(post, left ? 20000 : 100);
+}
+function camPut(path, blob, show) { return new Promise(function (ok, no) { var q = new XMLHttpRequest(); q.open('POST', X.store.url + '/storage/v1/object/student-shows/' + path); q.setRequestHeader('apikey', X.store.key); q.setRequestHeader('Authorization', 'Bearer ' + X.store.key); q.setRequestHeader('Content-Type', blob.type); q.upload.onprogress = function (e) { if (show && e.lengthComputable) { out.last = ''; out.pct = Math.min(99, Math.round(e.loaded / e.total * 100)); sentShow(); } }; q.onload = function () { q.status < 300 ? ok() : no(new Error('up ' + q.status)); }; q.onerror = function () { no(new Error('net')); }; q.send(blob); }); }
+window.addEventListener('online', post); setTimeout(post, 3000);
+function camSave() { if (cam.phase !== 'review') return; if (cam.el) try { cam.el.pause(); } catch (e) {} camClear('saved'); yay(); party(60); draw(); touch(); }
 function plainText(h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
 
 /* ---------- playing ---------- */
@@ -512,7 +545,7 @@ async function pull() {
   if (document.hidden || dirty || dg || clock || camBusy()) return; var a = document.activeElement; if (a && /TEXTAREA|SELECT/.test(a.tagName)) return;
   try { var d = await X.rpc('nb_open', { p_code: X.code() }); if (!d.ok || dirty || dg || camBusy() || !on()) return; var l = d.lessons && d.lessons.day2; if (l && l.state && (+l.state.rev || 0) > (+s.rev || 0)) { data().lessons.day2 = l; s = norm(l.state); draw(); } } catch (e) {}
 }
-function flush() { if (s && dirty) save(false); }
+function flush() { if (cam.phase === 'rec') camClear('off'); if (s && dirty) save(false); }
 window.addEventListener('pagehide', flush); window.addEventListener('online', flush);
 
 /* Only what the games need. Colors are the notebook's own (--brown, --accent, --edge...). */
