@@ -576,6 +576,7 @@ id="payTax" data-val="Dedicated Pool">Dedicated Pool</p>
 <p class="text-xs text-slate-400 mt-1">Every class you teach, with the deliverables you made for it. Tick what you actually used, then copy the list into the next event.</p></div>
 <button type="button" onclick="evUpsert()" class="px-4 py-2 rounded-xl bg-amber-500 text-dark-900 text-sm font-bold">+ Add event</button></div>
 <div id="evDeals" class="space-y-3"></div>
+<div id="pbBox" class="space-y-4"></div>
 <div id="evList" class="space-y-4"></div>
 </div>
 <div id="mainView-labparents" class="p-4 sm:p-8 space-y-6 max-w-5xl mx-auto w-full hidden"><nav class="lab-bar" aria-label="AI Lab sections"><a href="#view=ailab" onclick="switchMainView('ailab')">School simulation</a><a href="#view=labparents" onclick="switchMainView('labparents')" aria-current="page">Parents</a><a href="#view=cohort1" onclick="switchMainView('cohort1')">Saturday classes</a></nav><div id="labParents" class="space-y-4"></div></div>
@@ -5737,6 +5738,7 @@ try { hxFilesPage(); } catch (e) {}
 if (viewName === 'events') {
 document.getElementById('pageTitle').innerText = "Classes & Events";
 renderEventsPage();
+try { pbLoad(); } catch (e) {}
 }
 if (viewName === 'labparents') {
 document.getElementById('pageTitle').innerText = "AI Lab · Parents";
@@ -7809,7 +7811,8 @@ try { var _cal = document.getElementById('mainView-calendar'); if (_cal && !_cal
 try { var _cv = document.getElementById('mainView-cohort1'); if (_cv && !_cv.classList.contains('hidden')) c1Render(); } catch (e) {}
 function alertSafe(t) { var m = document.getElementById('grMsg'); if (m) m.textContent = t; else console.log(t); }
 </script>
-<script src="studio-tabs.js?b=2026.12.19-7"></script>
+<script src="playbook.js?b=2026.12.20-1"></script>
+<script src="studio-tabs.js?b=2026.12.20-1"></script>
 <script src="lab-tabs.js?b=2026.12.17-2"></script>
 </body>
 </html>

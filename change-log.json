@@ -2,6 +2,24 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c1220-playbook",
+ "at": "2026-12-20T07:00:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Classes & Events",
+ "type": "change",
+ "text": "Classes & Events now logs the activity, results and what to change for every class and event, with 12 activity ideas. Marketing Channels now shows which posts and posting times are working. Private."
+},
+{
+ "id": "c1219-gridtools",
+ "at": "2026-12-19T21:45:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Marketing Channels",
+ "type": "change",
+ "text": "My feed on the phone preview can now be arranged: add photos, move posts around, take one off, see the grid up to tonight, and change the cover of any post. The order saves privately."
+},
+{
  "id": "c1219-postcal",
  "at": "2026-12-19T18:20:00-05:00",
  "who": "Claude",

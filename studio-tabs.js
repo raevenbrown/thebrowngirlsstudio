@@ -114,17 +114,19 @@
   }
   /* The order a story gets told in. Every clip and post can take one of these parts. */
   var STORY = [['hook', 'The question', 'Makes people stop and guess.'], ['lesson', 'The lesson', 'How AI works, in plain words.'], ['proof', 'The proof', 'She learned it. Now she teaches it.'], ['heart', 'The heart', 'What we stand for.']];
-  var F = [['platform', 'Platform'], ['title', 'What the post is'], ['url', 'Post link'], ['caption', 'Caption'], ['hashtags', 'Hashtags'], ['plan_on', 'Goes out on'], ['kind', 'Photo or video'], ['posted_on', 'Date posted'], ['status', 'Status'], ['story', 'Part of the story'], ['views', 'Views'], ['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saves'], ['shares', 'Shares'], ['leads', 'Leads it brought'], ['notes', 'What to change next time']];
-  var NUMS = ['views', 'likes', 'comments', 'saves', 'shares', 'leads'];
+  var F = [['platform', 'Platform'], ['title', 'What the post is'], ['url', 'Post link'], ['caption', 'Caption'], ['hashtags', 'Hashtags'], ['plan_on', 'Goes out on'], ['kind', 'Photo or video'], ['posted_on', 'Date posted'], ['post_time', 'Time posted'], ['account', 'Which page'], ['is_trial', 'Trial reel?'], ['status', 'Status'], ['story', 'Part of the story'], ['views', 'Views'], ['likes', 'Likes'], ['comments', 'Comments'], ['saves', 'Saves'], ['shares', 'Shares'], ['watch_secs', 'Average seconds watched'], ['follows', 'New followers'], ['leads', 'Leads it brought'], ['notes', 'What to change next time']];
+  var NUMS = ['views', 'likes', 'comments', 'saves', 'shares', 'watch_secs', 'follows', 'leads'];
   function form(x) {
     var opt = function (a, v) { return a.map(function (o) { return '<option value="' + o + '"' + (o === v ? ' selected' : '') + '>' + o.charAt(0).toUpperCase() + o.slice(1) + '</option>'; }).join(''); };
     return '<form onsubmit="return stPostSave(event)" class="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-xl border border-dark-600 bg-dark-700 p-4">' + F.map(function (f) { var k = f[0], v = x[k] == null ? '' : x[k], wide = /title|url|caption|notes|hashtags/.test(k) ? ' col-span-2' : '', el;
       if (k === 'platform') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1">' + opt(['Instagram', 'TikTok', 'YouTube', 'Facebook'], v || 'Instagram') + '</select>';
       else if (k === 'status') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1">' + opt(['idea', 'editing', 'scheduled', 'posted'], v || 'posted') + '</select>';
+      else if (k === 'account') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1">' + opt(['Studio', 'Personal'], v || 'Studio') + '</select>';
+      else if (k === 'is_trial') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1"><option value="false">No</option><option value="true"' + (v === true ? ' selected' : '') + '>Yes</option></select>';
       else if (k === 'story') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1"><option value="">Not picked yet</option>' + STORY.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
       else if (k === 'kind') el = '<select id="mk_' + k + '" class="' + IN + ' mt-1"><option value="">Not picked yet</option>' + opt(['photo', 'video', 'carousel'], v) + '</select>';
       else if (k === 'caption' || k === 'notes') el = '<textarea id="mk_' + k + '" rows="3" class="' + IN + ' mt-1">' + E(v) + '</textarea>';
-      else el = '<input id="mk_' + k + '" type="' + (k === 'posted_on' || k === 'plan_on' ? 'date' : NUMS.indexOf(k) >= 0 ? 'number" min="0' : k === 'url' ? 'url' : 'text') + '"' + (k === 'title' ? ' required maxlength="160"' : '') + ' value="' + E(v) + '" class="' + IN + ' mt-1">';
+      else el = '<input id="mk_' + k + '" type="' + (k === 'posted_on' || k === 'plan_on' ? 'date' : NUMS.indexOf(k) >= 0 ? 'number" min="0' : k === 'url' ? 'url' : k === 'post_time' ? 'time' : 'text') + '"' + (k === 'title' ? ' required maxlength="160"' : '') + ' value="' + E(v) + '" class="' + IN + ' mt-1">';
       return '<label class="text-xs font-semibold text-slate-400' + wide + '">' + f[1] + el + '</label>'; }).join('') +
       '<div class="col-span-2 sm:col-span-4 flex flex-wrap gap-2 items-center"><button class="' + B1 + '">Save post</button><button type="button" class="' + B2 + '" onclick="stPostEdit(null)">Cancel</button><span id="mkMsg" class="text-xs text-rose-400"></span></div></form>';
   }
@@ -293,14 +295,69 @@ player(x, MK.urls[x.media_path] || '');
   var KIND = { photo: 'Photo', video: 'Video', carousel: 'Slides' };
   function thumb(x, css) { var u = x.pics && MK.urls[x.pics[0]], v = !u && x.media_path && MK.urls[x.media_path]; css += ';width:100%;height:100%;object-fit:cover;display:block;pointer-events:none'; return u ? '<img src="' + E(u) + '" alt="" style="' + css + '">' : v ? '<video src="' + E(v) + '#t=1" muted playsinline preload="metadata" tabindex="-1" style="' + css + '"></video>' : ''; }
   function nextUp() { var t = iso(new Date()), L = plans().filter(function (x) { return x.status !== 'posted'; }); return L.filter(function (x) { return x.plan_on >= t; })[0] || L[L.length - 1] || plans().pop() || null; }
+  /* My feed (asked by Raeven, Dec 19, 2026): add photos, move posts around and see the grid before posting.
+     Order is saved as one private row (marketing_grid). Keys: p12 = a planned post, g:path = a post already on Instagram. */
+  function gridAll() {
+    var G = (MK.ig && MK.ig.grid) || [], sv = (MK.grid && MK.grid.order) || [], off = (MK.grid && MK.grid.off) || [], up = G.map(function (g) { return g.title; });
+    var A = (MK.posts || []).filter(function (p) { return p.audience !== 'parents' && (p.plan_on || sv.indexOf('p' + p.id) >= 0) && up.indexOf(p.title) < 0; });
+    A.sort(function (a, b) { var x = a.plan_on || '9999', y = b.plan_on || '9999'; return x < y ? 1 : x > y ? -1 : b.id - a.id; });
+    var L = A.map(function (p) { return { k: 'p' + p.id, p: p }; }).concat(G.map(function (g) { return { k: 'g:' + g.img, g: g }; })).filter(function (c) { return off.indexOf(c.k) < 0; });
+    if (!sv.length) return L;
+    var fresh = L.filter(function (c) { return sv.indexOf(c.k) < 0; }), kept = L.filter(function (c) { return sv.indexOf(c.k) >= 0; }).sort(function (a, b) { return sv.indexOf(a.k) - sv.indexOf(b.k); });
+    return fresh.concat(kept);
+  }
+  function gridSave(order, off) {
+    var old = MK.grid, g = { order: order, off: off || (old && old.off) || [] }; MK.grid = g; draw();
+    return galFetch('marketing_grid?on_conflict=id', { method: 'POST', body: JSON.stringify({ id: 1, grid: g, updated_at: new Date().toISOString() }), headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } }).catch(function (e) { MK.grid = old; draw(); alert('Could not save the grid: ' + (e.signin ? 'please sign in on the Grants tab.' : e.message)); });
+  }
+  function feedGrid(x) {
+    var t = iso(new Date()), mv = !!MK.mv, L = gridAll().filter(function (c) { return !MK.now || !c.p || !c.p.plan_on || c.p.plan_on <= t; });
+    var b = function (f, w, on) { return '<button type="button" onclick="' + f + '" aria-pressed="' + !!on + '" style="flex:1 1 auto;min-height:40px;padding:8px 10px;font-size:12px;font-weight:700;border-radius:10px;border:0;cursor:pointer;' + (on ? 'background:#E18498;color:#402E2A' : 'background:#2c2c2e;color:#fff') + '">' + w + '</button>'; };
+    var hint = mv ? (MK.mvk ? 'Now tap the spot where it should go.' : 'Tap the post you want to move.') : 'Posts with a date are planned. The rest are already up.';
+    return '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 10px 4px"><label style="flex:1 1 auto;min-height:40px;padding:8px 10px;font-size:12px;font-weight:700;border-radius:10px;background:#FFD7DB;color:#402E2A;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">+ Add photos<input type="file" accept="image/*" multiple aria-label="Add photos to the grid" onchange="stGridAdd(this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>' + b('stGridMode()', mv ? 'Done' : 'Move posts', mv) + b('stGridNow()', 'Up to tonight', MK.now) + '</div>' +
+      '<p id="gridMsg" aria-live="polite" style="font-size:12px;color:#f5f5f5;padding:4px 14px 8px;margin:0">' + hint + '</p>' +
+      (mv && MK.mvk ? '<div style="display:flex;gap:6px;padding:0 10px 8px">' + b('stGridOff()', 'Take it off the grid') + b('stGridPut(null)', 'Never mind') + '</div>' : '') +
+      '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">' + L.map(function (c) {
+        var p = c.p, on = mv ? MK.mvk === c.k : p && x && p.id === x.id, name = p ? p.title : c.g.title, f = mv ? 'stGridPut(\'' + c.k.replace(/[^\w:.\/-]/g, '') + '\')' : p ? 'stPlanPick(' + p.id + ')' : '';
+        return '<button type="button"' + (f ? ' onclick="' + f + '"' : ' disabled') + ' aria-pressed="' + !!on + '" aria-label="' + E(name) + (p ? p.plan_on ? ', planned for ' + day(p.plan_on) : ', no date yet' : ', already up') + '" style="position:relative;padding:0;border:0;background:' + (p ? '#FFD7DB' : '#222') + ';aspect-ratio:3/4;overflow:hidden;' + (f ? 'cursor:pointer' : '') + (on ? ';outline:4px solid #E18498;outline-offset:-4px' : '') + '">' + (p ? thumb(p, '') : '<img src="' + E(c.g.img) + '" alt="" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none">') +
+          (p ? '<span style="position:absolute;left:4px;bottom:4px;background:#402E2A;color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px">' + (p.plan_on ? short(p.plan_on) : 'No date') + '</span>' : '') + '</button>'; }).join('') + '</div>' +
+      (MK.grid && ((MK.grid.order || []).length || (MK.grid.off || []).length) ? '<div style="padding:10px;display:flex">' + b('stGridReset()', 'Start over in date order') + '</div>' : '');
+  }
+  window.stGridMode = function () { MK.mv = !MK.mv; MK.mvk = null; draw(); };
+  window.stGridNow = function () { MK.now = !MK.now; MK.mvk = null; draw(); };
+  window.stGridPut = function (k) {
+    var a = MK.mvk; if (!k || k === a) { MK.mvk = null; return draw(); } if (!a) { MK.mvk = k; return draw(); }
+    var O = gridAll().map(function (c) { return c.k; }), i = O.indexOf(a), n = O.indexOf(k); MK.mvk = null; if (i < 0 || n < 0) return draw(); O.splice(i, 1); O.splice(n, 0, a); gridSave(O);
+  };
+  window.stGridOff = function () { var a = MK.mvk; MK.mvk = null; gridSave(gridAll().map(function (c) { return c.k; }).filter(function (k) { return k !== a; }), ((MK.grid && MK.grid.off) || []).concat(a)); };
+  window.stGridReset = function () { if (confirm('Put everything back in date order? Photos you added without a date move to Extras, and anything you took off comes back.')) { MK.mv = false; MK.mvk = null; gridSave([], []); } };
+  /* Any phone photo becomes a JPG no wider than 1080, so it is small and Instagram ready. */
+  async function shrink(f) {
+    var u = URL.createObjectURL(f), im = new Image();
+    try {
+      await new Promise(function (ok, no) { im.onload = ok; im.onerror = function () { no(new Error('this browser cannot open that photo.')); }; im.src = u; });
+      var w = Math.min(1080, im.naturalWidth), c = document.createElement('canvas'); c.width = w; c.height = Math.round(im.naturalHeight * w / im.naturalWidth); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      return await new Promise(function (ok, no) { c.toBlob(function (z) { z ? ok(z) : no(new Error('the photo could not be saved.')); }, 'image/jpeg', 0.9); });
+    } finally { URL.revokeObjectURL(u); }
+  }
+  async function putPic(f) { var z = await shrink(f), path = 'art/' + crypto.randomUUID() + '.jpg'; await store('class-media/' + path, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: z }); return path; }
+  window.stGridAdd = async function (files) {
+    files = [].slice.call(files); if (!files.length) return; if (document.activeElement) document.activeElement.blur();
+    var bad = [], ids = [], had = gridAll().map(function (c) { return c.k; }), say = function (t) { var m = document.getElementById('gridMsg'); if (m) m.textContent = t; };
+    for (var i = 0; i < files.length; i++) { var path = null; say('Adding photo ' + (i + 1) + ' of ' + files.length + '...');
+      try { path = await putPic(files[i]); var R = await galFetch('marketing_posts', { method: 'POST', body: JSON.stringify({ platform: 'Instagram', kind: 'photo', status: 'scheduled', title: 'New photo, ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), pics: [path] }), headers: { Prefer: 'return=representation' } }); ids.push('p' + R[0].id); }
+      catch (e) { bad.push(files[i].name + ': ' + (e.signin ? 'please sign in on the Grants tab.' : e.message)); if (path) store('class-media/' + path, { method: 'DELETE' }).catch(function () {}); } }
+    if (ids.length) { await gridSave(ids.concat(had)); await load(); }
+    if (bad.length) alert('Could not add ' + bad.join(' '));
+  };
+  window.stPlanCover = async function (id, files) {
+    var f = files[0], x = clip(id); if (!f) return; if (document.activeElement) document.activeElement.blur();
+    try { var path = await putPic(f), P = (x.pics || []).slice(); P[0] = path; await patch(id, { pics: P }); await load(); } catch (e) { alert('Could not change the cover: ' + (e.signin ? 'please sign in on the Grants tab.' : e.message)); }
+  };
   function planPhone(x) {
     var G = MK.ig || { handle: 'thebrowngirlscreativestudio', grid: [] }, feed = MK.pv === 'feed', tab = function (k, t) { var on = feed === (k === 'feed'); return '<button type="button" aria-pressed="' + on + '" onclick="stPlanView(\'' + k + '\')" style="flex:1;padding:9px 4px;font-size:12px;font-weight:700;color:#fff;background:none;border:0;border-bottom:2px solid ' + (on ? '#E18498' : '#2c2c2e') + ';cursor:pointer">' + t + '</button>'; }, body;
-    if (feed) {
-      var live = (MK.posts || []).filter(function (p) { return p.status === 'posted'; }).map(function (p) { return p.title; });
-      body = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">' + plans().filter(function (p) { return p.status !== 'posted'; }).reverse().map(function (p) {
-        return '<button type="button" onclick="stPlanPick(' + p.id + ')" aria-label="' + E(p.title) + ', planned for ' + day(p.plan_on) + '" style="position:relative;padding:0;border:0;background:#FFD7DB;aspect-ratio:3/4;overflow:hidden;cursor:pointer' + (x && p.id === x.id ? ';outline:3px solid #E18498;outline-offset:-3px' : '') + '">' + thumb(p, '') + '<span style="position:absolute;left:4px;bottom:4px;background:#402E2A;color:#fff;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px">' + short(p.plan_on) + '</span></button>'; }).join('') +
-        G.grid.map(function (g) { return '<div style="aspect-ratio:3/4;overflow:hidden;background:#222"><img src="' + E(g.img) + '" alt="' + E(g.title) + '" style="width:100%;height:100%;object-fit:cover;display:block"></div>'; }).join('') + '</div><p style="font-size:11px;color:#a4a8b0;padding:10px 14px;margin:0">Posts with a date are planned. The rest are already up.</p>';
-    } else if (!x) body = '<p style="font-size:13px;color:#f5f5f5;padding:60px 24px;text-align:center">Nothing on this day. Pick a post below the calendar and give it a date.</p>';
+    if (feed) body = feedGrid(x);
+    else if (!x) body = '<p style="font-size:13px;color:#f5f5f5;padding:60px 24px;text-align:center">Nothing on this day. Pick a post below the calendar and give it a date.</p>';
     else {
       var k = kindOf(x), P = x.pics || [], med;
       if (k === 'video' && MK.play === x.id && MK.urls[x.media_path]) med = '<video src="' + E(MK.urls[x.media_path]) + '" controls autoplay playsinline style="width:100%;aspect-ratio:9/16;display:block;background:#000"></video>';
@@ -336,7 +393,7 @@ player(x, MK.urls[x.media_path] || '');
     var step = function (n, t, h) { return '<div class="flex items-start gap-3"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:#402E2A;color:#F5EADC;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">' + n + '</span><div class="space-y-2" style="flex:1;min-width:0"><b class="text-sm text-slate-100">' + t + '</b><div class="flex flex-wrap gap-2">' + h + '</div></div></div>'; };
     return '<div class="rounded-xl border border-dark-600 bg-dark-700 p-4 space-y-3"><div><p class="text-xs font-bold" style="color:#9C4A5B">' + (x.plan_on ? day(x.plan_on) : 'No date yet') + ' &middot; ' + KIND[k] + '</p><b class="text-slate-100">' + E(x.title) + '</b>' + (x.notes ? '<p class="text-xs text-slate-300">' + E(x.notes) + '</p>' : '') + '</div>' +
       (x.status === 'posted' ? '<p>' + pill('Posted' + (x.posted_on ? ' ' + short(x.posted_on) : ''), true) + '</p>' : step(1, k === 'video' ? 'Save the video and thumbnail' : P.length > 1 ? 'Save the slides in order' : 'Save the photo', get.join('') || '<span class="text-xs text-slate-400">Not added yet.</span>') + step(2, 'Copy the caption and hashtags', b('stPlanCopy(' + x.id + ',this)', 'Copy it')) + step(3, 'Put it on Instagram, then tell the board', b('stPlanDone(' + x.id + ')', 'Mark as posted'))) +
-      '<div class="flex flex-wrap items-end gap-2"><label class="text-xs font-semibold text-slate-400">Move it to<input type="date" value="' + E(x.plan_on || '') + '" class="' + IN + ' mt-1" onchange="stPlanMove(' + x.id + ',this.value)"></label>' + b('stPostEdit(' + x.id + ')', 'Edit the words') + '</div></div>';
+      '<div class="flex flex-wrap items-end gap-2"><label class="text-xs font-semibold text-slate-400">Move it to<input type="date" value="' + E(x.plan_on || '') + '" class="' + IN + ' mt-1" onchange="stPlanMove(' + x.id + ',this.value)"></label>' + b('stPostEdit(' + x.id + ')', 'Edit the words') + '<label class="' + B2 + '" style="position:relative;cursor:pointer">' + (k === 'video' ? 'Change the cover' : P.length > 1 ? 'Change slide 1' : P.length ? 'Change the photo' : 'Add the photo') + '<input type="file" accept="image/*" aria-label="Choose a new picture" onchange="stPlanCover(' + x.id + ',this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label></div></div>';
   }
   function planner() {
     if (MK.err || !MK.posts || !MK.studs) return gate('your post calendar');
@@ -351,7 +408,7 @@ player(x, MK.urls[x.media_path] || '');
   window.stPlanMonth = function (m) { MK.mon = m; draw(); };
   window.stPlanPlay = async function (id) { try { await links(); } catch (e) { alert('Could not open it: ' + e.message); return; } MK.play = id; draw(); };
   window.stPlanMove = function (id, d) { if (document.activeElement) document.activeElement.blur(); MK.sel = id; MK.mon = d ? d.slice(0, 7) : MK.mon; patch(id, { plan_on: d || null }).then(load).catch(function (e) { alert('Could not move it: ' + e.message); }); };
-  window.stPlanDone = function (id) { var x = clip(id); if (!confirm('Mark "' + x.title + '" as posted today?')) return; MK.sel = null; MK.mon = null; patch(id, { status: 'posted', posted_on: iso(new Date()) }).then(load).catch(function (e) { alert('Could not save: ' + e.message); }); };
+  window.stPlanDone = function (id) { var x = clip(id); if (!confirm('Mark "' + x.title + '" as posted today?')) return; MK.sel = null; MK.mon = null; patch(id, { status: 'posted', posted_on: iso(new Date()), post_time: new Date().toTimeString().slice(0, 5) }).then(load).catch(function (e) { alert('Could not save: ' + e.message); }); };
   window.stPlanCopy = function (id, btn) {
     var x = clip(id), t = [x.caption, x.hashtags].filter(Boolean).join('\n\n'), ok = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy it'; }, 2500); };
     var old = function () { var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); var y = document.execCommand('copy'); a.remove(); if (y) ok(); else alert('Could not copy. Press and hold the caption on the phone to copy it.'); };
@@ -366,13 +423,13 @@ player(x, MK.urls[x.media_path] || '');
     el.innerHTML = '<div class="' + BOX + '"><div class="text-xs uppercase tracking-widest text-amber-400 font-bold">Marketing Channels</div><h2 class="text-lg font-bold text-slate-100">Our story, from the classroom to the world</h2><nav aria-label="Chapters" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">' +
       CHAP.map(function (x, i) { var on = n === i + 1; return '<button type="button" onclick="stChap(' + (i + 1) + ')"' + (on ? ' aria-current="step"' : '') + ' class="rounded-xl border border-dark-600 p-3" style="text-align:left;' + (on ? 'background:#FFD7DB;border:2px solid #402E2A' : '') + '"><span class="block text-xs text-slate-400">Chapter ' + (i + 1) + '</span><b class="text-sm text-slate-100">' + x[0] + '</b></button>'; }).join('') + '</nav></div>' +
       '<div id="mkChap" tabindex="-1" style="outline:none"><h2 class="text-lg font-bold text-slate-100">' + c[0] + '</h2><p class="text-sm text-slate-300">' + c[1] + '</p></div>' +
-      (n === 1 ? planner() : n === 2 ? classMedia() : n === 3 ? shaping() : n === 4 ? phone() + '<div id="mkPosts" tabindex="-1">' + posts() + '</div>' : traffic() + scoreboard() + leadList() + sources()) +
+      (n === 1 ? planner() : n === 2 ? classMedia() : n === 3 ? shaping() : n === 4 ? phone() + '<div id="mkPosts" tabindex="-1">' + posts() + '</div>' : (MK.err ? '' : window.pbWorks ? pbWorks(MK.posts) : '') + traffic() + scoreboard() + leadList() + sources()) +
       (n < 5 ? '<button type="button" class="' + B2 + '" onclick="stChap(' + (n + 1) + ')">Next: ' + CHAP[n][0] + ' &rarr;</button>' : '');
   }
   window.stMarketing = function () { draw(); load(); if (!MK.ig) fetch('ig-feed.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { MK.ig = j; if (!busy() && MK.edit == null) draw(); }).catch(function () {}); };
   async function load() {
     try {
-      MK.posts = await galFetch('marketing_posts?select=*&order=posted_on.desc.nullsfirst,id.desc') || []; MK.err = '';
+      MK.posts = await galFetch('marketing_posts?select=*&order=posted_on.desc.nullsfirst,id.desc') || []; MK.err = ''; var gr = await galFetch('marketing_grid?select=grid&id=eq.1').catch(function () { return null; }); if (gr) MK.grid = gr[0] ? gr[0].grid : null;
       MK.studs = await galFetch('student_profiles?select=id,student_name,photo_release&is_demo=is.false&order=student_name') || [];
       MK.books = await galFetch('class_bookings?select=status,heard_from&archived_at=is.null') || [];
       var v = await galFetch('site_visits?select=ref,page,vid&t=gte.' + (Date.now() - 30 * 864e5) + '&limit=5000') || [], o = {};
