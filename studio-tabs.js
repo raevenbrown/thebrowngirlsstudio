@@ -311,10 +311,10 @@ player(x, MK.urls[x.media_path] || '');
     return galFetch('marketing_grid?on_conflict=id', { method: 'POST', body: JSON.stringify({ id: 1, grid: g, updated_at: new Date().toISOString() }), headers: { Prefer: 'resolution=merge-duplicates,return=minimal' } }).catch(function (e) { MK.grid = old; draw(); alert('Could not save the grid: ' + (e.signin ? 'please sign in on the Grants tab.' : e.message)); });
   }
   function feedGrid(x) {
-    var t = iso(new Date()), mv = !!MK.mv, L = gridAll().filter(function (c) { return !MK.now || !c.p || !c.p.plan_on || c.p.plan_on <= t; });
+    var mv = !!MK.mv, all = !!MK.plan || mv, L = gridAll().filter(function (c) { return all || !c.p || c.p.status === 'posted'; });
     var b = function (f, w, on) { return '<button type="button" onclick="' + f + '" aria-pressed="' + !!on + '" style="flex:1 1 auto;min-height:40px;padding:8px 10px;font-size:12px;font-weight:700;border-radius:10px;border:0;cursor:pointer;' + (on ? 'background:#E18498;color:#402E2A' : 'background:#2c2c2e;color:#fff') + '">' + w + '</button>'; };
-    var hint = mv ? (MK.mvk ? 'Now tap the spot where it should go.' : 'Tap the post you want to move.') : 'Posts with a date are planned. The rest are already up.';
-    return '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 10px 4px"><label style="flex:1 1 auto;min-height:40px;padding:8px 10px;font-size:12px;font-weight:700;border-radius:10px;background:#FFD7DB;color:#402E2A;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">+ Add photos<input type="file" accept="image/*" multiple aria-label="Add photos to the grid" onchange="stGridAdd(this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>' + b('stGridMode()', mv ? 'Done' : 'Move posts', mv) + b('stGridNow()', 'Up to tonight', MK.now) + '</div>' +
+    var hint = mv ? (MK.mvk ? 'Now tap the spot where it should go.' : 'Tap the post you want to move.') : all ? 'Posts with a date are planned. The rest are already up.' : 'This is what is on your Instagram now, last checked ' + (MK.ig && MK.ig.asOf ? short(MK.ig.asOf) : 'by hand') + '.';
+    return '<div style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 10px 4px"><label style="flex:1 1 auto;min-height:40px;padding:8px 10px;font-size:12px;font-weight:700;border-radius:10px;background:#FFD7DB;color:#402E2A;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">+ Add photos<input type="file" accept="image/*" multiple aria-label="Add photos to the grid" onchange="stGridAdd(this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer"></label>' + b('stGridMode()', mv ? 'Done' : 'Move posts', mv) + b('stGridNow()', all ? 'Hide planned' : 'Show planned', all) + '</div>' +
       '<p id="gridMsg" aria-live="polite" style="font-size:12px;color:#f5f5f5;padding:4px 14px 8px;margin:0">' + hint + '</p>' +
       (mv && MK.mvk ? '<div style="display:flex;gap:6px;padding:0 10px 8px">' + b('stGridOff()', 'Take it off the grid') + b('stGridPut(null)', 'Never mind') + '</div>' : '') +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px">' + L.map(function (c) {
@@ -324,7 +324,7 @@ player(x, MK.urls[x.media_path] || '');
       (MK.grid && ((MK.grid.order || []).length || (MK.grid.off || []).length) ? '<div style="padding:10px;display:flex">' + b('stGridReset()', 'Start over in date order') + '</div>' : '');
   }
   window.stGridMode = function () { MK.mv = !MK.mv; MK.mvk = null; draw(); };
-  window.stGridNow = function () { MK.now = !MK.now; MK.mvk = null; draw(); };
+  window.stGridNow = function () { if (MK.mv) MK.mv = MK.plan = false; else MK.plan = !MK.plan; MK.mvk = null; draw(); };
   window.stGridPut = function (k) {
     var a = MK.mvk; if (!k || k === a) { MK.mvk = null; return draw(); } if (!a) { MK.mvk = k; return draw(); }
     var O = gridAll().map(function (c) { return c.k; }), i = O.indexOf(a), n = O.indexOf(k); MK.mvk = null; if (i < 0 || n < 0) return draw(); O.splice(i, 1); O.splice(n, 0, a); gridSave(O);

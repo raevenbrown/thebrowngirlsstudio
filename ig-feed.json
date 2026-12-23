@@ -1,14 +1,16 @@
 {
   "note": "The phone in Marketing Channels. Newest post first. Public file: only what is already public on Instagram.",
-  "asOf": "2026-12-18", "handle": "thebrowngirlscreativestudio", "posts": 38, "followers": 308, "following": 28,
+  "asOf": "2026-12-22", "handle": "thebrowngirlscreativestudio", "posts": 38, "followers": 308, "following": 28,
   "preview": "https://claude.ai/artifact/J622X8jdKfEkU8ptN25Nw8",
   "grid": [
     {"img": "assets/ig/day-in-my-life-brown.jpg", "title": "A day in my life", "type": "Reel"},
+    {"img": "assets/ig/behind-the-scenes.jpg", "title": "Behind the scenes: catch the fib", "type": "Reel"},
     {"img": "assets/ig/p2.jpg", "title": "AI isn't new. It just turned 70.", "type": "Carousel"},
     {"img": "assets/ig/p3.jpg", "title": "Outfit video, mirror shot", "type": "Reel"},
     {"img": "assets/ig/p4.jpg", "title": "AI said it. Now check it.", "type": "Carousel"},
     {"img": "assets/ig/p5.jpg", "title": "Class day, at the ViewBoard", "type": "Reel"},
     {"img": "assets/ig/p6.jpg", "title": "Two brands, one mission", "type": "Carousel"},
-    {"img": "assets/ig/p7.jpg", "title": "Class day, introducing Mrs. Brown", "type": "Reel"}
+    {"img": "assets/ig/p7.jpg", "title": "Class day, introducing Mrs. Brown", "type": "Reel"},
+    {"img": "assets/ig/studio-logo.jpg", "title": "Studio logo", "type": "Photo"}
   ]
 }
