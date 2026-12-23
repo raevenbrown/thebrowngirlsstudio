@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-22",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -3244,11 +3244,11 @@
    ]
   },
   "405": {
-   "headline": "Forwarded to the Program Director Dec 16. You replied the same day. Waiting to hear if it fits their spring programming.",
+   "headline": "Susan Crawford, Assistant Program Director, replied Dec 22 that she loves the idea. A reply to her is drafted in Gmail but not sent.",
    "lastReply": {
-    "d": "2026-12-16",
-    "who": "Melissa Harris, Chapter Editor",
-    "text": "Melissa Harris, Chapter Editor, forwarded your information to the Program Director, who handles partnerships. They will be in touch if it fits their spring programming."
+    "d": "2026-12-22",
+    "who": "Susan Crawford, Assistant Program Director",
+    "text": "I love this idea! I work with our Ages 2-5th graders and look forward to hearing about your program."
    },
    "facts": {
     "address": "",
@@ -3271,6 +3271,14 @@
      "email": "",
      "phone": "",
      "note": "Copied on the Dec 16 email thread. Name not known yet.",
+     "linked": []
+    },
+    {
+     "name": "Susan Crawford",
+     "role": "Assistant Program Director",
+     "email": "stnmtnapd2@gmail.com",
+     "phone": "",
+     "note": "Works with ages 2 to 5th grade. Replied Dec 22.",
      "linked": []
     }
    ],
@@ -3316,6 +3324,25 @@
        "sum": "Offered one free AI session this spring for 5th through 12th graders, on its own or as part of a day like Black Family Day, and a 2027 partnership. Asked for the Program Director and a 15-minute call the second week of January. Impact report attached.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
        "mid": "1a27f5dc9b0df4c5"
+      },
+      {
+       "d": "2026-12-22",
+       "dir": "in",
+       "who": "Susan Crawford",
+       "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Susan Crawford, Assistant Program Director, wrote: \"I love this idea! I work with our Ages 2-5th graders and look forward to hearing about your program.\"",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
+       "mid": "1a29e8e80aea4213"
+      },
+      {
+       "d": "2026-12-22",
+       "dir": "note",
+       "who": "You to Susan Crawford",
+       "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
+       "mid": "1a2a047abdf72e5a"
       }
      ]
     },
@@ -3333,6 +3360,7 @@
     }
    ],
    "todo": [
+    "Reply to Susan Crawford (Dec 22). A draft is waiting in Gmail, not sent.",
     "If the Program Director has not written by Jan 11, follow up in the same thread."
    ],
    "flags": [

@@ -3775,6 +3775,22 @@
     "done": false,
     "active": true
    }
+  },
+  {
+   "key": "reply-405-20261222-1120",
+   "id": 405,
+   "stage": "Lead",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-22",
+    "person": "Susan Crawford",
+    "title": "Reply: Assistant Program Director likes the idea",
+    "phone": "",
+    "email": "stnmtnapd2@gmail.com",
+    "message": "Susan Crawford, Assistant Program Director, wrote \"I love this idea!\" She works with ages 2 to 5th grade and looks forward to hearing about the program. A reply to her is drafted in Gmail but not sent.",
+    "nextSteps": "Send your reply to Susan and offer a 15-minute call.",
+    "followUpDone": false
+   }
   }
  ]
 }
