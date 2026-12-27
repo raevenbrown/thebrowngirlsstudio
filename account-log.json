@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -3244,7 +3244,7 @@
    ]
   },
   "405": {
-   "headline": "Susan Crawford, Assistant Program Director, replied Dec 22 that she loves the idea. A reply to her is drafted in Gmail but not sent.",
+   "headline": "Susan Crawford, Assistant Program Director, replied Dec 22 that she loves the idea. Your reply to her is scheduled to send Mon Dec 28 at 8:00 AM ET; still open is her answer on a meeting the 3rd week of January.",
    "lastReply": {
     "d": "2026-12-22",
     "who": "Susan Crawford, Assistant Program Director",
@@ -3255,7 +3255,7 @@
     "phone": "",
     "email": "jjstnmtneditor@gmail.com"
    },
-   "schedule": [],
+   "schedule": [{"d": "2026-12-28", "t": "8:00 AM ET", "title": "Scheduled email to Susan Crawford", "detail": "Reply in the Stone Mountain thread, asking for a meeting the 3rd week of January."}],
    "contacts": [
     {
      "name": "Melissa Harris",
@@ -3335,14 +3335,14 @@
        "mid": "1a29e8e80aea4213"
       },
       {
-       "d": "2026-12-22",
-       "dir": "note",
-       "who": "You to Susan Crawford",
+       "d": "2026-12-28",
+       "dir": "out",
+       "who": "Scheduled",
        "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
-       "sum": "Draft waiting. Not sent.",
-       "tag": "draft",
+       "sum": "Scheduled to send Mon Dec 28 at 8:00 AM ET to Susan Crawford (cc the Program Director, Assistant Program Director and Chapter Editor). Says you would love to start with her 5th graders, asks for a meeting the 3rd week of January to plan for Q1, and asks what she wants kids to understand about AI, whether each child would have a laptop, iPad or Chromebook, and about how many 5th graders and a spring date.",
+       "tag": "sched",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
-       "mid": "1a2a047abdf72e5a"
+       "mid": "1a2bcbc80968a7d5"
       }
      ]
     },
@@ -3360,7 +3360,7 @@
     }
    ],
    "todo": [
-    "Reply to Susan Crawford (Dec 22). A draft is waiting in Gmail, not sent.",
+    "Your reply to Susan is scheduled for Dec 28, 8:00 AM ET. Check that it goes out.",
     "If the Program Director has not written by Jan 11, follow up in the same thread."
    ],
    "flags": [
