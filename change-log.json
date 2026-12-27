@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+"id": "c1226-eb",
+"at": "2026-12-26T21:17:00-05:00",
+"who": "Claude",
+"pid": null,
+"org": "AI Lab",
+"type": "change",
+"text": "Early bird offer removed from the booking page and student notebook. It ended Dec 25."
+},
+{
  "id": "c1222-myfeed",
  "at": "2026-12-22T19:30:00-05:00",
  "who": "Claude",

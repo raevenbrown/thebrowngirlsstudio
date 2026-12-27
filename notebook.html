@@ -892,11 +892,10 @@ function bindReview(s) {
    Hidden once Mrs. Brown checks "Enrolled in Saturday classes" in teacher view (roadmap.checklist.enrolled). */
 function enrollCta() {
   if ((rm().checklist || {}).enrolled) return '';
-  var eb = Date.now() < new Date('2026-12-25T00:00:00-05:00').getTime();
   return '<div class="card" style="display:flex;flex-direction:column;gap:10px;border-radius:16px;background:#402E2A;color:#F5EADC;line-height:1.55;text-align:left;width:100%">' +
     '<div class="hand" style="font-size:26px;color:#F5EADC">Grown-ups: keep the momentum going</div>' +
     '<div>' + esc(data.student.first_name) + '\'s first class was free. To keep building ' + esc(bizName()) + ', book Saturday AI Lab classes: every Saturday, 2:30 to 3:30 PM, in person or online. Location varies by session.</div>' +
-    '<ul style="margin:0 0 0 18px"><li><b>$125 per month</b>, flat (December is prorated)</li>' + (eb ? '<li><b>Early bird: save $75</b> with code <b>EARLYBIRD12</b> when you pay January to March in full before Dec 25</li>' : '') + '<li>Only 20 seats in Cohort 1</li></ul>' +
+    '<ul style="margin:0 0 0 18px"><li><b>$125 per month</b>, flat (December is prorated)</li>' + '<li>Only 20 seats in Cohort 1</li></ul>' +
     '<a class="btn" href="season2.html#book" target="_blank" rel="noopener" style="align-self:flex-start;min-height:52px;font-size:17px;background:#F5EADC;color:#402E2A;text-decoration:none;display:inline-flex;align-items:center">Book Saturday classes →</a>' +
     '<div style="font-size:13px;opacity:.85">Pick your Saturdays, then pay securely with Stripe. Questions? Ask Mrs. Brown after class.</div></div>';
 }

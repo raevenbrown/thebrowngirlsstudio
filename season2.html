@@ -202,7 +202,7 @@
       </div>
     </div>
     <div class="deadline" id="deadlineBox"><b>Sign-up deadlines:</b> each Saturday closes for sign-ups the <b>Tuesday before at 11:59 PM</b>, so we have time to receive your Family Packet and build your student&rsquo;s learning plan. <b>Rolling enrollment:</b> join any time until all 20 seats are filled. Your student&rsquo;s semester starts the day they join.</div>
-    <div class="early" id="earlyBox"><span><b>Early bird: save $75 with code <span class="ecode">EARLYBIRD12</span>.</b> Book every Saturday in January, February and March, choose <b>Pay in full</b>, and enter the code below. <b>Valid until Dec 25.</b> Works with your free-class code.</span><button type="button" class="early-go" onclick="document.getElementById('selAll').click();var e=document.querySelector('input[name=early]');e.value='EARLYBIRD12';e.dispatchEvent(new Event('input'));document.getElementById('bookForm').scrollIntoView({behavior:'smooth'})">Select all and save $75</button></div>
+
     </div>
     <form id="bookForm" class="bk" novalidate>
       <ol class="stepbar"><li>1. How they join</li><li>2. Pick Saturdays</li><li>3. Your details</li><li>4. Confirm</li></ol>
@@ -228,11 +228,11 @@
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
       <h3 style="margin-top:18px">4. Discount codes</h3>
-      <div class="fields"><label>Free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><label>Early-bird code (valid until Dec 25)<input name="early" maxlength="40" autocapitalize="characters" placeholder="EARLYBIRD12"></label></div>
+      <div class="fields"><label>Free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><input type="hidden" name="early" value=""></div>
       <p id="earlyMsg" class="note" aria-live="polite"></p>
       <h3 style="margin-top:18px">5. How do you want to pay?</h3>
       <div class="pick" role="radiogroup">
-        <label class="opt"><input type="radio" name="plan" value="full" checked> Pay in full: seat guaranteed + early-bird</label>
+        <label class="opt"><input type="radio" name="plan" value="full" checked> Pay in full: seat guaranteed</label>
         <label class="opt"><input type="radio" name="plan" value="monthly"> Pay monthly: seat not guaranteed</label>
         <label class="opt"><input type="radio" name="plan" value="trial"> Free class first: book just your free class now, pay nothing today, decide after</label>
       </div>
@@ -382,9 +382,6 @@
     var early=(plan==="full" && earlyOff>0 && Date.now()<EB_END.getTime() && q1>0 && q1Picked===q1);
     var sv=document.getElementById("rSave");
     if(early){ sum=Math.max(0,sum-earlyOff); sv.innerHTML='<div class="r-item r-save"><span>Early-bird EARLYBIRD12</span><span>&minus;'+money(earlyOff)+'</span></div>'; }
-    else if(earlyOff>0 && plan!=="full"){ sv.innerHTML='<div class="r-hint">The $75 early-bird is for Pay in full only.</div>'; }
-    else if(earlyOff>0){ sv.innerHTML='<div class="r-hint">Check every January, February and March Saturday to use your $75 early-bird code.</div>'; }
-    else if(Date.now()<EB_END.getTime()){ sv.innerHTML='<div class="r-hint">Book every Jan&ndash;Mar Saturday + code EARLYBIRD12 to save $75 (until Dec 25).</div>'; }
     else sv.innerHTML="";
     document.getElementById("total").innerHTML=lines.join("");
     var months=Object.keys(byM).filter(function(k){return byM[k]>0;}).sort(), first=months.length?CAP:0;
