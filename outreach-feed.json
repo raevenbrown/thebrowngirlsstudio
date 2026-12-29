@@ -3791,6 +3791,78 @@
     "nextSteps": "Send your reply to Susan and offer a 15-minute call.",
     "followUpDone": false
    }
+  },
+  {
+   "key": "sent-405-20261228-0800",
+   "id": 405,
+   "emailSentDate": "2026-12-28",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-28",
+    "person": "Susan Crawford",
+    "title": "Emailed: Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+    "phone": "",
+    "email": "stnmtnapd2@gmail.com",
+    "message": "Replied to Susan Crawford (cc the Program Director, Assistant Program Director and Chapter Editor). Said you would start with her 5th graders, asked for a meeting the 3rd week of January to plan for Q1, and asked what she wants kids to understand about AI, whether each child has a laptop, iPad or Chromebook, and how many 5th graders and what spring date.",
+    "nextSteps": "Wait for Susan's answers.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-405-20261228-0800",
+   "id": 405,
+   "activity": {
+    "type": "Note",
+    "date": "2026-12-28",
+    "person": "Melissa Harris",
+    "title": "Auto-reply: email received",
+    "phone": "",
+    "email": "jjstnmtneditor@gmail.com",
+    "message": "Automatic reply: confirms receipt and says to expect a response within 3 business days if one is requested.",
+    "nextSteps": "No action. This is not a reply.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "reply-405-20261228-1006",
+   "id": 405,
+   "stage": "Lead",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-28",
+    "person": "Gayle, Assistant Program Director (6th-12th graders)",
+    "title": "Reply: asked what you would propose for 6th-12th graders",
+    "phone": "",
+    "email": "stnmtnapd1@gmail.com",
+    "message": "Gayle, who assists the Program Director with 6th to 12th graders, asked what you would propose for them. She assumes one proposal for 6th-8th graders and a separate one for 9th-12th graders.",
+    "nextSteps": "Answered Dec 28 at 5:28 PM. Wait for the grade pick and the meeting day.",
+    "followUpDone": false
+   }
+  },
+  {
+   "key": "sent-405-20261228-1728",
+   "id": 405,
+   "emailSentDate": "2026-12-28",
+   "activity": {
+    "type": "Email",
+    "date": "2026-12-28",
+    "person": "Gayle, Assistant Program Director (6th-12th graders)",
+    "title": "Emailed: Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+    "phone": "",
+    "email": "stnmtnapd1@gmail.com",
+    "message": "Replied to Gayle (cc the Program Director and Susan Crawford). Said the chapter gets one free class for one grade and asked which grade goes first and whether each student has a laptop, Chromebook or iPad. Asked to meet the week of January 18 and said you would bring pricing for each grade and the parent permission form. Impact report attached.",
+    "nextSteps": "Follow up in 5-7 days if no reply.",
+    "followUpDone": false
+   },
+   "addTask": {
+    "title": "Follow up with Jack and Jill, Stone Mountain",
+    "desc": "No reply yet to the grade pick, devices and the week of Jan 18 meeting.",
+    "date": "2027-01-03",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
   }
  ]
 }

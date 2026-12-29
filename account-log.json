@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -3244,18 +3244,26 @@
    ]
   },
   "405": {
-   "headline": "Susan Crawford, Assistant Program Director, replied Dec 22 that she loves the idea. Your reply to her is scheduled to send Mon Dec 28 at 8:00 AM ET; still open is her answer on a meeting the 3rd week of January.",
+   "headline": "Susan Crawford (Dec 22) and Gayle (Dec 28, 6th-12th graders) both replied, and you answered both on Dec 28 and proposed a meeting the week of Jan 18. Still open: which grade goes first, devices, and a meeting day.",
    "lastReply": {
-    "d": "2026-12-22",
-    "who": "Susan Crawford, Assistant Program Director",
-    "text": "I love this idea! I work with our Ages 2-5th graders and look forward to hearing about your program."
+    "d": "2026-12-28",
+    "who": "Gayle, Assistant Program Director (6th-12th graders)",
+    "text": "What would you propose for them? I'm assuming there would be a proposal for 6th-8th graders and a separate proposal for 9th-12th graders."
    },
    "facts": {
     "address": "",
     "phone": "",
     "email": "jjstnmtneditor@gmail.com"
    },
-   "schedule": [{"d": "2026-12-28", "t": "8:00 AM ET", "title": "Scheduled email to Susan Crawford", "detail": "Reply in the Stone Mountain thread, asking for a meeting the 3rd week of January."}],
+   "schedule": [
+    {
+     "d": "2027-01-18",
+     "t": "",
+     "title": "Proposed meeting, week of Jan 18",
+     "detail": "You proposed the week of January 18 to Gayle and asked Susan for the 3rd week of January. No day confirmed.",
+     "approx": true
+    }
+   ],
    "contacts": [
     {
      "name": "Melissa Harris",
@@ -3279,6 +3287,14 @@
      "email": "stnmtnapd2@gmail.com",
      "phone": "",
      "note": "Works with ages 2 to 5th grade. Replied Dec 22.",
+     "linked": []
+    },
+    {
+     "name": "Gayle",
+     "role": "APD, Stone Mountain JJOA Senior and Junior Teens; assists the Program Director with 6th-12th graders",
+     "email": "stnmtnapd1@gmail.com",
+     "phone": "",
+     "note": "Replied Dec 28 asking what you would propose for 6th-8th and 9th-12th graders.",
      "linked": []
     }
    ],
@@ -3337,10 +3353,9 @@
       {
        "d": "2026-12-28",
        "dir": "out",
-       "who": "Scheduled",
+       "who": "You to Susan Crawford",
        "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
-       "sum": "Scheduled to send Mon Dec 28 at 8:00 AM ET to Susan Crawford (cc the Program Director, Assistant Program Director and Chapter Editor). Says you would love to start with her 5th graders, asks for a meeting the 3rd week of January to plan for Q1, and asks what she wants kids to understand about AI, whether each child would have a laptop, iPad or Chromebook, and about how many 5th graders and a spring date.",
-       "tag": "sched",
+       "sum": "Sent to Susan Crawford (cc the Program Director, Assistant Program Director and Chapter Editor). Said you would start with her 5th graders, asked for a meeting the 3rd week of January to plan for Q1, and asked what she wants kids to understand about AI, whether each child has a laptop, iPad or Chromebook, and about how many 5th graders and a spring date. Said the first session does not use a real AI tool.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
        "mid": "1a2bcbc80968a7d5"
       }
@@ -3350,7 +3365,35 @@
      "n": 2,
      "title": "Meeting set-up",
      "state": "active",
-     "items": []
+     "items": [
+      {
+       "d": "2026-12-28",
+       "dir": "note",
+       "who": "Auto-reply from Stone Mountain Jack and Jill",
+       "sub": "Thank you for your email! Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Automatic reply: confirms receipt and says to expect a response within 3 business days if one is requested.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885824968493887069",
+       "mid": "1a2bcbd13ba3ee5d"
+      },
+      {
+       "d": "2026-12-28",
+       "dir": "in",
+       "who": "Gayle, Assistant Program Director",
+       "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Gayle, who assists the Program Director with 6th to 12th graders (Stone Mountain JJOA Senior and Junior Teens), wrote: \"What would you propose for them? I'm assuming there would be a proposal for 6th-8th graders and a separate proposal for 9th-12th graders.\"",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
+       "mid": "1a2bd30aa7d92da8"
+      },
+      {
+       "d": "2026-12-28",
+       "dir": "out",
+       "who": "You to Gayle",
+       "sub": "Re: Stone Mountain Jack and Jill: a free AI session for your kids",
+       "sum": "Sent to Gayle (cc the Program Director and Susan Crawford). Said the chapter gets one free class for one grade and asked which grade goes first and whether each student has a laptop, Chromebook or iPad. After the free class, offered to plan paid weekly classes for other grades, and said families can join Saturday classes. Asked to meet the week of January 18 and said you would bring pricing for each grade and the parent permission form. Impact report attached.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884744504699783449",
+       "mid": "1a2bec52a892f7e7"
+      }
+     ]
     },
     {
      "n": 3,
@@ -3360,12 +3403,15 @@
     }
    ],
    "todo": [
-    "Your reply to Susan is scheduled for Dec 28, 8:00 AM ET. Check that it goes out.",
+    "Waiting on the team to pick which grade goes first and confirm each student has a laptop, Chromebook or iPad.",
+    "Waiting on Susan's answers on what kids should understand about AI, how many 5th graders and a spring date.",
+    "Bring pricing for each grade and the parent permission form to the meeting.",
     "If the Program Director has not written by Jan 11, follow up in the same thread."
    ],
    "flags": [
     "Free first session, so this card counts $0.",
-    "Goal is a partnership so families use your services. Not a grant request."
+    "Goal is a partnership so families use your services. Not a grant request.",
+    "Dec 28 8:00 AM email to Susan said you would start with her 5th graders. Dec 28 5:28 PM email to Gayle says the chapter gets one free class for one grade and asks the team to choose which grade goes first."
    ],
    "related": [],
    "gq": "from:jjstnmtneditor@gmail.com OR to:jjstnmtneditor@gmail.com",
