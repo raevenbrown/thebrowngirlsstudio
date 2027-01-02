@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c0102-f",
+ "at": "2027-01-02T04:25:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "AI Lab",
+ "type": "change",
+ "text": "Free class and free Career Day offers for schools and groups removed from the AI Lab and home pages. Buttons now say Book The AI Lab for my school."
+},
+{
  "id": "c0102-e",
  "at": "2027-01-02T04:15:00-05:00",
  "who": "Claude",
