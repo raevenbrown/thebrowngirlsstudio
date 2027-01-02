@@ -1146,12 +1146,12 @@
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-1a1cb3e95cf8c1d5"
       },
       {
-       "d": "2027-01-02",
-       "dir": "note",
+       "d": "2027-01-04",
+       "dir": "out",
        "who": "Scheduled",
        "sub": "The AI Lab at Porterdale this spring",
        "sum": "Scheduled in Gmail for Mon Jan 4, 8:00 AM ET. Offers a one-hour class this spring for up to 20 students, chosen by the school, for $400. Names the STEAM Academy and InspiHER work, links the class videos, and asks who to include to pick a date. Impact report attached.",
-       "tag": "draft",
+       "tag": "sched",
        "mid": "1a2e0c904ea62c56",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1886260960441810294"
       }
@@ -2844,12 +2844,12 @@
        "mid": "1a27a5dc88676d2e"
       },
       {
-       "d": "2027-01-02",
-       "dir": "note",
+       "d": "2027-01-04",
+       "dir": "out",
        "who": "Scheduled",
        "sub": "Re: Following up on February",
        "sum": "Scheduled in Gmail for Mon Jan 4, 8:00 AM ET. Asks how the Dec 18 Amazon meeting went and whether they had questions about the impact report.",
-       "tag": "draft",
+       "tag": "sched",
        "mid": "1a2e0c9040ba3c37",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027"
       }
@@ -3602,11 +3602,11 @@
      "items": [
       {
        "d": "2027-01-02",
-       "dir": "note",
+       "dir": "out",
        "who": "Scheduled",
        "sub": "An AI literacy partner for Everstead Fridays",
        "sum": "Scheduled in Gmail for Sat Jan 2, 8:00 AM ET. Offers AI literacy for 6th to 8th graders on Everstead Fridays, tied to the business and STEM pathways. Asks for 15 minutes the week of Jan 25 and how the school budgets for outside teachers. Impact report attached.",
-       "tag": "draft",
+       "tag": "sched",
        "mid": "1a2d67c4deaea2b0",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1886258924130634068"
       }
