@@ -177,7 +177,7 @@
       <h3>How Saturday classes work</h3>
       <p>Every student climbs the same tree, one level at a time. Each finished level earns a certificate.</p>
       <div class="tree">
-        <div class="node pink"><div class="num">1</div><div class="tag">Start here</div><b>Free class</b><span>Try real AI, meet the class, and build something in one hour.</span></div>
+        <div class="node pink"><div class="num">1</div><div class="tag">Start here</div><b>First class</b><span>Try real AI, meet the class, and build something in one hour.</span></div>
         <div class="arrow"></div>
         <div class="node"><div class="num">2</div><div class="tag">Placement</div><b>December: find your level</b><span>Mrs. Brown learns what each student already knows. Everyone takes on one hands-on AI challenge all month.</span></div>
         <div class="arrow"></div>
@@ -228,13 +228,13 @@
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       </div>
       <h3 style="margin-top:18px">4. Discount codes</h3>
-      <div class="fields"><label>Free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><input type="hidden" name="early" value=""></div>
+      <div class="fields"><label>InspiHER free-class code (from your email)<input name="promo" maxlength="40" autocapitalize="characters" placeholder="e.g. INSPIHER11AM"></label><input type="hidden" name="early" value=""></div>
       <p id="earlyMsg" class="note" aria-live="polite"></p>
       <h3 style="margin-top:18px">5. How do you want to pay?</h3>
       <div class="pick" role="radiogroup">
         <label class="opt"><input type="radio" name="plan" value="full" checked> Pay in full: seat guaranteed</label>
         <label class="opt"><input type="radio" name="plan" value="monthly"> Pay monthly: seat not guaranteed</label>
-        <label class="opt"><input type="radio" name="plan" value="trial"> Free class first: book just your free class now, pay nothing today, decide after</label>
+        <label class="opt"><input type="radio" name="plan" value="trial"> I have an InspiHER free-class code: book just that class now, pay nothing today, decide after</label>
       </div>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.95rem"><input type="checkbox" name="final_sale" required style="margin-top:4px"> <span><b>I understand all payments are final and non-refundable.</b> If The AI Lab cancels a class, it will be made up or credited.</span></label>
       <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:.95rem"><input type="checkbox" name="ai_consent" required style="margin-top:4px"> <span><b>I give permission for my child to use AI tools during AI Lab classes,</b> with guidance and supervision from Mrs. Brown.</span></label>
@@ -259,7 +259,7 @@
   </section>
 
   <section style="padding:22px 0 0">
-    <div class="card"><h3>About today's class</h3><p>At school, the girls used a <b>practice builder made for the classroom</b>, not live AI. School systems limit which AI tools students can use and see, so we built a safe practice version with a word bank and templates. That's why some sites look alike.</p><p style="margin-top:8px">In her <b>free AI Lab class</b>, she works with <b>real AI</b> and we start building her own business together.</p></div>
+    <div class="card"><h3>About today's class</h3><p>At school, the girls used a <b>practice builder made for the classroom</b>, not live AI. School systems limit which AI tools students can use and see, so we built a safe practice version with a word bank and templates. That's why some sites look alike.</p><p style="margin-top:8px">In her <b>AI Lab class</b>, she works with <b>real AI</b> and we start building her own business together.</p></div>
   </section>
 
   <section style="padding:22px 0 0">
@@ -324,7 +324,7 @@
       <li><b style="color:var(--gold-light)">Does she need an account?</b> No. Students open one web page and use a class code, with no email addresses and no downloads. We will tell you first if a future class needs anything more.</li>
       <li><b style="color:var(--gold-light)">Who teaches the class?</b> Mrs. Brown, founder of The Brown Girls Creative Studio. She has worked in tech since high school, builds data and AI systems for businesses, and teaches students to use AI safely.</li>
       <li><b style="color:var(--gold-light)">How is AI used?</b> Guided in the room by an adult, with privacy and safety rules explained to students up front. Private details like phone numbers and addresses are blocked.</li>
-      <li><b style="color:var(--gold-light)">What does it cost?</b> Her first class is free. After that, tuition is a flat $125 per month, due on the 1st, with a $15 late fee after the 15th.</li>
+      <li><b style="color:var(--gold-light)">What does it cost?</b> Tuition is a flat $125 per month, due on the 1st, with a $15 late fee after the 15th.</li>
     </ul></div>
   </section>
 
@@ -395,7 +395,7 @@
   function isTrial(){return ((f.querySelector("input[name=plan]:checked")||{}).value)==="trial";}
   function trialPick(){
     var tm=document.getElementById("trialMsg"); if(!isTrial()){tm.textContent="";return;}
-    if(!free){tm.textContent="To book a free class first, enter your free-class code in step 4.";return;}
+    if(!free){tm.textContent="Enter the code from your email in step 4.";return;}
     var bx=f.querySelectorAll("input[name=sat]");
     bx.forEach(function(i,n){i.checked=n<free;});
     tm.textContent="We picked your first "+(free>1?free+" Saturdays":"Saturday")+" for your free class"+(free>1?"es":"")+". Nothing to pay today.";
@@ -441,7 +441,7 @@
     if(f.website.value) return;
     var fm=f.querySelector("input[name=format]:checked");
     if(!fm){msg.textContent="Pick in person or online first.";return;}
-    if(isTrial()){ if(!free){msg.textContent="Enter your free-class code in step 4 to book a free class first.";return;} trialPick(); total(); }
+    if(isTrial()){ if(!free){msg.textContent="This choice needs the free-class code from your email. Enter it in step 4, or pick another way to pay.";return;} trialPick(); total(); }
     if(!picked().length){msg.textContent="Pick at least one Saturday.";return;}
     if(!f.pname.value.trim()||!f.sname.value.trim()||!f.email.checkValidity()||!f.email.value){msg.textContent="Please add your name, a valid email and your student's name.";return;}
     if(!f.heard.value){msg.textContent="Please tell us how you heard about us.";f.heard.focus();return;}

@@ -2,6 +2,15 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c0102-g",
+ "at": "2027-01-02T04:30:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Saturday AI Lab",
+ "type": "change",
+ "text": "Booking page no longer offers a free first class to everyone. InspiHER families can still use the free-class code from their email."
+},
+{
  "id": "c0102-f",
  "at": "2027-01-02T04:25:00-05:00",
  "who": "Claude",
