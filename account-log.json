@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29",
+ "generated": "2027-01-01",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -1143,6 +1143,16 @@
        "who": "You",
        "sub": "Re: Porterdale Elementary School's Career Day",
        "sum": "Followed up to connect about Porterdale Elementary in Q1 2027. No reply yet.",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-1a1cb3e95cf8c1d5"
+      },
+      {
+       "d": "2027-01-01",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "Re: Porterdale Elementary School's Career Day",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "mid": "1a2d30c141ccec04",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-1a1cb3e95cf8c1d5"
       }
      ]
@@ -2832,6 +2842,16 @@
        "sum": "Sent the Community Impact Report (PDF) for her Friday Amazon meeting, two days early. Asked to be considered if a February spot opens or another spring event comes up, and offered to send anything else Amazon wants before Friday.",
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027",
        "mid": "1a27a5dc88676d2e"
+      },
+      {
+       "d": "2027-01-01",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "Re: Following up on February",
+       "sum": "Draft waiting. Not sent.",
+       "tag": "draft",
+       "mid": "1a2d3075b88ce944",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-1a27556a9f625973"
       }
      ]
     }
