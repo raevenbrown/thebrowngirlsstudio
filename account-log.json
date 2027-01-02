@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01",
+ "generated": "2027-01-02",
  "source": "Read from the AI Lab Gmail (sent, received, drafts, scheduled) on Nov 22, 2026. Full backfill of every in and out email per account.",
  "accounts": {
   "201": {
@@ -1042,7 +1042,7 @@
    ]
   },
   "205": {
-   "headline": "Friendly. You declined Career Day (Nov 19). Ward wants to stay in touch. You followed up Nov 20 about Q1 2027 and there is no reply yet.",
+   "headline": "New email scheduled for Mon Jan 4, 8:00 AM: a one-hour spring class for up to 20 students, $400. No reply yet to the Nov 12 and Nov 20 emails.",
    "lastReply": {
     "d": "2026-11-11",
     "who": "Dwayaa Ward",
@@ -1146,14 +1146,14 @@
        "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-1a1cb3e95cf8c1d5"
       },
       {
-       "d": "2027-01-01",
+       "d": "2027-01-02",
        "dir": "note",
-       "who": "Draft",
-       "sub": "Re: Porterdale Elementary School's Career Day",
-       "sum": "Draft waiting. Not sent.",
+       "who": "Scheduled",
+       "sub": "The AI Lab at Porterdale this spring",
+       "sum": "Scheduled in Gmail for Mon Jan 4, 8:00 AM ET. Offers a one-hour class this spring for up to 20 students, chosen by the school, for $400. Names the STEAM Academy and InspiHER work, links the class videos, and asks who to include to pick a date. Impact report attached.",
        "tag": "draft",
-       "mid": "1a2d30c141ccec04",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-1a1cb3e95cf8c1d5"
+       "mid": "1a2e0c904ea62c56",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1886260960441810294"
       }
      ]
     },
@@ -1165,10 +1165,10 @@
     }
    ],
    "todo": [
-    "Nudge Ms. Ward once after InspiHER (use the InspiHER photo and results as proof)."
+    "Check for a reply by Jan 11, then send one short nudge."
    ],
    "flags": [
-    "Career Day is a chance to meet students and staff in person. Consider saying yes to the next one."
+    "This is a paid class. Do not offer a free session."
    ],
    "related": [
     {
@@ -1178,28 +1178,28 @@
    ],
    "gq": "from:ward.dwayaa@newton.k12.ga.us OR to:ward.dwayaa@newton.k12.ga.us",
    "follow": {
-    "set": "2026-12-16",
-    "note": "Reply in the same thread in January and offer a day for a Q1 call.",
-    "by": "2027-01-07",
+    "set": "2027-01-02",
+    "note": "Email sends Jan 4. One nudge if there is no reply.",
+    "by": "2027-01-11",
     "close": "2027-01-29"
    },
    "deal": {
     "sort": "5",
     "when": "Not set",
-    "what": "Spring visit or class",
+    "what": "One-hour class, up to 20 students",
     "said": "Asked to keep in touch so it can happen in the future.",
-    "worth": "An event is $1,200. Not discussed yet.",
-    "next": "Follow up by Dec 18 with the InspiHER results."
+    "worth": "$400 for one class (in the Jan 4 email).",
+    "next": "Wait for a reply. Check Jan 11."
    },
    "ask": [
-    "Is there a day this spring that works for a visit?",
-    "Which grades and how many students?",
-    "Is there a budget, or should we start with one free session?"
+    "Is there a day this spring that works?",
+    "Which grade would you choose?",
+    "Who approves the budget for this?"
    ],
    "ready": [
     {
      "q": "How much does it cost?",
-     "a": "Your first event is free. After that, an event is $1,200, or $125 per student per month for classes of up to 20."
+     "a": "$400 for a one-hour class of up to 20 students."
     },
     {
      "q": "What will the kids actually do?",
@@ -2787,7 +2787,7 @@
    ]
   },
   "314": {
-   "headline": "Impact report sent to Dr. Williams Dec 15 for her Amazon meeting on Fri Dec 18. No award email or confirmed amount yet.",
+   "headline": "Follow-up to Dr. Williams scheduled for Mon Jan 4, 8:00 AM, asking how the Dec 18 Amazon meeting went. No award email or confirmed amount yet.",
    "lastReply": {
     "d": "2026-12-15",
     "who": "Dr. Jennifer Williams",
@@ -2844,20 +2844,20 @@
        "mid": "1a27a5dc88676d2e"
       },
       {
-       "d": "2027-01-01",
+       "d": "2027-01-02",
        "dir": "note",
-       "who": "Draft",
+       "who": "Scheduled",
        "sub": "Re: Following up on February",
-       "sum": "Draft waiting. Not sent.",
+       "sum": "Scheduled in Gmail for Mon Jan 4, 8:00 AM ET. Asks how the Dec 18 Amazon meeting went and whether they had questions about the impact report.",
        "tag": "draft",
-       "mid": "1a2d3075b88ce944",
-       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-1a27556a9f625973"
+       "mid": "1a2e0c9040ba3c37",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1884568885506759027"
       }
      ]
     }
    ],
    "todo": [
-    "Watch for news after Dr. Williams' Fri Dec 18 Amazon meeting.",
+    "Watch for Dr. Williams' reply about the Dec 18 Amazon meeting.",
     "Have rough costs ready: an assistant teacher per class, and a class set of laptops and gear."
    ],
    "flags": [],
@@ -3561,6 +3561,482 @@
    "flags": [
     "Social media and education, not revenue. Counts $0."
    ],
+   "related": [],
+   "gq": ""
+  },
+  "408": {
+   "headline": "New lead from Threads. First email scheduled for Sat Jan 2, 8:00 AM. School opens Aug 16, 2027, so this is fall money at the earliest.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "admin@eversteadacademy.org"
+   },
+   "schedule": [
+    {
+     "d": "2027-01-25",
+     "approx": true,
+     "t": "Week of Jan 25",
+     "title": "Proposed call with Chae Morrison",
+     "detail": "You asked for 15 minutes. Not confirmed.",
+     "status": "pending",
+     "wait": "Waiting on a reply"
+    }
+   ],
+   "contacts": [
+    {
+     "name": "Chae Morrison",
+     "role": "Founder, Everstead Academy",
+     "email": "admin@eversteadacademy.org",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2027-01-02",
+       "dir": "note",
+       "who": "Scheduled",
+       "sub": "An AI literacy partner for Everstead Fridays",
+       "sum": "Scheduled in Gmail for Sat Jan 2, 8:00 AM ET. Offers AI literacy for 6th to 8th graders on Everstead Fridays, tied to the business and STEM pathways. Asks for 15 minutes the week of Jan 25 and how the school budgets for outside teachers. Impact report attached.",
+       "tag": "draft",
+       "mid": "1a2d67c4deaea2b0",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1886258924130634068"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "Follow up around Jan 11 if there is no reply."
+   ],
+   "flags": [
+    "Brand-new school that is still building its interest list. Get a signed agreement and monthly payment up front before planning lessons."
+   ],
+   "related": [],
+   "gq": "from:eversteadacademy.org OR to:eversteadacademy.org"
+  },
+  "409": {
+   "headline": "Draft waiting in Gmail. Not sent. New outreach is on hold.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "info@ileadkidscamp.com"
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Ms. Yashida",
+     "role": "Founder",
+     "email": "info@ileadkidscamp.com",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-28",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "A live online AI session for your iLead campers",
+       "sum": "Draft waiting. Not sent. Offers a live online session for campers ages 10 to 12 and asks about budget, headcount and devices. Asks to talk the week of Jan 25. Impact report attached.",
+       "tag": "draft",
+       "mid": "1a2be9e129606b6a",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885858022255782762"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "On hold. Send only when you restart outreach."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": "from:info@ileadkidscamp.com OR to:info@ileadkidscamp.com"
+  },
+  "410": {
+   "headline": "Draft waiting in Gmail. Not sent. New outreach is on hold.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "info@dekalbbrilliance.org"
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Jocelyn Alter",
+     "role": "Co-founder and Head of School",
+     "email": "info@dekalbbrilliance.org",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-28",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "An AI project for your 5th and 6th graders",
+       "sum": "Draft waiting. Not sent. Offers a weekly after-school program for up to 20 students in 5th and 6th grade. Asks to talk the week of Jan 25 and how they budget for outside partners. Impact report attached.",
+       "tag": "draft",
+       "mid": "1a2be9e1962d05cf",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885858024081130959"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "On hold. Send only when you restart outreach."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": "from:info@dekalbbrilliance.org OR to:info@dekalbbrilliance.org"
+  },
+  "411": {
+   "headline": "Draft waiting in Gmail. Not sent. New outreach is on hold.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "project217tutoring@gmail.com"
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Project 217 team",
+     "role": "Tutoring company",
+     "email": "project217tutoring@gmail.com",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-28",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "Project 217 + The AI Lab: an AI class for your families",
+       "sum": "Draft waiting. Not sent. Offers a paid enrichment series, online or in person. Asks to talk the week of Jan 18. Impact report attached.",
+       "tag": "draft",
+       "mid": "1a2be9e1c0a7d373",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885858024793822067"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "On hold. Send only when you restart outreach."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": "from:project217tutoring@gmail.com OR to:project217tutoring@gmail.com"
+  },
+  "412": {
+   "headline": "Draft waiting in Gmail. Not sent. New outreach is on hold.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "info@littlewayatl.com"
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Lauren James",
+     "role": "Owner",
+     "email": "info@littlewayatl.com",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-23",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "A workshop idea for the moms at Little Way",
+       "sum": "Draft waiting. Not sent. Offers a ticketed dashboard workshop for moms, hosted together this spring. Asks how they split costs and to talk the week of Jan 25.",
+       "tag": "draft",
+       "mid": "1a2a55aa30902878",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885413583455529080"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "On hold. Send only when you restart outreach."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": "from:info@littlewayatl.com OR to:info@littlewayatl.com"
+  },
+  "413": {
+   "headline": "Draft waiting in Gmail. Not sent. New outreach is on hold.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": "contact@blackgirltribe.com"
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Ms. Gabbi",
+     "role": "Founder",
+     "email": "contact@blackgirltribe.com",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-23",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "An AI workshop for your Formation girls",
+       "sum": "Draft waiting. Not sent. Offers a session online this spring or at Formation 2027. Asks about fees and travel, and to talk the week of Jan 18.",
+       "tag": "draft",
+       "mid": "1a2a5401195b3ef3",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885411757705084659"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "On hold. Send only when you restart outreach."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": "from:contact@blackgirltribe.com OR to:contact@blackgirltribe.com"
+  },
+  "414": {
+   "headline": "Draft waiting in Gmail. Not sent. No email address yet. Get it from their Instagram.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": ""
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Lights On Girls team",
+     "role": "Girls' program",
+     "email": "",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-24",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "An online AI workshop for your Lights On Girls cohort",
+       "sum": "Draft waiting. Not sent. Offers a one-hour online workshop. Asks about budget or a sponsor, and to talk the week of Jan 25.",
+       "tag": "draft",
+       "mid": "1a2a71b41b0ed596",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885444412369982870"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "No email address yet. Get it from their Instagram."
+   ],
+   "flags": [],
+   "related": [],
+   "gq": ""
+  },
+  "415": {
+   "headline": "Draft waiting in Gmail. Not sent. No email address yet. Message on Threads for it.",
+   "lastReply": null,
+   "facts": {
+    "address": "",
+    "phone": "",
+    "email": ""
+   },
+   "schedule": [],
+   "contacts": [
+    {
+     "name": "Coach V",
+     "role": "Camp organizer",
+     "email": "",
+     "phone": "",
+     "note": "",
+     "linked": []
+    }
+   ],
+   "docs": [],
+   "phases": [
+    {
+     "n": 1,
+     "title": "Welcome email",
+     "state": "active",
+     "items": [
+      {
+       "d": "2026-12-23",
+       "dir": "note",
+       "who": "Draft",
+       "sub": "Teaching AI at your Conyers weekend camp",
+       "sum": "Draft waiting. Not sent. Offers a one-hour session at the 2027 camp and asks about instructor pay. Asks to talk the week of Jan 18.",
+       "tag": "draft",
+       "mid": "1a2a540134a617f5",
+       "gm": "https://mail.google.com/mail/?authuser=creativemetrixbgcs@gmail.com#all/thread-f:1885411758162974709"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "title": "Meeting set-up",
+     "state": "todo",
+     "items": []
+    },
+    {
+     "n": 3,
+     "title": "Booking",
+     "state": "todo",
+     "items": []
+    }
+   ],
+   "todo": [
+    "No email address yet. Message on Threads for it."
+   ],
+   "flags": [],
    "related": [],
    "gq": ""
   }

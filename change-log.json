@@ -2,6 +2,51 @@
 "note": "Every change Claude makes goes here, newest first. Public file: no student or parent names.",
 "entries": [
 {
+ "id": "c0102-e",
+ "at": "2027-01-02T04:15:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "AI Lab",
+ "type": "change",
+ "text": "Saturday class email for January scheduled for Sat Jan 2, 8:00 AM."
+},
+{
+ "id": "c0102-d",
+ "at": "2027-01-02T04:15:00-05:00",
+ "who": "Claude",
+ "pid": null,
+ "org": "Pipeline",
+ "type": "change",
+ "text": "7 unsent Gmail drafts now have cards under Email Drafted, at $0: iLead, DeKalb Brilliance, Project 217, Little Way, Black Girl TRIBE, Lights On Girls, Coach V."
+},
+{
+ "id": "c0102-c",
+ "at": "2027-01-02T04:15:00-05:00",
+ "who": "Claude",
+ "pid": 408,
+ "org": "Everstead Academy",
+ "type": "change",
+ "text": "New lead added. First email scheduled for Sat Jan 2, 8:00 AM."
+},
+{
+ "id": "c0102-b",
+ "at": "2027-01-02T04:15:00-05:00",
+ "who": "Claude",
+ "pid": 205,
+ "org": "Porterdale Elementary",
+ "type": "change",
+ "text": "Email scheduled for Mon Jan 4, 8:00 AM: $400 for one class of up to 20 students."
+},
+{
+ "id": "c0102-a",
+ "at": "2027-01-02T04:15:00-05:00",
+ "who": "Claude",
+ "pid": 314,
+ "org": "Amazon grant",
+ "type": "change",
+ "text": "Follow-up to Dr. Williams scheduled for Mon Jan 4, 8:00 AM."
+},
+{
 "id": "c1226-eb2",
 "at": "2026-12-26T21:25:00-05:00",
 "who": "Claude",

@@ -788,6 +788,216 @@
    "clientTasks": [],
    "taxReceipts": [],
    "_u": 1797469954314
+  },
+  {
+   "id": 408,
+   "org": "Everstead Academy (online middle school, Huntsville AL)",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "admin@eversteadacademy.org",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2027-01-02",
+     "person": "Chae Morrison",
+     "title": "Scheduled: An AI literacy partner for Everstead Fridays",
+     "phone": "",
+     "email": "admin@eversteadacademy.org",
+     "message": "Scheduled in Gmail for Sat Jan 2, 8:00 AM ET. Offers AI literacy for 6th to 8th graders on Everstead Fridays, tied to the business and STEM pathways. Asks for 15 minutes the week of Jan 25 and how the school budgets for outside teachers. Impact report attached.",
+     "nextSteps": "Sends automatically. The next Gmail check logs it as sent.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [
+    {
+     "title": "Follow up with Everstead Academy",
+     "desc": "If there is no reply, send one short follow-up in the same thread.",
+     "date": "2027-01-11",
+     "assignee": "Raeven Brown",
+     "urgency": "Medium",
+     "done": false,
+     "active": true
+    }
+   ],
+   "taxReceipts": [],
+   "_u": 1798880653004
+  },
+  {
+   "id": 409,
+   "org": "iLead Kids Camp (Knightdale and Raleigh NC)",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "info@ileadkidscamp.com",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-28",
+     "person": "Ms. Yashida",
+     "title": "Drafted, not sent: A live online AI session for your iLead campers",
+     "phone": "",
+     "email": "info@ileadkidscamp.com",
+     "message": "Draft waiting in Gmail. Offers a live online session for campers ages 10 to 12 and asks about budget, headcount and devices. Asks to talk the week of Jan 25. Impact report attached.",
+     "nextSteps": "On hold. Send only when you restart outreach.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1798880653004
+  },
+  {
+   "id": 410,
+   "org": "DeKalb Brilliance Academy (K-8 charter, Decatur)",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "info@dekalbbrilliance.org",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-28",
+     "person": "Jocelyn Alter",
+     "title": "Drafted, not sent: An AI project for your 5th and 6th graders",
+     "phone": "",
+     "email": "info@dekalbbrilliance.org",
+     "message": "Draft waiting in Gmail. Offers a weekly after-school program for up to 20 students in 5th and 6th grade. Asks to talk the week of Jan 25 and how they budget for outside partners. Impact report attached.",
+     "nextSteps": "On hold. Send only when you restart outreach.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1798880653004
+  },
+  {
+   "id": 411,
+   "org": "Project 217 Tutoring (Jonesboro)",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "project217tutoring@gmail.com",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-28",
+     "person": "Project 217 team",
+     "title": "Drafted, not sent: Project 217 + The AI Lab: an AI class for your families",
+     "phone": "",
+     "email": "project217tutoring@gmail.com",
+     "message": "Draft waiting in Gmail. Offers a paid enrichment series, online or in person. Asks to talk the week of Jan 18. Impact report attached.",
+     "nextSteps": "On hold. Send only when you restart outreach.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1798880653004
+  },
+  {
+   "id": 412,
+   "org": "Little Way Coworking (Lawrenceville)",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "info@littlewayatl.com",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-23",
+     "person": "Lauren James",
+     "title": "Drafted, not sent: A workshop idea for the moms at Little Way",
+     "phone": "",
+     "email": "info@littlewayatl.com",
+     "message": "Draft waiting in Gmail. Offers a ticketed dashboard workshop for moms, hosted together this spring. Asks how they split costs and to talk the week of Jan 25.",
+     "nextSteps": "On hold. Send only when you restart outreach.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1798880653004
+  },
+  {
+   "id": 413,
+   "org": "The Black Girl TRIBE / TRIBE Inc.",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "contact@blackgirltribe.com",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-23",
+     "person": "Ms. Gabbi",
+     "title": "Drafted, not sent: An AI workshop for your Formation girls",
+     "phone": "",
+     "email": "contact@blackgirltribe.com",
+     "message": "Draft waiting in Gmail. Offers a session online this spring or at Formation 2027. Asks about fees and travel, and to talk the week of Jan 18.",
+     "nextSteps": "On hold. Send only when you restart outreach.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1798880653004
+  },
+  {
+   "id": 414,
+   "org": "Lights On Girls (South Florida, girls 11-18)",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-24",
+     "person": "Lights On Girls team",
+     "title": "Drafted, not sent: An online AI workshop for your Lights On Girls cohort",
+     "phone": "",
+     "email": "",
+     "message": "Draft waiting in Gmail. Offers a one-hour online workshop. Asks about budget or a sponsor, and to talk the week of Jan 25.",
+     "nextSteps": "No email address yet. Get it from their Instagram.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1798880653004
+  },
+  {
+   "id": 415,
+   "org": "Coach V, B.E.S.T. Program (Conyers weekend camp)",
+   "stage": "Email Drafted",
+   "classes": 0,
+   "price": 0,
+   "donation": 0,
+   "email": "",
+   "activities": [
+    {
+     "type": "Email",
+     "date": "2026-12-23",
+     "person": "Coach V",
+     "title": "Drafted, not sent: Teaching AI at your Conyers weekend camp",
+     "phone": "",
+     "email": "",
+     "message": "Draft waiting in Gmail. Offers a one-hour session at the 2027 camp and asks about instructor pay. Asks to talk the week of Jan 18.",
+     "nextSteps": "No email address yet. Message on Threads for it.",
+     "followUpDone": false
+    }
+   ],
+   "clientTasks": [],
+   "taxReceipts": [],
+   "_u": 1798880653004
   }
  ],
  "updates": [
@@ -3858,6 +4068,61 @@
     "title": "Follow up with Jack and Jill, Stone Mountain",
     "desc": "No reply yet to the grade pick, devices and the week of Jan 18 meeting.",
     "date": "2027-01-03",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "sched-205-20270104",
+   "id": 205,
+   "activity": {
+    "type": "Email",
+    "date": "2027-01-02",
+    "person": "Dwayaa Ward",
+    "title": "Scheduled: The AI Lab at Porterdale this spring",
+    "phone": "",
+    "email": "ward.dwayaa@newton.k12.ga.us",
+    "message": "Scheduled in Gmail for Mon Jan 4, 8:00 AM ET. Offers a one-hour class this spring for up to 20 students, chosen by the school, for $400. Names the STEAM Academy and InspiHER work, links the class videos, and asks who to include to pick a date. Impact report attached.",
+    "nextSteps": "Sends automatically. The next Gmail check logs it as sent.",
+    "followUpDone": false
+   },
+   "completeTasks": [
+    "Follow up with Ms. Ward",
+    "Follow up with Porterdale Elementary"
+   ],
+   "addTask": {
+    "title": "Check Ms. Ward's reply (email sends Jan 4)",
+    "desc": "If there is no reply, one short nudge. Price quoted: $400 for one class of up to 20.",
+    "date": "2027-01-11",
+    "assignee": "Raeven Brown",
+    "urgency": "Medium",
+    "done": false,
+    "active": true
+   }
+  },
+  {
+   "key": "sched-314-20270104",
+   "id": 314,
+   "activity": {
+    "type": "Email",
+    "date": "2027-01-02",
+    "person": "Dr. Jennifer Williams",
+    "title": "Scheduled: Re: Following up on February",
+    "phone": "",
+    "email": "williams.jennifer@newton.k12.ga.us",
+    "message": "Scheduled in Gmail for Mon Jan 4, 8:00 AM ET. Asks how the Dec 18 Amazon meeting went and whether they had questions about the impact report.",
+    "nextSteps": "Sends automatically. The next Gmail check logs it as sent.",
+    "followUpDone": false
+   },
+   "completeTasks": [
+    "Dr. Williams meets with Amazon today"
+   ],
+   "addTask": {
+    "title": "Check Dr. Williams' reply about Amazon",
+    "desc": "Email sends Jan 4. Do not count the $10,000 until there is an award letter.",
+    "date": "2027-01-11",
     "assignee": "Raeven Brown",
     "urgency": "Medium",
     "done": false,
